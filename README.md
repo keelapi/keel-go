@@ -84,6 +84,15 @@ func main() {
 
 The generated client returns standard `*http.Response` values. Callers own status handling, response decoding, retry policy, and transport configuration.
 
+## Credentials
+
+Each generated operation sends whatever key you pass in `XAPIKey` or your request editor. As of keel-api's management-authority release:
+
+- Webhook create, update, delete and test (`/v1/webhooks`), execution metrics, Permit window export, compliance exports, the authority graph and the principal management operations need a project **admin** key.
+- Governance event list, detail and stream (`/v1/governance/events`) need an admin key or a `governance_read` monitoring key. Mint one with an admin key: `ApiKeyCreateRequest{Scope: &scope}` where `scope := keelclient.ApiKeyCreateRequestScopeGovernanceRead`.
+- A client key bound to an agent lists only that agent's Permits and reviews; an unbound shared client key gets 403 on those lists.
+- With dual control on, webhook create, update, disable and delete can answer 202. Check `JSON202` (an `OperationalPendingChangeResponse`) before `JSON201` or the empty 204.
+
 ## Regeneration
 
 The client is generated from `api/openapi.json`, a structural copy of Keel's OpenAPI document (`docs/public-artifacts/openapi.json` in the keel-api repository). The vendored copy omits descriptions, summaries, examples, tags, contact details, terms and the API license metadata; it retains paths, parameters, responses and schemas required to generate the client. The API's commercial license remains distinct from this repository's MIT license. `make generate` regenerates the client from the structural copy, and `make check-generated`, which CI runs, fails if the committed client does not match it. With a keel-api checkout next to this repository, update the copy and regenerate with:
@@ -104,7 +113,7 @@ Generation writes `pkg/keelclient/client.gen.go`. The Makefile first runs a loca
 
 ## Generated Surface
 
-`pkg/keelclient/client.gen.go` is generated and is the package's entire API; the only hand-written Go file in the package is a test. `pkg/keelclient/SPEC_SOURCE` records what the client was generated from: the keel-api commit, the SHA-256 of the source and redacted OpenAPI documents, the oapi-codegen version, and the generator settings.
+`pkg/keelclient/client.gen.go` is generated and is the package's entire API; the only hand-written Go files in the package are tests. `pkg/keelclient/SPEC_SOURCE` records what the client was generated from: the keel-api commit, the SHA-256 of the source and redacted OpenAPI documents, the oapi-codegen version, and the generator settings.
 
 This repository does not maintain provider-specific wrappers, permit-chain helpers, streaming helpers, custom retry/backoff, or custom error types. Any language-specific surface beyond generated OpenAPI bindings is out of scope for this Tier 4 client.
 

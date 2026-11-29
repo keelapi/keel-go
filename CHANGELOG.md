@@ -2,6 +2,23 @@
 
 keel-go follows Go module versioning. While the major version is 0, a minor release (v0.x.0) can contain breaking changes.
 
+## Unreleased
+
+Pairs with keel-api's management-authority release (keel-api `codex/management-authority`, `f4ff86389`). Until that release is deployed the API keeps its old credential rules.
+
+`api/openapi.json` is the redacted keel-api `d2e90c78` spec recorded in `SPEC_SOURCE` plus only the operations and schemas that release changes, applied by hand so the diff carries no unrelated October–November drift. `spec_sha256` is updated; `keel_api_commit` and `source_sha256` still name the base. The next `make regenerate` against keel-api main replaces it with a full regeneration.
+
+### Added
+
+- `governance_read` values on every API key scope enum (`ApiKeyCreateRequestScopeGovernanceRead`, the record and response scopes, the project key scopes and the `scope` list filters).
+- `JSON202 *OperationalPendingChangeResponse` on the webhook create, update and delete responses, and `JSON202 *PendingDashboardProjectPolicyResponse` on the dashboard Splunk connect, filter update and disconnect responses.
+- Dashboard pending-registration operations: list agents awaiting confirmation and confirm one.
+
+### Changed (breaking)
+
+- `CreateWebhookV1WebhooksPostResponse.JSON201` is now `*WebhookSubscriptionResponse` and `PatchWebhookV1WebhooksSubscriptionIdPatchResponse.JSON200` is `*WebhookSubscriptionResponse`; the pending change moved to `JSON202`. The union types `CreateWebhookV1WebhooksPost201JSONResponseBody`, `PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody` and `UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody` and their `As…`/`From…`/`Merge…` methods are removed.
+- `McpToolContractDiscoverRequest.ConnectorVersion` is optional (`*string`); the API ignores runtime-supplied connector versions.
+
 ## v0.5.0 (2026-10-02)
 
 Updates the generated/reference client to the current published structural contract. **This release changes the existing Anthropic proxy call signatures**; see [Migrating from v0.4.x](#migrating-from-v04x).

@@ -6726,6 +6726,7 @@
                 "admin",
                 "client",
                 "approval",
+                "governance_read",
                 "all"
               ],
               "type": "string",
@@ -10347,6 +10348,8 @@
               "enum": [
                 "admin",
                 "client",
+                "approval",
+                "governance_read",
                 "all"
               ],
               "type": "string",
@@ -13295,15 +13298,16 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/DashboardSplunkIntegrationStatusResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/PendingDashboardProjectPolicyResponse"
-                    }
-                  ],
-                  "title": "Response Upsert Dashboard Project Splunk Integration V1 Dashboard Projects  Project Id  Integrations Splunk Post"
+                  "$ref": "#/components/schemas/DashboardSplunkIntegrationStatusResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PendingDashboardProjectPolicyResponse"
                 }
               }
             }
@@ -13338,6 +13342,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DashboardStatusResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PendingDashboardProjectPolicyResponse"
                 }
               }
             }
@@ -13384,6 +13397,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DashboardSplunkEventTypesUpdateResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PendingDashboardProjectPolicyResponse"
                 }
               }
             }
@@ -22638,15 +22660,16 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/WebhookSubscriptionResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/OperationalPendingChangeResponse"
-                    }
-                  ],
-                  "title": "Response Create Webhook V1 Webhooks Post"
+                  "$ref": "#/components/schemas/WebhookSubscriptionResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationalPendingChangeResponse"
                 }
               }
             }
@@ -22816,15 +22839,16 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/WebhookSubscriptionResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/OperationalPendingChangeResponse"
-                    }
-                  ],
-                  "title": "Response Patch Webhook V1 Webhooks  Subscription Id  Patch"
+                  "$ref": "#/components/schemas/WebhookSubscriptionResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationalPendingChangeResponse"
                 }
               }
             }
@@ -22877,6 +22901,15 @@
         ],
         "responses": {
           "204": {},
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationalPendingChangeResponse"
+                }
+              }
+            }
+          },
           "422": {
             "content": {
               "application/json": {
@@ -24743,6 +24776,111 @@
               }
             }
           },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/projects/{project_id}/authority/agents/awaiting-confirmation": {
+      "get": {
+        "operationId": "list_pending_agent_registrations_v1_dashboard_projects__project_id__authority_agents_awaiting_confirmation_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "After"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PendingAgentRegistrations"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/projects/{project_id}/authority/agents/{principal_id}/confirm": {
+      "post": {
+        "operationId": "confirm_pending_agent_registration_v1_dashboard_projects__project_id__authority_agents__principal_id__confirm_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "principal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Principal Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
           "422": {
             "content": {
               "application/json": {
@@ -27404,7 +27542,8 @@
             "enum": [
               "admin",
               "client",
-              "approval"
+              "approval",
+              "governance_read"
             ],
             "title": "Scope",
             "default": "admin"
@@ -27493,7 +27632,8 @@
             "enum": [
               "admin",
               "client",
-              "approval"
+              "approval",
+              "governance_read"
             ],
             "title": "Scope",
             "default": "admin"
@@ -27650,7 +27790,8 @@
             "enum": [
               "admin",
               "client",
-              "approval"
+              "approval",
+              "governance_read"
             ],
             "title": "Scope",
             "default": "admin"
@@ -36961,7 +37102,8 @@
             "type": "string",
             "enum": [
               "admin",
-              "client"
+              "client",
+              "governance_read"
             ],
             "title": "Scope",
             "default": "client"
@@ -36993,7 +37135,9 @@
             "type": "string",
             "enum": [
               "admin",
-              "client"
+              "client",
+              "approval",
+              "governance_read"
             ],
             "title": "Scope"
           },
@@ -37045,7 +37189,9 @@
             "type": "string",
             "enum": [
               "admin",
-              "client"
+              "client",
+              "approval",
+              "governance_read"
             ],
             "title": "Scope"
           },
@@ -49734,9 +49880,16 @@
       "McpToolContractDiscoverRequest": {
         "properties": {
           "connector_version": {
-            "type": "string",
-            "maxLength": 128,
-            "minLength": 1,
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Connector Version"
           },
           "accept_schema_changes": {
@@ -49747,9 +49900,6 @@
         },
         "additionalProperties": false,
         "type": "object",
-        "required": [
-          "connector_version"
-        ],
         "title": "McpToolContractDiscoverRequest"
       },
       "McpToolContractDiscoveryResponse": {
@@ -63992,7 +64142,8 @@
             "type": "string",
             "enum": [
               "admin",
-              "client"
+              "client",
+              "governance_read"
             ],
             "title": "Scope",
             "default": "client"
@@ -64056,7 +64207,9 @@
             "type": "string",
             "enum": [
               "admin",
-              "client"
+              "client",
+              "approval",
+              "governance_read"
             ],
             "title": "Scope",
             "default": "admin"
@@ -64200,7 +64353,9 @@
             "type": "string",
             "enum": [
               "admin",
-              "client"
+              "client",
+              "approval",
+              "governance_read"
             ],
             "title": "Scope",
             "default": "admin"
@@ -64513,7 +64668,8 @@
             "type": "string",
             "enum": [
               "admin",
-              "client"
+              "client",
+              "governance_read"
             ],
             "title": "Scope",
             "default": "client"
@@ -64538,7 +64694,8 @@
             "type": "string",
             "enum": [
               "admin",
-              "client"
+              "client",
+              "governance_read"
             ],
             "title": "Scope"
           },
@@ -77812,6 +77969,71 @@
           "phase"
         ],
         "title": "RequestTimelineEvent"
+      },
+      "PendingAgentRegistration": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "external_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Ref"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "display_name",
+          "external_ref"
+        ],
+        "title": "PendingAgentRegistration"
+      },
+      "PendingAgentRegistrations": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PendingAgentRegistration"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "can_confirm": {
+            "type": "boolean",
+            "title": "Can Confirm"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "next_cursor",
+          "can_confirm"
+        ],
+        "title": "PendingAgentRegistrations"
       }
     },
     "securitySchemes": {
