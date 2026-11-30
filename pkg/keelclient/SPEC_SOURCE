@@ -3,7 +3,7 @@ keel_api_repository: keelapi/keel-api
 keel_api_commit: d2e90c78087930146f3750d33253154f4946bb42
 spec_path: docs/public-artifacts/openapi.json
 source_sha256: 26bd048832be96623477c8963daa06ca7be2995be25c8fc1f3b0a16a41b1deb5
-spec_sha256: 3c9f3aa34c2ddb1a900b0f72ecd95012979cfb8ed872453ffdf2a064b1f8127f
+spec_sha256: b095fd3b2ce0e1eefba70e7dcadd371bac463745f867a24961f41b58eef066bb
 redactor: scripts/redact_openapi.py
 generator: github.com/oapi-codegen/oapi-codegen/v2 v2.7.0
 generator_config: oapi-codegen.yaml

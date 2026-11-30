@@ -733,9 +733,10 @@ func (e Ap2ReceiptEvidenceReceiptType) Valid() bool {
 
 // Defines values for ApiKeyCreateRequestScope.
 const (
-	ApiKeyCreateRequestScopeAdmin    ApiKeyCreateRequestScope = "admin"
-	ApiKeyCreateRequestScopeApproval ApiKeyCreateRequestScope = "approval"
-	ApiKeyCreateRequestScopeClient   ApiKeyCreateRequestScope = "client"
+	ApiKeyCreateRequestScopeAdmin          ApiKeyCreateRequestScope = "admin"
+	ApiKeyCreateRequestScopeApproval       ApiKeyCreateRequestScope = "approval"
+	ApiKeyCreateRequestScopeClient         ApiKeyCreateRequestScope = "client"
+	ApiKeyCreateRequestScopeGovernanceRead ApiKeyCreateRequestScope = "governance_read"
 )
 
 // Valid indicates whether the value is a known member of the ApiKeyCreateRequestScope enum.
@@ -747,6 +748,8 @@ func (e ApiKeyCreateRequestScope) Valid() bool {
 		return true
 	case ApiKeyCreateRequestScopeClient:
 		return true
+	case ApiKeyCreateRequestScopeGovernanceRead:
+		return true
 	default:
 		return false
 	}
@@ -754,9 +757,10 @@ func (e ApiKeyCreateRequestScope) Valid() bool {
 
 // Defines values for ApiKeyCreateResponseScope.
 const (
-	ApiKeyCreateResponseScopeAdmin    ApiKeyCreateResponseScope = "admin"
-	ApiKeyCreateResponseScopeApproval ApiKeyCreateResponseScope = "approval"
-	ApiKeyCreateResponseScopeClient   ApiKeyCreateResponseScope = "client"
+	ApiKeyCreateResponseScopeAdmin          ApiKeyCreateResponseScope = "admin"
+	ApiKeyCreateResponseScopeApproval       ApiKeyCreateResponseScope = "approval"
+	ApiKeyCreateResponseScopeClient         ApiKeyCreateResponseScope = "client"
+	ApiKeyCreateResponseScopeGovernanceRead ApiKeyCreateResponseScope = "governance_read"
 )
 
 // Valid indicates whether the value is a known member of the ApiKeyCreateResponseScope enum.
@@ -768,6 +772,8 @@ func (e ApiKeyCreateResponseScope) Valid() bool {
 		return true
 	case ApiKeyCreateResponseScopeClient:
 		return true
+	case ApiKeyCreateResponseScopeGovernanceRead:
+		return true
 	default:
 		return false
 	}
@@ -775,9 +781,10 @@ func (e ApiKeyCreateResponseScope) Valid() bool {
 
 // Defines values for ApiKeyRecordScope.
 const (
-	ApiKeyRecordScopeAdmin    ApiKeyRecordScope = "admin"
-	ApiKeyRecordScopeApproval ApiKeyRecordScope = "approval"
-	ApiKeyRecordScopeClient   ApiKeyRecordScope = "client"
+	ApiKeyRecordScopeAdmin          ApiKeyRecordScope = "admin"
+	ApiKeyRecordScopeApproval       ApiKeyRecordScope = "approval"
+	ApiKeyRecordScopeClient         ApiKeyRecordScope = "client"
+	ApiKeyRecordScopeGovernanceRead ApiKeyRecordScope = "governance_read"
 )
 
 // Valid indicates whether the value is a known member of the ApiKeyRecordScope enum.
@@ -788,6 +795,8 @@ func (e ApiKeyRecordScope) Valid() bool {
 	case ApiKeyRecordScopeApproval:
 		return true
 	case ApiKeyRecordScopeClient:
+		return true
+	case ApiKeyRecordScopeGovernanceRead:
 		return true
 	default:
 		return false
@@ -2950,8 +2959,9 @@ func (e CreateIncidentRequestSource) Valid() bool {
 
 // Defines values for DashboardApiKeyCreateRequestScope.
 const (
-	DashboardApiKeyCreateRequestScopeAdmin  DashboardApiKeyCreateRequestScope = "admin"
-	DashboardApiKeyCreateRequestScopeClient DashboardApiKeyCreateRequestScope = "client"
+	DashboardApiKeyCreateRequestScopeAdmin          DashboardApiKeyCreateRequestScope = "admin"
+	DashboardApiKeyCreateRequestScopeClient         DashboardApiKeyCreateRequestScope = "client"
+	DashboardApiKeyCreateRequestScopeGovernanceRead DashboardApiKeyCreateRequestScope = "governance_read"
 )
 
 // Valid indicates whether the value is a known member of the DashboardApiKeyCreateRequestScope enum.
@@ -2961,6 +2971,8 @@ func (e DashboardApiKeyCreateRequestScope) Valid() bool {
 		return true
 	case DashboardApiKeyCreateRequestScopeClient:
 		return true
+	case DashboardApiKeyCreateRequestScopeGovernanceRead:
+		return true
 	default:
 		return false
 	}
@@ -2968,8 +2980,10 @@ func (e DashboardApiKeyCreateRequestScope) Valid() bool {
 
 // Defines values for DashboardApiKeyCreateResponseScope.
 const (
-	DashboardApiKeyCreateResponseScopeAdmin  DashboardApiKeyCreateResponseScope = "admin"
-	DashboardApiKeyCreateResponseScopeClient DashboardApiKeyCreateResponseScope = "client"
+	DashboardApiKeyCreateResponseScopeAdmin          DashboardApiKeyCreateResponseScope = "admin"
+	DashboardApiKeyCreateResponseScopeApproval       DashboardApiKeyCreateResponseScope = "approval"
+	DashboardApiKeyCreateResponseScopeClient         DashboardApiKeyCreateResponseScope = "client"
+	DashboardApiKeyCreateResponseScopeGovernanceRead DashboardApiKeyCreateResponseScope = "governance_read"
 )
 
 // Valid indicates whether the value is a known member of the DashboardApiKeyCreateResponseScope enum.
@@ -2977,7 +2991,11 @@ func (e DashboardApiKeyCreateResponseScope) Valid() bool {
 	switch e {
 	case DashboardApiKeyCreateResponseScopeAdmin:
 		return true
+	case DashboardApiKeyCreateResponseScopeApproval:
+		return true
 	case DashboardApiKeyCreateResponseScopeClient:
+		return true
+	case DashboardApiKeyCreateResponseScopeGovernanceRead:
 		return true
 	default:
 		return false
@@ -2986,8 +3004,10 @@ func (e DashboardApiKeyCreateResponseScope) Valid() bool {
 
 // Defines values for DashboardApiKeyRecordScope.
 const (
-	DashboardApiKeyRecordScopeAdmin  DashboardApiKeyRecordScope = "admin"
-	DashboardApiKeyRecordScopeClient DashboardApiKeyRecordScope = "client"
+	DashboardApiKeyRecordScopeAdmin          DashboardApiKeyRecordScope = "admin"
+	DashboardApiKeyRecordScopeApproval       DashboardApiKeyRecordScope = "approval"
+	DashboardApiKeyRecordScopeClient         DashboardApiKeyRecordScope = "client"
+	DashboardApiKeyRecordScopeGovernanceRead DashboardApiKeyRecordScope = "governance_read"
 )
 
 // Valid indicates whether the value is a known member of the DashboardApiKeyRecordScope enum.
@@ -2995,7 +3015,11 @@ func (e DashboardApiKeyRecordScope) Valid() bool {
 	switch e {
 	case DashboardApiKeyRecordScopeAdmin:
 		return true
+	case DashboardApiKeyRecordScopeApproval:
+		return true
 	case DashboardApiKeyRecordScopeClient:
+		return true
+	case DashboardApiKeyRecordScopeGovernanceRead:
 		return true
 	default:
 		return false
@@ -8185,8 +8209,9 @@ func (e PolicyAuthoringWorkReviewModeId) Valid() bool {
 
 // Defines values for ProjectApiKeyCreateRequestScope.
 const (
-	ProjectApiKeyCreateRequestScopeAdmin  ProjectApiKeyCreateRequestScope = "admin"
-	ProjectApiKeyCreateRequestScopeClient ProjectApiKeyCreateRequestScope = "client"
+	ProjectApiKeyCreateRequestScopeAdmin          ProjectApiKeyCreateRequestScope = "admin"
+	ProjectApiKeyCreateRequestScopeClient         ProjectApiKeyCreateRequestScope = "client"
+	ProjectApiKeyCreateRequestScopeGovernanceRead ProjectApiKeyCreateRequestScope = "governance_read"
 )
 
 // Valid indicates whether the value is a known member of the ProjectApiKeyCreateRequestScope enum.
@@ -8196,6 +8221,8 @@ func (e ProjectApiKeyCreateRequestScope) Valid() bool {
 		return true
 	case ProjectApiKeyCreateRequestScopeClient:
 		return true
+	case ProjectApiKeyCreateRequestScopeGovernanceRead:
+		return true
 	default:
 		return false
 	}
@@ -8203,8 +8230,10 @@ func (e ProjectApiKeyCreateRequestScope) Valid() bool {
 
 // Defines values for ProjectApiKeyCreateResponseScope.
 const (
-	ProjectApiKeyCreateResponseScopeAdmin  ProjectApiKeyCreateResponseScope = "admin"
-	ProjectApiKeyCreateResponseScopeClient ProjectApiKeyCreateResponseScope = "client"
+	ProjectApiKeyCreateResponseScopeAdmin          ProjectApiKeyCreateResponseScope = "admin"
+	ProjectApiKeyCreateResponseScopeApproval       ProjectApiKeyCreateResponseScope = "approval"
+	ProjectApiKeyCreateResponseScopeClient         ProjectApiKeyCreateResponseScope = "client"
+	ProjectApiKeyCreateResponseScopeGovernanceRead ProjectApiKeyCreateResponseScope = "governance_read"
 )
 
 // Valid indicates whether the value is a known member of the ProjectApiKeyCreateResponseScope enum.
@@ -8212,7 +8241,11 @@ func (e ProjectApiKeyCreateResponseScope) Valid() bool {
 	switch e {
 	case ProjectApiKeyCreateResponseScopeAdmin:
 		return true
+	case ProjectApiKeyCreateResponseScopeApproval:
+		return true
 	case ProjectApiKeyCreateResponseScopeClient:
+		return true
+	case ProjectApiKeyCreateResponseScopeGovernanceRead:
 		return true
 	default:
 		return false
@@ -8221,8 +8254,10 @@ func (e ProjectApiKeyCreateResponseScope) Valid() bool {
 
 // Defines values for ProjectApiKeyRecordScope.
 const (
-	ProjectApiKeyRecordScopeAdmin  ProjectApiKeyRecordScope = "admin"
-	ProjectApiKeyRecordScopeClient ProjectApiKeyRecordScope = "client"
+	ProjectApiKeyRecordScopeAdmin          ProjectApiKeyRecordScope = "admin"
+	ProjectApiKeyRecordScopeApproval       ProjectApiKeyRecordScope = "approval"
+	ProjectApiKeyRecordScopeClient         ProjectApiKeyRecordScope = "client"
+	ProjectApiKeyRecordScopeGovernanceRead ProjectApiKeyRecordScope = "governance_read"
 )
 
 // Valid indicates whether the value is a known member of the ProjectApiKeyRecordScope enum.
@@ -8230,7 +8265,11 @@ func (e ProjectApiKeyRecordScope) Valid() bool {
 	switch e {
 	case ProjectApiKeyRecordScopeAdmin:
 		return true
+	case ProjectApiKeyRecordScopeApproval:
+		return true
 	case ProjectApiKeyRecordScopeClient:
+		return true
+	case ProjectApiKeyRecordScopeGovernanceRead:
 		return true
 	default:
 		return false
@@ -8320,8 +8359,9 @@ func (e ProjectCreateRequestEnvironmentType) Valid() bool {
 
 // Defines values for ProjectKeyMintRequestScope.
 const (
-	ProjectKeyMintRequestScopeAdmin  ProjectKeyMintRequestScope = "admin"
-	ProjectKeyMintRequestScopeClient ProjectKeyMintRequestScope = "client"
+	ProjectKeyMintRequestScopeAdmin          ProjectKeyMintRequestScope = "admin"
+	ProjectKeyMintRequestScopeClient         ProjectKeyMintRequestScope = "client"
+	ProjectKeyMintRequestScopeGovernanceRead ProjectKeyMintRequestScope = "governance_read"
 )
 
 // Valid indicates whether the value is a known member of the ProjectKeyMintRequestScope enum.
@@ -8331,6 +8371,8 @@ func (e ProjectKeyMintRequestScope) Valid() bool {
 		return true
 	case ProjectKeyMintRequestScopeClient:
 		return true
+	case ProjectKeyMintRequestScopeGovernanceRead:
+		return true
 	default:
 		return false
 	}
@@ -8338,8 +8380,9 @@ func (e ProjectKeyMintRequestScope) Valid() bool {
 
 // Defines values for ProjectKeyMintResponseScope.
 const (
-	ProjectKeyMintResponseScopeAdmin  ProjectKeyMintResponseScope = "admin"
-	ProjectKeyMintResponseScopeClient ProjectKeyMintResponseScope = "client"
+	ProjectKeyMintResponseScopeAdmin          ProjectKeyMintResponseScope = "admin"
+	ProjectKeyMintResponseScopeClient         ProjectKeyMintResponseScope = "client"
+	ProjectKeyMintResponseScopeGovernanceRead ProjectKeyMintResponseScope = "governance_read"
 )
 
 // Valid indicates whether the value is a known member of the ProjectKeyMintResponseScope enum.
@@ -8348,6 +8391,8 @@ func (e ProjectKeyMintResponseScope) Valid() bool {
 	case ProjectKeyMintResponseScopeAdmin:
 		return true
 	case ProjectKeyMintResponseScopeClient:
+		return true
+	case ProjectKeyMintResponseScopeGovernanceRead:
 		return true
 	default:
 		return false
@@ -12259,10 +12304,11 @@ func (e ListApiKeysV1ApiKeysGetParamsStatus) Valid() bool {
 
 // Defines values for ListApiKeysV1ApiKeysGetParamsScope.
 const (
-	ListApiKeysV1ApiKeysGetParamsScopeAdmin    ListApiKeysV1ApiKeysGetParamsScope = "admin"
-	ListApiKeysV1ApiKeysGetParamsScopeAll      ListApiKeysV1ApiKeysGetParamsScope = "all"
-	ListApiKeysV1ApiKeysGetParamsScopeApproval ListApiKeysV1ApiKeysGetParamsScope = "approval"
-	ListApiKeysV1ApiKeysGetParamsScopeClient   ListApiKeysV1ApiKeysGetParamsScope = "client"
+	ListApiKeysV1ApiKeysGetParamsScopeAdmin          ListApiKeysV1ApiKeysGetParamsScope = "admin"
+	ListApiKeysV1ApiKeysGetParamsScopeAll            ListApiKeysV1ApiKeysGetParamsScope = "all"
+	ListApiKeysV1ApiKeysGetParamsScopeApproval       ListApiKeysV1ApiKeysGetParamsScope = "approval"
+	ListApiKeysV1ApiKeysGetParamsScopeClient         ListApiKeysV1ApiKeysGetParamsScope = "client"
+	ListApiKeysV1ApiKeysGetParamsScopeGovernanceRead ListApiKeysV1ApiKeysGetParamsScope = "governance_read"
 )
 
 // Valid indicates whether the value is a known member of the ListApiKeysV1ApiKeysGetParamsScope enum.
@@ -12275,6 +12321,8 @@ func (e ListApiKeysV1ApiKeysGetParamsScope) Valid() bool {
 	case ListApiKeysV1ApiKeysGetParamsScopeApproval:
 		return true
 	case ListApiKeysV1ApiKeysGetParamsScopeClient:
+		return true
+	case ListApiKeysV1ApiKeysGetParamsScopeGovernanceRead:
 		return true
 	default:
 		return false
@@ -13009,9 +13057,11 @@ func (e ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsStatus) Valid() boo
 
 // Defines values for ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScope.
 const (
-	ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScopeAdmin  ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScope = "admin"
-	ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScopeAll    ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScope = "all"
-	ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScopeClient ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScope = "client"
+	ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScopeAdmin          ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScope = "admin"
+	ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScopeAll            ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScope = "all"
+	ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScopeApproval       ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScope = "approval"
+	ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScopeClient         ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScope = "client"
+	ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScopeGovernanceRead ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScope = "governance_read"
 )
 
 // Valid indicates whether the value is a known member of the ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScope enum.
@@ -13021,7 +13071,11 @@ func (e ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScope) Valid() bool
 		return true
 	case ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScopeAll:
 		return true
+	case ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScopeApproval:
+		return true
 	case ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScopeClient:
+		return true
+	case ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScopeGovernanceRead:
 		return true
 	default:
 		return false
@@ -18239,8 +18293,8 @@ type McpServerResponse struct {
 
 // McpToolContractDiscoverRequest defines model for McpToolContractDiscoverRequest.
 type McpToolContractDiscoverRequest struct {
-	AcceptSchemaChanges *bool  `json:"accept_schema_changes,omitempty"`
-	ConnectorVersion    string `json:"connector_version"`
+	AcceptSchemaChanges *bool   `json:"accept_schema_changes,omitempty"`
+	ConnectorVersion    *string `json:"connector_version,omitempty"`
 }
 
 // McpToolContractDiscoveryResponse defines model for McpToolContractDiscoveryResponse.
@@ -18831,6 +18885,20 @@ type PendingAdminPolicySetResponse struct {
 	Status                          string             `json:"status"`
 	TargetRef                       string             `json:"target_ref"`
 	TargetType                      string             `json:"target_type"`
+}
+
+// PendingAgentRegistration defines model for PendingAgentRegistration.
+type PendingAgentRegistration struct {
+	DisplayName string             `json:"display_name"`
+	ExternalRef *string            `json:"external_ref"`
+	Id          openapi_types.UUID `json:"id"`
+}
+
+// PendingAgentRegistrations defines model for PendingAgentRegistrations.
+type PendingAgentRegistrations struct {
+	CanConfirm bool                       `json:"can_confirm"`
+	Items      []PendingAgentRegistration `json:"items"`
+	NextCursor *openapi_types.UUID        `json:"next_cursor"`
 }
 
 // PendingApiKeyCreateResponse defines model for PendingApiKeyCreateResponse.
@@ -24432,6 +24500,12 @@ type GetDashboardProjectAgentComputeRelationshipsV1DashboardProjectsProjectIdAut
 	IncludeEnded *bool `form:"include_ended,omitempty" json:"include_ended,omitempty"`
 }
 
+// ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetParams defines parameters for ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGet.
+type ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetParams struct {
+	After *openapi_types.UUID `form:"after,omitempty" json:"after,omitempty"`
+	Limit *int                `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
 // GetDashboardProjectAgentBranchImpactV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdBranchImpactGetParams defines parameters for GetDashboardProjectAgentBranchImpactV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdBranchImpactGet.
 type GetDashboardProjectAgentBranchImpactV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdBranchImpactGetParams struct {
 	Operation           *string `form:"operation,omitempty" json:"operation,omitempty"`
@@ -24541,11 +24615,6 @@ type StreamDashboardProjectGovernanceEventsV1DashboardProjectsProjectIdGovernanc
 
 // ConnectDashboardProjectLangfuseIntegrationV1DashboardProjectsProjectIdIntegrationsLangfusePost200JSONResponseBody defines parameters for ConnectDashboardProjectLangfuseIntegrationV1DashboardProjectsProjectIdIntegrationsLangfusePost.
 type ConnectDashboardProjectLangfuseIntegrationV1DashboardProjectsProjectIdIntegrationsLangfusePost200JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody defines parameters for UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost.
-type UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody struct {
 	union json.RawMessage
 }
 
@@ -25494,11 +25563,6 @@ type CreateWebhookV1WebhooksPostParams struct {
 	XAPIKey *string `json:"X-API-Key,omitempty"`
 }
 
-// CreateWebhookV1WebhooksPost201JSONResponseBody defines parameters for CreateWebhookV1WebhooksPost.
-type CreateWebhookV1WebhooksPost201JSONResponseBody struct {
-	union json.RawMessage
-}
-
 // DeleteWebhookV1WebhooksSubscriptionIdDeleteParams defines parameters for DeleteWebhookV1WebhooksSubscriptionIdDelete.
 type DeleteWebhookV1WebhooksSubscriptionIdDeleteParams struct {
 	XAPIKey *string `json:"X-API-Key,omitempty"`
@@ -25512,11 +25576,6 @@ type GetWebhookV1WebhooksSubscriptionIdGetParams struct {
 // PatchWebhookV1WebhooksSubscriptionIdPatchParams defines parameters for PatchWebhookV1WebhooksSubscriptionIdPatch.
 type PatchWebhookV1WebhooksSubscriptionIdPatchParams struct {
 	XAPIKey *string `json:"X-API-Key,omitempty"`
-}
-
-// PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody defines parameters for PatchWebhookV1WebhooksSubscriptionIdPatch.
-type PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody struct {
-	union json.RawMessage
 }
 
 // ListWebhookDeliveriesV1WebhooksSubscriptionIdDeliveriesGetParams defines parameters for ListWebhookDeliveriesV1WebhooksSubscriptionIdDeliveriesGet.
@@ -30558,68 +30617,6 @@ func (t *ConnectDashboardProjectLangfuseIntegrationV1DashboardProjectsProjectIdI
 	return err
 }
 
-// AsDashboardSplunkIntegrationStatusResponse returns the union data inside the UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody as a DashboardSplunkIntegrationStatusResponse
-func (t UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody) AsDashboardSplunkIntegrationStatusResponse() (DashboardSplunkIntegrationStatusResponse, error) {
-	var body DashboardSplunkIntegrationStatusResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromDashboardSplunkIntegrationStatusResponse overwrites any union data inside the UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody as the provided DashboardSplunkIntegrationStatusResponse
-func (t *UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody) FromDashboardSplunkIntegrationStatusResponse(v DashboardSplunkIntegrationStatusResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeDashboardSplunkIntegrationStatusResponse performs a merge with any union data inside the UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody, using the provided DashboardSplunkIntegrationStatusResponse
-func (t *UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody) MergeDashboardSplunkIntegrationStatusResponse(v DashboardSplunkIntegrationStatusResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsPendingDashboardProjectPolicyResponse returns the union data inside the UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody as a PendingDashboardProjectPolicyResponse
-func (t UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody) AsPendingDashboardProjectPolicyResponse() (PendingDashboardProjectPolicyResponse, error) {
-	var body PendingDashboardProjectPolicyResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromPendingDashboardProjectPolicyResponse overwrites any union data inside the UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody as the provided PendingDashboardProjectPolicyResponse
-func (t *UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody) FromPendingDashboardProjectPolicyResponse(v PendingDashboardProjectPolicyResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergePendingDashboardProjectPolicyResponse performs a merge with any union data inside the UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody, using the provided PendingDashboardProjectPolicyResponse
-func (t *UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody) MergePendingDashboardProjectPolicyResponse(v PendingDashboardProjectPolicyResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
 // AsMCPServerListItem returns the union data inside the CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPost201JSONResponseBody as a MCPServerListItem
 func (t CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPost201JSONResponseBody) AsMCPServerListItem() (MCPServerListItem, error) {
 	var body MCPServerListItem
@@ -33032,130 +33029,6 @@ func (t *UpdateProjectPolicyV1ProjectsProjectIdPolicyPatch200JSONResponseBody) U
 	return err
 }
 
-// AsWebhookSubscriptionResponse returns the union data inside the CreateWebhookV1WebhooksPost201JSONResponseBody as a WebhookSubscriptionResponse
-func (t CreateWebhookV1WebhooksPost201JSONResponseBody) AsWebhookSubscriptionResponse() (WebhookSubscriptionResponse, error) {
-	var body WebhookSubscriptionResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromWebhookSubscriptionResponse overwrites any union data inside the CreateWebhookV1WebhooksPost201JSONResponseBody as the provided WebhookSubscriptionResponse
-func (t *CreateWebhookV1WebhooksPost201JSONResponseBody) FromWebhookSubscriptionResponse(v WebhookSubscriptionResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeWebhookSubscriptionResponse performs a merge with any union data inside the CreateWebhookV1WebhooksPost201JSONResponseBody, using the provided WebhookSubscriptionResponse
-func (t *CreateWebhookV1WebhooksPost201JSONResponseBody) MergeWebhookSubscriptionResponse(v WebhookSubscriptionResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsOperationalPendingChangeResponse returns the union data inside the CreateWebhookV1WebhooksPost201JSONResponseBody as a OperationalPendingChangeResponse
-func (t CreateWebhookV1WebhooksPost201JSONResponseBody) AsOperationalPendingChangeResponse() (OperationalPendingChangeResponse, error) {
-	var body OperationalPendingChangeResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromOperationalPendingChangeResponse overwrites any union data inside the CreateWebhookV1WebhooksPost201JSONResponseBody as the provided OperationalPendingChangeResponse
-func (t *CreateWebhookV1WebhooksPost201JSONResponseBody) FromOperationalPendingChangeResponse(v OperationalPendingChangeResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeOperationalPendingChangeResponse performs a merge with any union data inside the CreateWebhookV1WebhooksPost201JSONResponseBody, using the provided OperationalPendingChangeResponse
-func (t *CreateWebhookV1WebhooksPost201JSONResponseBody) MergeOperationalPendingChangeResponse(v OperationalPendingChangeResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateWebhookV1WebhooksPost201JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateWebhookV1WebhooksPost201JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsWebhookSubscriptionResponse returns the union data inside the PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody as a WebhookSubscriptionResponse
-func (t PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody) AsWebhookSubscriptionResponse() (WebhookSubscriptionResponse, error) {
-	var body WebhookSubscriptionResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromWebhookSubscriptionResponse overwrites any union data inside the PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody as the provided WebhookSubscriptionResponse
-func (t *PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody) FromWebhookSubscriptionResponse(v WebhookSubscriptionResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeWebhookSubscriptionResponse performs a merge with any union data inside the PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody, using the provided WebhookSubscriptionResponse
-func (t *PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody) MergeWebhookSubscriptionResponse(v WebhookSubscriptionResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsOperationalPendingChangeResponse returns the union data inside the PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody as a OperationalPendingChangeResponse
-func (t PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody) AsOperationalPendingChangeResponse() (OperationalPendingChangeResponse, error) {
-	var body OperationalPendingChangeResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromOperationalPendingChangeResponse overwrites any union data inside the PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody as the provided OperationalPendingChangeResponse
-func (t *PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody) FromOperationalPendingChangeResponse(v OperationalPendingChangeResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeOperationalPendingChangeResponse performs a merge with any union data inside the PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody, using the provided OperationalPendingChangeResponse
-func (t *PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody) MergeOperationalPendingChangeResponse(v OperationalPendingChangeResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
 // RequestEditorFn  is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
 
@@ -33785,6 +33658,9 @@ type ClientInterface interface {
 
 	PostDashboardProjectEndAgentComputeRelationshipV1DashboardProjectsProjectIdAuthorityAgentRelationshipsRelationshipIdEndPost(ctx context.Context, projectId openapi_types.UUID, relationshipId openapi_types.UUID, body PostDashboardProjectEndAgentComputeRelationshipV1DashboardProjectsProjectIdAuthorityAgentRelationshipsRelationshipIdEndPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGet request
+	ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGet(ctx context.Context, projectId openapi_types.UUID, params *ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchWithBody request with any body
 	PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -33807,6 +33683,9 @@ type ClientInterface interface {
 	PostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdClassifyNonAgentPostWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	PostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdClassifyNonAgentPost(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdClassifyNonAgentPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPost request
+	ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPost(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostDashboardProjectAuthorityDecommissionAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdDecommissionPostWithBody request with any body
 	PostDashboardProjectAuthorityDecommissionAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdDecommissionPostWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -37411,6 +37290,18 @@ func (c *KeelHTTPClient) PostDashboardProjectEndAgentComputeRelationshipV1Dashbo
 	return c.Client.Do(req)
 }
 
+func (c *KeelHTTPClient) ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGet(ctx context.Context, projectId openapi_types.UUID, params *ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetRequest(c.Server, projectId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchRequestWithBody(c.Server, projectId, principalId, contentType, body)
 	if err != nil {
@@ -37509,6 +37400,18 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityClassifyNonAgentV1Dashboar
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdClassifyNonAgentPost(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdClassifyNonAgentPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdClassifyNonAgentPostRequest(c.Server, projectId, principalId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPost(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostRequest(c.Server, projectId, principalId)
 	if err != nil {
 		return nil, err
 	}
@@ -49889,6 +49792,79 @@ func NewPostDashboardProjectEndAgentComputeRelationshipV1DashboardProjectsProjec
 	return req, nil
 }
 
+// NewListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetRequest generates requests for ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGet
+func NewListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetRequest(server string, projectId openapi_types.UUID, params *ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/authority/agents/awaiting-confirmation", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.After != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after", *params.After, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewPatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchRequest calls the generic PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatch builder with application/json body
 func NewPatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchRequest(server string, projectId openapi_types.UUID, principalId openapi_types.UUID, body PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -50188,6 +50164,47 @@ func NewPostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjectI
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostRequest generates requests for ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPost
+func NewConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostRequest(server string, projectId openapi_types.UUID, principalId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "principal_id", principalId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/authority/agents/%s/confirm", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -66561,6 +66578,9 @@ type ClientWithResponsesInterface interface {
 
 	PostDashboardProjectEndAgentComputeRelationshipV1DashboardProjectsProjectIdAuthorityAgentRelationshipsRelationshipIdEndPostWithResponse(ctx context.Context, projectId openapi_types.UUID, relationshipId openapi_types.UUID, body PostDashboardProjectEndAgentComputeRelationshipV1DashboardProjectsProjectIdAuthorityAgentRelationshipsRelationshipIdEndPostJSONRequestBody, reqEditors ...RequestEditorFn) (*PostDashboardProjectEndAgentComputeRelationshipV1DashboardProjectsProjectIdAuthorityAgentRelationshipsRelationshipIdEndPostResponse, error)
 
+	// ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetWithResponse request
+	ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetWithResponse(ctx context.Context, projectId openapi_types.UUID, params *ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetParams, reqEditors ...RequestEditorFn) (*ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetResponse, error)
+
 	// PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchWithBodyWithResponse request with any body
 	PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchResponse, error)
 
@@ -66583,6 +66603,9 @@ type ClientWithResponsesInterface interface {
 	PostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdClassifyNonAgentPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdClassifyNonAgentPostResponse, error)
 
 	PostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdClassifyNonAgentPostWithResponse(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdClassifyNonAgentPostJSONRequestBody, reqEditors ...RequestEditorFn) (*PostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdClassifyNonAgentPostResponse, error)
+
+	// ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostWithResponse request
+	ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostWithResponse(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostResponse, error)
 
 	// PostDashboardProjectAuthorityDecommissionAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdDecommissionPostWithBodyWithResponse request with any body
 	PostDashboardProjectAuthorityDecommissionAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdDecommissionPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostDashboardProjectAuthorityDecommissionAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdDecommissionPostResponse, error)
@@ -72162,6 +72185,37 @@ func (r PostDashboardProjectEndAgentComputeRelationshipV1DashboardProjectsProjec
 	return ""
 }
 
+type ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *PendingAgentRegistrations
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -72311,6 +72365,36 @@ func (r PostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjectI
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdClassifyNonAgentPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -74055,6 +74139,7 @@ type DeleteDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrat
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *DashboardStatusResponse
+	JSON202      *PendingDashboardProjectPolicyResponse
 	JSON422      *HTTPValidationError
 }
 
@@ -74116,7 +74201,8 @@ func (r GetDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrat
 type UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON200      *UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody
+	JSON200      *DashboardSplunkIntegrationStatusResponse
+	JSON202      *PendingDashboardProjectPolicyResponse
 	JSON422      *HTTPValidationError
 }
 
@@ -74148,6 +74234,7 @@ type UpdateDashboardProjectSplunkEventTypesV1DashboardProjectsProjectIdIntegrati
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *DashboardSplunkEventTypesUpdateResponse
+	JSON202      *PendingDashboardProjectPolicyResponse
 	JSON422      *HTTPValidationError
 }
 
@@ -81099,7 +81186,8 @@ func (r ListWebhooksV1WebhooksGetResponse) ContentType() string {
 type CreateWebhookV1WebhooksPostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON201      *CreateWebhookV1WebhooksPost201JSONResponseBody
+	JSON201      *WebhookSubscriptionResponse
+	JSON202      *OperationalPendingChangeResponse
 	JSON422      *HTTPValidationError
 }
 
@@ -81130,6 +81218,7 @@ func (r CreateWebhookV1WebhooksPostResponse) ContentType() string {
 type DeleteWebhookV1WebhooksSubscriptionIdDeleteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON202      *OperationalPendingChangeResponse
 	JSON422      *HTTPValidationError
 }
 
@@ -81191,7 +81280,8 @@ func (r GetWebhookV1WebhooksSubscriptionIdGetResponse) ContentType() string {
 type PatchWebhookV1WebhooksSubscriptionIdPatchResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON200      *PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody
+	JSON200      *WebhookSubscriptionResponse
+	JSON202      *OperationalPendingChangeResponse
 	JSON422      *HTTPValidationError
 }
 
@@ -83321,6 +83411,15 @@ func (c *ClientWithResponses) PostDashboardProjectEndAgentComputeRelationshipV1D
 	return ParsePostDashboardProjectEndAgentComputeRelationshipV1DashboardProjectsProjectIdAuthorityAgentRelationshipsRelationshipIdEndPostResponse(rsp)
 }
 
+// ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetWithResponse request returning *ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetResponse
+func (c *ClientWithResponses) ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetWithResponse(ctx context.Context, projectId openapi_types.UUID, params *ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetParams, reqEditors ...RequestEditorFn) (*ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetResponse, error) {
+	rsp, err := c.ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGet(ctx, projectId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetResponse(rsp)
+}
+
 // PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchWithBodyWithResponse request with arbitrary body returning *PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchResponse
 func (c *ClientWithResponses) PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchResponse, error) {
 	rsp, err := c.PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchWithBody(ctx, projectId, principalId, contentType, body, reqEditors...)
@@ -83396,6 +83495,15 @@ func (c *ClientWithResponses) PostDashboardProjectAuthorityClassifyNonAgentV1Das
 		return nil, err
 	}
 	return ParsePostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdClassifyNonAgentPostResponse(rsp)
+}
+
+// ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostWithResponse request returning *ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostResponse
+func (c *ClientWithResponses) ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostWithResponse(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostResponse, error) {
+	rsp, err := c.ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPost(ctx, projectId, principalId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostResponse(rsp)
 }
 
 // PostDashboardProjectAuthorityDecommissionAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdDecommissionPostWithBodyWithResponse request with arbitrary body returning *PostDashboardProjectAuthorityDecommissionAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdDecommissionPostResponse
@@ -91660,6 +91768,39 @@ func ParsePostDashboardProjectEndAgentComputeRelationshipV1DashboardProjectsProj
 	return response, nil
 }
 
+// ParseListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetResponse parses an HTTP response from a ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetWithResponse call
+func ParseListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetResponse(rsp *http.Response) (*ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PendingAgentRegistrations
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParsePatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchResponse parses an HTTP response from a PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchWithResponse call
 func ParsePatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchResponse(rsp *http.Response) (*PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -91813,6 +91954,32 @@ func ParsePostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjec
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostResponse parses an HTTP response from a ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostWithResponse call
+func ParseConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostResponse(rsp *http.Response) (*ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -93683,6 +93850,13 @@ func ParseDeleteDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdInt
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest PendingDashboardProjectPolicyResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -93743,11 +93917,18 @@ func ParseUpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdInt
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody
+		var dest DashboardSplunkIntegrationStatusResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest PendingDashboardProjectPolicyResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
@@ -93781,6 +93962,13 @@ func ParseUpdateDashboardProjectSplunkEventTypesV1DashboardProjectsProjectIdInte
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest PendingDashboardProjectPolicyResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
@@ -101052,11 +101240,18 @@ func ParseCreateWebhookV1WebhooksPostResponse(rsp *http.Response) (*CreateWebhoo
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest CreateWebhookV1WebhooksPost201JSONResponseBody
+		var dest WebhookSubscriptionResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest OperationalPendingChangeResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
@@ -101084,6 +101279,13 @@ func ParseDeleteWebhookV1WebhooksSubscriptionIdDeleteResponse(rsp *http.Response
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest OperationalPendingChangeResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -101144,11 +101346,18 @@ func ParsePatchWebhookV1WebhooksSubscriptionIdPatchResponse(rsp *http.Response) 
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody
+		var dest WebhookSubscriptionResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest OperationalPendingChangeResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
