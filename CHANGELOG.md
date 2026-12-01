@@ -2,22 +2,52 @@
 
 keel-go follows Go module versioning. While the major version is 0, a minor release (v0.x.0) can contain breaking changes.
 
-## Unreleased
+## v0.6.0 (2026-12-01)
 
-Pairs with keel-api's management-authority release (keel-api `codex/management-authority`, `f4ff86389`). Until that release is deployed the API keeps its old credential rules.
-
-`api/openapi.json` is the redacted keel-api `d2e90c78` spec recorded in `SPEC_SOURCE` plus only the operations and schemas that release changes, applied by hand so the diff carries no unrelated October–November drift. `spec_sha256` is updated; `keel_api_commit` and `source_sha256` still name the base. The next `make regenerate` against keel-api main replaces it with a full regeneration.
+A full regeneration from keel-api `4c3e4692` (`SPEC_SOURCE`), the revision live in production on 2026-12-01. It replaces the hand-applied management-authority spec from #11. The client adds 84 operations and removes 12. **This release breaks code written against v0.5.x**; see [Migrating from v0.5.x](#migrating-from-v05x).
 
 ### Added
 
+- Standing approvals: create, list, get, activate, suspend, resume, reconfirm and revoke, plus the step-up challenges and group choices they use (`/v1/projects/{project_id}/standing-approvals…`).
+- Reviews: `GET /v1/reviews` and `GET /v1/reviews/{review_id}`, project review settings, review window and review sheet, reviewer identities on a Permit or review decision, and security-key step-up on a Permit approval (`approve-step-up/options`, `approve-step-up/verify`).
+- Organization review verification: the review-verification floor (get, set, preview, cancel a pending version, step-up challenge) and review identity sources (create, list, update, disable).
+- Management authority: the account authority-root ceremony (`/v1/account/authority-root…`), `GET /v1/authority/verifier-keys`, agents awaiting confirmation and confirming one, and dashboard identity links.
 - `governance_read` values on every API key scope enum (`ApiKeyCreateRequestScopeGovernanceRead`, the record and response scopes, the project key scopes and the `scope` list filters).
-- `JSON202 *OperationalPendingChangeResponse` on the webhook create, update and delete responses, and `JSON202 *PendingDashboardProjectPolicyResponse` on the dashboard Splunk connect, filter update and disconnect responses.
-- Dashboard pending-registration operations: list agents awaiting confirmation and confirm one.
+- `JSON202 *OperationalPendingChangeResponse` on the webhook create and update responses, and `JSON202 *PendingDashboardProjectPolicyResponse` on the dashboard Splunk connect, filter update and disconnect responses.
+- Policies: authoring validation, change impact (per policy and per project) and customer signatures. Permits: `POST /v1/permits/{permit_id}/successor`.
+- Organization webhooks (`/v1/organizations/{org_id}/webhooks…`, including deliveries), organization and project evidence-privacy settings, approver-group privacy and project-creation controls.
+- Agent window caps (`/v1/control-plane/agent-window-caps`), the project platform baseline, Permit groups by agent, session events and the session action ledger.
+- Voice: session admission and reconciliation, pricing profiles, gateway profiles and MCP server voice adapters.
+- Also: `GET /v1/mcp/runtime-tools`, `GET /v1/billing/organizations`, `GET /v1/public/status/artifact`, `GET /v1/dashboard/projects/cards`, compliance export proof packs, and deleting a Permit's disclosure material.
+
+### Removed (breaking)
+
+These operations are no longer in the API, so their methods, request builders, parameter and body types, and response types are gone:
+
+- Permit co-signatures and co-signer passkeys: `POST /v1/permits/{permit_id}/co-signature`, `POST /v1/dashboard/projects/{project_id}/permit-co-signer-keys/registration/options` and `/complete`. The `PermitCoSignatureClaimInput…`, `PermitCoSignatureClaimOutput…`, `PermitCoSignatureResponse` and `PermitCoSignerRegistration…` types go with them.
+- The guest review session: `POST /v1/review-invitations/accept`, `GET /v1/review-session/context`, `POST /v1/review-session/co-signature`, and `POST /v1/review-session/passkey/registration/options` and `/complete`, with the `PermitReviewGuest…` and `PermitReviewInvitationAccept…` types.
+- Provider tool runs: `POST`/`GET /v1/sessions/{session_id}/openai-responses-tool-runs…` and `/google-gemini-tool-runs…`, with the `OpenAIResponsesToolRun…` and `GoogleGeminiToolRun…` types.
 
 ### Changed (breaking)
 
-- `CreateWebhookV1WebhooksPostResponse.JSON201` is now `*WebhookSubscriptionResponse` and `PatchWebhookV1WebhooksSubscriptionIdPatchResponse.JSON200` is `*WebhookSubscriptionResponse`; the pending change moved to `JSON202`. The union types `CreateWebhookV1WebhooksPost201JSONResponseBody`, `PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody` and `UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody` and their `As…`/`From…`/`Merge…` methods are removed.
+- Governance events: `GovernanceEventListResponse.Items`, `AuditSubjectRecordsResponse.Items`, `WorkbenchLookupResponse.Event` and `.RelatedEvents`, and the single-event `JSON200` responses now use `GovernanceEventListItem` instead of `GovernanceEventItem`.
+- Webhooks and Splunk: `CreateWebhookV1WebhooksPostResponse.JSON201` and `PatchWebhookV1WebhooksSubscriptionIdPatchResponse.JSON200` are now `*WebhookSubscriptionResponse`, and the Splunk upsert `JSON200` is `*DashboardSplunkIntegrationStatusResponse`; a pending change arrives in `JSON202`. The union body types `CreateWebhookV1WebhooksPost201JSONResponseBody`, `PatchWebhookV1WebhooksSubscriptionIdPatch200JSONResponseBody` and `UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost200JSONResponseBody` and their `As…`/`From…`/`Merge…` methods are removed.
+- Permit artifact download: `DownloadDashboardProjectPermitArtifactV1DashboardProjectsProjectIdPermitsPermitIdArtifactDownloadGet` and its `WithResponse` and request builder take a `*…ArtifactDownloadGetParams` (optional `Presentation`) after `permitId`.
+- Compliance export downloads: `JSON200` is `*openapi_types.File` instead of `*interface{}`.
+- `GetProjectVoiceComplianceConfigEndpoint…Response.JSON200` is `*ProjectVoiceComplianceStatusResponse`.
+- `AccountSecurityPostureResponse.AuthorityActivationAvailable` is `*bool` and `.AuthorityActivationReason` is `*string`; their enum types and constants are removed.
+- `PermitCoSignatureEvidence.Claim` is `PermitCoSignatureClaim`.
 - `McpToolContractDiscoverRequest.ConnectorVersion` is optional (`*string`); the API ignores runtime-supplied connector versions.
+- Adding methods to the generated client interfaces requires custom interface implementations and mocks to implement the new operations.
+
+### Migrating from v0.5.x
+
+1. Run `go get github.com/keelapi/keel-go@v0.6.0`, then build your application. The compiler lists each call site below.
+2. Remove calls to the co-signature, guest review session and provider tool-run operations listed above. They are not in the API any more.
+3. Use `GovernanceEventListItem` instead of `GovernanceEventItem` for values read from the governance event fields above. `GovernanceEventItem` still exists but those fields no longer return it.
+4. For webhook create and update and Splunk connect, read the result from `JSON201`/`JSON200` directly, and check `JSON202` for a change that is waiting for approval.
+5. Pass `nil` as the new params argument to the Permit artifact download, or `&…ArtifactDownloadGetParams{Presentation: …}` to choose a presentation.
+6. Update custom generated-client interface implementations and mocks.
 
 ## v0.5.0 (2026-10-02)
 
