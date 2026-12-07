@@ -4998,6 +4998,146 @@
         }
       }
     },
+    "/v1/dashboard/projects/{project_id}/policies/{policy_id}/agents/{principal_id}": {
+      "put": {
+        "operationId": "put_policy_agent_v1_dashboard_projects__project_id__policies__policy_id__agents__principal_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "policy_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Policy Id"
+            }
+          },
+          {
+            "name": "principal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Principal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyAgentTargetResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyAgentTargetResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "delete_policy_agent_v1_dashboard_projects__project_id__policies__policy_id__agents__principal_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "policy_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Policy Id"
+            }
+          },
+          {
+            "name": "principal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Principal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyAgentTargetResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyAgentTargetResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/dashboard/projects/{project_id}/dual-control": {
       "patch": {
         "operationId": "patch_project_dual_control_state_v1_dashboard_projects__project_id__dual_control_patch",
@@ -5093,7 +5233,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PendingChangeDecisionRequest"
+                "$ref": "#/components/schemas/PendingChangeApprovalRequest"
               }
             }
           }
@@ -5259,7 +5399,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PendingChangeDecisionRequest"
+                "$ref": "#/components/schemas/PendingChangeApprovalRequest"
               }
             }
           }
@@ -6540,7 +6680,24 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AuthorityGrantResponse"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AuthorityGrantResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AuthorityEnrollmentRequest"
+                    }
+                  ],
+                  "title": "Response Post Authority Grant V1 Authority Grants Post"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorityEnrollmentRequest"
                 }
               }
             }
@@ -8177,7 +8334,24 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AuthorityGrantLifecycleResponse"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AuthorityGrantLifecycleResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AuthorityEnrollmentRequest"
+                    }
+                  ],
+                  "title": "Response Post Dashboard Project Authority Grant Agent V1 Dashboard Projects  Project Id  Authority Agents  Principal Id  Grant Post"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorityEnrollmentRequest"
                 }
               }
             }
@@ -8235,6 +8409,250 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AuthorityGrantLifecycleResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/projects/{project_id}/authority/enrollment-settings": {
+      "get": {
+        "operationId": "get_dashboard_project_enrollment_settings_v1_dashboard_projects__project_id__authority_enrollment_settings_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorityEnrollmentSettingsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "patch_dashboard_project_enrollment_settings_v1_dashboard_projects__project_id__authority_enrollment_settings_patch",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorityEnrollmentSettingsUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorityEnrollmentSettingsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/projects/{project_id}/authority/enrollment-requests": {
+      "get": {
+        "operationId": "list_dashboard_project_enrollment_requests_v1_dashboard_projects__project_id__authority_enrollment_requests_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(requested|all)$",
+              "default": "requested",
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorityEnrollmentRequestList"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/projects/{project_id}/authority/enrollment-requests/{change_id}/approve": {
+      "post": {
+        "operationId": "approve_dashboard_project_enrollment_request_v1_dashboard_projects__project_id__authority_enrollment_requests__change_id__approve_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "change_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Change Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorityEnrollmentDecisionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorityEnrollmentDecisionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/projects/{project_id}/authority/enrollment-requests/{change_id}/reject": {
+      "post": {
+        "operationId": "reject_dashboard_project_enrollment_request_v1_dashboard_projects__project_id__authority_enrollment_requests__change_id__reject_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "change_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Change Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorityEnrollmentDecisionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorityEnrollmentDecisionResponse"
                 }
               }
             }
@@ -12591,7 +13009,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/SessionProject"
+                    "$ref": "#/components/schemas/DashboardProjectListItem"
                   },
                   "title": "Response List Dashboard Projects V1 Dashboard Projects Get"
                 }
@@ -19403,6 +19821,580 @@
         }
       }
     },
+    "/v1/dashboard/projects/{project_id}/mcp/unknown-tools": {
+      "get": {
+        "operationId": "list_dashboard_unknown_tool_settings_v1_dashboard_projects__project_id__mcp_unknown_tools_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnknownToolSettingsListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/projects/{project_id}/mcp/servers/{server_id}/unknown-tools": {
+      "get": {
+        "operationId": "get_dashboard_unknown_tool_setting_v1_dashboard_projects__project_id__mcp_servers__server_id__unknown_tools_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "server_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Server Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnknownToolSettingResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "put_dashboard_unknown_tool_setting_v1_dashboard_projects__project_id__mcp_servers__server_id__unknown_tools_put",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "server_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Server Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnknownToolSettingRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnknownToolSettingResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/projects/{project_id}/changes/latest": {
+      "get": {
+        "operationId": "get_dashboard_project_changes_latest_v1_dashboard_projects__project_id__changes_latest_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardChangesLatestResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/projects/{project_id}/keel-rules": {
+      "get": {
+        "operationId": "get_dashboard_keel_rules_v1_dashboard_projects__project_id__keel_rules_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Dashboard Keel Rules V1 Dashboard Projects  Project Id  Keel Rules Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/projects/{project_id}/mcp/servers/{server_id}/tool-descriptions": {
+      "get": {
+        "operationId": "list_tool_descriptions_v1_projects__project_id__mcp_servers__server_id__tool_descriptions_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "server_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Server Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "confirm_tool_descriptions_v1_projects__project_id__mcp_servers__server_id__tool_descriptions_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "server_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Server Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ToolDescriptionsConfirmRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/projects/{project_id}/mcp/servers/{server_id}/tool-descriptions/preview": {
+      "post": {
+        "operationId": "preview_tool_descriptions_v1_projects__project_id__mcp_servers__server_id__tool_descriptions_preview_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "server_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Server Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ToolDescriptionsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/projects/{project_id}/mcp/servers/{server_id}/tool-descriptions/step-up/challenge": {
+      "post": {
+        "operationId": "tool_descriptions_challenge_v1_projects__project_id__mcp_servers__server_id__tool_descriptions_step_up_challenge_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "server_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Server Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ToolDescriptionsChallengeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/projects/{project_id}/mcp/servers/{server_id}/tool-descriptions/{tool_name}/revoke/step-up/challenge": {
+      "post": {
+        "operationId": "tool_description_revoke_challenge_v1_projects__project_id__mcp_servers__server_id__tool_descriptions__tool_name__revoke_step_up_challenge_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "server_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Server Id"
+            }
+          },
+          {
+            "name": "tool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Tool Name"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevokeChallengeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/projects/{project_id}/mcp/servers/{server_id}/tool-descriptions/{tool_name}/revoke": {
+      "post": {
+        "operationId": "revoke_tool_description_v1_projects__project_id__mcp_servers__server_id__tool_descriptions__tool_name__revoke_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "server_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Server Id"
+            }
+          },
+          {
+            "name": "tool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Tool Name"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevokeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/dashboard/projects/{project_id}/permits/{permit_id}/co-signature-context": {
       "get": {
         "operationId": "get_permit_co_signature_context_v1_dashboard_projects__project_id__permits__permit_id__co_signature_context_get",
@@ -20434,6 +21426,22 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/me/waiting": {
+      "get": {
+        "operationId": "get_dashboard_waiting_on_me_v1_dashboard_me_waiting_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WaitingOnMeResponse"
                 }
               }
             }
@@ -31495,6 +32503,18 @@
             ],
             "title": "Delegated Authority Display Reason"
           },
+          "delegated_authority_request_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delegated Authority Request Id"
+          },
           "child_name": {
             "anyOf": [
               {
@@ -34137,6 +35157,11 @@
             ],
             "title": "Project Limit"
           },
+          "project_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Project Count"
+          },
           "log_retention_days": {
             "type": "integer",
             "title": "Log Retention Days"
@@ -34170,6 +35195,7 @@
           "email",
           "plan",
           "project_limit",
+          "project_count",
           "log_retention_days",
           "projects"
         ],
@@ -35717,6 +36743,343 @@
         ],
         "title": "AuthorityEnforcementSurface"
       },
+      "AuthorityEnrollmentAuthorizer": {
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "User Id"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "user_id"
+        ],
+        "title": "AuthorityEnrollmentAuthorizer"
+      },
+      "AuthorityEnrollmentDecisionRequest": {
+        "properties": {
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "reviewed_permit_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed Permit Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "AuthorityEnrollmentDecisionRequest"
+      },
+      "AuthorityEnrollmentDecisionResponse": {
+        "properties": {
+          "request": {
+            "$ref": "#/components/schemas/AuthorityEnrollmentRequest"
+          },
+          "grant": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AuthorityGrantLifecycleResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request"
+        ],
+        "title": "AuthorityEnrollmentDecisionResponse"
+      },
+      "AuthorityEnrollmentRequest": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "requested",
+              "approved_applied",
+              "rejected",
+              "expired"
+            ],
+            "title": "Status"
+          },
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "agent_principal_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Agent Principal Id"
+          },
+          "agent_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Label"
+          },
+          "scope": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Scope"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "grant_expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Grant Expires At"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "dashboard",
+              "api_key",
+              "agent_delegation"
+            ],
+            "title": "Source",
+            "default": "dashboard"
+          },
+          "requested_by_principal_subject": {
+            "type": "string",
+            "title": "Requested By Principal Subject"
+          },
+          "requested_by_email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested By Email"
+          },
+          "requested_by_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested By Label"
+          },
+          "requested_by_me": {
+            "type": "boolean",
+            "title": "Requested By Me"
+          },
+          "requested_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Requested At"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          },
+          "can_decide": {
+            "type": "boolean",
+            "title": "Can Decide"
+          },
+          "approver_principal_subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approver Principal Subject"
+          },
+          "applied_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Applied At"
+          },
+          "rejected_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejected At"
+          },
+          "rejection_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejection Reason"
+          },
+          "grant_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grant Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "project_id",
+          "agent_principal_id",
+          "scope",
+          "reason",
+          "grant_expires_at",
+          "requested_by_principal_subject",
+          "requested_by_me",
+          "requested_at",
+          "expires_at",
+          "can_decide"
+        ],
+        "title": "AuthorityEnrollmentRequest"
+      },
+      "AuthorityEnrollmentRequestList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AuthorityEnrollmentRequest"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "AuthorityEnrollmentRequestList"
+      },
+      "AuthorityEnrollmentSettingsResponse": {
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "enrollment_requires_authorizer": {
+            "type": "boolean",
+            "title": "Enrollment Requires Authorizer"
+          },
+          "authorizers": {
+            "items": {
+              "$ref": "#/components/schemas/AuthorityEnrollmentAuthorizer"
+            },
+            "type": "array",
+            "title": "Authorizers"
+          },
+          "authorizer_count": {
+            "type": "integer",
+            "title": "Authorizer Count"
+          },
+          "can_change_setting": {
+            "type": "boolean",
+            "title": "Can Change Setting"
+          },
+          "can_turn_on": {
+            "type": "boolean",
+            "title": "Can Turn On"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "project_id",
+          "enrollment_requires_authorizer",
+          "authorizers",
+          "authorizer_count",
+          "can_change_setting",
+          "can_turn_on"
+        ],
+        "title": "AuthorityEnrollmentSettingsResponse"
+      },
+      "AuthorityEnrollmentSettingsUpdateRequest": {
+        "properties": {
+          "enrollment_requires_authorizer": {
+            "type": "boolean",
+            "title": "Enrollment Requires Authorizer"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "enrollment_requires_authorizer"
+        ],
+        "title": "AuthorityEnrollmentSettingsUpdateRequest"
+      },
       "AuthorityEnvelope": {
         "properties": {
           "actions": {
@@ -36012,7 +37375,14 @@
             "title": "Reviewed Permit Id"
           },
           "scope": {
-            "$ref": "#/components/schemas/AuthorityGrantScopeInput"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AuthorityGrantScopeInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "reason": {
             "type": "string",
@@ -36051,7 +37421,6 @@
         "additionalProperties": false,
         "type": "object",
         "required": [
-          "scope",
           "reason",
           "expires_at"
         ],
@@ -42818,6 +44187,68 @@
         ],
         "title": "DashboardBudgetResponse"
       },
+      "DashboardChangeMarkers": {
+        "properties": {
+          "permits": {
+            "type": "string",
+            "title": "Permits"
+          },
+          "usage": {
+            "type": "string",
+            "title": "Usage"
+          },
+          "events": {
+            "type": "string",
+            "title": "Events"
+          },
+          "authority": {
+            "type": "string",
+            "title": "Authority"
+          },
+          "policies": {
+            "type": "string",
+            "title": "Policies"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "permits",
+          "usage",
+          "events",
+          "authority",
+          "policies"
+        ],
+        "title": "DashboardChangeMarkers"
+      },
+      "DashboardChangesLatestResponse": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "title": "Schema Version"
+          },
+          "project_id": {
+            "type": "string",
+            "title": "Project Id"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "areas": {
+            "$ref": "#/components/schemas/DashboardChangeMarkers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "schema_version",
+          "project_id",
+          "version",
+          "areas"
+        ],
+        "title": "DashboardChangesLatestResponse"
+      },
       "DashboardCliSetupTokenRequest": {
         "properties": {
           "agent_principal_id": {
@@ -43185,6 +44616,9 @@
             "type": "boolean",
             "title": "Force Demote",
             "default": false
+          },
+          "secret": {
+            "title": "Secret"
           }
         },
         "additionalProperties": false,
@@ -45138,6 +46572,32 @@
           },
           "capabilities": {
             "$ref": "#/components/schemas/DashboardOrganizationCapabilitiesResponse"
+          },
+          "project_limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Limit"
+          },
+          "project_limit_used": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Project Limit Used",
+            "default": 0
+          },
+          "project_limit_scope": {
+            "type": "string",
+            "enum": [
+              "personal",
+              "organization"
+            ],
+            "title": "Project Limit Scope",
+            "default": "personal"
           }
         },
         "additionalProperties": false,
@@ -45532,6 +46992,32 @@
           },
           "capabilities": {
             "$ref": "#/components/schemas/DashboardOrganizationCapabilitiesResponse"
+          },
+          "project_limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Limit"
+          },
+          "project_limit_used": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Project Limit Used",
+            "default": 0
+          },
+          "project_limit_scope": {
+            "type": "string",
+            "enum": [
+              "personal",
+              "organization"
+            ],
+            "title": "Project Limit Scope",
+            "default": "personal"
           },
           "last_30d_governed_requests": {
             "anyOf": [
@@ -46143,6 +47629,61 @@
           "execution_enabled"
         ],
         "title": "DashboardProjectExecutionResponse"
+      },
+      "DashboardProjectListItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "plan": {
+            "type": "string",
+            "title": "Plan"
+          },
+          "environment_type": {
+            "type": "string",
+            "enum": [
+              "production",
+              "sandbox"
+            ],
+            "title": "Environment Type",
+            "default": "production"
+          },
+          "icon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon"
+          },
+          "archived": {
+            "type": "boolean",
+            "title": "Archived",
+            "default": false
+          },
+          "can_delete": {
+            "type": "boolean",
+            "title": "Can Delete"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "plan",
+          "can_delete"
+        ],
+        "title": "DashboardProjectListItem"
       },
       "DashboardProjectPolicyPatchRequest": {
         "properties": {
@@ -53358,6 +54899,31 @@
               }
             ],
             "title": "Enabled"
+          },
+          "raw_secret": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "password",
+                "writeOnly": true
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Secret"
+          },
+          "secret_expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secret Expires At"
           }
         },
         "additionalProperties": false,
@@ -55976,6 +57542,31 @@
               }
             ],
             "title": "Enabled"
+          },
+          "raw_secret": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "password",
+                "writeOnly": true
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Secret"
+          },
+          "secret_expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secret Expires At"
           }
         },
         "additionalProperties": false,
@@ -58875,6 +60466,22 @@
             "type": "string",
             "format": "date-time",
             "title": "Expires At"
+          },
+          "approval_requirement_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approval Requirement Type"
+          },
+          "self_confirm_permitted": {
+            "type": "boolean",
+            "title": "Self Confirm Permitted",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -60054,6 +61661,37 @@
           "scope"
         ],
         "title": "PendingApiKeyCreateResponse"
+      },
+      "PendingChangeApprovalRequest": {
+        "properties": {
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "reviewed_permit_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed Permit Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PendingChangeApprovalRequest"
       },
       "PendingChangeDecisionRequest": {
         "properties": {
@@ -69449,6 +71087,86 @@
         ],
         "title": "PermitsListResponse"
       },
+      "PolicyAgentTargetResponse": {
+        "properties": {
+          "policy_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Policy Id"
+          },
+          "agent_principal_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Agent Principal Id"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "applied",
+              "pending_review",
+              "unchanged"
+            ],
+            "title": "Outcome"
+          },
+          "applies_to_agent": {
+            "type": "boolean",
+            "title": "Applies To Agent"
+          },
+          "applies_to_every_agent": {
+            "type": "boolean",
+            "title": "Applies To Every Agent"
+          },
+          "rules_added": {
+            "type": "integer",
+            "title": "Rules Added",
+            "default": 0
+          },
+          "rules_removed": {
+            "type": "integer",
+            "title": "Rules Removed",
+            "default": 0
+          },
+          "policy_version": {
+            "type": "integer",
+            "title": "Policy Version"
+          },
+          "pending_change_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pending Change Id"
+          },
+          "pending_change_expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pending Change Expires At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "policy_id",
+          "agent_principal_id",
+          "outcome",
+          "applies_to_agent",
+          "applies_to_every_agent",
+          "policy_version"
+        ],
+        "title": "PolicyAgentTargetResponse"
+      },
       "PolicyAuthoringAccessMode": {
         "properties": {
           "id": {
@@ -78344,6 +80062,44 @@
         ],
         "title": "ReviewerSource"
       },
+      "RevokeChallengeRequest": {
+        "properties": {
+          "account_credential_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Credential Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RevokeChallengeRequest"
+      },
+      "RevokeRequest": {
+        "properties": {
+          "challenge_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Challenge Id"
+          },
+          "assertion": {
+            "$ref": "#/components/schemas/StandingApprovalAssertion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "challenge_id",
+          "assertion"
+        ],
+        "title": "RevokeRequest"
+      },
       "RiskBudget": {
         "properties": {
           "used_micros": {
@@ -82194,6 +83950,118 @@
         ],
         "title": "TemplateSummary"
       },
+      "ToolDescriptionItem": {
+        "properties": {
+          "tool_name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Tool Name"
+          },
+          "does": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write",
+              "send_external",
+              "delete",
+              "move_money"
+            ],
+            "title": "Does"
+          },
+          "touches_personal_data": {
+            "type": "boolean",
+            "title": "Touches Personal Data",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tool_name",
+          "does"
+        ],
+        "title": "ToolDescriptionItem"
+      },
+      "ToolDescriptionsChallengeRequest": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ToolDescriptionItem"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Items"
+          },
+          "account_credential_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Credential Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "ToolDescriptionsChallengeRequest"
+      },
+      "ToolDescriptionsConfirmRequest": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ToolDescriptionItem"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Items"
+          },
+          "challenge_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Challenge Id"
+          },
+          "assertion": {
+            "$ref": "#/components/schemas/StandingApprovalAssertion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "challenge_id",
+          "assertion"
+        ],
+        "title": "ToolDescriptionsConfirmRequest"
+      },
+      "ToolDescriptionsRequest": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ToolDescriptionItem"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Items"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "ToolDescriptionsRequest"
+      },
       "TurnResponse": {
         "properties": {
           "turn_index": {
@@ -82631,6 +84499,198 @@
           "next_cursor"
         ],
         "title": "UnifiedPermitEnvelopeListResponse"
+      },
+      "UnknownToolSettingRequest": {
+        "properties": {
+          "handling": {
+            "type": "string",
+            "enum": [
+              "deny",
+              "review"
+            ],
+            "title": "Handling"
+          },
+          "agent_principal_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Principal Ids"
+          },
+          "baseline_revision": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Revision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "handling"
+        ],
+        "title": "UnknownToolSettingRequest"
+      },
+      "UnknownToolSettingResponse": {
+        "properties": {
+          "mcp_server_id": {
+            "type": "string",
+            "title": "Mcp Server Id"
+          },
+          "server_slug": {
+            "type": "string",
+            "title": "Server Slug"
+          },
+          "handling": {
+            "type": "string",
+            "enum": [
+              "deny",
+              "review"
+            ],
+            "title": "Handling"
+          },
+          "configured": {
+            "type": "boolean",
+            "title": "Configured"
+          },
+          "agent_principal_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Principal Ids"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
+          },
+          "setting_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Setting Hash"
+          },
+          "server_boundary_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Server Boundary Hash"
+          },
+          "setting_matches_server": {
+            "type": "boolean",
+            "title": "Setting Matches Server"
+          },
+          "changed_by_user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Changed By User Id"
+          },
+          "changed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Changed At"
+          },
+          "default": {
+            "type": "string",
+            "const": "deny",
+            "title": "Default"
+          },
+          "configurable_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Configurable Reasons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mcp_server_id",
+          "server_slug",
+          "handling",
+          "configured",
+          "agent_principal_ids",
+          "revision",
+          "setting_hash",
+          "server_boundary_hash",
+          "setting_matches_server",
+          "changed_by_user_id",
+          "changed_at",
+          "default",
+          "configurable_reasons"
+        ],
+        "title": "UnknownToolSettingResponse"
+      },
+      "UnknownToolSettingsListResponse": {
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "title": "Project Id"
+          },
+          "servers": {
+            "items": {
+              "$ref": "#/components/schemas/UnknownToolSettingResponse"
+            },
+            "type": "array",
+            "title": "Servers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "project_id",
+          "servers"
+        ],
+        "title": "UnknownToolSettingsListResponse"
       },
       "UpdateIncidentRequest": {
         "properties": {
@@ -84162,6 +86222,157 @@
           "outbound_calling_enabled"
         ],
         "title": "VoiceUsageSummary"
+      },
+      "WaitingOnMeItem": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "pending_change",
+              "held_request",
+              "agent_registration"
+            ],
+            "title": "Kind"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Id"
+          },
+          "project_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Name"
+          },
+          "org_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Org Id"
+          },
+          "subject_code": {
+            "type": "string",
+            "title": "Subject Code"
+          },
+          "subject_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject Label"
+          },
+          "requested_by_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested By Label"
+          },
+          "review_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Id"
+          },
+          "requested_by_me": {
+            "type": "boolean",
+            "title": "Requested By Me",
+            "default": false
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "id",
+          "subject_code"
+        ],
+        "title": "WaitingOnMeItem"
+      },
+      "WaitingOnMeResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/WaitingOnMeItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "count",
+          "truncated"
+        ],
+        "title": "WaitingOnMeResponse"
       },
       "WebAuthnAssertionEnvelope": {
         "properties": {
@@ -88804,6 +91015,22 @@
               }
             ],
             "title": "Changed Fields"
+          },
+          "approval_requirement_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approval Requirement Type"
+          },
+          "self_confirm_permitted": {
+            "type": "boolean",
+            "title": "Self Confirm Permitted",
+            "default": false
           }
         },
         "additionalProperties": false,
