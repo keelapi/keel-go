@@ -4,7 +4,48 @@ keel-go follows Go module versioning. While the major version is 0, a minor rele
 
 ## Unreleased
 
+A regeneration from keel-api (`SPEC_SOURCE`). The client adds 19 operations and removes none. **This release breaks code written against v0.6.0**; see [Migrating from v0.6.0](#migrating-from-v060).
+
+### Added
+
+- 19 operations: agent enrollment settings and decisions, policy-agent assignments, project changes, waiting items, Keel rules, unknown-tool settings and tool descriptions.
+- `JSON202 *AuthorityEnrollmentRequest` on the signed grant (`POST /v1/authority/grants`) and dashboard agent grant (`POST /v1/dashboard/projects/{project_id}/authority/agents/{principal_id}/grant`) responses. keel-api answers 202 when the project needs an authorizer to enroll an agent.
+- `Outcome()` on both grant responses. It returns the grant on 201 or the enrollment request on 202, and `ErrUnexpectedGrantResponse` for any other status or for a body without its identifiers. A 202 enrollment approved before keel-api answered has status `approved_applied` and may carry `GrantId`; the agent is then authorized.
+- `CanDelete` on each project in the dashboard project list, and `ProjectCount` on `AuthSessionResponse`.
+
+### Changed (breaking)
+
+- `AuthorityGrantAuthorityRequest.Scope` is now `*AuthorityGrantScopeInput`. Omit it on the dashboard grant route, where keel-api sets the scope.
+- The organization and project pending-change approval request bodies are now `PendingChangeApprovalRequest`, with optional `Reason` and `ReviewedPermitId`. Rejection still uses `PendingChangeDecisionRequest`.
+- The dashboard project list `JSON200` is now `*[]DashboardProjectListItem` instead of `*[]SessionProject`.
+- `ClientInterface` and `ClientWithResponsesInterface` each gain 28 methods, counting body overloads.
+- Several existing structs gained fields, including agent spawn, session responses, pending-change items, organization list and summary, connector and MCP server patch types.
+
+### Fixed
+
 - `NewRuntimeClient` sets a 30-second timeout and sends a fresh nonce and timestamp on every operation attempt.
+
+### Migrating from v0.6.0
+
+1. Run `go get` for the new version, then build your application. The compiler lists each call site below.
+2. Handle a grant call by its status. `Outcome()` does this:
+
+   ```go
+   grant, enrollment, err := response.Outcome()
+   switch {
+   case err != nil:
+       return err
+   case grant != nil:
+       return saveGrant(grant.Id)
+   default:
+       return saveEnrollment(enrollment.Id, enrollment.Status)
+   }
+   ```
+
+3. Set `Scope: &scope` where you set the grant scope, or leave it out on the dashboard grant route.
+4. Use `PendingChangeApprovalRequest` for approvals and `[]DashboardProjectListItem` for the project list.
+5. Use keyed struct literals for the structs that gained fields.
+6. Update custom generated-client interface implementations and mocks.
 
 ## v0.6.0 (2026-12-01)
 
