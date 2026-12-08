@@ -6680,15 +6680,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/AuthorityGrantResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AuthorityEnrollmentRequest"
-                    }
-                  ],
-                  "title": "Response Post Authority Grant V1 Authority Grants Post"
+                  "$ref": "#/components/schemas/AuthorityGrantResponse"
                 }
               }
             }
@@ -8334,15 +8326,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/AuthorityGrantLifecycleResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AuthorityEnrollmentRequest"
-                    }
-                  ],
-                  "title": "Response Post Dashboard Project Authority Grant Agent V1 Dashboard Projects  Project Id  Authority Agents  Principal Id  Grant Post"
+                  "$ref": "#/components/schemas/AuthorityGrantLifecycleResponse"
                 }
               }
             }

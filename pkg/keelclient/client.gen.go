@@ -27986,11 +27986,6 @@ type PostAuthorityGrantV1AuthorityGrantsPostParams struct {
 	XAPIKey *string `json:"X-API-Key,omitempty"`
 }
 
-// PostAuthorityGrantV1AuthorityGrantsPost201JSONResponseBody defines parameters for PostAuthorityGrantV1AuthorityGrantsPost.
-type PostAuthorityGrantV1AuthorityGrantsPost201JSONResponseBody struct {
-	union json.RawMessage
-}
-
 // PostAuthorityGrantRevokeV1AuthorityGrantsGrantIdRevokePostParams defines parameters for PostAuthorityGrantRevokeV1AuthorityGrantsGrantIdRevokePost.
 type PostAuthorityGrantRevokeV1AuthorityGrantsGrantIdRevokePostParams struct {
 	XAPIKey *string `json:"X-API-Key,omitempty"`
@@ -28347,11 +28342,6 @@ type ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwa
 type GetDashboardProjectAgentBranchImpactV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdBranchImpactGetParams struct {
 	Operation           *string `form:"operation,omitempty" json:"operation,omitempty"`
 	IncludeDirectGrants *bool   `form:"include_direct_grants,omitempty" json:"include_direct_grants,omitempty"`
-}
-
-// PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost201JSONResponseBody defines parameters for PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost.
-type PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost201JSONResponseBody struct {
-	union json.RawMessage
 }
 
 // ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetParams defines parameters for ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGet.
@@ -33957,68 +33947,6 @@ func (t *GetAuthoringContextV1AuthoringContextGet200JSONResponseBody) UnmarshalJ
 	return err
 }
 
-// AsAuthorityGrantResponse returns the union data inside the PostAuthorityGrantV1AuthorityGrantsPost201JSONResponseBody as a AuthorityGrantResponse
-func (t PostAuthorityGrantV1AuthorityGrantsPost201JSONResponseBody) AsAuthorityGrantResponse() (AuthorityGrantResponse, error) {
-	var body AuthorityGrantResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAuthorityGrantResponse overwrites any union data inside the PostAuthorityGrantV1AuthorityGrantsPost201JSONResponseBody as the provided AuthorityGrantResponse
-func (t *PostAuthorityGrantV1AuthorityGrantsPost201JSONResponseBody) FromAuthorityGrantResponse(v AuthorityGrantResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeAuthorityGrantResponse performs a merge with any union data inside the PostAuthorityGrantV1AuthorityGrantsPost201JSONResponseBody, using the provided AuthorityGrantResponse
-func (t *PostAuthorityGrantV1AuthorityGrantsPost201JSONResponseBody) MergeAuthorityGrantResponse(v AuthorityGrantResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsAuthorityEnrollmentRequest returns the union data inside the PostAuthorityGrantV1AuthorityGrantsPost201JSONResponseBody as a AuthorityEnrollmentRequest
-func (t PostAuthorityGrantV1AuthorityGrantsPost201JSONResponseBody) AsAuthorityEnrollmentRequest() (AuthorityEnrollmentRequest, error) {
-	var body AuthorityEnrollmentRequest
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAuthorityEnrollmentRequest overwrites any union data inside the PostAuthorityGrantV1AuthorityGrantsPost201JSONResponseBody as the provided AuthorityEnrollmentRequest
-func (t *PostAuthorityGrantV1AuthorityGrantsPost201JSONResponseBody) FromAuthorityEnrollmentRequest(v AuthorityEnrollmentRequest) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeAuthorityEnrollmentRequest performs a merge with any union data inside the PostAuthorityGrantV1AuthorityGrantsPost201JSONResponseBody, using the provided AuthorityEnrollmentRequest
-func (t *PostAuthorityGrantV1AuthorityGrantsPost201JSONResponseBody) MergeAuthorityEnrollmentRequest(v AuthorityEnrollmentRequest) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t PostAuthorityGrantV1AuthorityGrantsPost201JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *PostAuthorityGrantV1AuthorityGrantsPost201JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
 // AsRoutingPolicyRecord returns the union data inside the CreateControlPlaneRoutingPolicyV1ControlPlaneRoutingPoliciesPost201JSONResponseBody as a RoutingPolicyRecord
 func (t CreateControlPlaneRoutingPolicyV1ControlPlaneRoutingPoliciesPost201JSONResponseBody) AsRoutingPolicyRecord() (RoutingPolicyRecord, error) {
 	var body RoutingPolicyRecord
@@ -34387,68 +34315,6 @@ func (t PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemb
 }
 
 func (t *PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch200JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsAuthorityGrantLifecycleResponse returns the union data inside the PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost201JSONResponseBody as a AuthorityGrantLifecycleResponse
-func (t PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost201JSONResponseBody) AsAuthorityGrantLifecycleResponse() (AuthorityGrantLifecycleResponse, error) {
-	var body AuthorityGrantLifecycleResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAuthorityGrantLifecycleResponse overwrites any union data inside the PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost201JSONResponseBody as the provided AuthorityGrantLifecycleResponse
-func (t *PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost201JSONResponseBody) FromAuthorityGrantLifecycleResponse(v AuthorityGrantLifecycleResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeAuthorityGrantLifecycleResponse performs a merge with any union data inside the PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost201JSONResponseBody, using the provided AuthorityGrantLifecycleResponse
-func (t *PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost201JSONResponseBody) MergeAuthorityGrantLifecycleResponse(v AuthorityGrantLifecycleResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsAuthorityEnrollmentRequest returns the union data inside the PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost201JSONResponseBody as a AuthorityEnrollmentRequest
-func (t PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost201JSONResponseBody) AsAuthorityEnrollmentRequest() (AuthorityEnrollmentRequest, error) {
-	var body AuthorityEnrollmentRequest
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAuthorityEnrollmentRequest overwrites any union data inside the PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost201JSONResponseBody as the provided AuthorityEnrollmentRequest
-func (t *PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost201JSONResponseBody) FromAuthorityEnrollmentRequest(v AuthorityEnrollmentRequest) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeAuthorityEnrollmentRequest performs a merge with any union data inside the PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost201JSONResponseBody, using the provided AuthorityEnrollmentRequest
-func (t *PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost201JSONResponseBody) MergeAuthorityEnrollmentRequest(v AuthorityEnrollmentRequest) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost201JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost201JSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -81282,7 +81148,7 @@ func (r GetAuthoringContextV1AuthoringContextGetResponse) ContentType() string {
 type PostAuthorityGrantV1AuthorityGrantsPostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON201      *PostAuthorityGrantV1AuthorityGrantsPost201JSONResponseBody
+	JSON201      *AuthorityGrantResponse
 	JSON202      *AuthorityEnrollmentRequest
 	JSON422      *HTTPValidationError
 }
@@ -85113,7 +84979,7 @@ func (r PatchDashboardProjectAuthorityAgentDuplicateV1DashboardProjectsProjectId
 type PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON201      *PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost201JSONResponseBody
+	JSON201      *AuthorityGrantLifecycleResponse
 	JSON202      *AuthorityEnrollmentRequest
 	JSON422      *HTTPValidationError
 }
@@ -104917,7 +104783,7 @@ func ParsePostAuthorityGrantV1AuthorityGrantsPostResponse(rsp *http.Response) (*
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest PostAuthorityGrantV1AuthorityGrantsPost201JSONResponseBody
+		var dest AuthorityGrantResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -108921,7 +108787,7 @@ func ParsePostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAut
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost201JSONResponseBody
+		var dest AuthorityGrantLifecycleResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
