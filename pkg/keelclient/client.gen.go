@@ -1028,24 +1028,45 @@ func (e AuditExportPermitSourcePermitFormatVersion) Valid() bool {
 	}
 }
 
-// Defines values for AuditExportPermitSourceUsageVerificationMethod.
+// Defines values for AuditExportPermitSourceUsageVerificationMethod0.
 const (
-	AuditExportPermitSourceUsageVerificationMethodCallerReport         AuditExportPermitSourceUsageVerificationMethod = "caller_report"
-	AuditExportPermitSourceUsageVerificationMethodManualReconciliation AuditExportPermitSourceUsageVerificationMethod = "manual_reconciliation"
-	AuditExportPermitSourceUsageVerificationMethodProviderReceipt      AuditExportPermitSourceUsageVerificationMethod = "provider_receipt"
-	AuditExportPermitSourceUsageVerificationMethodSignedCallback       AuditExportPermitSourceUsageVerificationMethod = "signed_callback"
+	AuditExportPermitSourceUsageVerificationMethod0CallerReport         AuditExportPermitSourceUsageVerificationMethod0 = "caller_report"
+	AuditExportPermitSourceUsageVerificationMethod0ManualReconciliation AuditExportPermitSourceUsageVerificationMethod0 = "manual_reconciliation"
+	AuditExportPermitSourceUsageVerificationMethod0ProviderReceipt      AuditExportPermitSourceUsageVerificationMethod0 = "provider_receipt"
+	AuditExportPermitSourceUsageVerificationMethod0SignedCallback       AuditExportPermitSourceUsageVerificationMethod0 = "signed_callback"
 )
 
-// Valid indicates whether the value is a known member of the AuditExportPermitSourceUsageVerificationMethod enum.
-func (e AuditExportPermitSourceUsageVerificationMethod) Valid() bool {
+// Valid indicates whether the value is a known member of the AuditExportPermitSourceUsageVerificationMethod0 enum.
+func (e AuditExportPermitSourceUsageVerificationMethod0) Valid() bool {
 	switch e {
-	case AuditExportPermitSourceUsageVerificationMethodCallerReport:
+	case AuditExportPermitSourceUsageVerificationMethod0CallerReport:
 		return true
-	case AuditExportPermitSourceUsageVerificationMethodManualReconciliation:
+	case AuditExportPermitSourceUsageVerificationMethod0ManualReconciliation:
 		return true
-	case AuditExportPermitSourceUsageVerificationMethodProviderReceipt:
+	case AuditExportPermitSourceUsageVerificationMethod0ProviderReceipt:
 		return true
-	case AuditExportPermitSourceUsageVerificationMethodSignedCallback:
+	case AuditExportPermitSourceUsageVerificationMethod0SignedCallback:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AuditExportPermitSourceUsageVerificationMethod1.
+const (
+	AuditExportPermitSourceUsageVerificationMethod1CallerManualReconciliation AuditExportPermitSourceUsageVerificationMethod1 = "caller_manual_reconciliation"
+	AuditExportPermitSourceUsageVerificationMethod1CallerSubmittedCallback    AuditExportPermitSourceUsageVerificationMethod1 = "caller_submitted_callback"
+	AuditExportPermitSourceUsageVerificationMethod1CallerSubmittedReceipt     AuditExportPermitSourceUsageVerificationMethod1 = "caller_submitted_receipt"
+)
+
+// Valid indicates whether the value is a known member of the AuditExportPermitSourceUsageVerificationMethod1 enum.
+func (e AuditExportPermitSourceUsageVerificationMethod1) Valid() bool {
+	switch e {
+	case AuditExportPermitSourceUsageVerificationMethod1CallerManualReconciliation:
+		return true
+	case AuditExportPermitSourceUsageVerificationMethod1CallerSubmittedCallback:
+		return true
+	case AuditExportPermitSourceUsageVerificationMethod1CallerSubmittedReceipt:
 		return true
 	default:
 		return false
@@ -1054,16 +1075,22 @@ func (e AuditExportPermitSourceUsageVerificationMethod) Valid() bool {
 
 // Defines values for AuditExportPermitSourceUsageVerificationStatus.
 const (
-	AuditExportPermitSourceUsageVerificationStatusPending    AuditExportPermitSourceUsageVerificationStatus = "pending"
-	AuditExportPermitSourceUsageVerificationStatusReconciled AuditExportPermitSourceUsageVerificationStatus = "reconciled"
-	AuditExportPermitSourceUsageVerificationStatusRejected   AuditExportPermitSourceUsageVerificationStatus = "rejected"
-	AuditExportPermitSourceUsageVerificationStatusUnverified AuditExportPermitSourceUsageVerificationStatus = "unverified"
-	AuditExportPermitSourceUsageVerificationStatusVerified   AuditExportPermitSourceUsageVerificationStatus = "verified"
+	AuditExportPermitSourceUsageVerificationStatusCallerAsserted   AuditExportPermitSourceUsageVerificationStatus = "caller_asserted"
+	AuditExportPermitSourceUsageVerificationStatusCallerReconciled AuditExportPermitSourceUsageVerificationStatus = "caller_reconciled"
+	AuditExportPermitSourceUsageVerificationStatusPending          AuditExportPermitSourceUsageVerificationStatus = "pending"
+	AuditExportPermitSourceUsageVerificationStatusReconciled       AuditExportPermitSourceUsageVerificationStatus = "reconciled"
+	AuditExportPermitSourceUsageVerificationStatusRejected         AuditExportPermitSourceUsageVerificationStatus = "rejected"
+	AuditExportPermitSourceUsageVerificationStatusUnverified       AuditExportPermitSourceUsageVerificationStatus = "unverified"
+	AuditExportPermitSourceUsageVerificationStatusVerified         AuditExportPermitSourceUsageVerificationStatus = "verified"
 )
 
 // Valid indicates whether the value is a known member of the AuditExportPermitSourceUsageVerificationStatus enum.
 func (e AuditExportPermitSourceUsageVerificationStatus) Valid() bool {
 	switch e {
+	case AuditExportPermitSourceUsageVerificationStatusCallerAsserted:
+		return true
+	case AuditExportPermitSourceUsageVerificationStatusCallerReconciled:
+		return true
 	case AuditExportPermitSourceUsageVerificationStatusPending:
 		return true
 	case AuditExportPermitSourceUsageVerificationStatusReconciled:
@@ -6863,24 +6890,45 @@ func (e PermitAuditItemRevokedByActorKind) Valid() bool {
 	}
 }
 
-// Defines values for PermitAuditItemUsageVerificationMethod.
+// Defines values for PermitAuditItemUsageVerificationMethod0.
 const (
-	PermitAuditItemUsageVerificationMethodCallerReport         PermitAuditItemUsageVerificationMethod = "caller_report"
-	PermitAuditItemUsageVerificationMethodManualReconciliation PermitAuditItemUsageVerificationMethod = "manual_reconciliation"
-	PermitAuditItemUsageVerificationMethodProviderReceipt      PermitAuditItemUsageVerificationMethod = "provider_receipt"
-	PermitAuditItemUsageVerificationMethodSignedCallback       PermitAuditItemUsageVerificationMethod = "signed_callback"
+	PermitAuditItemUsageVerificationMethod0CallerReport         PermitAuditItemUsageVerificationMethod0 = "caller_report"
+	PermitAuditItemUsageVerificationMethod0ManualReconciliation PermitAuditItemUsageVerificationMethod0 = "manual_reconciliation"
+	PermitAuditItemUsageVerificationMethod0ProviderReceipt      PermitAuditItemUsageVerificationMethod0 = "provider_receipt"
+	PermitAuditItemUsageVerificationMethod0SignedCallback       PermitAuditItemUsageVerificationMethod0 = "signed_callback"
 )
 
-// Valid indicates whether the value is a known member of the PermitAuditItemUsageVerificationMethod enum.
-func (e PermitAuditItemUsageVerificationMethod) Valid() bool {
+// Valid indicates whether the value is a known member of the PermitAuditItemUsageVerificationMethod0 enum.
+func (e PermitAuditItemUsageVerificationMethod0) Valid() bool {
 	switch e {
-	case PermitAuditItemUsageVerificationMethodCallerReport:
+	case PermitAuditItemUsageVerificationMethod0CallerReport:
 		return true
-	case PermitAuditItemUsageVerificationMethodManualReconciliation:
+	case PermitAuditItemUsageVerificationMethod0ManualReconciliation:
 		return true
-	case PermitAuditItemUsageVerificationMethodProviderReceipt:
+	case PermitAuditItemUsageVerificationMethod0ProviderReceipt:
 		return true
-	case PermitAuditItemUsageVerificationMethodSignedCallback:
+	case PermitAuditItemUsageVerificationMethod0SignedCallback:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PermitAuditItemUsageVerificationMethod1.
+const (
+	PermitAuditItemUsageVerificationMethod1CallerManualReconciliation PermitAuditItemUsageVerificationMethod1 = "caller_manual_reconciliation"
+	PermitAuditItemUsageVerificationMethod1CallerSubmittedCallback    PermitAuditItemUsageVerificationMethod1 = "caller_submitted_callback"
+	PermitAuditItemUsageVerificationMethod1CallerSubmittedReceipt     PermitAuditItemUsageVerificationMethod1 = "caller_submitted_receipt"
+)
+
+// Valid indicates whether the value is a known member of the PermitAuditItemUsageVerificationMethod1 enum.
+func (e PermitAuditItemUsageVerificationMethod1) Valid() bool {
+	switch e {
+	case PermitAuditItemUsageVerificationMethod1CallerManualReconciliation:
+		return true
+	case PermitAuditItemUsageVerificationMethod1CallerSubmittedCallback:
+		return true
+	case PermitAuditItemUsageVerificationMethod1CallerSubmittedReceipt:
 		return true
 	default:
 		return false
@@ -6889,16 +6937,22 @@ func (e PermitAuditItemUsageVerificationMethod) Valid() bool {
 
 // Defines values for PermitAuditItemUsageVerificationStatus.
 const (
-	PermitAuditItemUsageVerificationStatusPending    PermitAuditItemUsageVerificationStatus = "pending"
-	PermitAuditItemUsageVerificationStatusReconciled PermitAuditItemUsageVerificationStatus = "reconciled"
-	PermitAuditItemUsageVerificationStatusRejected   PermitAuditItemUsageVerificationStatus = "rejected"
-	PermitAuditItemUsageVerificationStatusUnverified PermitAuditItemUsageVerificationStatus = "unverified"
-	PermitAuditItemUsageVerificationStatusVerified   PermitAuditItemUsageVerificationStatus = "verified"
+	PermitAuditItemUsageVerificationStatusCallerAsserted   PermitAuditItemUsageVerificationStatus = "caller_asserted"
+	PermitAuditItemUsageVerificationStatusCallerReconciled PermitAuditItemUsageVerificationStatus = "caller_reconciled"
+	PermitAuditItemUsageVerificationStatusPending          PermitAuditItemUsageVerificationStatus = "pending"
+	PermitAuditItemUsageVerificationStatusReconciled       PermitAuditItemUsageVerificationStatus = "reconciled"
+	PermitAuditItemUsageVerificationStatusRejected         PermitAuditItemUsageVerificationStatus = "rejected"
+	PermitAuditItemUsageVerificationStatusUnverified       PermitAuditItemUsageVerificationStatus = "unverified"
+	PermitAuditItemUsageVerificationStatusVerified         PermitAuditItemUsageVerificationStatus = "verified"
 )
 
 // Valid indicates whether the value is a known member of the PermitAuditItemUsageVerificationStatus enum.
 func (e PermitAuditItemUsageVerificationStatus) Valid() bool {
 	switch e {
+	case PermitAuditItemUsageVerificationStatusCallerAsserted:
+		return true
+	case PermitAuditItemUsageVerificationStatusCallerReconciled:
+		return true
 	case PermitAuditItemUsageVerificationStatusPending:
 		return true
 	case PermitAuditItemUsageVerificationStatusReconciled:
@@ -7529,24 +7583,45 @@ func (e PermitLogOutRevokedByActorKind) Valid() bool {
 	}
 }
 
-// Defines values for PermitLogOutUsageVerificationMethod.
+// Defines values for PermitLogOutUsageVerificationMethod0.
 const (
-	PermitLogOutUsageVerificationMethodCallerReport         PermitLogOutUsageVerificationMethod = "caller_report"
-	PermitLogOutUsageVerificationMethodManualReconciliation PermitLogOutUsageVerificationMethod = "manual_reconciliation"
-	PermitLogOutUsageVerificationMethodProviderReceipt      PermitLogOutUsageVerificationMethod = "provider_receipt"
-	PermitLogOutUsageVerificationMethodSignedCallback       PermitLogOutUsageVerificationMethod = "signed_callback"
+	PermitLogOutUsageVerificationMethod0CallerReport         PermitLogOutUsageVerificationMethod0 = "caller_report"
+	PermitLogOutUsageVerificationMethod0ManualReconciliation PermitLogOutUsageVerificationMethod0 = "manual_reconciliation"
+	PermitLogOutUsageVerificationMethod0ProviderReceipt      PermitLogOutUsageVerificationMethod0 = "provider_receipt"
+	PermitLogOutUsageVerificationMethod0SignedCallback       PermitLogOutUsageVerificationMethod0 = "signed_callback"
 )
 
-// Valid indicates whether the value is a known member of the PermitLogOutUsageVerificationMethod enum.
-func (e PermitLogOutUsageVerificationMethod) Valid() bool {
+// Valid indicates whether the value is a known member of the PermitLogOutUsageVerificationMethod0 enum.
+func (e PermitLogOutUsageVerificationMethod0) Valid() bool {
 	switch e {
-	case PermitLogOutUsageVerificationMethodCallerReport:
+	case PermitLogOutUsageVerificationMethod0CallerReport:
 		return true
-	case PermitLogOutUsageVerificationMethodManualReconciliation:
+	case PermitLogOutUsageVerificationMethod0ManualReconciliation:
 		return true
-	case PermitLogOutUsageVerificationMethodProviderReceipt:
+	case PermitLogOutUsageVerificationMethod0ProviderReceipt:
 		return true
-	case PermitLogOutUsageVerificationMethodSignedCallback:
+	case PermitLogOutUsageVerificationMethod0SignedCallback:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PermitLogOutUsageVerificationMethod1.
+const (
+	PermitLogOutUsageVerificationMethod1CallerManualReconciliation PermitLogOutUsageVerificationMethod1 = "caller_manual_reconciliation"
+	PermitLogOutUsageVerificationMethod1CallerSubmittedCallback    PermitLogOutUsageVerificationMethod1 = "caller_submitted_callback"
+	PermitLogOutUsageVerificationMethod1CallerSubmittedReceipt     PermitLogOutUsageVerificationMethod1 = "caller_submitted_receipt"
+)
+
+// Valid indicates whether the value is a known member of the PermitLogOutUsageVerificationMethod1 enum.
+func (e PermitLogOutUsageVerificationMethod1) Valid() bool {
+	switch e {
+	case PermitLogOutUsageVerificationMethod1CallerManualReconciliation:
+		return true
+	case PermitLogOutUsageVerificationMethod1CallerSubmittedCallback:
+		return true
+	case PermitLogOutUsageVerificationMethod1CallerSubmittedReceipt:
 		return true
 	default:
 		return false
@@ -7555,16 +7630,22 @@ func (e PermitLogOutUsageVerificationMethod) Valid() bool {
 
 // Defines values for PermitLogOutUsageVerificationStatus.
 const (
-	PermitLogOutUsageVerificationStatusPending    PermitLogOutUsageVerificationStatus = "pending"
-	PermitLogOutUsageVerificationStatusReconciled PermitLogOutUsageVerificationStatus = "reconciled"
-	PermitLogOutUsageVerificationStatusRejected   PermitLogOutUsageVerificationStatus = "rejected"
-	PermitLogOutUsageVerificationStatusUnverified PermitLogOutUsageVerificationStatus = "unverified"
-	PermitLogOutUsageVerificationStatusVerified   PermitLogOutUsageVerificationStatus = "verified"
+	PermitLogOutUsageVerificationStatusCallerAsserted   PermitLogOutUsageVerificationStatus = "caller_asserted"
+	PermitLogOutUsageVerificationStatusCallerReconciled PermitLogOutUsageVerificationStatus = "caller_reconciled"
+	PermitLogOutUsageVerificationStatusPending          PermitLogOutUsageVerificationStatus = "pending"
+	PermitLogOutUsageVerificationStatusReconciled       PermitLogOutUsageVerificationStatus = "reconciled"
+	PermitLogOutUsageVerificationStatusRejected         PermitLogOutUsageVerificationStatus = "rejected"
+	PermitLogOutUsageVerificationStatusUnverified       PermitLogOutUsageVerificationStatus = "unverified"
+	PermitLogOutUsageVerificationStatusVerified         PermitLogOutUsageVerificationStatus = "verified"
 )
 
 // Valid indicates whether the value is a known member of the PermitLogOutUsageVerificationStatus enum.
 func (e PermitLogOutUsageVerificationStatus) Valid() bool {
 	switch e {
+	case PermitLogOutUsageVerificationStatusCallerAsserted:
+		return true
+	case PermitLogOutUsageVerificationStatusCallerReconciled:
+		return true
 	case PermitLogOutUsageVerificationStatusPending:
 		return true
 	case PermitLogOutUsageVerificationStatusReconciled:
@@ -7985,24 +8066,45 @@ func (e PermitReceiptReceiptType) Valid() bool {
 	}
 }
 
-// Defines values for PermitReceiptCostUsageVerificationMethod.
+// Defines values for PermitReceiptCostUsageVerificationMethod0.
 const (
-	PermitReceiptCostUsageVerificationMethodCallerReport         PermitReceiptCostUsageVerificationMethod = "caller_report"
-	PermitReceiptCostUsageVerificationMethodManualReconciliation PermitReceiptCostUsageVerificationMethod = "manual_reconciliation"
-	PermitReceiptCostUsageVerificationMethodProviderReceipt      PermitReceiptCostUsageVerificationMethod = "provider_receipt"
-	PermitReceiptCostUsageVerificationMethodSignedCallback       PermitReceiptCostUsageVerificationMethod = "signed_callback"
+	PermitReceiptCostUsageVerificationMethod0CallerReport         PermitReceiptCostUsageVerificationMethod0 = "caller_report"
+	PermitReceiptCostUsageVerificationMethod0ManualReconciliation PermitReceiptCostUsageVerificationMethod0 = "manual_reconciliation"
+	PermitReceiptCostUsageVerificationMethod0ProviderReceipt      PermitReceiptCostUsageVerificationMethod0 = "provider_receipt"
+	PermitReceiptCostUsageVerificationMethod0SignedCallback       PermitReceiptCostUsageVerificationMethod0 = "signed_callback"
 )
 
-// Valid indicates whether the value is a known member of the PermitReceiptCostUsageVerificationMethod enum.
-func (e PermitReceiptCostUsageVerificationMethod) Valid() bool {
+// Valid indicates whether the value is a known member of the PermitReceiptCostUsageVerificationMethod0 enum.
+func (e PermitReceiptCostUsageVerificationMethod0) Valid() bool {
 	switch e {
-	case PermitReceiptCostUsageVerificationMethodCallerReport:
+	case PermitReceiptCostUsageVerificationMethod0CallerReport:
 		return true
-	case PermitReceiptCostUsageVerificationMethodManualReconciliation:
+	case PermitReceiptCostUsageVerificationMethod0ManualReconciliation:
 		return true
-	case PermitReceiptCostUsageVerificationMethodProviderReceipt:
+	case PermitReceiptCostUsageVerificationMethod0ProviderReceipt:
 		return true
-	case PermitReceiptCostUsageVerificationMethodSignedCallback:
+	case PermitReceiptCostUsageVerificationMethod0SignedCallback:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PermitReceiptCostUsageVerificationMethod1.
+const (
+	PermitReceiptCostUsageVerificationMethod1CallerManualReconciliation PermitReceiptCostUsageVerificationMethod1 = "caller_manual_reconciliation"
+	PermitReceiptCostUsageVerificationMethod1CallerSubmittedCallback    PermitReceiptCostUsageVerificationMethod1 = "caller_submitted_callback"
+	PermitReceiptCostUsageVerificationMethod1CallerSubmittedReceipt     PermitReceiptCostUsageVerificationMethod1 = "caller_submitted_receipt"
+)
+
+// Valid indicates whether the value is a known member of the PermitReceiptCostUsageVerificationMethod1 enum.
+func (e PermitReceiptCostUsageVerificationMethod1) Valid() bool {
+	switch e {
+	case PermitReceiptCostUsageVerificationMethod1CallerManualReconciliation:
+		return true
+	case PermitReceiptCostUsageVerificationMethod1CallerSubmittedCallback:
+		return true
+	case PermitReceiptCostUsageVerificationMethod1CallerSubmittedReceipt:
 		return true
 	default:
 		return false
@@ -8011,16 +8113,22 @@ func (e PermitReceiptCostUsageVerificationMethod) Valid() bool {
 
 // Defines values for PermitReceiptCostUsageVerificationStatus.
 const (
-	PermitReceiptCostUsageVerificationStatusPending    PermitReceiptCostUsageVerificationStatus = "pending"
-	PermitReceiptCostUsageVerificationStatusReconciled PermitReceiptCostUsageVerificationStatus = "reconciled"
-	PermitReceiptCostUsageVerificationStatusRejected   PermitReceiptCostUsageVerificationStatus = "rejected"
-	PermitReceiptCostUsageVerificationStatusUnverified PermitReceiptCostUsageVerificationStatus = "unverified"
-	PermitReceiptCostUsageVerificationStatusVerified   PermitReceiptCostUsageVerificationStatus = "verified"
+	PermitReceiptCostUsageVerificationStatusCallerAsserted   PermitReceiptCostUsageVerificationStatus = "caller_asserted"
+	PermitReceiptCostUsageVerificationStatusCallerReconciled PermitReceiptCostUsageVerificationStatus = "caller_reconciled"
+	PermitReceiptCostUsageVerificationStatusPending          PermitReceiptCostUsageVerificationStatus = "pending"
+	PermitReceiptCostUsageVerificationStatusReconciled       PermitReceiptCostUsageVerificationStatus = "reconciled"
+	PermitReceiptCostUsageVerificationStatusRejected         PermitReceiptCostUsageVerificationStatus = "rejected"
+	PermitReceiptCostUsageVerificationStatusUnverified       PermitReceiptCostUsageVerificationStatus = "unverified"
+	PermitReceiptCostUsageVerificationStatusVerified         PermitReceiptCostUsageVerificationStatus = "verified"
 )
 
 // Valid indicates whether the value is a known member of the PermitReceiptCostUsageVerificationStatus enum.
 func (e PermitReceiptCostUsageVerificationStatus) Valid() bool {
 	switch e {
+	case PermitReceiptCostUsageVerificationStatusCallerAsserted:
+		return true
+	case PermitReceiptCostUsageVerificationStatusCallerReconciled:
+		return true
 	case PermitReceiptCostUsageVerificationStatusPending:
 		return true
 	case PermitReceiptCostUsageVerificationStatusReconciled:
@@ -8495,24 +8603,45 @@ func (e PermitUsageVerificationInputMethod) Valid() bool {
 	}
 }
 
-// Defines values for PermitUsageVerificationOutMethod.
+// Defines values for PermitUsageVerificationOutMethod0.
 const (
-	PermitUsageVerificationOutMethodCallerReport         PermitUsageVerificationOutMethod = "caller_report"
-	PermitUsageVerificationOutMethodManualReconciliation PermitUsageVerificationOutMethod = "manual_reconciliation"
-	PermitUsageVerificationOutMethodProviderReceipt      PermitUsageVerificationOutMethod = "provider_receipt"
-	PermitUsageVerificationOutMethodSignedCallback       PermitUsageVerificationOutMethod = "signed_callback"
+	PermitUsageVerificationOutMethod0CallerReport         PermitUsageVerificationOutMethod0 = "caller_report"
+	PermitUsageVerificationOutMethod0ManualReconciliation PermitUsageVerificationOutMethod0 = "manual_reconciliation"
+	PermitUsageVerificationOutMethod0ProviderReceipt      PermitUsageVerificationOutMethod0 = "provider_receipt"
+	PermitUsageVerificationOutMethod0SignedCallback       PermitUsageVerificationOutMethod0 = "signed_callback"
 )
 
-// Valid indicates whether the value is a known member of the PermitUsageVerificationOutMethod enum.
-func (e PermitUsageVerificationOutMethod) Valid() bool {
+// Valid indicates whether the value is a known member of the PermitUsageVerificationOutMethod0 enum.
+func (e PermitUsageVerificationOutMethod0) Valid() bool {
 	switch e {
-	case PermitUsageVerificationOutMethodCallerReport:
+	case PermitUsageVerificationOutMethod0CallerReport:
 		return true
-	case PermitUsageVerificationOutMethodManualReconciliation:
+	case PermitUsageVerificationOutMethod0ManualReconciliation:
 		return true
-	case PermitUsageVerificationOutMethodProviderReceipt:
+	case PermitUsageVerificationOutMethod0ProviderReceipt:
 		return true
-	case PermitUsageVerificationOutMethodSignedCallback:
+	case PermitUsageVerificationOutMethod0SignedCallback:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PermitUsageVerificationOutMethod1.
+const (
+	PermitUsageVerificationOutMethod1CallerManualReconciliation PermitUsageVerificationOutMethod1 = "caller_manual_reconciliation"
+	PermitUsageVerificationOutMethod1CallerSubmittedCallback    PermitUsageVerificationOutMethod1 = "caller_submitted_callback"
+	PermitUsageVerificationOutMethod1CallerSubmittedReceipt     PermitUsageVerificationOutMethod1 = "caller_submitted_receipt"
+)
+
+// Valid indicates whether the value is a known member of the PermitUsageVerificationOutMethod1 enum.
+func (e PermitUsageVerificationOutMethod1) Valid() bool {
+	switch e {
+	case PermitUsageVerificationOutMethod1CallerManualReconciliation:
+		return true
+	case PermitUsageVerificationOutMethod1CallerSubmittedCallback:
+		return true
+	case PermitUsageVerificationOutMethod1CallerSubmittedReceipt:
 		return true
 	default:
 		return false
@@ -8521,16 +8650,22 @@ func (e PermitUsageVerificationOutMethod) Valid() bool {
 
 // Defines values for PermitUsageVerificationOutStatus.
 const (
-	PermitUsageVerificationOutStatusPending    PermitUsageVerificationOutStatus = "pending"
-	PermitUsageVerificationOutStatusReconciled PermitUsageVerificationOutStatus = "reconciled"
-	PermitUsageVerificationOutStatusRejected   PermitUsageVerificationOutStatus = "rejected"
-	PermitUsageVerificationOutStatusUnverified PermitUsageVerificationOutStatus = "unverified"
-	PermitUsageVerificationOutStatusVerified   PermitUsageVerificationOutStatus = "verified"
+	PermitUsageVerificationOutStatusCallerAsserted   PermitUsageVerificationOutStatus = "caller_asserted"
+	PermitUsageVerificationOutStatusCallerReconciled PermitUsageVerificationOutStatus = "caller_reconciled"
+	PermitUsageVerificationOutStatusPending          PermitUsageVerificationOutStatus = "pending"
+	PermitUsageVerificationOutStatusReconciled       PermitUsageVerificationOutStatus = "reconciled"
+	PermitUsageVerificationOutStatusRejected         PermitUsageVerificationOutStatus = "rejected"
+	PermitUsageVerificationOutStatusUnverified       PermitUsageVerificationOutStatus = "unverified"
+	PermitUsageVerificationOutStatusVerified         PermitUsageVerificationOutStatus = "verified"
 )
 
 // Valid indicates whether the value is a known member of the PermitUsageVerificationOutStatus enum.
 func (e PermitUsageVerificationOutStatus) Valid() bool {
 	switch e {
+	case PermitUsageVerificationOutStatusCallerAsserted:
+		return true
+	case PermitUsageVerificationOutStatusCallerReconciled:
+		return true
 	case PermitUsageVerificationOutStatusPending:
 		return true
 	case PermitUsageVerificationOutStatusReconciled:
@@ -8594,24 +8729,45 @@ func (e PermitUsageVerificationRequestStatus) Valid() bool {
 	}
 }
 
-// Defines values for PermitUsageVerificationSummaryMethod.
+// Defines values for PermitUsageVerificationSummaryMethod0.
 const (
-	PermitUsageVerificationSummaryMethodCallerReport         PermitUsageVerificationSummaryMethod = "caller_report"
-	PermitUsageVerificationSummaryMethodManualReconciliation PermitUsageVerificationSummaryMethod = "manual_reconciliation"
-	PermitUsageVerificationSummaryMethodProviderReceipt      PermitUsageVerificationSummaryMethod = "provider_receipt"
-	PermitUsageVerificationSummaryMethodSignedCallback       PermitUsageVerificationSummaryMethod = "signed_callback"
+	PermitUsageVerificationSummaryMethod0CallerReport         PermitUsageVerificationSummaryMethod0 = "caller_report"
+	PermitUsageVerificationSummaryMethod0ManualReconciliation PermitUsageVerificationSummaryMethod0 = "manual_reconciliation"
+	PermitUsageVerificationSummaryMethod0ProviderReceipt      PermitUsageVerificationSummaryMethod0 = "provider_receipt"
+	PermitUsageVerificationSummaryMethod0SignedCallback       PermitUsageVerificationSummaryMethod0 = "signed_callback"
 )
 
-// Valid indicates whether the value is a known member of the PermitUsageVerificationSummaryMethod enum.
-func (e PermitUsageVerificationSummaryMethod) Valid() bool {
+// Valid indicates whether the value is a known member of the PermitUsageVerificationSummaryMethod0 enum.
+func (e PermitUsageVerificationSummaryMethod0) Valid() bool {
 	switch e {
-	case PermitUsageVerificationSummaryMethodCallerReport:
+	case PermitUsageVerificationSummaryMethod0CallerReport:
 		return true
-	case PermitUsageVerificationSummaryMethodManualReconciliation:
+	case PermitUsageVerificationSummaryMethod0ManualReconciliation:
 		return true
-	case PermitUsageVerificationSummaryMethodProviderReceipt:
+	case PermitUsageVerificationSummaryMethod0ProviderReceipt:
 		return true
-	case PermitUsageVerificationSummaryMethodSignedCallback:
+	case PermitUsageVerificationSummaryMethod0SignedCallback:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PermitUsageVerificationSummaryMethod1.
+const (
+	PermitUsageVerificationSummaryMethod1CallerManualReconciliation PermitUsageVerificationSummaryMethod1 = "caller_manual_reconciliation"
+	PermitUsageVerificationSummaryMethod1CallerSubmittedCallback    PermitUsageVerificationSummaryMethod1 = "caller_submitted_callback"
+	PermitUsageVerificationSummaryMethod1CallerSubmittedReceipt     PermitUsageVerificationSummaryMethod1 = "caller_submitted_receipt"
+)
+
+// Valid indicates whether the value is a known member of the PermitUsageVerificationSummaryMethod1 enum.
+func (e PermitUsageVerificationSummaryMethod1) Valid() bool {
+	switch e {
+	case PermitUsageVerificationSummaryMethod1CallerManualReconciliation:
+		return true
+	case PermitUsageVerificationSummaryMethod1CallerSubmittedCallback:
+		return true
+	case PermitUsageVerificationSummaryMethod1CallerSubmittedReceipt:
 		return true
 	default:
 		return false
@@ -8620,16 +8776,22 @@ func (e PermitUsageVerificationSummaryMethod) Valid() bool {
 
 // Defines values for PermitUsageVerificationSummaryStatus.
 const (
-	PermitUsageVerificationSummaryStatusPending    PermitUsageVerificationSummaryStatus = "pending"
-	PermitUsageVerificationSummaryStatusReconciled PermitUsageVerificationSummaryStatus = "reconciled"
-	PermitUsageVerificationSummaryStatusRejected   PermitUsageVerificationSummaryStatus = "rejected"
-	PermitUsageVerificationSummaryStatusUnverified PermitUsageVerificationSummaryStatus = "unverified"
-	PermitUsageVerificationSummaryStatusVerified   PermitUsageVerificationSummaryStatus = "verified"
+	PermitUsageVerificationSummaryStatusCallerAsserted   PermitUsageVerificationSummaryStatus = "caller_asserted"
+	PermitUsageVerificationSummaryStatusCallerReconciled PermitUsageVerificationSummaryStatus = "caller_reconciled"
+	PermitUsageVerificationSummaryStatusPending          PermitUsageVerificationSummaryStatus = "pending"
+	PermitUsageVerificationSummaryStatusReconciled       PermitUsageVerificationSummaryStatus = "reconciled"
+	PermitUsageVerificationSummaryStatusRejected         PermitUsageVerificationSummaryStatus = "rejected"
+	PermitUsageVerificationSummaryStatusUnverified       PermitUsageVerificationSummaryStatus = "unverified"
+	PermitUsageVerificationSummaryStatusVerified         PermitUsageVerificationSummaryStatus = "verified"
 )
 
 // Valid indicates whether the value is a known member of the PermitUsageVerificationSummaryStatus enum.
 func (e PermitUsageVerificationSummaryStatus) Valid() bool {
 	switch e {
+	case PermitUsageVerificationSummaryStatusCallerAsserted:
+		return true
+	case PermitUsageVerificationSummaryStatusCallerReconciled:
+		return true
 	case PermitUsageVerificationSummaryStatusPending:
 		return true
 	case PermitUsageVerificationSummaryStatusReconciled:
@@ -9080,6 +9242,33 @@ const (
 func (e PolicyEndorsementVersion) Valid() bool {
 	switch e {
 	case PolicyEndorsementVersionPermitCustomerPolicySignatureV1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PolicyScopeSelectionEvaluatedScope.
+const (
+	PolicyScopeSelectionEvaluatedScopeDependsOnProject PolicyScopeSelectionEvaluatedScope = "depends_on_project"
+	PolicyScopeSelectionEvaluatedScopeNone             PolicyScopeSelectionEvaluatedScope = "none"
+	PolicyScopeSelectionEvaluatedScopeOrg              PolicyScopeSelectionEvaluatedScope = "org"
+	PolicyScopeSelectionEvaluatedScopeProject          PolicyScopeSelectionEvaluatedScope = "project"
+	PolicyScopeSelectionEvaluatedScopeUnknown          PolicyScopeSelectionEvaluatedScope = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the PolicyScopeSelectionEvaluatedScope enum.
+func (e PolicyScopeSelectionEvaluatedScope) Valid() bool {
+	switch e {
+	case PolicyScopeSelectionEvaluatedScopeDependsOnProject:
+		return true
+	case PolicyScopeSelectionEvaluatedScopeNone:
+		return true
+	case PolicyScopeSelectionEvaluatedScopeOrg:
+		return true
+	case PolicyScopeSelectionEvaluatedScopeProject:
+		return true
+	case PolicyScopeSelectionEvaluatedScopeUnknown:
 		return true
 	default:
 		return false
@@ -15813,6 +16002,7 @@ type AgentBudgetAllocationRecord struct {
 	Id                       openapi_types.UUID                                  `json:"id"`
 	IsActive                 bool                                                `json:"is_active"`
 	NonEnforcementReason     *string                                             `json:"non_enforcement_reason"`
+	NotEnforced              bool                                                `json:"not_enforced"`
 	ProjectId                openapi_types.UUID                                  `json:"project_id"`
 	RemainingBudgetUsdMicros int                                                 `json:"remaining_budget_usd_micros"`
 	ReservedBudgetUsdMicros  int                                                 `json:"reserved_budget_usd_micros"`
@@ -16283,69 +16473,69 @@ type AuditExportMCPToolDecisionSourceDecision string
 
 // AuditExportPermitSource defines model for AuditExportPermitSource.
 type AuditExportPermitSource struct {
-	AccountId                      *openapi_types.UUID                             `json:"account_id,omitempty"`
-	AccountingDisposition          *string                                         `json:"accounting_disposition,omitempty"`
-	ActionAccess                   *PermitActionAccessEvidence                     `json:"action_access,omitempty"`
-	ActionName                     string                                          `json:"action_name"`
-	ActionsJson                    []map[string]interface{}                        `json:"actions_json"`
-	ActualCostUsdMicros            *int                                            `json:"actual_cost_usd_micros,omitempty"`
-	ActualInputTokens              *int                                            `json:"actual_input_tokens,omitempty"`
-	ActualOutputTokens             *int                                            `json:"actual_output_tokens,omitempty"`
-	ActualTotalTokens              *int                                            `json:"actual_total_tokens,omitempty"`
-	ActualUsageJson                *map[string]interface{}                         `json:"actual_usage_json,omitempty"`
-	BindingRequestCanonicalVersion *string                                         `json:"binding_request_canonical_version,omitempty"`
-	BindingRequestHash             *string                                         `json:"binding_request_hash,omitempty"`
-	BudgetEnvelope                 *BudgetEnvelopeSummary                          `json:"budget_envelope,omitempty"`
-	BudgetsJson                    *map[string]interface{}                         `json:"budgets_json,omitempty"`
-	ConditionEvaluation            *PermitConditionEvaluation                      `json:"condition_evaluation,omitempty"`
-	Conditions                     *PermitConditions                               `json:"conditions,omitempty"`
-	ConstraintsJson                *map[string]interface{}                         `json:"constraints_json,omitempty"`
-	CounterSignature               *map[string]interface{}                         `json:"counter_signature,omitempty"`
-	CounterSignatureJsonb          *map[string]interface{}                         `json:"counter_signature_jsonb,omitempty"`
-	CreatedAt                      time.Time                                       `json:"created_at"`
-	Decision                       AuditExportPermitSourceDecision                 `json:"decision"`
-	DecisionDetails                *PermitDecisionDetails                          `json:"decision_details,omitempty"`
-	DecisionImpact                 *DecisionImpact                                 `json:"decision_impact,omitempty"`
-	DelegationDepth                *int                                            `json:"delegation_depth,omitempty"`
-	EstimatedInputTokens           int                                             `json:"estimated_input_tokens"`
-	EstimatedOutputTokens          int                                             `json:"estimated_output_tokens"`
-	ExpiresAt                      *time.Time                                      `json:"expires_at,omitempty"`
-	Id                             openapi_types.UUID                              `json:"id"`
-	IdempotencyKey                 string                                          `json:"idempotency_key"`
-	IssuerSignatureHash            *string                                         `json:"issuer_signature_hash,omitempty"`
-	MaxOutputTokensRequested       *int                                            `json:"max_output_tokens_requested,omitempty"`
-	OperatorApproval               *map[string]interface{}                         `json:"operator_approval,omitempty"`
-	OperatorApprovalJsonb          *map[string]interface{}                         `json:"operator_approval_jsonb,omitempty"`
-	ParentPermitId                 *openapi_types.UUID                             `json:"parent_permit_id,omitempty"`
-	PermitCanonicalHash            *string                                         `json:"permit_canonical_hash,omitempty"`
-	PermitFormatVersion            *AuditExportPermitSourcePermitFormatVersion     `json:"permit_format_version,omitempty"`
-	PolicyId                       string                                          `json:"policy_id"`
-	PolicyName                     *string                                         `json:"policy_name,omitempty"`
-	PolicyVersion                  string                                          `json:"policy_version"`
-	ProjectId                      openapi_types.UUID                              `json:"project_id"`
-	Reason                         string                                          `json:"reason"`
-	Record                         *GovernanceRecordIdentity                       `json:"record,omitempty"`
-	RecordChildren                 *GovernanceRecordChildren                       `json:"record_children,omitempty"`
-	RequestFingerprint             string                                          `json:"request_fingerprint"`
-	ResourceAttributesJson         *map[string]interface{}                         `json:"resource_attributes_json,omitempty"`
-	ResourceInputsJson             *[]map[string]interface{}                       `json:"resource_inputs_json,omitempty"`
-	ResourceModality               *string                                         `json:"resource_modality,omitempty"`
-	ResourceModel                  string                                          `json:"resource_model"`
-	ResourceOperation              *string                                         `json:"resource_operation,omitempty"`
-	ResourceProvider               string                                          `json:"resource_provider"`
-	Routing                        *RoutingDecision                                `json:"routing,omitempty"`
-	Status                         *string                                         `json:"status,omitempty"`
-	SubjectId                      string                                          `json:"subject_id"`
-	SubjectType                    string                                          `json:"subject_type"`
-	UsageIdempotencyKey            *string                                         `json:"usage_idempotency_key,omitempty"`
-	UsageReportedAt                *time.Time                                      `json:"usage_reported_at,omitempty"`
-	UsageSource                    *string                                         `json:"usage_source,omitempty"`
-	UsageVerificationMethod        *AuditExportPermitSourceUsageVerificationMethod `json:"usage_verification_method,omitempty"`
-	UsageVerificationStatus        *AuditExportPermitSourceUsageVerificationStatus `json:"usage_verification_status,omitempty"`
-	UsageVerificationUpdatedAt     *time.Time                                      `json:"usage_verification_updated_at,omitempty"`
-	WorkflowDeclarationId          *openapi_types.UUID                             `json:"workflow_declaration_id,omitempty"`
-	WorkflowId                     *string                                         `json:"workflow_id,omitempty"`
-	WorkflowStateJson              *map[string]interface{}                         `json:"workflow_state_json,omitempty"`
+	AccountId                      *openapi_types.UUID                              `json:"account_id,omitempty"`
+	AccountingDisposition          *string                                          `json:"accounting_disposition,omitempty"`
+	ActionAccess                   *PermitActionAccessEvidence                      `json:"action_access,omitempty"`
+	ActionName                     string                                           `json:"action_name"`
+	ActionsJson                    []map[string]interface{}                         `json:"actions_json"`
+	ActualCostUsdMicros            *int                                             `json:"actual_cost_usd_micros,omitempty"`
+	ActualInputTokens              *int                                             `json:"actual_input_tokens,omitempty"`
+	ActualOutputTokens             *int                                             `json:"actual_output_tokens,omitempty"`
+	ActualTotalTokens              *int                                             `json:"actual_total_tokens,omitempty"`
+	ActualUsageJson                *map[string]interface{}                          `json:"actual_usage_json,omitempty"`
+	BindingRequestCanonicalVersion *string                                          `json:"binding_request_canonical_version,omitempty"`
+	BindingRequestHash             *string                                          `json:"binding_request_hash,omitempty"`
+	BudgetEnvelope                 *BudgetEnvelopeSummary                           `json:"budget_envelope,omitempty"`
+	BudgetsJson                    *map[string]interface{}                          `json:"budgets_json,omitempty"`
+	ConditionEvaluation            *PermitConditionEvaluation                       `json:"condition_evaluation,omitempty"`
+	Conditions                     *PermitConditions                                `json:"conditions,omitempty"`
+	ConstraintsJson                *map[string]interface{}                          `json:"constraints_json,omitempty"`
+	CounterSignature               *map[string]interface{}                          `json:"counter_signature,omitempty"`
+	CounterSignatureJsonb          *map[string]interface{}                          `json:"counter_signature_jsonb,omitempty"`
+	CreatedAt                      time.Time                                        `json:"created_at"`
+	Decision                       AuditExportPermitSourceDecision                  `json:"decision"`
+	DecisionDetails                *PermitDecisionDetails                           `json:"decision_details,omitempty"`
+	DecisionImpact                 *DecisionImpact                                  `json:"decision_impact,omitempty"`
+	DelegationDepth                *int                                             `json:"delegation_depth,omitempty"`
+	EstimatedInputTokens           int                                              `json:"estimated_input_tokens"`
+	EstimatedOutputTokens          int                                              `json:"estimated_output_tokens"`
+	ExpiresAt                      *time.Time                                       `json:"expires_at,omitempty"`
+	Id                             openapi_types.UUID                               `json:"id"`
+	IdempotencyKey                 string                                           `json:"idempotency_key"`
+	IssuerSignatureHash            *string                                          `json:"issuer_signature_hash,omitempty"`
+	MaxOutputTokensRequested       *int                                             `json:"max_output_tokens_requested,omitempty"`
+	OperatorApproval               *map[string]interface{}                          `json:"operator_approval,omitempty"`
+	OperatorApprovalJsonb          *map[string]interface{}                          `json:"operator_approval_jsonb,omitempty"`
+	ParentPermitId                 *openapi_types.UUID                              `json:"parent_permit_id,omitempty"`
+	PermitCanonicalHash            *string                                          `json:"permit_canonical_hash,omitempty"`
+	PermitFormatVersion            *AuditExportPermitSourcePermitFormatVersion      `json:"permit_format_version,omitempty"`
+	PolicyId                       string                                           `json:"policy_id"`
+	PolicyName                     *string                                          `json:"policy_name,omitempty"`
+	PolicyVersion                  string                                           `json:"policy_version"`
+	ProjectId                      openapi_types.UUID                               `json:"project_id"`
+	Reason                         string                                           `json:"reason"`
+	Record                         *GovernanceRecordIdentity                        `json:"record,omitempty"`
+	RecordChildren                 *GovernanceRecordChildren                        `json:"record_children,omitempty"`
+	RequestFingerprint             string                                           `json:"request_fingerprint"`
+	ResourceAttributesJson         *map[string]interface{}                          `json:"resource_attributes_json,omitempty"`
+	ResourceInputsJson             *[]map[string]interface{}                        `json:"resource_inputs_json,omitempty"`
+	ResourceModality               *string                                          `json:"resource_modality,omitempty"`
+	ResourceModel                  string                                           `json:"resource_model"`
+	ResourceOperation              *string                                          `json:"resource_operation,omitempty"`
+	ResourceProvider               string                                           `json:"resource_provider"`
+	Routing                        *RoutingDecision                                 `json:"routing,omitempty"`
+	Status                         *string                                          `json:"status,omitempty"`
+	SubjectId                      string                                           `json:"subject_id"`
+	SubjectType                    string                                           `json:"subject_type"`
+	UsageIdempotencyKey            *string                                          `json:"usage_idempotency_key,omitempty"`
+	UsageReportedAt                *time.Time                                       `json:"usage_reported_at,omitempty"`
+	UsageSource                    *string                                          `json:"usage_source,omitempty"`
+	UsageVerificationMethod        *AuditExportPermitSource_UsageVerificationMethod `json:"usage_verification_method,omitempty"`
+	UsageVerificationStatus        *AuditExportPermitSourceUsageVerificationStatus  `json:"usage_verification_status,omitempty"`
+	UsageVerificationUpdatedAt     *time.Time                                       `json:"usage_verification_updated_at,omitempty"`
+	WorkflowDeclarationId          *openapi_types.UUID                              `json:"workflow_declaration_id,omitempty"`
+	WorkflowId                     *string                                          `json:"workflow_id,omitempty"`
+	WorkflowStateJson              *map[string]interface{}                          `json:"workflow_state_json,omitempty"`
 }
 
 // AuditExportPermitSourceDecision defines model for AuditExportPermitSource.Decision.
@@ -16354,8 +16544,16 @@ type AuditExportPermitSourceDecision string
 // AuditExportPermitSourcePermitFormatVersion defines model for AuditExportPermitSource.PermitFormatVersion.
 type AuditExportPermitSourcePermitFormatVersion string
 
-// AuditExportPermitSourceUsageVerificationMethod defines model for AuditExportPermitSource.UsageVerificationMethod.
-type AuditExportPermitSourceUsageVerificationMethod string
+// AuditExportPermitSourceUsageVerificationMethod0 defines model for AuditExportPermitSource.UsageVerificationMethod.0.
+type AuditExportPermitSourceUsageVerificationMethod0 string
+
+// AuditExportPermitSourceUsageVerificationMethod1 defines model for AuditExportPermitSource.UsageVerificationMethod.1.
+type AuditExportPermitSourceUsageVerificationMethod1 string
+
+// AuditExportPermitSource_UsageVerificationMethod defines model for AuditExportPermitSource.UsageVerificationMethod.
+type AuditExportPermitSource_UsageVerificationMethod struct {
+	union json.RawMessage
+}
 
 // AuditExportPermitSourceUsageVerificationStatus defines model for AuditExportPermitSource.UsageVerificationStatus.
 type AuditExportPermitSourceUsageVerificationStatus string
@@ -21881,82 +22079,82 @@ type PermitAuditBundle map[string]interface{}
 
 // PermitAuditItem defines model for PermitAuditItem.
 type PermitAuditItem struct {
-	AccountingDisposition        *string                                 `json:"accounting_disposition,omitempty"`
-	ActionName                   string                                  `json:"action_name"`
-	ActionsJson                  []map[string]interface{}                `json:"actions_json"`
-	ActualUsageJson              *map[string]interface{}                 `json:"actual_usage_json,omitempty"`
-	BudgetEnvelope               *BudgetEnvelopeSummary                  `json:"budget_envelope,omitempty"`
-	BudgetsJson                  *map[string]interface{}                 `json:"budgets_json,omitempty"`
-	CanonicalRecord              CanonicalRecordIdentity                 `json:"canonical_record"`
-	ClientResponseDigestV1       *string                                 `json:"client_response_digest_v1,omitempty"`
-	ClosureCanonicalHash         *string                                 `json:"closure_canonical_hash,omitempty"`
-	ClosureSignatureB64          *string                                 `json:"closure_signature_b64,omitempty"`
-	ClosureSignedAt              *time.Time                              `json:"closure_signed_at,omitempty"`
-	ClosureStatus                *string                                 `json:"closure_status,omitempty"`
-	ConditionEvaluation          *PermitConditionEvaluation              `json:"condition_evaluation,omitempty"`
-	Conditions                   *PermitConditions                       `json:"conditions,omitempty"`
-	ConnectorDisplayName         *string                                 `json:"connector_display_name,omitempty"`
-	ConnectorId                  *string                                 `json:"connector_id,omitempty"`
-	ConnectorType                *string                                 `json:"connector_type,omitempty"`
-	ConstraintsJson              *map[string]interface{}                 `json:"constraints_json,omitempty"`
-	CreatedAt                    time.Time                               `json:"created_at"`
-	Decision                     PermitAuditItemDecision                 `json:"decision"`
-	DecisionDetails              *PermitDecisionDetails                  `json:"decision_details,omitempty"`
-	DecisionImpact               *DecisionImpact                         `json:"decision_impact,omitempty"`
-	DelegationDepth              *int                                    `json:"delegation_depth,omitempty"`
-	EstimatedInputTokens         int                                     `json:"estimated_input_tokens"`
-	EstimatedOutputTokens        int                                     `json:"estimated_output_tokens"`
-	ExactRequestReview           *PermitExactRequestReview               `json:"exact_request_review,omitempty"`
-	ExpiresAt                    *time.Time                              `json:"expires_at,omitempty"`
-	GovernanceRecordId           openapi_types.UUID                      `json:"governance_record_id"`
-	Id                           openapi_types.UUID                      `json:"id"`
-	IdempotencyKey               string                                  `json:"idempotency_key"`
-	Identity                     *Identity                               `json:"identity,omitempty"`
-	LegacyRepresentationNote     *string                                 `json:"legacy_representation_note,omitempty"`
-	MaxOutputTokensRequested     *int                                    `json:"max_output_tokens_requested,omitempty"`
-	Metadata                     PermitMetadata                          `json:"metadata"`
-	OutcomeKind                  PermitAuditItemOutcomeKind              `json:"outcome_kind"`
-	OutcomeKindClassifierVersion string                                  `json:"outcome_kind_classifier_version"`
-	ParentPermitId               *openapi_types.UUID                     `json:"parent_permit_id,omitempty"`
-	Permit                       PermitArtifactIdentity                  `json:"permit"`
-	PolicyId                     string                                  `json:"policy_id"`
-	PolicyName                   *string                                 `json:"policy_name,omitempty"`
-	PolicyVersion                string                                  `json:"policy_version"`
-	ProjectId                    openapi_types.UUID                      `json:"project_id"`
-	ProjectedCost                *ProjectedCost                          `json:"projected_cost,omitempty"`
-	ProviderResponseDigestV1     *string                                 `json:"provider_response_digest_v1,omitempty"`
-	Reason                       string                                  `json:"reason"`
-	Record                       GovernanceRecordIdentity                `json:"record"`
-	RecordChildren               *GovernanceRecordChildren               `json:"record_children,omitempty"`
-	RelationshipWarnings         *[]PermitRelationshipWarning            `json:"relationship_warnings,omitempty"`
-	RequestFingerprint           string                                  `json:"request_fingerprint"`
-	RequiresCounterSignature     *bool                                   `json:"requires_counter_signature,omitempty"`
-	RequiresDistinctApprover     *bool                                   `json:"requires_distinct_approver,omitempty"`
-	RequiresOperatorApproval     *bool                                   `json:"requires_operator_approval,omitempty"`
-	ResourceAttributesJson       *map[string]interface{}                 `json:"resource_attributes_json,omitempty"`
-	ResourceInputsJson           *[]map[string]interface{}               `json:"resource_inputs_json,omitempty"`
-	ResourceModality             *string                                 `json:"resource_modality,omitempty"`
-	ResourceModel                string                                  `json:"resource_model"`
-	ResourceOperation            *string                                 `json:"resource_operation,omitempty"`
-	ResourceProvider             string                                  `json:"resource_provider"`
-	RevocationCanonicalHash      *string                                 `json:"revocation_canonical_hash,omitempty"`
-	RevocationEventId            *string                                 `json:"revocation_event_id,omitempty"`
-	RevocationReasonCode         *string                                 `json:"revocation_reason_code,omitempty"`
-	RevocationSignature          *string                                 `json:"revocation_signature,omitempty"`
-	RevokedAt                    *time.Time                              `json:"revoked_at,omitempty"`
-	RevokedByActorId             *string                                 `json:"revoked_by_actor_id,omitempty"`
-	RevokedByActorKind           *PermitAuditItemRevokedByActorKind      `json:"revoked_by_actor_kind,omitempty"`
-	Routing                      *RoutingDecision                        `json:"routing,omitempty"`
-	Semantic                     *PermitSemanticPresentation             `json:"semantic,omitempty"`
-	Status                       *string                                 `json:"status,omitempty"`
-	SubjectId                    string                                  `json:"subject_id"`
-	SubjectType                  string                                  `json:"subject_type"`
-	UsageVerificationMethod      *PermitAuditItemUsageVerificationMethod `json:"usage_verification_method,omitempty"`
-	UsageVerificationStatus      *PermitAuditItemUsageVerificationStatus `json:"usage_verification_status,omitempty"`
-	UsageVerificationUpdatedAt   *time.Time                              `json:"usage_verification_updated_at,omitempty"`
-	ViewerDecision               *PermitViewerDecision                   `json:"viewer_decision,omitempty"`
-	Work                         *PermitAuditItem_Work                   `json:"work,omitempty"`
-	WouldRefuseWhileTesting      *[]PermitWouldRefuseWhileTesting        `json:"would_refuse_while_testing,omitempty"`
+	AccountingDisposition        *string                                  `json:"accounting_disposition,omitempty"`
+	ActionName                   string                                   `json:"action_name"`
+	ActionsJson                  []map[string]interface{}                 `json:"actions_json"`
+	ActualUsageJson              *map[string]interface{}                  `json:"actual_usage_json,omitempty"`
+	BudgetEnvelope               *BudgetEnvelopeSummary                   `json:"budget_envelope,omitempty"`
+	BudgetsJson                  *map[string]interface{}                  `json:"budgets_json,omitempty"`
+	CanonicalRecord              CanonicalRecordIdentity                  `json:"canonical_record"`
+	ClientResponseDigestV1       *string                                  `json:"client_response_digest_v1,omitempty"`
+	ClosureCanonicalHash         *string                                  `json:"closure_canonical_hash,omitempty"`
+	ClosureSignatureB64          *string                                  `json:"closure_signature_b64,omitempty"`
+	ClosureSignedAt              *time.Time                               `json:"closure_signed_at,omitempty"`
+	ClosureStatus                *string                                  `json:"closure_status,omitempty"`
+	ConditionEvaluation          *PermitConditionEvaluation               `json:"condition_evaluation,omitempty"`
+	Conditions                   *PermitConditions                        `json:"conditions,omitempty"`
+	ConnectorDisplayName         *string                                  `json:"connector_display_name,omitempty"`
+	ConnectorId                  *string                                  `json:"connector_id,omitempty"`
+	ConnectorType                *string                                  `json:"connector_type,omitempty"`
+	ConstraintsJson              *map[string]interface{}                  `json:"constraints_json,omitempty"`
+	CreatedAt                    time.Time                                `json:"created_at"`
+	Decision                     PermitAuditItemDecision                  `json:"decision"`
+	DecisionDetails              *PermitDecisionDetails                   `json:"decision_details,omitempty"`
+	DecisionImpact               *DecisionImpact                          `json:"decision_impact,omitempty"`
+	DelegationDepth              *int                                     `json:"delegation_depth,omitempty"`
+	EstimatedInputTokens         int                                      `json:"estimated_input_tokens"`
+	EstimatedOutputTokens        int                                      `json:"estimated_output_tokens"`
+	ExactRequestReview           *PermitExactRequestReview                `json:"exact_request_review,omitempty"`
+	ExpiresAt                    *time.Time                               `json:"expires_at,omitempty"`
+	GovernanceRecordId           openapi_types.UUID                       `json:"governance_record_id"`
+	Id                           openapi_types.UUID                       `json:"id"`
+	IdempotencyKey               string                                   `json:"idempotency_key"`
+	Identity                     *Identity                                `json:"identity,omitempty"`
+	LegacyRepresentationNote     *string                                  `json:"legacy_representation_note,omitempty"`
+	MaxOutputTokensRequested     *int                                     `json:"max_output_tokens_requested,omitempty"`
+	Metadata                     PermitMetadata                           `json:"metadata"`
+	OutcomeKind                  PermitAuditItemOutcomeKind               `json:"outcome_kind"`
+	OutcomeKindClassifierVersion string                                   `json:"outcome_kind_classifier_version"`
+	ParentPermitId               *openapi_types.UUID                      `json:"parent_permit_id,omitempty"`
+	Permit                       PermitArtifactIdentity                   `json:"permit"`
+	PolicyId                     string                                   `json:"policy_id"`
+	PolicyName                   *string                                  `json:"policy_name,omitempty"`
+	PolicyVersion                string                                   `json:"policy_version"`
+	ProjectId                    openapi_types.UUID                       `json:"project_id"`
+	ProjectedCost                *ProjectedCost                           `json:"projected_cost,omitempty"`
+	ProviderResponseDigestV1     *string                                  `json:"provider_response_digest_v1,omitempty"`
+	Reason                       string                                   `json:"reason"`
+	Record                       GovernanceRecordIdentity                 `json:"record"`
+	RecordChildren               *GovernanceRecordChildren                `json:"record_children,omitempty"`
+	RelationshipWarnings         *[]PermitRelationshipWarning             `json:"relationship_warnings,omitempty"`
+	RequestFingerprint           string                                   `json:"request_fingerprint"`
+	RequiresCounterSignature     *bool                                    `json:"requires_counter_signature,omitempty"`
+	RequiresDistinctApprover     *bool                                    `json:"requires_distinct_approver,omitempty"`
+	RequiresOperatorApproval     *bool                                    `json:"requires_operator_approval,omitempty"`
+	ResourceAttributesJson       *map[string]interface{}                  `json:"resource_attributes_json,omitempty"`
+	ResourceInputsJson           *[]map[string]interface{}                `json:"resource_inputs_json,omitempty"`
+	ResourceModality             *string                                  `json:"resource_modality,omitempty"`
+	ResourceModel                string                                   `json:"resource_model"`
+	ResourceOperation            *string                                  `json:"resource_operation,omitempty"`
+	ResourceProvider             string                                   `json:"resource_provider"`
+	RevocationCanonicalHash      *string                                  `json:"revocation_canonical_hash,omitempty"`
+	RevocationEventId            *string                                  `json:"revocation_event_id,omitempty"`
+	RevocationReasonCode         *string                                  `json:"revocation_reason_code,omitempty"`
+	RevocationSignature          *string                                  `json:"revocation_signature,omitempty"`
+	RevokedAt                    *time.Time                               `json:"revoked_at,omitempty"`
+	RevokedByActorId             *string                                  `json:"revoked_by_actor_id,omitempty"`
+	RevokedByActorKind           *PermitAuditItemRevokedByActorKind       `json:"revoked_by_actor_kind,omitempty"`
+	Routing                      *RoutingDecision                         `json:"routing,omitempty"`
+	Semantic                     *PermitSemanticPresentation              `json:"semantic,omitempty"`
+	Status                       *string                                  `json:"status,omitempty"`
+	SubjectId                    string                                   `json:"subject_id"`
+	SubjectType                  string                                   `json:"subject_type"`
+	UsageVerificationMethod      *PermitAuditItem_UsageVerificationMethod `json:"usage_verification_method,omitempty"`
+	UsageVerificationStatus      *PermitAuditItemUsageVerificationStatus  `json:"usage_verification_status,omitempty"`
+	UsageVerificationUpdatedAt   *time.Time                               `json:"usage_verification_updated_at,omitempty"`
+	ViewerDecision               *PermitViewerDecision                    `json:"viewer_decision,omitempty"`
+	Work                         *PermitAuditItem_Work                    `json:"work,omitempty"`
+	WouldRefuseWhileTesting      *[]PermitWouldRefuseWhileTesting         `json:"would_refuse_while_testing,omitempty"`
 }
 
 // PermitAuditItemDecision defines model for PermitAuditItem.Decision.
@@ -21968,8 +22166,16 @@ type PermitAuditItemOutcomeKind string
 // PermitAuditItemRevokedByActorKind defines model for PermitAuditItem.RevokedByActorKind.
 type PermitAuditItemRevokedByActorKind string
 
-// PermitAuditItemUsageVerificationMethod defines model for PermitAuditItem.UsageVerificationMethod.
-type PermitAuditItemUsageVerificationMethod string
+// PermitAuditItemUsageVerificationMethod0 defines model for PermitAuditItem.UsageVerificationMethod.0.
+type PermitAuditItemUsageVerificationMethod0 string
+
+// PermitAuditItemUsageVerificationMethod1 defines model for PermitAuditItem.UsageVerificationMethod.1.
+type PermitAuditItemUsageVerificationMethod1 string
+
+// PermitAuditItem_UsageVerificationMethod defines model for PermitAuditItem.UsageVerificationMethod.
+type PermitAuditItem_UsageVerificationMethod struct {
+	union json.RawMessage
+}
 
 // PermitAuditItemUsageVerificationStatus defines model for PermitAuditItem.UsageVerificationStatus.
 type PermitAuditItemUsageVerificationStatus string
@@ -22440,90 +22646,90 @@ type PermitLineageResponse struct {
 
 // PermitLogOut defines model for PermitLogOut.
 type PermitLogOut struct {
-	AccountingDisposition        *string                              `json:"accounting_disposition,omitempty"`
-	ActionName                   string                               `json:"action_name"`
-	ActionsJson                  []map[string]interface{}             `json:"actions_json"`
-	ActorIdentityVerified        *bool                                `json:"actor_identity_verified,omitempty"`
-	ActualCostUsdMicros          *int                                 `json:"actual_cost_usd_micros,omitempty"`
-	ActualTotalTokens            *int                                 `json:"actual_total_tokens,omitempty"`
-	ActualUsageJson              *map[string]interface{}              `json:"actual_usage_json,omitempty"`
-	BudgetEnvelope               *BudgetEnvelopeSummary               `json:"budget_envelope,omitempty"`
-	BudgetsJson                  *map[string]interface{}              `json:"budgets_json,omitempty"`
-	CanonicalRecord              CanonicalRecordIdentity              `json:"canonical_record"`
-	ClientResponseDigestV1       *string                              `json:"client_response_digest_v1,omitempty"`
-	ClosureCanonicalHash         *string                              `json:"closure_canonical_hash,omitempty"`
-	ClosureSignatureB64          *string                              `json:"closure_signature_b64,omitempty"`
-	ClosureSignedAt              *time.Time                           `json:"closure_signed_at,omitempty"`
-	ClosureStatus                *string                              `json:"closure_status,omitempty"`
-	ConditionEvaluation          *PermitConditionEvaluation           `json:"condition_evaluation,omitempty"`
-	Conditions                   *PermitConditions                    `json:"conditions,omitempty"`
-	ConnectorDisplayName         *string                              `json:"connector_display_name,omitempty"`
-	ConnectorId                  *string                              `json:"connector_id,omitempty"`
-	ConnectorType                *string                              `json:"connector_type,omitempty"`
-	ConstraintsJson              *map[string]interface{}              `json:"constraints_json,omitempty"`
-	CostUsdMicros                *int                                 `json:"cost_usd_micros,omitempty"`
-	CreatedAt                    time.Time                            `json:"created_at"`
-	Decision                     PermitLogOutDecision                 `json:"decision"`
-	DecisionDetails              *PermitDecisionDetails               `json:"decision_details,omitempty"`
-	DecisionImpact               *DecisionImpact                      `json:"decision_impact,omitempty"`
-	DelegationDepth              *int                                 `json:"delegation_depth,omitempty"`
-	EstimatedInputTokens         int                                  `json:"estimated_input_tokens"`
-	EstimatedOutputTokens        int                                  `json:"estimated_output_tokens"`
-	ExactRequestReview           *PermitExactRequestReview            `json:"exact_request_review,omitempty"`
-	ExpiresAt                    *time.Time                           `json:"expires_at,omitempty"`
-	GovernanceRecordId           openapi_types.UUID                   `json:"governance_record_id"`
-	Id                           openapi_types.UUID                   `json:"id"`
-	IdempotencyKey               string                               `json:"idempotency_key"`
-	Identity                     *Identity                            `json:"identity,omitempty"`
-	LegacyRepresentationNote     *string                              `json:"legacy_representation_note,omitempty"`
-	MaxOutputTokensRequested     *int                                 `json:"max_output_tokens_requested,omitempty"`
-	Metadata                     PermitMetadata                       `json:"metadata"`
-	Model                        string                               `json:"model"`
-	OutcomeKind                  PermitLogOutOutcomeKind              `json:"outcome_kind"`
-	OutcomeKindClassifierVersion string                               `json:"outcome_kind_classifier_version"`
-	ParentPermitId               *openapi_types.UUID                  `json:"parent_permit_id,omitempty"`
-	Permit                       PermitArtifactIdentity               `json:"permit"`
-	PolicyId                     string                               `json:"policy_id"`
-	PolicyName                   *string                              `json:"policy_name,omitempty"`
-	PolicyVersion                string                               `json:"policy_version"`
-	ProjectId                    openapi_types.UUID                   `json:"project_id"`
-	ProjectedCost                *ProjectedCost                       `json:"projected_cost,omitempty"`
-	Provider                     string                               `json:"provider"`
-	ProviderResponseDigestV1     *string                              `json:"provider_response_digest_v1,omitempty"`
-	Reason                       string                               `json:"reason"`
-	Record                       GovernanceRecordIdentity             `json:"record"`
-	RecordChildren               *GovernanceRecordChildren            `json:"record_children,omitempty"`
-	RelationshipWarnings         *[]PermitRelationshipWarning         `json:"relationship_warnings,omitempty"`
-	RequestFingerprint           string                               `json:"request_fingerprint"`
-	RequiresCounterSignature     *bool                                `json:"requires_counter_signature,omitempty"`
-	RequiresDistinctApprover     *bool                                `json:"requires_distinct_approver,omitempty"`
-	RequiresOperatorApproval     *bool                                `json:"requires_operator_approval,omitempty"`
-	ResourceAttributesJson       *map[string]interface{}              `json:"resource_attributes_json,omitempty"`
-	ResourceInputsJson           *[]map[string]interface{}            `json:"resource_inputs_json,omitempty"`
-	ResourceModality             *string                              `json:"resource_modality,omitempty"`
-	ResourceModel                string                               `json:"resource_model"`
-	ResourceOperation            *string                              `json:"resource_operation,omitempty"`
-	ResourceProvider             string                               `json:"resource_provider"`
-	RevocationCanonicalHash      *string                              `json:"revocation_canonical_hash,omitempty"`
-	RevocationEventId            *string                              `json:"revocation_event_id,omitempty"`
-	RevocationReasonCode         *string                              `json:"revocation_reason_code,omitempty"`
-	RevocationSignature          *string                              `json:"revocation_signature,omitempty"`
-	RevokedAt                    *time.Time                           `json:"revoked_at,omitempty"`
-	RevokedByActorId             *string                              `json:"revoked_by_actor_id,omitempty"`
-	RevokedByActorKind           *PermitLogOutRevokedByActorKind      `json:"revoked_by_actor_kind,omitempty"`
-	Routing                      *RoutingDecision                     `json:"routing,omitempty"`
-	Semantic                     *PermitSemanticPresentation          `json:"semantic,omitempty"`
-	Status                       *string                              `json:"status,omitempty"`
-	SubjectId                    string                               `json:"subject_id"`
-	SubjectType                  string                               `json:"subject_type"`
-	Surface                      string                               `json:"surface"`
-	UsageReportedAt              *time.Time                           `json:"usage_reported_at,omitempty"`
-	UsageVerificationMethod      *PermitLogOutUsageVerificationMethod `json:"usage_verification_method,omitempty"`
-	UsageVerificationStatus      *PermitLogOutUsageVerificationStatus `json:"usage_verification_status,omitempty"`
-	UsageVerificationUpdatedAt   *time.Time                           `json:"usage_verification_updated_at,omitempty"`
-	ViewerDecision               *PermitViewerDecision                `json:"viewer_decision,omitempty"`
-	Work                         *PermitLogOut_Work                   `json:"work,omitempty"`
-	WouldRefuseWhileTesting      *[]PermitWouldRefuseWhileTesting     `json:"would_refuse_while_testing,omitempty"`
+	AccountingDisposition        *string                               `json:"accounting_disposition,omitempty"`
+	ActionName                   string                                `json:"action_name"`
+	ActionsJson                  []map[string]interface{}              `json:"actions_json"`
+	ActorIdentityVerified        *bool                                 `json:"actor_identity_verified,omitempty"`
+	ActualCostUsdMicros          *int                                  `json:"actual_cost_usd_micros,omitempty"`
+	ActualTotalTokens            *int                                  `json:"actual_total_tokens,omitempty"`
+	ActualUsageJson              *map[string]interface{}               `json:"actual_usage_json,omitempty"`
+	BudgetEnvelope               *BudgetEnvelopeSummary                `json:"budget_envelope,omitempty"`
+	BudgetsJson                  *map[string]interface{}               `json:"budgets_json,omitempty"`
+	CanonicalRecord              CanonicalRecordIdentity               `json:"canonical_record"`
+	ClientResponseDigestV1       *string                               `json:"client_response_digest_v1,omitempty"`
+	ClosureCanonicalHash         *string                               `json:"closure_canonical_hash,omitempty"`
+	ClosureSignatureB64          *string                               `json:"closure_signature_b64,omitempty"`
+	ClosureSignedAt              *time.Time                            `json:"closure_signed_at,omitempty"`
+	ClosureStatus                *string                               `json:"closure_status,omitempty"`
+	ConditionEvaluation          *PermitConditionEvaluation            `json:"condition_evaluation,omitempty"`
+	Conditions                   *PermitConditions                     `json:"conditions,omitempty"`
+	ConnectorDisplayName         *string                               `json:"connector_display_name,omitempty"`
+	ConnectorId                  *string                               `json:"connector_id,omitempty"`
+	ConnectorType                *string                               `json:"connector_type,omitempty"`
+	ConstraintsJson              *map[string]interface{}               `json:"constraints_json,omitempty"`
+	CostUsdMicros                *int                                  `json:"cost_usd_micros,omitempty"`
+	CreatedAt                    time.Time                             `json:"created_at"`
+	Decision                     PermitLogOutDecision                  `json:"decision"`
+	DecisionDetails              *PermitDecisionDetails                `json:"decision_details,omitempty"`
+	DecisionImpact               *DecisionImpact                       `json:"decision_impact,omitempty"`
+	DelegationDepth              *int                                  `json:"delegation_depth,omitempty"`
+	EstimatedInputTokens         int                                   `json:"estimated_input_tokens"`
+	EstimatedOutputTokens        int                                   `json:"estimated_output_tokens"`
+	ExactRequestReview           *PermitExactRequestReview             `json:"exact_request_review,omitempty"`
+	ExpiresAt                    *time.Time                            `json:"expires_at,omitempty"`
+	GovernanceRecordId           openapi_types.UUID                    `json:"governance_record_id"`
+	Id                           openapi_types.UUID                    `json:"id"`
+	IdempotencyKey               string                                `json:"idempotency_key"`
+	Identity                     *Identity                             `json:"identity,omitempty"`
+	LegacyRepresentationNote     *string                               `json:"legacy_representation_note,omitempty"`
+	MaxOutputTokensRequested     *int                                  `json:"max_output_tokens_requested,omitempty"`
+	Metadata                     PermitMetadata                        `json:"metadata"`
+	Model                        string                                `json:"model"`
+	OutcomeKind                  PermitLogOutOutcomeKind               `json:"outcome_kind"`
+	OutcomeKindClassifierVersion string                                `json:"outcome_kind_classifier_version"`
+	ParentPermitId               *openapi_types.UUID                   `json:"parent_permit_id,omitempty"`
+	Permit                       PermitArtifactIdentity                `json:"permit"`
+	PolicyId                     string                                `json:"policy_id"`
+	PolicyName                   *string                               `json:"policy_name,omitempty"`
+	PolicyVersion                string                                `json:"policy_version"`
+	ProjectId                    openapi_types.UUID                    `json:"project_id"`
+	ProjectedCost                *ProjectedCost                        `json:"projected_cost,omitempty"`
+	Provider                     string                                `json:"provider"`
+	ProviderResponseDigestV1     *string                               `json:"provider_response_digest_v1,omitempty"`
+	Reason                       string                                `json:"reason"`
+	Record                       GovernanceRecordIdentity              `json:"record"`
+	RecordChildren               *GovernanceRecordChildren             `json:"record_children,omitempty"`
+	RelationshipWarnings         *[]PermitRelationshipWarning          `json:"relationship_warnings,omitempty"`
+	RequestFingerprint           string                                `json:"request_fingerprint"`
+	RequiresCounterSignature     *bool                                 `json:"requires_counter_signature,omitempty"`
+	RequiresDistinctApprover     *bool                                 `json:"requires_distinct_approver,omitempty"`
+	RequiresOperatorApproval     *bool                                 `json:"requires_operator_approval,omitempty"`
+	ResourceAttributesJson       *map[string]interface{}               `json:"resource_attributes_json,omitempty"`
+	ResourceInputsJson           *[]map[string]interface{}             `json:"resource_inputs_json,omitempty"`
+	ResourceModality             *string                               `json:"resource_modality,omitempty"`
+	ResourceModel                string                                `json:"resource_model"`
+	ResourceOperation            *string                               `json:"resource_operation,omitempty"`
+	ResourceProvider             string                                `json:"resource_provider"`
+	RevocationCanonicalHash      *string                               `json:"revocation_canonical_hash,omitempty"`
+	RevocationEventId            *string                               `json:"revocation_event_id,omitempty"`
+	RevocationReasonCode         *string                               `json:"revocation_reason_code,omitempty"`
+	RevocationSignature          *string                               `json:"revocation_signature,omitempty"`
+	RevokedAt                    *time.Time                            `json:"revoked_at,omitempty"`
+	RevokedByActorId             *string                               `json:"revoked_by_actor_id,omitempty"`
+	RevokedByActorKind           *PermitLogOutRevokedByActorKind       `json:"revoked_by_actor_kind,omitempty"`
+	Routing                      *RoutingDecision                      `json:"routing,omitempty"`
+	Semantic                     *PermitSemanticPresentation           `json:"semantic,omitempty"`
+	Status                       *string                               `json:"status,omitempty"`
+	SubjectId                    string                                `json:"subject_id"`
+	SubjectType                  string                                `json:"subject_type"`
+	Surface                      string                                `json:"surface"`
+	UsageReportedAt              *time.Time                            `json:"usage_reported_at,omitempty"`
+	UsageVerificationMethod      *PermitLogOut_UsageVerificationMethod `json:"usage_verification_method,omitempty"`
+	UsageVerificationStatus      *PermitLogOutUsageVerificationStatus  `json:"usage_verification_status,omitempty"`
+	UsageVerificationUpdatedAt   *time.Time                            `json:"usage_verification_updated_at,omitempty"`
+	ViewerDecision               *PermitViewerDecision                 `json:"viewer_decision,omitempty"`
+	Work                         *PermitLogOut_Work                    `json:"work,omitempty"`
+	WouldRefuseWhileTesting      *[]PermitWouldRefuseWhileTesting      `json:"would_refuse_while_testing,omitempty"`
 }
 
 // PermitLogOutDecision defines model for PermitLogOut.Decision.
@@ -22535,8 +22741,16 @@ type PermitLogOutOutcomeKind string
 // PermitLogOutRevokedByActorKind defines model for PermitLogOut.RevokedByActorKind.
 type PermitLogOutRevokedByActorKind string
 
-// PermitLogOutUsageVerificationMethod defines model for PermitLogOut.UsageVerificationMethod.
-type PermitLogOutUsageVerificationMethod string
+// PermitLogOutUsageVerificationMethod0 defines model for PermitLogOut.UsageVerificationMethod.0.
+type PermitLogOutUsageVerificationMethod0 string
+
+// PermitLogOutUsageVerificationMethod1 defines model for PermitLogOut.UsageVerificationMethod.1.
+type PermitLogOutUsageVerificationMethod1 string
+
+// PermitLogOut_UsageVerificationMethod defines model for PermitLogOut.UsageVerificationMethod.
+type PermitLogOut_UsageVerificationMethod struct {
+	union json.RawMessage
+}
 
 // PermitLogOutUsageVerificationStatus defines model for PermitLogOut.UsageVerificationStatus.
 type PermitLogOutUsageVerificationStatus string
@@ -22804,25 +23018,33 @@ type PermitReceiptActor struct {
 
 // PermitReceiptCost defines model for PermitReceiptCost.
 type PermitReceiptCost struct {
-	ActualCostUsdMicros        *int                                      `json:"actual_cost_usd_micros,omitempty"`
-	ActualInputTokens          *int                                      `json:"actual_input_tokens,omitempty"`
-	ActualOutputTokens         *int                                      `json:"actual_output_tokens,omitempty"`
-	ActualTotalTokens          *int                                      `json:"actual_total_tokens,omitempty"`
-	ActualUsageJson            *map[string]interface{}                   `json:"actual_usage_json,omitempty"`
-	EstimatedInputTokens       int                                       `json:"estimated_input_tokens"`
-	EstimatedOutputTokens      int                                       `json:"estimated_output_tokens"`
-	LatestUsageLedger          *AuditExportUsageLedgerSource             `json:"latest_usage_ledger,omitempty"`
-	MaxOutputTokensRequested   *int                                      `json:"max_output_tokens_requested,omitempty"`
-	UsageLog                   *AuditExportUsageLogSource                `json:"usage_log,omitempty"`
-	UsageReportedAt            *time.Time                                `json:"usage_reported_at,omitempty"`
-	UsageSource                *string                                   `json:"usage_source,omitempty"`
-	UsageVerificationMethod    *PermitReceiptCostUsageVerificationMethod `json:"usage_verification_method,omitempty"`
-	UsageVerificationStatus    *PermitReceiptCostUsageVerificationStatus `json:"usage_verification_status,omitempty"`
-	UsageVerificationUpdatedAt *time.Time                                `json:"usage_verification_updated_at,omitempty"`
+	ActualCostUsdMicros        *int                                       `json:"actual_cost_usd_micros,omitempty"`
+	ActualInputTokens          *int                                       `json:"actual_input_tokens,omitempty"`
+	ActualOutputTokens         *int                                       `json:"actual_output_tokens,omitempty"`
+	ActualTotalTokens          *int                                       `json:"actual_total_tokens,omitempty"`
+	ActualUsageJson            *map[string]interface{}                    `json:"actual_usage_json,omitempty"`
+	EstimatedInputTokens       int                                        `json:"estimated_input_tokens"`
+	EstimatedOutputTokens      int                                        `json:"estimated_output_tokens"`
+	LatestUsageLedger          *AuditExportUsageLedgerSource              `json:"latest_usage_ledger,omitempty"`
+	MaxOutputTokensRequested   *int                                       `json:"max_output_tokens_requested,omitempty"`
+	UsageLog                   *AuditExportUsageLogSource                 `json:"usage_log,omitempty"`
+	UsageReportedAt            *time.Time                                 `json:"usage_reported_at,omitempty"`
+	UsageSource                *string                                    `json:"usage_source,omitempty"`
+	UsageVerificationMethod    *PermitReceiptCost_UsageVerificationMethod `json:"usage_verification_method,omitempty"`
+	UsageVerificationStatus    *PermitReceiptCostUsageVerificationStatus  `json:"usage_verification_status,omitempty"`
+	UsageVerificationUpdatedAt *time.Time                                 `json:"usage_verification_updated_at,omitempty"`
 }
 
-// PermitReceiptCostUsageVerificationMethod defines model for PermitReceiptCost.UsageVerificationMethod.
-type PermitReceiptCostUsageVerificationMethod string
+// PermitReceiptCostUsageVerificationMethod0 defines model for PermitReceiptCost.UsageVerificationMethod.0.
+type PermitReceiptCostUsageVerificationMethod0 string
+
+// PermitReceiptCostUsageVerificationMethod1 defines model for PermitReceiptCost.UsageVerificationMethod.1.
+type PermitReceiptCostUsageVerificationMethod1 string
+
+// PermitReceiptCost_UsageVerificationMethod defines model for PermitReceiptCost.UsageVerificationMethod.
+type PermitReceiptCost_UsageVerificationMethod struct {
+	union json.RawMessage
+}
 
 // PermitReceiptCostUsageVerificationStatus defines model for PermitReceiptCost.UsageVerificationStatus.
 type PermitReceiptCostUsageVerificationStatus string
@@ -23284,25 +23506,33 @@ type PermitUsageVerificationInputMethod string
 
 // PermitUsageVerificationOut defines model for PermitUsageVerificationOut.
 type PermitUsageVerificationOut struct {
-	CreatedAt         time.Time                        `json:"created_at"`
-	EvidenceUrl       *string                          `json:"evidence_url,omitempty"`
-	Id                openapi_types.UUID               `json:"id"`
-	Metadata          *map[string]interface{}          `json:"metadata,omitempty"`
-	Method            PermitUsageVerificationOutMethod `json:"method"`
-	PermitId          openapi_types.UUID               `json:"permit_id"`
-	ProjectId         openapi_types.UUID               `json:"project_id"`
-	ProviderRequestId *string                          `json:"provider_request_id,omitempty"`
-	Reason            *string                          `json:"reason,omitempty"`
-	ReceiptJson       *map[string]interface{}          `json:"receipt_json,omitempty"`
-	ReceiptSha256     *string                          `json:"receipt_sha256,omitempty"`
-	SignatureKeyId    *string                          `json:"signature_key_id,omitempty"`
-	SignedAt          *time.Time                       `json:"signed_at,omitempty"`
-	Status            PermitUsageVerificationOutStatus `json:"status"`
-	VerifiedAt        *time.Time                       `json:"verified_at,omitempty"`
+	CreatedAt         time.Time                         `json:"created_at"`
+	EvidenceUrl       *string                           `json:"evidence_url,omitempty"`
+	Id                openapi_types.UUID                `json:"id"`
+	Metadata          *map[string]interface{}           `json:"metadata,omitempty"`
+	Method            PermitUsageVerificationOut_Method `json:"method"`
+	PermitId          openapi_types.UUID                `json:"permit_id"`
+	ProjectId         openapi_types.UUID                `json:"project_id"`
+	ProviderRequestId *string                           `json:"provider_request_id,omitempty"`
+	Reason            *string                           `json:"reason,omitempty"`
+	ReceiptJson       *map[string]interface{}           `json:"receipt_json,omitempty"`
+	ReceiptSha256     *string                           `json:"receipt_sha256,omitempty"`
+	SignatureKeyId    *string                           `json:"signature_key_id,omitempty"`
+	SignedAt          *time.Time                        `json:"signed_at,omitempty"`
+	Status            PermitUsageVerificationOutStatus  `json:"status"`
+	VerifiedAt        *time.Time                        `json:"verified_at,omitempty"`
 }
 
-// PermitUsageVerificationOutMethod defines model for PermitUsageVerificationOut.Method.
-type PermitUsageVerificationOutMethod string
+// PermitUsageVerificationOutMethod0 defines model for PermitUsageVerificationOut.Method.0.
+type PermitUsageVerificationOutMethod0 string
+
+// PermitUsageVerificationOutMethod1 defines model for PermitUsageVerificationOut.Method.1.
+type PermitUsageVerificationOutMethod1 string
+
+// PermitUsageVerificationOut_Method defines model for PermitUsageVerificationOut.Method.
+type PermitUsageVerificationOut_Method struct {
+	union json.RawMessage
+}
 
 // PermitUsageVerificationOutStatus defines model for PermitUsageVerificationOut.Status.
 type PermitUsageVerificationOutStatus string
@@ -23330,13 +23560,21 @@ type PermitUsageVerificationRequestStatus string
 
 // PermitUsageVerificationSummary defines model for PermitUsageVerificationSummary.
 type PermitUsageVerificationSummary struct {
-	Method    PermitUsageVerificationSummaryMethod `json:"method"`
-	Status    PermitUsageVerificationSummaryStatus `json:"status"`
-	UpdatedAt time.Time                            `json:"updated_at"`
+	Method    PermitUsageVerificationSummary_Method `json:"method"`
+	Status    PermitUsageVerificationSummaryStatus  `json:"status"`
+	UpdatedAt time.Time                             `json:"updated_at"`
 }
 
-// PermitUsageVerificationSummaryMethod defines model for PermitUsageVerificationSummary.Method.
-type PermitUsageVerificationSummaryMethod string
+// PermitUsageVerificationSummaryMethod0 defines model for PermitUsageVerificationSummary.Method.0.
+type PermitUsageVerificationSummaryMethod0 string
+
+// PermitUsageVerificationSummaryMethod1 defines model for PermitUsageVerificationSummary.Method.1.
+type PermitUsageVerificationSummaryMethod1 string
+
+// PermitUsageVerificationSummary_Method defines model for PermitUsageVerificationSummary.Method.
+type PermitUsageVerificationSummary_Method struct {
+	union json.RawMessage
+}
 
 // PermitUsageVerificationSummaryStatus defines model for PermitUsageVerificationSummary.Status.
 type PermitUsageVerificationSummaryStatus string
@@ -23912,7 +24150,8 @@ type PolicyEndorsementVersion string
 
 // PolicyListResponse defines model for PolicyListResponse.
 type PolicyListResponse struct {
-	Items []PolicyRecord `json:"items"`
+	Items                []PolicyRecord       `json:"items"`
+	PolicyScopeSelection PolicyScopeSelection `json:"policy_scope_selection"`
 }
 
 // PolicyMutationResponse defines model for PolicyMutationResponse.
@@ -23925,6 +24164,7 @@ type PolicyMutationResponse struct {
 	Name                     string                        `json:"name"`
 	OrgId                    *openapi_types.UUID           `json:"org_id,omitempty"`
 	PolicyJson               map[string]interface{}        `json:"policy_json"`
+	PolicyScopeSelection     PolicyScopeSelection          `json:"policy_scope_selection"`
 	ProjectId                *openapi_types.UUID           `json:"project_id,omitempty"`
 	R5ActionClassEnforcement *R5ActionClassEnforcementInfo `json:"r5_action_class_enforcement,omitempty"`
 	UpdatedAt                time.Time                     `json:"updated_at"`
@@ -23951,11 +24191,21 @@ type PolicyRecord struct {
 	Name                     string                        `json:"name"`
 	OrgId                    *openapi_types.UUID           `json:"org_id,omitempty"`
 	PolicyJson               map[string]interface{}        `json:"policy_json"`
+	PolicyScopeSelection     PolicyScopeSelection          `json:"policy_scope_selection"`
 	ProjectId                *openapi_types.UUID           `json:"project_id,omitempty"`
 	R5ActionClassEnforcement *R5ActionClassEnforcementInfo `json:"r5_action_class_enforcement,omitempty"`
 	UpdatedAt                time.Time                     `json:"updated_at"`
 	Version                  int                           `json:"version"`
 }
+
+// PolicyScopeSelection defines model for PolicyScopeSelection.
+type PolicyScopeSelection struct {
+	EvaluatedScope       PolicyScopeSelectionEvaluatedScope `json:"evaluated_scope"`
+	OrgPoliciesConsulted *bool                              `json:"org_policies_consulted"`
+}
+
+// PolicyScopeSelectionEvaluatedScope defines model for PolicyScopeSelection.EvaluatedScope.
+type PolicyScopeSelectionEvaluatedScope string
 
 // PricingSummary defines model for PricingSummary.
 type PricingSummary struct {
@@ -24762,6 +25012,7 @@ type R5ActionClassEnforcementInfo struct {
 	EffectiveEnforcementMode R5ActionClassEnforcementInfoEffectiveEnforcementMode `json:"effective_enforcement_mode"`
 	EnforcementState         R5ActionClassEnforcementInfoEnforcementState         `json:"enforcement_state"`
 	NonEnforcementReason     *string                                              `json:"non_enforcement_reason"`
+	NotEnforced              bool                                                 `json:"not_enforced"`
 }
 
 // R5ActionClassEnforcementInfoEffectiveEnforcementMode defines model for R5ActionClassEnforcementInfo.EffectiveEnforcementMode.
@@ -27949,7 +28200,7 @@ type RevokeApiKeyV1ApiKeysKeyIdRevokePostParams struct {
 
 // GetAssessmentV1AssessmentsAssessmentIdGetParams defines parameters for GetAssessmentV1AssessmentsAssessmentIdGet.
 type GetAssessmentV1AssessmentsAssessmentIdGetParams struct {
-	Email string `form:"email" json:"email"`
+	XAssessmentEmail string `json:"X-Assessment-Email"`
 }
 
 // VerifyCurrentStateV1AuditCheckpointsVerifyGetParams defines parameters for VerifyCurrentStateV1AuditCheckpointsVerifyGet.
@@ -32283,6 +32534,68 @@ func (a XAIChatCompletionsProxyRequest) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
+// AsAuditExportPermitSourceUsageVerificationMethod0 returns the union data inside the AuditExportPermitSource_UsageVerificationMethod as a AuditExportPermitSourceUsageVerificationMethod0
+func (t AuditExportPermitSource_UsageVerificationMethod) AsAuditExportPermitSourceUsageVerificationMethod0() (AuditExportPermitSourceUsageVerificationMethod0, error) {
+	var body AuditExportPermitSourceUsageVerificationMethod0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAuditExportPermitSourceUsageVerificationMethod0 overwrites any union data inside the AuditExportPermitSource_UsageVerificationMethod as the provided AuditExportPermitSourceUsageVerificationMethod0
+func (t *AuditExportPermitSource_UsageVerificationMethod) FromAuditExportPermitSourceUsageVerificationMethod0(v AuditExportPermitSourceUsageVerificationMethod0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAuditExportPermitSourceUsageVerificationMethod0 performs a merge with any union data inside the AuditExportPermitSource_UsageVerificationMethod, using the provided AuditExportPermitSourceUsageVerificationMethod0
+func (t *AuditExportPermitSource_UsageVerificationMethod) MergeAuditExportPermitSourceUsageVerificationMethod0(v AuditExportPermitSourceUsageVerificationMethod0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAuditExportPermitSourceUsageVerificationMethod1 returns the union data inside the AuditExportPermitSource_UsageVerificationMethod as a AuditExportPermitSourceUsageVerificationMethod1
+func (t AuditExportPermitSource_UsageVerificationMethod) AsAuditExportPermitSourceUsageVerificationMethod1() (AuditExportPermitSourceUsageVerificationMethod1, error) {
+	var body AuditExportPermitSourceUsageVerificationMethod1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAuditExportPermitSourceUsageVerificationMethod1 overwrites any union data inside the AuditExportPermitSource_UsageVerificationMethod as the provided AuditExportPermitSourceUsageVerificationMethod1
+func (t *AuditExportPermitSource_UsageVerificationMethod) FromAuditExportPermitSourceUsageVerificationMethod1(v AuditExportPermitSourceUsageVerificationMethod1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAuditExportPermitSourceUsageVerificationMethod1 performs a merge with any union data inside the AuditExportPermitSource_UsageVerificationMethod, using the provided AuditExportPermitSourceUsageVerificationMethod1
+func (t *AuditExportPermitSource_UsageVerificationMethod) MergeAuditExportPermitSourceUsageVerificationMethod1(v AuditExportPermitSourceUsageVerificationMethod1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AuditExportPermitSource_UsageVerificationMethod) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AuditExportPermitSource_UsageVerificationMethod) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsObservabilityActivityItemPolicyVersion0 returns the union data inside the ObservabilityActivityItem_PolicyVersion as a ObservabilityActivityItemPolicyVersion0
 func (t ObservabilityActivityItem_PolicyVersion) AsObservabilityActivityItemPolicyVersion0() (ObservabilityActivityItemPolicyVersion0, error) {
 	var body ObservabilityActivityItemPolicyVersion0
@@ -32341,6 +32654,68 @@ func (t ObservabilityActivityItem_PolicyVersion) MarshalJSON() ([]byte, error) {
 }
 
 func (t *ObservabilityActivityItem_PolicyVersion) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPermitAuditItemUsageVerificationMethod0 returns the union data inside the PermitAuditItem_UsageVerificationMethod as a PermitAuditItemUsageVerificationMethod0
+func (t PermitAuditItem_UsageVerificationMethod) AsPermitAuditItemUsageVerificationMethod0() (PermitAuditItemUsageVerificationMethod0, error) {
+	var body PermitAuditItemUsageVerificationMethod0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitAuditItemUsageVerificationMethod0 overwrites any union data inside the PermitAuditItem_UsageVerificationMethod as the provided PermitAuditItemUsageVerificationMethod0
+func (t *PermitAuditItem_UsageVerificationMethod) FromPermitAuditItemUsageVerificationMethod0(v PermitAuditItemUsageVerificationMethod0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitAuditItemUsageVerificationMethod0 performs a merge with any union data inside the PermitAuditItem_UsageVerificationMethod, using the provided PermitAuditItemUsageVerificationMethod0
+func (t *PermitAuditItem_UsageVerificationMethod) MergePermitAuditItemUsageVerificationMethod0(v PermitAuditItemUsageVerificationMethod0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPermitAuditItemUsageVerificationMethod1 returns the union data inside the PermitAuditItem_UsageVerificationMethod as a PermitAuditItemUsageVerificationMethod1
+func (t PermitAuditItem_UsageVerificationMethod) AsPermitAuditItemUsageVerificationMethod1() (PermitAuditItemUsageVerificationMethod1, error) {
+	var body PermitAuditItemUsageVerificationMethod1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitAuditItemUsageVerificationMethod1 overwrites any union data inside the PermitAuditItem_UsageVerificationMethod as the provided PermitAuditItemUsageVerificationMethod1
+func (t *PermitAuditItem_UsageVerificationMethod) FromPermitAuditItemUsageVerificationMethod1(v PermitAuditItemUsageVerificationMethod1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitAuditItemUsageVerificationMethod1 performs a merge with any union data inside the PermitAuditItem_UsageVerificationMethod, using the provided PermitAuditItemUsageVerificationMethod1
+func (t *PermitAuditItem_UsageVerificationMethod) MergePermitAuditItemUsageVerificationMethod1(v PermitAuditItemUsageVerificationMethod1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermitAuditItem_UsageVerificationMethod) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermitAuditItem_UsageVerificationMethod) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -32407,6 +32782,68 @@ func (t *PermitAuditItem_Work) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsPermitLogOutUsageVerificationMethod0 returns the union data inside the PermitLogOut_UsageVerificationMethod as a PermitLogOutUsageVerificationMethod0
+func (t PermitLogOut_UsageVerificationMethod) AsPermitLogOutUsageVerificationMethod0() (PermitLogOutUsageVerificationMethod0, error) {
+	var body PermitLogOutUsageVerificationMethod0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitLogOutUsageVerificationMethod0 overwrites any union data inside the PermitLogOut_UsageVerificationMethod as the provided PermitLogOutUsageVerificationMethod0
+func (t *PermitLogOut_UsageVerificationMethod) FromPermitLogOutUsageVerificationMethod0(v PermitLogOutUsageVerificationMethod0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitLogOutUsageVerificationMethod0 performs a merge with any union data inside the PermitLogOut_UsageVerificationMethod, using the provided PermitLogOutUsageVerificationMethod0
+func (t *PermitLogOut_UsageVerificationMethod) MergePermitLogOutUsageVerificationMethod0(v PermitLogOutUsageVerificationMethod0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPermitLogOutUsageVerificationMethod1 returns the union data inside the PermitLogOut_UsageVerificationMethod as a PermitLogOutUsageVerificationMethod1
+func (t PermitLogOut_UsageVerificationMethod) AsPermitLogOutUsageVerificationMethod1() (PermitLogOutUsageVerificationMethod1, error) {
+	var body PermitLogOutUsageVerificationMethod1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitLogOutUsageVerificationMethod1 overwrites any union data inside the PermitLogOut_UsageVerificationMethod as the provided PermitLogOutUsageVerificationMethod1
+func (t *PermitLogOut_UsageVerificationMethod) FromPermitLogOutUsageVerificationMethod1(v PermitLogOutUsageVerificationMethod1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitLogOutUsageVerificationMethod1 performs a merge with any union data inside the PermitLogOut_UsageVerificationMethod, using the provided PermitLogOutUsageVerificationMethod1
+func (t *PermitLogOut_UsageVerificationMethod) MergePermitLogOutUsageVerificationMethod1(v PermitLogOutUsageVerificationMethod1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermitLogOut_UsageVerificationMethod) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermitLogOut_UsageVerificationMethod) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsWorkPermitProjection returns the union data inside the PermitLogOut_Work as a WorkPermitProjection
 func (t PermitLogOut_Work) AsWorkPermitProjection() (WorkPermitProjection, error) {
 	var body WorkPermitProjection
@@ -32465,6 +32902,68 @@ func (t PermitLogOut_Work) MarshalJSON() ([]byte, error) {
 }
 
 func (t *PermitLogOut_Work) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPermitReceiptCostUsageVerificationMethod0 returns the union data inside the PermitReceiptCost_UsageVerificationMethod as a PermitReceiptCostUsageVerificationMethod0
+func (t PermitReceiptCost_UsageVerificationMethod) AsPermitReceiptCostUsageVerificationMethod0() (PermitReceiptCostUsageVerificationMethod0, error) {
+	var body PermitReceiptCostUsageVerificationMethod0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitReceiptCostUsageVerificationMethod0 overwrites any union data inside the PermitReceiptCost_UsageVerificationMethod as the provided PermitReceiptCostUsageVerificationMethod0
+func (t *PermitReceiptCost_UsageVerificationMethod) FromPermitReceiptCostUsageVerificationMethod0(v PermitReceiptCostUsageVerificationMethod0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitReceiptCostUsageVerificationMethod0 performs a merge with any union data inside the PermitReceiptCost_UsageVerificationMethod, using the provided PermitReceiptCostUsageVerificationMethod0
+func (t *PermitReceiptCost_UsageVerificationMethod) MergePermitReceiptCostUsageVerificationMethod0(v PermitReceiptCostUsageVerificationMethod0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPermitReceiptCostUsageVerificationMethod1 returns the union data inside the PermitReceiptCost_UsageVerificationMethod as a PermitReceiptCostUsageVerificationMethod1
+func (t PermitReceiptCost_UsageVerificationMethod) AsPermitReceiptCostUsageVerificationMethod1() (PermitReceiptCostUsageVerificationMethod1, error) {
+	var body PermitReceiptCostUsageVerificationMethod1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitReceiptCostUsageVerificationMethod1 overwrites any union data inside the PermitReceiptCost_UsageVerificationMethod as the provided PermitReceiptCostUsageVerificationMethod1
+func (t *PermitReceiptCost_UsageVerificationMethod) FromPermitReceiptCostUsageVerificationMethod1(v PermitReceiptCostUsageVerificationMethod1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitReceiptCostUsageVerificationMethod1 performs a merge with any union data inside the PermitReceiptCost_UsageVerificationMethod, using the provided PermitReceiptCostUsageVerificationMethod1
+func (t *PermitReceiptCost_UsageVerificationMethod) MergePermitReceiptCostUsageVerificationMethod1(v PermitReceiptCostUsageVerificationMethod1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermitReceiptCost_UsageVerificationMethod) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermitReceiptCost_UsageVerificationMethod) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -32740,6 +33239,130 @@ func (t PermitUsageReportRequest_NormalizedUsage_AdditionalProperties) MarshalJS
 }
 
 func (t *PermitUsageReportRequest_NormalizedUsage_AdditionalProperties) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPermitUsageVerificationOutMethod0 returns the union data inside the PermitUsageVerificationOut_Method as a PermitUsageVerificationOutMethod0
+func (t PermitUsageVerificationOut_Method) AsPermitUsageVerificationOutMethod0() (PermitUsageVerificationOutMethod0, error) {
+	var body PermitUsageVerificationOutMethod0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitUsageVerificationOutMethod0 overwrites any union data inside the PermitUsageVerificationOut_Method as the provided PermitUsageVerificationOutMethod0
+func (t *PermitUsageVerificationOut_Method) FromPermitUsageVerificationOutMethod0(v PermitUsageVerificationOutMethod0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitUsageVerificationOutMethod0 performs a merge with any union data inside the PermitUsageVerificationOut_Method, using the provided PermitUsageVerificationOutMethod0
+func (t *PermitUsageVerificationOut_Method) MergePermitUsageVerificationOutMethod0(v PermitUsageVerificationOutMethod0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPermitUsageVerificationOutMethod1 returns the union data inside the PermitUsageVerificationOut_Method as a PermitUsageVerificationOutMethod1
+func (t PermitUsageVerificationOut_Method) AsPermitUsageVerificationOutMethod1() (PermitUsageVerificationOutMethod1, error) {
+	var body PermitUsageVerificationOutMethod1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitUsageVerificationOutMethod1 overwrites any union data inside the PermitUsageVerificationOut_Method as the provided PermitUsageVerificationOutMethod1
+func (t *PermitUsageVerificationOut_Method) FromPermitUsageVerificationOutMethod1(v PermitUsageVerificationOutMethod1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitUsageVerificationOutMethod1 performs a merge with any union data inside the PermitUsageVerificationOut_Method, using the provided PermitUsageVerificationOutMethod1
+func (t *PermitUsageVerificationOut_Method) MergePermitUsageVerificationOutMethod1(v PermitUsageVerificationOutMethod1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermitUsageVerificationOut_Method) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermitUsageVerificationOut_Method) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPermitUsageVerificationSummaryMethod0 returns the union data inside the PermitUsageVerificationSummary_Method as a PermitUsageVerificationSummaryMethod0
+func (t PermitUsageVerificationSummary_Method) AsPermitUsageVerificationSummaryMethod0() (PermitUsageVerificationSummaryMethod0, error) {
+	var body PermitUsageVerificationSummaryMethod0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitUsageVerificationSummaryMethod0 overwrites any union data inside the PermitUsageVerificationSummary_Method as the provided PermitUsageVerificationSummaryMethod0
+func (t *PermitUsageVerificationSummary_Method) FromPermitUsageVerificationSummaryMethod0(v PermitUsageVerificationSummaryMethod0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitUsageVerificationSummaryMethod0 performs a merge with any union data inside the PermitUsageVerificationSummary_Method, using the provided PermitUsageVerificationSummaryMethod0
+func (t *PermitUsageVerificationSummary_Method) MergePermitUsageVerificationSummaryMethod0(v PermitUsageVerificationSummaryMethod0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPermitUsageVerificationSummaryMethod1 returns the union data inside the PermitUsageVerificationSummary_Method as a PermitUsageVerificationSummaryMethod1
+func (t PermitUsageVerificationSummary_Method) AsPermitUsageVerificationSummaryMethod1() (PermitUsageVerificationSummaryMethod1, error) {
+	var body PermitUsageVerificationSummaryMethod1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitUsageVerificationSummaryMethod1 overwrites any union data inside the PermitUsageVerificationSummary_Method as the provided PermitUsageVerificationSummaryMethod1
+func (t *PermitUsageVerificationSummary_Method) FromPermitUsageVerificationSummaryMethod1(v PermitUsageVerificationSummaryMethod1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitUsageVerificationSummaryMethod1 performs a merge with any union data inside the PermitUsageVerificationSummary_Method, using the provided PermitUsageVerificationSummaryMethod1
+func (t *PermitUsageVerificationSummary_Method) MergePermitUsageVerificationSummaryMethod1(v PermitUsageVerificationSummaryMethod1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermitUsageVerificationSummary_Method) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermitUsageVerificationSummary_Method) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -50870,32 +51493,22 @@ func NewGetAssessmentV1AssessmentsAssessmentIdGetRequest(server string, assessme
 		return nil, err
 	}
 
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "email", params.Email, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+
+		var headerParam0 string
+
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Assessment-Email", params.XAssessmentEmail, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("X-Assessment-Email", headerParam0)
+
 	}
 
 	return req, nil

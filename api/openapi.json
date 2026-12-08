@@ -28561,12 +28561,13 @@
             }
           },
           {
-            "name": "email",
-            "in": "query",
+            "name": "X-Assessment-Email",
+            "in": "header",
             "required": true,
             "schema": {
               "type": "string",
-              "title": "Email"
+              "maxLength": 255,
+              "title": "X-Assessment-Email"
             }
           }
         ],
@@ -30075,17 +30076,20 @@
         "properties": {
           "full_name": {
             "type": "string",
+            "maxLength": 255,
             "title": "Full Name"
           },
           "email": {
             "type": "string",
+            "maxLength": 255,
             "format": "email",
             "title": "Email"
           },
           "company": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "maxLength": 255
               },
               {
                 "type": "null"
@@ -30096,7 +30100,8 @@
           "role": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "maxLength": 255
               },
               {
                 "type": "null"
@@ -30107,7 +30112,8 @@
           "industry": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "maxLength": 255
               },
               {
                 "type": "null"
@@ -30117,16 +30123,19 @@
           },
           "ai_problem": {
             "type": "string",
+            "maxLength": 4000,
             "title": "Ai Problem"
           },
           "use_case": {
             "type": "string",
+            "maxLength": 4000,
             "title": "Use Case"
           },
           "estimated_monthly_requests": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "maxLength": 255
               },
               {
                 "type": "null"
@@ -30137,7 +30146,8 @@
           "ai_providers": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "maxLength": 255
               },
               {
                 "type": "null"
@@ -30148,7 +30158,8 @@
           "linkedin_url": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "maxLength": 500
               },
               {
                 "type": "null"
@@ -31564,6 +31575,10 @@
             ],
             "title": "Non Enforcement Reason"
           },
+          "not_enforced": {
+            "type": "boolean",
+            "title": "Not Enforced"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -31590,6 +31605,7 @@
           "effective_enforcement_mode",
           "enforcement_state",
           "non_enforcement_reason",
+          "not_enforced",
           "created_at",
           "updated_at"
         ],
@@ -34213,6 +34229,14 @@
                 ]
               },
               {
+                "type": "string",
+                "enum": [
+                  "caller_submitted_receipt",
+                  "caller_submitted_callback",
+                  "caller_manual_reconciliation"
+                ]
+              },
+              {
                 "type": "null"
               }
             ],
@@ -34223,6 +34247,8 @@
               {
                 "type": "string",
                 "enum": [
+                  "caller_asserted",
+                  "caller_reconciled",
                   "unverified",
                   "pending",
                   "verified",
@@ -63054,6 +63080,14 @@
                 ]
               },
               {
+                "type": "string",
+                "enum": [
+                  "caller_submitted_receipt",
+                  "caller_submitted_callback",
+                  "caller_manual_reconciliation"
+                ]
+              },
+              {
                 "type": "null"
               }
             ],
@@ -63064,6 +63098,8 @@
               {
                 "type": "string",
                 "enum": [
+                  "caller_asserted",
+                  "caller_reconciled",
                   "unverified",
                   "pending",
                   "verified",
@@ -65875,6 +65911,14 @@
                 ]
               },
               {
+                "type": "string",
+                "enum": [
+                  "caller_submitted_receipt",
+                  "caller_submitted_callback",
+                  "caller_manual_reconciliation"
+                ]
+              },
+              {
                 "type": "null"
               }
             ],
@@ -65885,6 +65929,8 @@
               {
                 "type": "string",
                 "enum": [
+                  "caller_asserted",
+                  "caller_reconciled",
                   "unverified",
                   "pending",
                   "verified",
@@ -67565,6 +67611,14 @@
                 ]
               },
               {
+                "type": "string",
+                "enum": [
+                  "caller_submitted_receipt",
+                  "caller_submitted_callback",
+                  "caller_manual_reconciliation"
+                ]
+              },
+              {
                 "type": "null"
               }
             ],
@@ -67575,6 +67629,8 @@
               {
                 "type": "string",
                 "enum": [
+                  "caller_asserted",
+                  "caller_reconciled",
                   "unverified",
                   "pending",
                   "verified",
@@ -70006,18 +70062,32 @@
             "title": "Project Id"
           },
           "method": {
-            "type": "string",
-            "enum": [
-              "caller_report",
-              "provider_receipt",
-              "signed_callback",
-              "manual_reconciliation"
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "caller_report",
+                  "provider_receipt",
+                  "signed_callback",
+                  "manual_reconciliation"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "caller_submitted_receipt",
+                  "caller_submitted_callback",
+                  "caller_manual_reconciliation"
+                ]
+              }
             ],
             "title": "Method"
           },
           "status": {
             "type": "string",
             "enum": [
+              "caller_asserted",
+              "caller_reconciled",
               "unverified",
               "pending",
               "verified",
@@ -70291,18 +70361,32 @@
       "PermitUsageVerificationSummary": {
         "properties": {
           "method": {
-            "type": "string",
-            "enum": [
-              "caller_report",
-              "provider_receipt",
-              "signed_callback",
-              "manual_reconciliation"
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "caller_report",
+                  "provider_receipt",
+                  "signed_callback",
+                  "manual_reconciliation"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "caller_submitted_receipt",
+                  "caller_submitted_callback",
+                  "caller_manual_reconciliation"
+                ]
+              }
             ],
             "title": "Method"
           },
           "status": {
             "type": "string",
             "enum": [
+              "caller_asserted",
+              "caller_reconciled",
               "unverified",
               "pending",
               "verified",
@@ -73016,12 +73100,16 @@
             },
             "type": "array",
             "title": "Items"
+          },
+          "policy_scope_selection": {
+            "$ref": "#/components/schemas/PolicyScopeSelection"
           }
         },
         "additionalProperties": false,
         "type": "object",
         "required": [
-          "items"
+          "items",
+          "policy_scope_selection"
         ],
         "title": "PolicyListResponse"
       },
@@ -73084,6 +73172,9 @@
             "type": "boolean",
             "title": "Is Active"
           },
+          "policy_scope_selection": {
+            "$ref": "#/components/schemas/PolicyScopeSelection"
+          },
           "r5_action_class_enforcement": {
             "anyOf": [
               {
@@ -73132,6 +73223,7 @@
           "policy_json",
           "version",
           "is_active",
+          "policy_scope_selection",
           "created_at",
           "updated_at"
         ],
@@ -73263,6 +73355,9 @@
             "type": "boolean",
             "title": "Is Active"
           },
+          "policy_scope_selection": {
+            "$ref": "#/components/schemas/PolicyScopeSelection"
+          },
           "r5_action_class_enforcement": {
             "anyOf": [
               {
@@ -73304,10 +73399,43 @@
           "policy_json",
           "version",
           "is_active",
+          "policy_scope_selection",
           "created_at",
           "updated_at"
         ],
         "title": "PolicyRecord"
+      },
+      "PolicyScopeSelection": {
+        "properties": {
+          "evaluated_scope": {
+            "type": "string",
+            "enum": [
+              "project",
+              "org",
+              "none",
+              "depends_on_project",
+              "unknown"
+            ],
+            "title": "Evaluated Scope"
+          },
+          "org_policies_consulted": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Org Policies Consulted"
+          }
+        },
+        "type": "object",
+        "required": [
+          "evaluated_scope",
+          "org_policies_consulted"
+        ],
+        "title": "PolicyScopeSelection"
       },
       "PricingSummary": {
         "properties": {
@@ -76765,6 +76893,10 @@
               }
             ],
             "title": "Non Enforcement Reason"
+          },
+          "not_enforced": {
+            "type": "boolean",
+            "title": "Not Enforced"
           }
         },
         "additionalProperties": false,
@@ -76772,7 +76904,8 @@
         "required": [
           "effective_enforcement_mode",
           "enforcement_state",
-          "non_enforcement_reason"
+          "non_enforcement_reason",
+          "not_enforced"
         ],
         "title": "R5ActionClassEnforcementInfo"
       },

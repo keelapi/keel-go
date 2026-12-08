@@ -12,12 +12,17 @@ A regeneration from keel-api (`SPEC_SOURCE`). The client adds 19 operations and 
 - `JSON202 *AuthorityEnrollmentRequest` on the signed grant (`POST /v1/authority/grants`) and dashboard agent grant (`POST /v1/dashboard/projects/{project_id}/authority/agents/{principal_id}/grant`) responses. keel-api answers 202 when the project needs an authorizer to enroll an agent.
 - `Outcome()` on both grant responses. It returns the grant on 201 or the enrollment request on 202, and `ErrUnexpectedGrantResponse` for any other status or for a body without its identifiers. A 202 enrollment approved before keel-api answered has status `approved_applied` and may carry `GrantId`; the agent is then authorized.
 - `CanDelete` on each project in the dashboard project list, and `ProjectCount` on `AuthSessionResponse`.
+- `PolicyScopeSelection` on policy list, record and mutation responses: which scope keel-api evaluated (`project`, `org`, `none`, `depends_on_project` or `unknown`) and whether organization policies were consulted.
+- `NotEnforced` on `AgentBudgetAllocationRecord` and `R5ActionClassEnforcementInfo`.
+- Usage-verification status values `caller_asserted` and `caller_reconciled`, for usage that the caller reported rather than Keel observed.
 
 ### Changed (breaking)
 
 - `AuthorityGrantAuthorityRequest.Scope` is now `*AuthorityGrantScopeInput`. Omit it on the dashboard grant route, where keel-api sets the scope.
 - The organization and project pending-change approval request bodies are now `PendingChangeApprovalRequest`, with optional `Reason` and `ReviewedPermitId`. Rejection still uses `PendingChangeDecisionRequest`.
 - The dashboard project list `JSON200` is now `*[]DashboardProjectListItem` instead of `*[]SessionProject`.
+- `GetAssessmentV1AssessmentsAssessmentIdGetParams.Email` (query `email`) is now `XAssessmentEmail`, sent as the `X-Assessment-Email` header, so the address no longer appears in URLs.
+- The usage-verification `Method` fields (`PermitUsageVerificationOut`, `PermitUsageVerificationSummary`, and `UsageVerificationMethod` on Permit log, audit, receipt-cost and audit-export items) are now union types. They add the caller-submitted values `caller_submitted_receipt`, `caller_submitted_callback` and `caller_manual_reconciliation`; read them with the generated `As…` methods.
 - `ClientInterface` and `ClientWithResponsesInterface` each gain 28 methods, counting body overloads.
 - Several existing structs gained fields, including agent spawn, session responses, pending-change items, organization list and summary, connector and MCP server patch types.
 
@@ -44,8 +49,9 @@ A regeneration from keel-api (`SPEC_SOURCE`). The client adds 19 operations and 
 
 3. Set `Scope: &scope` where you set the grant scope, or leave it out on the dashboard grant route.
 4. Use `PendingChangeApprovalRequest` for approvals and `[]DashboardProjectListItem` for the project list.
-5. Use keyed struct literals for the structs that gained fields.
-6. Update custom generated-client interface implementations and mocks.
+5. Set `XAssessmentEmail` instead of `Email` when reading an assessment, and read usage-verification methods with the `As…` methods.
+6. Use keyed struct literals for the structs that gained fields.
+7. Update custom generated-client interface implementations and mocks.
 
 ## v0.6.0 (2026-12-01)
 
