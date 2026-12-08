@@ -51,7 +51,7 @@ import (
 )
 
 func main() {
-    client, err := keelclient.NewClient(
+    client, err := keelclient.NewRuntimeClient(
         os.Getenv("KEEL_BASE_URL"),
         keelclient.WithRequestEditorFn(func(ctx context.Context, req *http.Request) error {
             req.Header.Set("Authorization", "Bearer "+os.Getenv("KEEL_API_KEY"))
@@ -81,6 +81,8 @@ func main() {
     fmt.Println(resp.Status)
 }
 ```
+
+The unreleased `NewRuntimeClient` wrapper sets a 30-second HTTP timeout and generates freshness headers for each operation attempt. For typed responses, pass `keelclient.WithRequestDefaults()` to `NewClientWithResponses`.
 
 The generated client returns standard `*http.Response` values. Callers own status handling, response decoding, retry policy, and transport configuration.
 
@@ -113,7 +115,7 @@ Generation writes `pkg/keelclient/client.gen.go`. The Makefile first runs a loca
 
 ## Generated Surface
 
-`pkg/keelclient/client.gen.go` is generated and is the package's entire API; the only hand-written Go files in the package are tests. `pkg/keelclient/SPEC_SOURCE` records what the client was generated from: the keel-api commit, the SHA-256 of the source and redacted OpenAPI documents, the oapi-codegen version, and the generator settings.
+`pkg/keelclient/client.gen.go` contains the generated operations. The hand-written request defaults live in `request_defaults.go`. `pkg/keelclient/SPEC_SOURCE` records what the client was generated from: the keel-api commit, the SHA-256 of the source and redacted OpenAPI documents, the oapi-codegen version, and the generator settings.
 
 This repository does not maintain provider-specific wrappers, permit-chain helpers, streaming helpers, custom retry/backoff, or custom error types. Any language-specific surface beyond generated OpenAPI bindings is out of scope for this Tier 4 client.
 

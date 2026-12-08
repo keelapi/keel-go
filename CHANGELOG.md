@@ -2,6 +2,10 @@
 
 keel-go follows Go module versioning. While the major version is 0, a minor release (v0.x.0) can contain breaking changes.
 
+## Unreleased
+
+- `NewRuntimeClient` sets a 30-second timeout and sends a fresh nonce and timestamp on every operation attempt.
+
 ## v0.6.0 (2026-12-01)
 
 A full regeneration from keel-api `4c3e4692` (`SPEC_SOURCE`), the revision live in production on 2026-12-01. It replaces the hand-applied management-authority spec from #11. The client adds 84 operations and removes 12. **This release breaks code written against v0.5.x**; see [Migrating from v0.5.x](#migrating-from-v05x).
