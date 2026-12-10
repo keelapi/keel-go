@@ -1028,24 +1028,45 @@ func (e AuditExportPermitSourcePermitFormatVersion) Valid() bool {
 	}
 }
 
-// Defines values for AuditExportPermitSourceUsageVerificationMethod.
+// Defines values for AuditExportPermitSourceUsageVerificationMethod0.
 const (
-	AuditExportPermitSourceUsageVerificationMethodCallerReport         AuditExportPermitSourceUsageVerificationMethod = "caller_report"
-	AuditExportPermitSourceUsageVerificationMethodManualReconciliation AuditExportPermitSourceUsageVerificationMethod = "manual_reconciliation"
-	AuditExportPermitSourceUsageVerificationMethodProviderReceipt      AuditExportPermitSourceUsageVerificationMethod = "provider_receipt"
-	AuditExportPermitSourceUsageVerificationMethodSignedCallback       AuditExportPermitSourceUsageVerificationMethod = "signed_callback"
+	AuditExportPermitSourceUsageVerificationMethod0CallerReport         AuditExportPermitSourceUsageVerificationMethod0 = "caller_report"
+	AuditExportPermitSourceUsageVerificationMethod0ManualReconciliation AuditExportPermitSourceUsageVerificationMethod0 = "manual_reconciliation"
+	AuditExportPermitSourceUsageVerificationMethod0ProviderReceipt      AuditExportPermitSourceUsageVerificationMethod0 = "provider_receipt"
+	AuditExportPermitSourceUsageVerificationMethod0SignedCallback       AuditExportPermitSourceUsageVerificationMethod0 = "signed_callback"
 )
 
-// Valid indicates whether the value is a known member of the AuditExportPermitSourceUsageVerificationMethod enum.
-func (e AuditExportPermitSourceUsageVerificationMethod) Valid() bool {
+// Valid indicates whether the value is a known member of the AuditExportPermitSourceUsageVerificationMethod0 enum.
+func (e AuditExportPermitSourceUsageVerificationMethod0) Valid() bool {
 	switch e {
-	case AuditExportPermitSourceUsageVerificationMethodCallerReport:
+	case AuditExportPermitSourceUsageVerificationMethod0CallerReport:
 		return true
-	case AuditExportPermitSourceUsageVerificationMethodManualReconciliation:
+	case AuditExportPermitSourceUsageVerificationMethod0ManualReconciliation:
 		return true
-	case AuditExportPermitSourceUsageVerificationMethodProviderReceipt:
+	case AuditExportPermitSourceUsageVerificationMethod0ProviderReceipt:
 		return true
-	case AuditExportPermitSourceUsageVerificationMethodSignedCallback:
+	case AuditExportPermitSourceUsageVerificationMethod0SignedCallback:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AuditExportPermitSourceUsageVerificationMethod1.
+const (
+	AuditExportPermitSourceUsageVerificationMethod1CallerManualReconciliation AuditExportPermitSourceUsageVerificationMethod1 = "caller_manual_reconciliation"
+	AuditExportPermitSourceUsageVerificationMethod1CallerSubmittedCallback    AuditExportPermitSourceUsageVerificationMethod1 = "caller_submitted_callback"
+	AuditExportPermitSourceUsageVerificationMethod1CallerSubmittedReceipt     AuditExportPermitSourceUsageVerificationMethod1 = "caller_submitted_receipt"
+)
+
+// Valid indicates whether the value is a known member of the AuditExportPermitSourceUsageVerificationMethod1 enum.
+func (e AuditExportPermitSourceUsageVerificationMethod1) Valid() bool {
+	switch e {
+	case AuditExportPermitSourceUsageVerificationMethod1CallerManualReconciliation:
+		return true
+	case AuditExportPermitSourceUsageVerificationMethod1CallerSubmittedCallback:
+		return true
+	case AuditExportPermitSourceUsageVerificationMethod1CallerSubmittedReceipt:
 		return true
 	default:
 		return false
@@ -1054,16 +1075,22 @@ func (e AuditExportPermitSourceUsageVerificationMethod) Valid() bool {
 
 // Defines values for AuditExportPermitSourceUsageVerificationStatus.
 const (
-	AuditExportPermitSourceUsageVerificationStatusPending    AuditExportPermitSourceUsageVerificationStatus = "pending"
-	AuditExportPermitSourceUsageVerificationStatusReconciled AuditExportPermitSourceUsageVerificationStatus = "reconciled"
-	AuditExportPermitSourceUsageVerificationStatusRejected   AuditExportPermitSourceUsageVerificationStatus = "rejected"
-	AuditExportPermitSourceUsageVerificationStatusUnverified AuditExportPermitSourceUsageVerificationStatus = "unverified"
-	AuditExportPermitSourceUsageVerificationStatusVerified   AuditExportPermitSourceUsageVerificationStatus = "verified"
+	AuditExportPermitSourceUsageVerificationStatusCallerAsserted   AuditExportPermitSourceUsageVerificationStatus = "caller_asserted"
+	AuditExportPermitSourceUsageVerificationStatusCallerReconciled AuditExportPermitSourceUsageVerificationStatus = "caller_reconciled"
+	AuditExportPermitSourceUsageVerificationStatusPending          AuditExportPermitSourceUsageVerificationStatus = "pending"
+	AuditExportPermitSourceUsageVerificationStatusReconciled       AuditExportPermitSourceUsageVerificationStatus = "reconciled"
+	AuditExportPermitSourceUsageVerificationStatusRejected         AuditExportPermitSourceUsageVerificationStatus = "rejected"
+	AuditExportPermitSourceUsageVerificationStatusUnverified       AuditExportPermitSourceUsageVerificationStatus = "unverified"
+	AuditExportPermitSourceUsageVerificationStatusVerified         AuditExportPermitSourceUsageVerificationStatus = "verified"
 )
 
 // Valid indicates whether the value is a known member of the AuditExportPermitSourceUsageVerificationStatus enum.
 func (e AuditExportPermitSourceUsageVerificationStatus) Valid() bool {
 	switch e {
+	case AuditExportPermitSourceUsageVerificationStatusCallerAsserted:
+		return true
+	case AuditExportPermitSourceUsageVerificationStatusCallerReconciled:
+		return true
 	case AuditExportPermitSourceUsageVerificationStatusPending:
 		return true
 	case AuditExportPermitSourceUsageVerificationStatusReconciled:
@@ -1910,6 +1937,51 @@ func (e AuthorityEnforcementSurfaceRung) Valid() bool {
 	case AuthorityEnforcementSurfaceRungObserve:
 		return true
 	case AuthorityEnforcementSurfaceRungShadow:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AuthorityEnrollmentRequestSource.
+const (
+	AuthorityEnrollmentRequestSourceAgentDelegation AuthorityEnrollmentRequestSource = "agent_delegation"
+	AuthorityEnrollmentRequestSourceApiKey          AuthorityEnrollmentRequestSource = "api_key"
+	AuthorityEnrollmentRequestSourceDashboard       AuthorityEnrollmentRequestSource = "dashboard"
+)
+
+// Valid indicates whether the value is a known member of the AuthorityEnrollmentRequestSource enum.
+func (e AuthorityEnrollmentRequestSource) Valid() bool {
+	switch e {
+	case AuthorityEnrollmentRequestSourceAgentDelegation:
+		return true
+	case AuthorityEnrollmentRequestSourceApiKey:
+		return true
+	case AuthorityEnrollmentRequestSourceDashboard:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AuthorityEnrollmentRequestStatus.
+const (
+	AuthorityEnrollmentRequestStatusApprovedApplied AuthorityEnrollmentRequestStatus = "approved_applied"
+	AuthorityEnrollmentRequestStatusExpired         AuthorityEnrollmentRequestStatus = "expired"
+	AuthorityEnrollmentRequestStatusRejected        AuthorityEnrollmentRequestStatus = "rejected"
+	AuthorityEnrollmentRequestStatusRequested       AuthorityEnrollmentRequestStatus = "requested"
+)
+
+// Valid indicates whether the value is a known member of the AuthorityEnrollmentRequestStatus enum.
+func (e AuthorityEnrollmentRequestStatus) Valid() bool {
+	switch e {
+	case AuthorityEnrollmentRequestStatusApprovedApplied:
+		return true
+	case AuthorityEnrollmentRequestStatusExpired:
+		return true
+	case AuthorityEnrollmentRequestStatusRejected:
+		return true
+	case AuthorityEnrollmentRequestStatusRequested:
 		return true
 	default:
 		return false
@@ -3623,6 +3695,24 @@ func (e DashboardOrganizationInviteUnsupportedResponseSupported) Valid() bool {
 	}
 }
 
+// Defines values for DashboardOrganizationListItemProjectLimitScope.
+const (
+	DashboardOrganizationListItemProjectLimitScopeOrganization DashboardOrganizationListItemProjectLimitScope = "organization"
+	DashboardOrganizationListItemProjectLimitScopePersonal     DashboardOrganizationListItemProjectLimitScope = "personal"
+)
+
+// Valid indicates whether the value is a known member of the DashboardOrganizationListItemProjectLimitScope enum.
+func (e DashboardOrganizationListItemProjectLimitScope) Valid() bool {
+	switch e {
+	case DashboardOrganizationListItemProjectLimitScopeOrganization:
+		return true
+	case DashboardOrganizationListItemProjectLimitScopePersonal:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DashboardOrganizationProjectCreationRequestProjectCreation.
 const (
 	DashboardOrganizationProjectCreationRequestProjectCreationAllMembers      DashboardOrganizationProjectCreationRequestProjectCreation = "all_members"
@@ -3686,6 +3776,24 @@ func (e DashboardOrganizationSummaryResponseProjectCreation) Valid() bool {
 	}
 }
 
+// Defines values for DashboardOrganizationSummaryResponseProjectLimitScope.
+const (
+	DashboardOrganizationSummaryResponseProjectLimitScopeOrganization DashboardOrganizationSummaryResponseProjectLimitScope = "organization"
+	DashboardOrganizationSummaryResponseProjectLimitScopePersonal     DashboardOrganizationSummaryResponseProjectLimitScope = "personal"
+)
+
+// Valid indicates whether the value is a known member of the DashboardOrganizationSummaryResponseProjectLimitScope enum.
+func (e DashboardOrganizationSummaryResponseProjectLimitScope) Valid() bool {
+	switch e {
+	case DashboardOrganizationSummaryResponseProjectLimitScopeOrganization:
+		return true
+	case DashboardOrganizationSummaryResponseProjectLimitScopePersonal:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DashboardPermitAttestationRequestAttestationType.
 const (
 	DashboardPermitAttestationRequestAttestationTypeApprove DashboardPermitAttestationRequestAttestationType = "approve"
@@ -3731,6 +3839,24 @@ const (
 func (e DashboardProjectConnectorRecordHealthStatus) Valid() bool {
 	switch e {
 	case DashboardProjectConnectorRecordHealthStatusUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DashboardProjectListItemEnvironmentType.
+const (
+	DashboardProjectListItemEnvironmentTypeProduction DashboardProjectListItemEnvironmentType = "production"
+	DashboardProjectListItemEnvironmentTypeSandbox    DashboardProjectListItemEnvironmentType = "sandbox"
+)
+
+// Valid indicates whether the value is a known member of the DashboardProjectListItemEnvironmentType enum.
+func (e DashboardProjectListItemEnvironmentType) Valid() bool {
+	switch e {
+	case DashboardProjectListItemEnvironmentTypeProduction:
+		return true
+	case DashboardProjectListItemEnvironmentTypeSandbox:
 		return true
 	default:
 		return false
@@ -6764,24 +6890,45 @@ func (e PermitAuditItemRevokedByActorKind) Valid() bool {
 	}
 }
 
-// Defines values for PermitAuditItemUsageVerificationMethod.
+// Defines values for PermitAuditItemUsageVerificationMethod0.
 const (
-	PermitAuditItemUsageVerificationMethodCallerReport         PermitAuditItemUsageVerificationMethod = "caller_report"
-	PermitAuditItemUsageVerificationMethodManualReconciliation PermitAuditItemUsageVerificationMethod = "manual_reconciliation"
-	PermitAuditItemUsageVerificationMethodProviderReceipt      PermitAuditItemUsageVerificationMethod = "provider_receipt"
-	PermitAuditItemUsageVerificationMethodSignedCallback       PermitAuditItemUsageVerificationMethod = "signed_callback"
+	PermitAuditItemUsageVerificationMethod0CallerReport         PermitAuditItemUsageVerificationMethod0 = "caller_report"
+	PermitAuditItemUsageVerificationMethod0ManualReconciliation PermitAuditItemUsageVerificationMethod0 = "manual_reconciliation"
+	PermitAuditItemUsageVerificationMethod0ProviderReceipt      PermitAuditItemUsageVerificationMethod0 = "provider_receipt"
+	PermitAuditItemUsageVerificationMethod0SignedCallback       PermitAuditItemUsageVerificationMethod0 = "signed_callback"
 )
 
-// Valid indicates whether the value is a known member of the PermitAuditItemUsageVerificationMethod enum.
-func (e PermitAuditItemUsageVerificationMethod) Valid() bool {
+// Valid indicates whether the value is a known member of the PermitAuditItemUsageVerificationMethod0 enum.
+func (e PermitAuditItemUsageVerificationMethod0) Valid() bool {
 	switch e {
-	case PermitAuditItemUsageVerificationMethodCallerReport:
+	case PermitAuditItemUsageVerificationMethod0CallerReport:
 		return true
-	case PermitAuditItemUsageVerificationMethodManualReconciliation:
+	case PermitAuditItemUsageVerificationMethod0ManualReconciliation:
 		return true
-	case PermitAuditItemUsageVerificationMethodProviderReceipt:
+	case PermitAuditItemUsageVerificationMethod0ProviderReceipt:
 		return true
-	case PermitAuditItemUsageVerificationMethodSignedCallback:
+	case PermitAuditItemUsageVerificationMethod0SignedCallback:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PermitAuditItemUsageVerificationMethod1.
+const (
+	PermitAuditItemUsageVerificationMethod1CallerManualReconciliation PermitAuditItemUsageVerificationMethod1 = "caller_manual_reconciliation"
+	PermitAuditItemUsageVerificationMethod1CallerSubmittedCallback    PermitAuditItemUsageVerificationMethod1 = "caller_submitted_callback"
+	PermitAuditItemUsageVerificationMethod1CallerSubmittedReceipt     PermitAuditItemUsageVerificationMethod1 = "caller_submitted_receipt"
+)
+
+// Valid indicates whether the value is a known member of the PermitAuditItemUsageVerificationMethod1 enum.
+func (e PermitAuditItemUsageVerificationMethod1) Valid() bool {
+	switch e {
+	case PermitAuditItemUsageVerificationMethod1CallerManualReconciliation:
+		return true
+	case PermitAuditItemUsageVerificationMethod1CallerSubmittedCallback:
+		return true
+	case PermitAuditItemUsageVerificationMethod1CallerSubmittedReceipt:
 		return true
 	default:
 		return false
@@ -6790,16 +6937,22 @@ func (e PermitAuditItemUsageVerificationMethod) Valid() bool {
 
 // Defines values for PermitAuditItemUsageVerificationStatus.
 const (
-	PermitAuditItemUsageVerificationStatusPending    PermitAuditItemUsageVerificationStatus = "pending"
-	PermitAuditItemUsageVerificationStatusReconciled PermitAuditItemUsageVerificationStatus = "reconciled"
-	PermitAuditItemUsageVerificationStatusRejected   PermitAuditItemUsageVerificationStatus = "rejected"
-	PermitAuditItemUsageVerificationStatusUnverified PermitAuditItemUsageVerificationStatus = "unverified"
-	PermitAuditItemUsageVerificationStatusVerified   PermitAuditItemUsageVerificationStatus = "verified"
+	PermitAuditItemUsageVerificationStatusCallerAsserted   PermitAuditItemUsageVerificationStatus = "caller_asserted"
+	PermitAuditItemUsageVerificationStatusCallerReconciled PermitAuditItemUsageVerificationStatus = "caller_reconciled"
+	PermitAuditItemUsageVerificationStatusPending          PermitAuditItemUsageVerificationStatus = "pending"
+	PermitAuditItemUsageVerificationStatusReconciled       PermitAuditItemUsageVerificationStatus = "reconciled"
+	PermitAuditItemUsageVerificationStatusRejected         PermitAuditItemUsageVerificationStatus = "rejected"
+	PermitAuditItemUsageVerificationStatusUnverified       PermitAuditItemUsageVerificationStatus = "unverified"
+	PermitAuditItemUsageVerificationStatusVerified         PermitAuditItemUsageVerificationStatus = "verified"
 )
 
 // Valid indicates whether the value is a known member of the PermitAuditItemUsageVerificationStatus enum.
 func (e PermitAuditItemUsageVerificationStatus) Valid() bool {
 	switch e {
+	case PermitAuditItemUsageVerificationStatusCallerAsserted:
+		return true
+	case PermitAuditItemUsageVerificationStatusCallerReconciled:
+		return true
 	case PermitAuditItemUsageVerificationStatusPending:
 		return true
 	case PermitAuditItemUsageVerificationStatusReconciled:
@@ -7430,24 +7583,45 @@ func (e PermitLogOutRevokedByActorKind) Valid() bool {
 	}
 }
 
-// Defines values for PermitLogOutUsageVerificationMethod.
+// Defines values for PermitLogOutUsageVerificationMethod0.
 const (
-	PermitLogOutUsageVerificationMethodCallerReport         PermitLogOutUsageVerificationMethod = "caller_report"
-	PermitLogOutUsageVerificationMethodManualReconciliation PermitLogOutUsageVerificationMethod = "manual_reconciliation"
-	PermitLogOutUsageVerificationMethodProviderReceipt      PermitLogOutUsageVerificationMethod = "provider_receipt"
-	PermitLogOutUsageVerificationMethodSignedCallback       PermitLogOutUsageVerificationMethod = "signed_callback"
+	PermitLogOutUsageVerificationMethod0CallerReport         PermitLogOutUsageVerificationMethod0 = "caller_report"
+	PermitLogOutUsageVerificationMethod0ManualReconciliation PermitLogOutUsageVerificationMethod0 = "manual_reconciliation"
+	PermitLogOutUsageVerificationMethod0ProviderReceipt      PermitLogOutUsageVerificationMethod0 = "provider_receipt"
+	PermitLogOutUsageVerificationMethod0SignedCallback       PermitLogOutUsageVerificationMethod0 = "signed_callback"
 )
 
-// Valid indicates whether the value is a known member of the PermitLogOutUsageVerificationMethod enum.
-func (e PermitLogOutUsageVerificationMethod) Valid() bool {
+// Valid indicates whether the value is a known member of the PermitLogOutUsageVerificationMethod0 enum.
+func (e PermitLogOutUsageVerificationMethod0) Valid() bool {
 	switch e {
-	case PermitLogOutUsageVerificationMethodCallerReport:
+	case PermitLogOutUsageVerificationMethod0CallerReport:
 		return true
-	case PermitLogOutUsageVerificationMethodManualReconciliation:
+	case PermitLogOutUsageVerificationMethod0ManualReconciliation:
 		return true
-	case PermitLogOutUsageVerificationMethodProviderReceipt:
+	case PermitLogOutUsageVerificationMethod0ProviderReceipt:
 		return true
-	case PermitLogOutUsageVerificationMethodSignedCallback:
+	case PermitLogOutUsageVerificationMethod0SignedCallback:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PermitLogOutUsageVerificationMethod1.
+const (
+	PermitLogOutUsageVerificationMethod1CallerManualReconciliation PermitLogOutUsageVerificationMethod1 = "caller_manual_reconciliation"
+	PermitLogOutUsageVerificationMethod1CallerSubmittedCallback    PermitLogOutUsageVerificationMethod1 = "caller_submitted_callback"
+	PermitLogOutUsageVerificationMethod1CallerSubmittedReceipt     PermitLogOutUsageVerificationMethod1 = "caller_submitted_receipt"
+)
+
+// Valid indicates whether the value is a known member of the PermitLogOutUsageVerificationMethod1 enum.
+func (e PermitLogOutUsageVerificationMethod1) Valid() bool {
+	switch e {
+	case PermitLogOutUsageVerificationMethod1CallerManualReconciliation:
+		return true
+	case PermitLogOutUsageVerificationMethod1CallerSubmittedCallback:
+		return true
+	case PermitLogOutUsageVerificationMethod1CallerSubmittedReceipt:
 		return true
 	default:
 		return false
@@ -7456,16 +7630,22 @@ func (e PermitLogOutUsageVerificationMethod) Valid() bool {
 
 // Defines values for PermitLogOutUsageVerificationStatus.
 const (
-	PermitLogOutUsageVerificationStatusPending    PermitLogOutUsageVerificationStatus = "pending"
-	PermitLogOutUsageVerificationStatusReconciled PermitLogOutUsageVerificationStatus = "reconciled"
-	PermitLogOutUsageVerificationStatusRejected   PermitLogOutUsageVerificationStatus = "rejected"
-	PermitLogOutUsageVerificationStatusUnverified PermitLogOutUsageVerificationStatus = "unverified"
-	PermitLogOutUsageVerificationStatusVerified   PermitLogOutUsageVerificationStatus = "verified"
+	PermitLogOutUsageVerificationStatusCallerAsserted   PermitLogOutUsageVerificationStatus = "caller_asserted"
+	PermitLogOutUsageVerificationStatusCallerReconciled PermitLogOutUsageVerificationStatus = "caller_reconciled"
+	PermitLogOutUsageVerificationStatusPending          PermitLogOutUsageVerificationStatus = "pending"
+	PermitLogOutUsageVerificationStatusReconciled       PermitLogOutUsageVerificationStatus = "reconciled"
+	PermitLogOutUsageVerificationStatusRejected         PermitLogOutUsageVerificationStatus = "rejected"
+	PermitLogOutUsageVerificationStatusUnverified       PermitLogOutUsageVerificationStatus = "unverified"
+	PermitLogOutUsageVerificationStatusVerified         PermitLogOutUsageVerificationStatus = "verified"
 )
 
 // Valid indicates whether the value is a known member of the PermitLogOutUsageVerificationStatus enum.
 func (e PermitLogOutUsageVerificationStatus) Valid() bool {
 	switch e {
+	case PermitLogOutUsageVerificationStatusCallerAsserted:
+		return true
+	case PermitLogOutUsageVerificationStatusCallerReconciled:
+		return true
 	case PermitLogOutUsageVerificationStatusPending:
 		return true
 	case PermitLogOutUsageVerificationStatusReconciled:
@@ -7886,24 +8066,45 @@ func (e PermitReceiptReceiptType) Valid() bool {
 	}
 }
 
-// Defines values for PermitReceiptCostUsageVerificationMethod.
+// Defines values for PermitReceiptCostUsageVerificationMethod0.
 const (
-	PermitReceiptCostUsageVerificationMethodCallerReport         PermitReceiptCostUsageVerificationMethod = "caller_report"
-	PermitReceiptCostUsageVerificationMethodManualReconciliation PermitReceiptCostUsageVerificationMethod = "manual_reconciliation"
-	PermitReceiptCostUsageVerificationMethodProviderReceipt      PermitReceiptCostUsageVerificationMethod = "provider_receipt"
-	PermitReceiptCostUsageVerificationMethodSignedCallback       PermitReceiptCostUsageVerificationMethod = "signed_callback"
+	PermitReceiptCostUsageVerificationMethod0CallerReport         PermitReceiptCostUsageVerificationMethod0 = "caller_report"
+	PermitReceiptCostUsageVerificationMethod0ManualReconciliation PermitReceiptCostUsageVerificationMethod0 = "manual_reconciliation"
+	PermitReceiptCostUsageVerificationMethod0ProviderReceipt      PermitReceiptCostUsageVerificationMethod0 = "provider_receipt"
+	PermitReceiptCostUsageVerificationMethod0SignedCallback       PermitReceiptCostUsageVerificationMethod0 = "signed_callback"
 )
 
-// Valid indicates whether the value is a known member of the PermitReceiptCostUsageVerificationMethod enum.
-func (e PermitReceiptCostUsageVerificationMethod) Valid() bool {
+// Valid indicates whether the value is a known member of the PermitReceiptCostUsageVerificationMethod0 enum.
+func (e PermitReceiptCostUsageVerificationMethod0) Valid() bool {
 	switch e {
-	case PermitReceiptCostUsageVerificationMethodCallerReport:
+	case PermitReceiptCostUsageVerificationMethod0CallerReport:
 		return true
-	case PermitReceiptCostUsageVerificationMethodManualReconciliation:
+	case PermitReceiptCostUsageVerificationMethod0ManualReconciliation:
 		return true
-	case PermitReceiptCostUsageVerificationMethodProviderReceipt:
+	case PermitReceiptCostUsageVerificationMethod0ProviderReceipt:
 		return true
-	case PermitReceiptCostUsageVerificationMethodSignedCallback:
+	case PermitReceiptCostUsageVerificationMethod0SignedCallback:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PermitReceiptCostUsageVerificationMethod1.
+const (
+	PermitReceiptCostUsageVerificationMethod1CallerManualReconciliation PermitReceiptCostUsageVerificationMethod1 = "caller_manual_reconciliation"
+	PermitReceiptCostUsageVerificationMethod1CallerSubmittedCallback    PermitReceiptCostUsageVerificationMethod1 = "caller_submitted_callback"
+	PermitReceiptCostUsageVerificationMethod1CallerSubmittedReceipt     PermitReceiptCostUsageVerificationMethod1 = "caller_submitted_receipt"
+)
+
+// Valid indicates whether the value is a known member of the PermitReceiptCostUsageVerificationMethod1 enum.
+func (e PermitReceiptCostUsageVerificationMethod1) Valid() bool {
+	switch e {
+	case PermitReceiptCostUsageVerificationMethod1CallerManualReconciliation:
+		return true
+	case PermitReceiptCostUsageVerificationMethod1CallerSubmittedCallback:
+		return true
+	case PermitReceiptCostUsageVerificationMethod1CallerSubmittedReceipt:
 		return true
 	default:
 		return false
@@ -7912,16 +8113,22 @@ func (e PermitReceiptCostUsageVerificationMethod) Valid() bool {
 
 // Defines values for PermitReceiptCostUsageVerificationStatus.
 const (
-	PermitReceiptCostUsageVerificationStatusPending    PermitReceiptCostUsageVerificationStatus = "pending"
-	PermitReceiptCostUsageVerificationStatusReconciled PermitReceiptCostUsageVerificationStatus = "reconciled"
-	PermitReceiptCostUsageVerificationStatusRejected   PermitReceiptCostUsageVerificationStatus = "rejected"
-	PermitReceiptCostUsageVerificationStatusUnverified PermitReceiptCostUsageVerificationStatus = "unverified"
-	PermitReceiptCostUsageVerificationStatusVerified   PermitReceiptCostUsageVerificationStatus = "verified"
+	PermitReceiptCostUsageVerificationStatusCallerAsserted   PermitReceiptCostUsageVerificationStatus = "caller_asserted"
+	PermitReceiptCostUsageVerificationStatusCallerReconciled PermitReceiptCostUsageVerificationStatus = "caller_reconciled"
+	PermitReceiptCostUsageVerificationStatusPending          PermitReceiptCostUsageVerificationStatus = "pending"
+	PermitReceiptCostUsageVerificationStatusReconciled       PermitReceiptCostUsageVerificationStatus = "reconciled"
+	PermitReceiptCostUsageVerificationStatusRejected         PermitReceiptCostUsageVerificationStatus = "rejected"
+	PermitReceiptCostUsageVerificationStatusUnverified       PermitReceiptCostUsageVerificationStatus = "unverified"
+	PermitReceiptCostUsageVerificationStatusVerified         PermitReceiptCostUsageVerificationStatus = "verified"
 )
 
 // Valid indicates whether the value is a known member of the PermitReceiptCostUsageVerificationStatus enum.
 func (e PermitReceiptCostUsageVerificationStatus) Valid() bool {
 	switch e {
+	case PermitReceiptCostUsageVerificationStatusCallerAsserted:
+		return true
+	case PermitReceiptCostUsageVerificationStatusCallerReconciled:
+		return true
 	case PermitReceiptCostUsageVerificationStatusPending:
 		return true
 	case PermitReceiptCostUsageVerificationStatusReconciled:
@@ -8396,24 +8603,45 @@ func (e PermitUsageVerificationInputMethod) Valid() bool {
 	}
 }
 
-// Defines values for PermitUsageVerificationOutMethod.
+// Defines values for PermitUsageVerificationOutMethod0.
 const (
-	PermitUsageVerificationOutMethodCallerReport         PermitUsageVerificationOutMethod = "caller_report"
-	PermitUsageVerificationOutMethodManualReconciliation PermitUsageVerificationOutMethod = "manual_reconciliation"
-	PermitUsageVerificationOutMethodProviderReceipt      PermitUsageVerificationOutMethod = "provider_receipt"
-	PermitUsageVerificationOutMethodSignedCallback       PermitUsageVerificationOutMethod = "signed_callback"
+	PermitUsageVerificationOutMethod0CallerReport         PermitUsageVerificationOutMethod0 = "caller_report"
+	PermitUsageVerificationOutMethod0ManualReconciliation PermitUsageVerificationOutMethod0 = "manual_reconciliation"
+	PermitUsageVerificationOutMethod0ProviderReceipt      PermitUsageVerificationOutMethod0 = "provider_receipt"
+	PermitUsageVerificationOutMethod0SignedCallback       PermitUsageVerificationOutMethod0 = "signed_callback"
 )
 
-// Valid indicates whether the value is a known member of the PermitUsageVerificationOutMethod enum.
-func (e PermitUsageVerificationOutMethod) Valid() bool {
+// Valid indicates whether the value is a known member of the PermitUsageVerificationOutMethod0 enum.
+func (e PermitUsageVerificationOutMethod0) Valid() bool {
 	switch e {
-	case PermitUsageVerificationOutMethodCallerReport:
+	case PermitUsageVerificationOutMethod0CallerReport:
 		return true
-	case PermitUsageVerificationOutMethodManualReconciliation:
+	case PermitUsageVerificationOutMethod0ManualReconciliation:
 		return true
-	case PermitUsageVerificationOutMethodProviderReceipt:
+	case PermitUsageVerificationOutMethod0ProviderReceipt:
 		return true
-	case PermitUsageVerificationOutMethodSignedCallback:
+	case PermitUsageVerificationOutMethod0SignedCallback:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PermitUsageVerificationOutMethod1.
+const (
+	PermitUsageVerificationOutMethod1CallerManualReconciliation PermitUsageVerificationOutMethod1 = "caller_manual_reconciliation"
+	PermitUsageVerificationOutMethod1CallerSubmittedCallback    PermitUsageVerificationOutMethod1 = "caller_submitted_callback"
+	PermitUsageVerificationOutMethod1CallerSubmittedReceipt     PermitUsageVerificationOutMethod1 = "caller_submitted_receipt"
+)
+
+// Valid indicates whether the value is a known member of the PermitUsageVerificationOutMethod1 enum.
+func (e PermitUsageVerificationOutMethod1) Valid() bool {
+	switch e {
+	case PermitUsageVerificationOutMethod1CallerManualReconciliation:
+		return true
+	case PermitUsageVerificationOutMethod1CallerSubmittedCallback:
+		return true
+	case PermitUsageVerificationOutMethod1CallerSubmittedReceipt:
 		return true
 	default:
 		return false
@@ -8422,16 +8650,22 @@ func (e PermitUsageVerificationOutMethod) Valid() bool {
 
 // Defines values for PermitUsageVerificationOutStatus.
 const (
-	PermitUsageVerificationOutStatusPending    PermitUsageVerificationOutStatus = "pending"
-	PermitUsageVerificationOutStatusReconciled PermitUsageVerificationOutStatus = "reconciled"
-	PermitUsageVerificationOutStatusRejected   PermitUsageVerificationOutStatus = "rejected"
-	PermitUsageVerificationOutStatusUnverified PermitUsageVerificationOutStatus = "unverified"
-	PermitUsageVerificationOutStatusVerified   PermitUsageVerificationOutStatus = "verified"
+	PermitUsageVerificationOutStatusCallerAsserted   PermitUsageVerificationOutStatus = "caller_asserted"
+	PermitUsageVerificationOutStatusCallerReconciled PermitUsageVerificationOutStatus = "caller_reconciled"
+	PermitUsageVerificationOutStatusPending          PermitUsageVerificationOutStatus = "pending"
+	PermitUsageVerificationOutStatusReconciled       PermitUsageVerificationOutStatus = "reconciled"
+	PermitUsageVerificationOutStatusRejected         PermitUsageVerificationOutStatus = "rejected"
+	PermitUsageVerificationOutStatusUnverified       PermitUsageVerificationOutStatus = "unverified"
+	PermitUsageVerificationOutStatusVerified         PermitUsageVerificationOutStatus = "verified"
 )
 
 // Valid indicates whether the value is a known member of the PermitUsageVerificationOutStatus enum.
 func (e PermitUsageVerificationOutStatus) Valid() bool {
 	switch e {
+	case PermitUsageVerificationOutStatusCallerAsserted:
+		return true
+	case PermitUsageVerificationOutStatusCallerReconciled:
+		return true
 	case PermitUsageVerificationOutStatusPending:
 		return true
 	case PermitUsageVerificationOutStatusReconciled:
@@ -8495,24 +8729,45 @@ func (e PermitUsageVerificationRequestStatus) Valid() bool {
 	}
 }
 
-// Defines values for PermitUsageVerificationSummaryMethod.
+// Defines values for PermitUsageVerificationSummaryMethod0.
 const (
-	PermitUsageVerificationSummaryMethodCallerReport         PermitUsageVerificationSummaryMethod = "caller_report"
-	PermitUsageVerificationSummaryMethodManualReconciliation PermitUsageVerificationSummaryMethod = "manual_reconciliation"
-	PermitUsageVerificationSummaryMethodProviderReceipt      PermitUsageVerificationSummaryMethod = "provider_receipt"
-	PermitUsageVerificationSummaryMethodSignedCallback       PermitUsageVerificationSummaryMethod = "signed_callback"
+	PermitUsageVerificationSummaryMethod0CallerReport         PermitUsageVerificationSummaryMethod0 = "caller_report"
+	PermitUsageVerificationSummaryMethod0ManualReconciliation PermitUsageVerificationSummaryMethod0 = "manual_reconciliation"
+	PermitUsageVerificationSummaryMethod0ProviderReceipt      PermitUsageVerificationSummaryMethod0 = "provider_receipt"
+	PermitUsageVerificationSummaryMethod0SignedCallback       PermitUsageVerificationSummaryMethod0 = "signed_callback"
 )
 
-// Valid indicates whether the value is a known member of the PermitUsageVerificationSummaryMethod enum.
-func (e PermitUsageVerificationSummaryMethod) Valid() bool {
+// Valid indicates whether the value is a known member of the PermitUsageVerificationSummaryMethod0 enum.
+func (e PermitUsageVerificationSummaryMethod0) Valid() bool {
 	switch e {
-	case PermitUsageVerificationSummaryMethodCallerReport:
+	case PermitUsageVerificationSummaryMethod0CallerReport:
 		return true
-	case PermitUsageVerificationSummaryMethodManualReconciliation:
+	case PermitUsageVerificationSummaryMethod0ManualReconciliation:
 		return true
-	case PermitUsageVerificationSummaryMethodProviderReceipt:
+	case PermitUsageVerificationSummaryMethod0ProviderReceipt:
 		return true
-	case PermitUsageVerificationSummaryMethodSignedCallback:
+	case PermitUsageVerificationSummaryMethod0SignedCallback:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PermitUsageVerificationSummaryMethod1.
+const (
+	PermitUsageVerificationSummaryMethod1CallerManualReconciliation PermitUsageVerificationSummaryMethod1 = "caller_manual_reconciliation"
+	PermitUsageVerificationSummaryMethod1CallerSubmittedCallback    PermitUsageVerificationSummaryMethod1 = "caller_submitted_callback"
+	PermitUsageVerificationSummaryMethod1CallerSubmittedReceipt     PermitUsageVerificationSummaryMethod1 = "caller_submitted_receipt"
+)
+
+// Valid indicates whether the value is a known member of the PermitUsageVerificationSummaryMethod1 enum.
+func (e PermitUsageVerificationSummaryMethod1) Valid() bool {
+	switch e {
+	case PermitUsageVerificationSummaryMethod1CallerManualReconciliation:
+		return true
+	case PermitUsageVerificationSummaryMethod1CallerSubmittedCallback:
+		return true
+	case PermitUsageVerificationSummaryMethod1CallerSubmittedReceipt:
 		return true
 	default:
 		return false
@@ -8521,16 +8776,22 @@ func (e PermitUsageVerificationSummaryMethod) Valid() bool {
 
 // Defines values for PermitUsageVerificationSummaryStatus.
 const (
-	PermitUsageVerificationSummaryStatusPending    PermitUsageVerificationSummaryStatus = "pending"
-	PermitUsageVerificationSummaryStatusReconciled PermitUsageVerificationSummaryStatus = "reconciled"
-	PermitUsageVerificationSummaryStatusRejected   PermitUsageVerificationSummaryStatus = "rejected"
-	PermitUsageVerificationSummaryStatusUnverified PermitUsageVerificationSummaryStatus = "unverified"
-	PermitUsageVerificationSummaryStatusVerified   PermitUsageVerificationSummaryStatus = "verified"
+	PermitUsageVerificationSummaryStatusCallerAsserted   PermitUsageVerificationSummaryStatus = "caller_asserted"
+	PermitUsageVerificationSummaryStatusCallerReconciled PermitUsageVerificationSummaryStatus = "caller_reconciled"
+	PermitUsageVerificationSummaryStatusPending          PermitUsageVerificationSummaryStatus = "pending"
+	PermitUsageVerificationSummaryStatusReconciled       PermitUsageVerificationSummaryStatus = "reconciled"
+	PermitUsageVerificationSummaryStatusRejected         PermitUsageVerificationSummaryStatus = "rejected"
+	PermitUsageVerificationSummaryStatusUnverified       PermitUsageVerificationSummaryStatus = "unverified"
+	PermitUsageVerificationSummaryStatusVerified         PermitUsageVerificationSummaryStatus = "verified"
 )
 
 // Valid indicates whether the value is a known member of the PermitUsageVerificationSummaryStatus enum.
 func (e PermitUsageVerificationSummaryStatus) Valid() bool {
 	switch e {
+	case PermitUsageVerificationSummaryStatusCallerAsserted:
+		return true
+	case PermitUsageVerificationSummaryStatusCallerReconciled:
+		return true
 	case PermitUsageVerificationSummaryStatusPending:
 		return true
 	case PermitUsageVerificationSummaryStatusReconciled:
@@ -8606,6 +8867,27 @@ func (e PermitWouldRefuseWhileTestingSetting) Valid() bool {
 	case PermitWouldRefuseWhileTestingSettingAgentBudgetCaps:
 		return true
 	case PermitWouldRefuseWhileTestingSettingRequireAuthorityGrants:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PolicyAgentTargetResponseOutcome.
+const (
+	PolicyAgentTargetResponseOutcomeApplied       PolicyAgentTargetResponseOutcome = "applied"
+	PolicyAgentTargetResponseOutcomePendingReview PolicyAgentTargetResponseOutcome = "pending_review"
+	PolicyAgentTargetResponseOutcomeUnchanged     PolicyAgentTargetResponseOutcome = "unchanged"
+)
+
+// Valid indicates whether the value is a known member of the PolicyAgentTargetResponseOutcome enum.
+func (e PolicyAgentTargetResponseOutcome) Valid() bool {
+	switch e {
+	case PolicyAgentTargetResponseOutcomeApplied:
+		return true
+	case PolicyAgentTargetResponseOutcomePendingReview:
+		return true
+	case PolicyAgentTargetResponseOutcomeUnchanged:
 		return true
 	default:
 		return false
@@ -8960,6 +9242,177 @@ const (
 func (e PolicyEndorsementVersion) Valid() bool {
 	switch e {
 	case PolicyEndorsementVersionPermitCustomerPolicySignatureV1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PolicyScopeSelectionEvaluatedScope.
+const (
+	PolicyScopeSelectionEvaluatedScopeDependsOnProject PolicyScopeSelectionEvaluatedScope = "depends_on_project"
+	PolicyScopeSelectionEvaluatedScopeNone             PolicyScopeSelectionEvaluatedScope = "none"
+	PolicyScopeSelectionEvaluatedScopeOrg              PolicyScopeSelectionEvaluatedScope = "org"
+	PolicyScopeSelectionEvaluatedScopeProject          PolicyScopeSelectionEvaluatedScope = "project"
+	PolicyScopeSelectionEvaluatedScopeUnknown          PolicyScopeSelectionEvaluatedScope = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the PolicyScopeSelectionEvaluatedScope enum.
+func (e PolicyScopeSelectionEvaluatedScope) Valid() bool {
+	switch e {
+	case PolicyScopeSelectionEvaluatedScopeDependsOnProject:
+		return true
+	case PolicyScopeSelectionEvaluatedScopeNone:
+		return true
+	case PolicyScopeSelectionEvaluatedScopeOrg:
+		return true
+	case PolicyScopeSelectionEvaluatedScopeProject:
+		return true
+	case PolicyScopeSelectionEvaluatedScopeUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PolicySuggestionDecisionItemDecision.
+const (
+	PolicySuggestionDecisionItemDecisionAccepted  PolicySuggestionDecisionItemDecision = "accepted"
+	PolicySuggestionDecisionItemDecisionDismissed PolicySuggestionDecisionItemDecision = "dismissed"
+)
+
+// Valid indicates whether the value is a known member of the PolicySuggestionDecisionItemDecision enum.
+func (e PolicySuggestionDecisionItemDecision) Valid() bool {
+	switch e {
+	case PolicySuggestionDecisionItemDecisionAccepted:
+		return true
+	case PolicySuggestionDecisionItemDecisionDismissed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PolicySuggestionDecisionItemState.
+const (
+	PolicySuggestionDecisionItemStateApplied          PolicySuggestionDecisionItemState = "applied"
+	PolicySuggestionDecisionItemStateChangeNotApplied PolicySuggestionDecisionItemState = "change_not_applied"
+	PolicySuggestionDecisionItemStateChangePending    PolicySuggestionDecisionItemState = "change_pending"
+	PolicySuggestionDecisionItemStateDismissed        PolicySuggestionDecisionItemState = "dismissed"
+	PolicySuggestionDecisionItemStateUndoPending      PolicySuggestionDecisionItemState = "undo_pending"
+	PolicySuggestionDecisionItemStateUndone           PolicySuggestionDecisionItemState = "undone"
+)
+
+// Valid indicates whether the value is a known member of the PolicySuggestionDecisionItemState enum.
+func (e PolicySuggestionDecisionItemState) Valid() bool {
+	switch e {
+	case PolicySuggestionDecisionItemStateApplied:
+		return true
+	case PolicySuggestionDecisionItemStateChangeNotApplied:
+		return true
+	case PolicySuggestionDecisionItemStateChangePending:
+		return true
+	case PolicySuggestionDecisionItemStateDismissed:
+		return true
+	case PolicySuggestionDecisionItemStateUndoPending:
+		return true
+	case PolicySuggestionDecisionItemStateUndone:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PolicySuggestionDecisionResponseOutcome.
+const (
+	PolicySuggestionDecisionResponseOutcomeApplied       PolicySuggestionDecisionResponseOutcome = "applied"
+	PolicySuggestionDecisionResponseOutcomeDismissed     PolicySuggestionDecisionResponseOutcome = "dismissed"
+	PolicySuggestionDecisionResponseOutcomePendingReview PolicySuggestionDecisionResponseOutcome = "pending_review"
+)
+
+// Valid indicates whether the value is a known member of the PolicySuggestionDecisionResponseOutcome enum.
+func (e PolicySuggestionDecisionResponseOutcome) Valid() bool {
+	switch e {
+	case PolicySuggestionDecisionResponseOutcomeApplied:
+		return true
+	case PolicySuggestionDecisionResponseOutcomeDismissed:
+		return true
+	case PolicySuggestionDecisionResponseOutcomePendingReview:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PolicySuggestionItemBlockedReason.
+const (
+	PolicySuggestionItemBlockedReasonEditChangesOtherRequests PolicySuggestionItemBlockedReason = "edit_changes_other_requests"
+	PolicySuggestionItemBlockedReasonHoldingRuleNotNarrowable PolicySuggestionItemBlockedReason = "holding_rule_not_narrowable"
+	PolicySuggestionItemBlockedReasonPlanAuthoringUnavailable PolicySuggestionItemBlockedReason = "plan_authoring_unavailable"
+	PolicySuggestionItemBlockedReasonValueCapRequired         PolicySuggestionItemBlockedReason = "value_cap_required"
+	PolicySuggestionItemBlockedReasonValueCapUnavailable      PolicySuggestionItemBlockedReason = "value_cap_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the PolicySuggestionItemBlockedReason enum.
+func (e PolicySuggestionItemBlockedReason) Valid() bool {
+	switch e {
+	case PolicySuggestionItemBlockedReasonEditChangesOtherRequests:
+		return true
+	case PolicySuggestionItemBlockedReasonHoldingRuleNotNarrowable:
+		return true
+	case PolicySuggestionItemBlockedReasonPlanAuthoringUnavailable:
+		return true
+	case PolicySuggestionItemBlockedReasonValueCapRequired:
+		return true
+	case PolicySuggestionItemBlockedReasonValueCapUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PolicySuggestionItemStatus.
+const (
+	PolicySuggestionItemStatusAvailable PolicySuggestionItemStatus = "available"
+	PolicySuggestionItemStatusBlocked   PolicySuggestionItemStatus = "blocked"
+)
+
+// Valid indicates whether the value is a known member of the PolicySuggestionItemStatus enum.
+func (e PolicySuggestionItemStatus) Valid() bool {
+	switch e {
+	case PolicySuggestionItemStatusAvailable:
+		return true
+	case PolicySuggestionItemStatusBlocked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PolicySuggestionTimeSavingsIsEstimate.
+const (
+	PolicySuggestionTimeSavingsIsEstimateTrue PolicySuggestionTimeSavingsIsEstimate = true
+)
+
+// Valid indicates whether the value is a known member of the PolicySuggestionTimeSavingsIsEstimate enum.
+func (e PolicySuggestionTimeSavingsIsEstimate) Valid() bool {
+	switch e {
+	case PolicySuggestionTimeSavingsIsEstimateTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PolicySuggestionValueCapRequired.
+const (
+	PolicySuggestionValueCapRequiredTrue PolicySuggestionValueCapRequired = true
+)
+
+// Valid indicates whether the value is a known member of the PolicySuggestionValueCapRequired enum.
+func (e PolicySuggestionValueCapRequired) Valid() bool {
+	switch e {
+	case PolicySuggestionValueCapRequiredTrue:
 		return true
 	default:
 		return false
@@ -12188,6 +12641,33 @@ func (e TemplateSummaryUiCategory) Valid() bool {
 	}
 }
 
+// Defines values for ToolDescriptionItemDoes.
+const (
+	ToolDescriptionItemDoesDelete       ToolDescriptionItemDoes = "delete"
+	ToolDescriptionItemDoesMoveMoney    ToolDescriptionItemDoes = "move_money"
+	ToolDescriptionItemDoesRead         ToolDescriptionItemDoes = "read"
+	ToolDescriptionItemDoesSendExternal ToolDescriptionItemDoes = "send_external"
+	ToolDescriptionItemDoesWrite        ToolDescriptionItemDoes = "write"
+)
+
+// Valid indicates whether the value is a known member of the ToolDescriptionItemDoes enum.
+func (e ToolDescriptionItemDoes) Valid() bool {
+	switch e {
+	case ToolDescriptionItemDoesDelete:
+		return true
+	case ToolDescriptionItemDoesMoveMoney:
+		return true
+	case ToolDescriptionItemDoesRead:
+		return true
+	case ToolDescriptionItemDoesSendExternal:
+		return true
+	case ToolDescriptionItemDoesWrite:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TurnResponseDecision.
 const (
 	TurnResponseDecisionAllow    TurnResponseDecision = "allow"
@@ -12287,6 +12767,57 @@ func (e UnifiedExecuteRequestActionVerb) Valid() bool {
 	case UnifiedExecuteRequestActionVerbAiGenerate:
 		return true
 	case UnifiedExecuteRequestActionVerbPaymentExecute:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UnknownToolSettingRequestHandling.
+const (
+	UnknownToolSettingRequestHandlingDeny   UnknownToolSettingRequestHandling = "deny"
+	UnknownToolSettingRequestHandlingReview UnknownToolSettingRequestHandling = "review"
+)
+
+// Valid indicates whether the value is a known member of the UnknownToolSettingRequestHandling enum.
+func (e UnknownToolSettingRequestHandling) Valid() bool {
+	switch e {
+	case UnknownToolSettingRequestHandlingDeny:
+		return true
+	case UnknownToolSettingRequestHandlingReview:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UnknownToolSettingResponseDefault.
+const (
+	UnknownToolSettingResponseDefaultDeny UnknownToolSettingResponseDefault = "deny"
+)
+
+// Valid indicates whether the value is a known member of the UnknownToolSettingResponseDefault enum.
+func (e UnknownToolSettingResponseDefault) Valid() bool {
+	switch e {
+	case UnknownToolSettingResponseDefaultDeny:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UnknownToolSettingResponseHandling.
+const (
+	UnknownToolSettingResponseHandlingDeny   UnknownToolSettingResponseHandling = "deny"
+	UnknownToolSettingResponseHandlingReview UnknownToolSettingResponseHandling = "review"
+)
+
+// Valid indicates whether the value is a known member of the UnknownToolSettingResponseHandling enum.
+func (e UnknownToolSettingResponseHandling) Valid() bool {
+	switch e {
+	case UnknownToolSettingResponseHandlingDeny:
+		return true
+	case UnknownToolSettingResponseHandlingReview:
 		return true
 	default:
 		return false
@@ -12908,6 +13439,27 @@ func (e VoiceSidecarKeyResponseStatus) Valid() bool {
 	case VoiceSidecarKeyResponseStatusActive:
 		return true
 	case VoiceSidecarKeyResponseStatusRevoked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WaitingOnMeItemKind.
+const (
+	WaitingOnMeItemKindAgentRegistration WaitingOnMeItemKind = "agent_registration"
+	WaitingOnMeItemKindHeldRequest       WaitingOnMeItemKind = "held_request"
+	WaitingOnMeItemKindPendingChange     WaitingOnMeItemKind = "pending_change"
+)
+
+// Valid indicates whether the value is a known member of the WaitingOnMeItemKind enum.
+func (e WaitingOnMeItemKind) Valid() bool {
+	switch e {
+	case WaitingOnMeItemKindAgentRegistration:
+		return true
+	case WaitingOnMeItemKindHeldRequest:
+		return true
+	case WaitingOnMeItemKindPendingChange:
 		return true
 	default:
 		return false
@@ -15594,6 +16146,7 @@ type AgentBudgetAllocationRecord struct {
 	Id                       openapi_types.UUID                                  `json:"id"`
 	IsActive                 bool                                                `json:"is_active"`
 	NonEnforcementReason     *string                                             `json:"non_enforcement_reason"`
+	NotEnforced              bool                                                `json:"not_enforced"`
 	ProjectId                openapi_types.UUID                                  `json:"project_id"`
 	RemainingBudgetUsdMicros int                                                 `json:"remaining_budget_usd_micros"`
 	ReservedBudgetUsdMicros  int                                                 `json:"reserved_budget_usd_micros"`
@@ -15778,6 +16331,7 @@ type AgentSpawnResponse struct {
 	DelegatedAuthorityDisplayReason   *string                                              `json:"delegated_authority_display_reason,omitempty"`
 	DelegatedAuthorityPermitId        *openapi_types.UUID                                  `json:"delegated_authority_permit_id,omitempty"`
 	DelegatedAuthorityReasonCode      *string                                              `json:"delegated_authority_reason_code,omitempty"`
+	DelegatedAuthorityRequestId       *openapi_types.UUID                                  `json:"delegated_authority_request_id,omitempty"`
 	DelegatedEdgeDigest               *string                                              `json:"delegated_edge_digest,omitempty"`
 	DelegatedGrantId                  *openapi_types.UUID                                  `json:"delegated_grant_id,omitempty"`
 	DisplayDecision                   AgentSpawnResponseDisplayDecision                    `json:"display_decision"`
@@ -16063,69 +16617,69 @@ type AuditExportMCPToolDecisionSourceDecision string
 
 // AuditExportPermitSource defines model for AuditExportPermitSource.
 type AuditExportPermitSource struct {
-	AccountId                      *openapi_types.UUID                             `json:"account_id,omitempty"`
-	AccountingDisposition          *string                                         `json:"accounting_disposition,omitempty"`
-	ActionAccess                   *PermitActionAccessEvidence                     `json:"action_access,omitempty"`
-	ActionName                     string                                          `json:"action_name"`
-	ActionsJson                    []map[string]interface{}                        `json:"actions_json"`
-	ActualCostUsdMicros            *int                                            `json:"actual_cost_usd_micros,omitempty"`
-	ActualInputTokens              *int                                            `json:"actual_input_tokens,omitempty"`
-	ActualOutputTokens             *int                                            `json:"actual_output_tokens,omitempty"`
-	ActualTotalTokens              *int                                            `json:"actual_total_tokens,omitempty"`
-	ActualUsageJson                *map[string]interface{}                         `json:"actual_usage_json,omitempty"`
-	BindingRequestCanonicalVersion *string                                         `json:"binding_request_canonical_version,omitempty"`
-	BindingRequestHash             *string                                         `json:"binding_request_hash,omitempty"`
-	BudgetEnvelope                 *BudgetEnvelopeSummary                          `json:"budget_envelope,omitempty"`
-	BudgetsJson                    *map[string]interface{}                         `json:"budgets_json,omitempty"`
-	ConditionEvaluation            *PermitConditionEvaluation                      `json:"condition_evaluation,omitempty"`
-	Conditions                     *PermitConditions                               `json:"conditions,omitempty"`
-	ConstraintsJson                *map[string]interface{}                         `json:"constraints_json,omitempty"`
-	CounterSignature               *map[string]interface{}                         `json:"counter_signature,omitempty"`
-	CounterSignatureJsonb          *map[string]interface{}                         `json:"counter_signature_jsonb,omitempty"`
-	CreatedAt                      time.Time                                       `json:"created_at"`
-	Decision                       AuditExportPermitSourceDecision                 `json:"decision"`
-	DecisionDetails                *PermitDecisionDetails                          `json:"decision_details,omitempty"`
-	DecisionImpact                 *DecisionImpact                                 `json:"decision_impact,omitempty"`
-	DelegationDepth                *int                                            `json:"delegation_depth,omitempty"`
-	EstimatedInputTokens           int                                             `json:"estimated_input_tokens"`
-	EstimatedOutputTokens          int                                             `json:"estimated_output_tokens"`
-	ExpiresAt                      *time.Time                                      `json:"expires_at,omitempty"`
-	Id                             openapi_types.UUID                              `json:"id"`
-	IdempotencyKey                 string                                          `json:"idempotency_key"`
-	IssuerSignatureHash            *string                                         `json:"issuer_signature_hash,omitempty"`
-	MaxOutputTokensRequested       *int                                            `json:"max_output_tokens_requested,omitempty"`
-	OperatorApproval               *map[string]interface{}                         `json:"operator_approval,omitempty"`
-	OperatorApprovalJsonb          *map[string]interface{}                         `json:"operator_approval_jsonb,omitempty"`
-	ParentPermitId                 *openapi_types.UUID                             `json:"parent_permit_id,omitempty"`
-	PermitCanonicalHash            *string                                         `json:"permit_canonical_hash,omitempty"`
-	PermitFormatVersion            *AuditExportPermitSourcePermitFormatVersion     `json:"permit_format_version,omitempty"`
-	PolicyId                       string                                          `json:"policy_id"`
-	PolicyName                     *string                                         `json:"policy_name,omitempty"`
-	PolicyVersion                  string                                          `json:"policy_version"`
-	ProjectId                      openapi_types.UUID                              `json:"project_id"`
-	Reason                         string                                          `json:"reason"`
-	Record                         *GovernanceRecordIdentity                       `json:"record,omitempty"`
-	RecordChildren                 *GovernanceRecordChildren                       `json:"record_children,omitempty"`
-	RequestFingerprint             string                                          `json:"request_fingerprint"`
-	ResourceAttributesJson         *map[string]interface{}                         `json:"resource_attributes_json,omitempty"`
-	ResourceInputsJson             *[]map[string]interface{}                       `json:"resource_inputs_json,omitempty"`
-	ResourceModality               *string                                         `json:"resource_modality,omitempty"`
-	ResourceModel                  string                                          `json:"resource_model"`
-	ResourceOperation              *string                                         `json:"resource_operation,omitempty"`
-	ResourceProvider               string                                          `json:"resource_provider"`
-	Routing                        *RoutingDecision                                `json:"routing,omitempty"`
-	Status                         *string                                         `json:"status,omitempty"`
-	SubjectId                      string                                          `json:"subject_id"`
-	SubjectType                    string                                          `json:"subject_type"`
-	UsageIdempotencyKey            *string                                         `json:"usage_idempotency_key,omitempty"`
-	UsageReportedAt                *time.Time                                      `json:"usage_reported_at,omitempty"`
-	UsageSource                    *string                                         `json:"usage_source,omitempty"`
-	UsageVerificationMethod        *AuditExportPermitSourceUsageVerificationMethod `json:"usage_verification_method,omitempty"`
-	UsageVerificationStatus        *AuditExportPermitSourceUsageVerificationStatus `json:"usage_verification_status,omitempty"`
-	UsageVerificationUpdatedAt     *time.Time                                      `json:"usage_verification_updated_at,omitempty"`
-	WorkflowDeclarationId          *openapi_types.UUID                             `json:"workflow_declaration_id,omitempty"`
-	WorkflowId                     *string                                         `json:"workflow_id,omitempty"`
-	WorkflowStateJson              *map[string]interface{}                         `json:"workflow_state_json,omitempty"`
+	AccountId                      *openapi_types.UUID                              `json:"account_id,omitempty"`
+	AccountingDisposition          *string                                          `json:"accounting_disposition,omitempty"`
+	ActionAccess                   *PermitActionAccessEvidence                      `json:"action_access,omitempty"`
+	ActionName                     string                                           `json:"action_name"`
+	ActionsJson                    []map[string]interface{}                         `json:"actions_json"`
+	ActualCostUsdMicros            *int                                             `json:"actual_cost_usd_micros,omitempty"`
+	ActualInputTokens              *int                                             `json:"actual_input_tokens,omitempty"`
+	ActualOutputTokens             *int                                             `json:"actual_output_tokens,omitempty"`
+	ActualTotalTokens              *int                                             `json:"actual_total_tokens,omitempty"`
+	ActualUsageJson                *map[string]interface{}                          `json:"actual_usage_json,omitempty"`
+	BindingRequestCanonicalVersion *string                                          `json:"binding_request_canonical_version,omitempty"`
+	BindingRequestHash             *string                                          `json:"binding_request_hash,omitempty"`
+	BudgetEnvelope                 *BudgetEnvelopeSummary                           `json:"budget_envelope,omitempty"`
+	BudgetsJson                    *map[string]interface{}                          `json:"budgets_json,omitempty"`
+	ConditionEvaluation            *PermitConditionEvaluation                       `json:"condition_evaluation,omitempty"`
+	Conditions                     *PermitConditions                                `json:"conditions,omitempty"`
+	ConstraintsJson                *map[string]interface{}                          `json:"constraints_json,omitempty"`
+	CounterSignature               *map[string]interface{}                          `json:"counter_signature,omitempty"`
+	CounterSignatureJsonb          *map[string]interface{}                          `json:"counter_signature_jsonb,omitempty"`
+	CreatedAt                      time.Time                                        `json:"created_at"`
+	Decision                       AuditExportPermitSourceDecision                  `json:"decision"`
+	DecisionDetails                *PermitDecisionDetails                           `json:"decision_details,omitempty"`
+	DecisionImpact                 *DecisionImpact                                  `json:"decision_impact,omitempty"`
+	DelegationDepth                *int                                             `json:"delegation_depth,omitempty"`
+	EstimatedInputTokens           int                                              `json:"estimated_input_tokens"`
+	EstimatedOutputTokens          int                                              `json:"estimated_output_tokens"`
+	ExpiresAt                      *time.Time                                       `json:"expires_at,omitempty"`
+	Id                             openapi_types.UUID                               `json:"id"`
+	IdempotencyKey                 string                                           `json:"idempotency_key"`
+	IssuerSignatureHash            *string                                          `json:"issuer_signature_hash,omitempty"`
+	MaxOutputTokensRequested       *int                                             `json:"max_output_tokens_requested,omitempty"`
+	OperatorApproval               *map[string]interface{}                          `json:"operator_approval,omitempty"`
+	OperatorApprovalJsonb          *map[string]interface{}                          `json:"operator_approval_jsonb,omitempty"`
+	ParentPermitId                 *openapi_types.UUID                              `json:"parent_permit_id,omitempty"`
+	PermitCanonicalHash            *string                                          `json:"permit_canonical_hash,omitempty"`
+	PermitFormatVersion            *AuditExportPermitSourcePermitFormatVersion      `json:"permit_format_version,omitempty"`
+	PolicyId                       string                                           `json:"policy_id"`
+	PolicyName                     *string                                          `json:"policy_name,omitempty"`
+	PolicyVersion                  string                                           `json:"policy_version"`
+	ProjectId                      openapi_types.UUID                               `json:"project_id"`
+	Reason                         string                                           `json:"reason"`
+	Record                         *GovernanceRecordIdentity                        `json:"record,omitempty"`
+	RecordChildren                 *GovernanceRecordChildren                        `json:"record_children,omitempty"`
+	RequestFingerprint             string                                           `json:"request_fingerprint"`
+	ResourceAttributesJson         *map[string]interface{}                          `json:"resource_attributes_json,omitempty"`
+	ResourceInputsJson             *[]map[string]interface{}                        `json:"resource_inputs_json,omitempty"`
+	ResourceModality               *string                                          `json:"resource_modality,omitempty"`
+	ResourceModel                  string                                           `json:"resource_model"`
+	ResourceOperation              *string                                          `json:"resource_operation,omitempty"`
+	ResourceProvider               string                                           `json:"resource_provider"`
+	Routing                        *RoutingDecision                                 `json:"routing,omitempty"`
+	Status                         *string                                          `json:"status,omitempty"`
+	SubjectId                      string                                           `json:"subject_id"`
+	SubjectType                    string                                           `json:"subject_type"`
+	UsageIdempotencyKey            *string                                          `json:"usage_idempotency_key,omitempty"`
+	UsageReportedAt                *time.Time                                       `json:"usage_reported_at,omitempty"`
+	UsageSource                    *string                                          `json:"usage_source,omitempty"`
+	UsageVerificationMethod        *AuditExportPermitSource_UsageVerificationMethod `json:"usage_verification_method,omitempty"`
+	UsageVerificationStatus        *AuditExportPermitSourceUsageVerificationStatus  `json:"usage_verification_status,omitempty"`
+	UsageVerificationUpdatedAt     *time.Time                                       `json:"usage_verification_updated_at,omitempty"`
+	WorkflowDeclarationId          *openapi_types.UUID                              `json:"workflow_declaration_id,omitempty"`
+	WorkflowId                     *string                                          `json:"workflow_id,omitempty"`
+	WorkflowStateJson              *map[string]interface{}                          `json:"workflow_state_json,omitempty"`
 }
 
 // AuditExportPermitSourceDecision defines model for AuditExportPermitSource.Decision.
@@ -16134,8 +16688,16 @@ type AuditExportPermitSourceDecision string
 // AuditExportPermitSourcePermitFormatVersion defines model for AuditExportPermitSource.PermitFormatVersion.
 type AuditExportPermitSourcePermitFormatVersion string
 
-// AuditExportPermitSourceUsageVerificationMethod defines model for AuditExportPermitSource.UsageVerificationMethod.
-type AuditExportPermitSourceUsageVerificationMethod string
+// AuditExportPermitSourceUsageVerificationMethod0 defines model for AuditExportPermitSource.UsageVerificationMethod.0.
+type AuditExportPermitSourceUsageVerificationMethod0 string
+
+// AuditExportPermitSourceUsageVerificationMethod1 defines model for AuditExportPermitSource.UsageVerificationMethod.1.
+type AuditExportPermitSourceUsageVerificationMethod1 string
+
+// AuditExportPermitSource_UsageVerificationMethod defines model for AuditExportPermitSource.UsageVerificationMethod.
+type AuditExportPermitSource_UsageVerificationMethod struct {
+	union json.RawMessage
+}
 
 // AuditExportPermitSourceUsageVerificationStatus defines model for AuditExportPermitSource.UsageVerificationStatus.
 type AuditExportPermitSourceUsageVerificationStatus string
@@ -16247,6 +16809,7 @@ type AuthSessionResponse struct {
 	Entitlements     *map[string]bool   `json:"entitlements,omitempty"`
 	LogRetentionDays int                `json:"log_retention_days"`
 	Plan             string             `json:"plan"`
+	ProjectCount     int                `json:"project_count"`
 	ProjectLimit     *int               `json:"project_limit"`
 	Projects         []SessionProject   `json:"projects"`
 	UserId           openapi_types.UUID `json:"user_id"`
@@ -16612,6 +17175,75 @@ type AuthorityEnforcementSurfaceEffectiveRung string
 // AuthorityEnforcementSurfaceRung defines model for AuthorityEnforcementSurface.Rung.
 type AuthorityEnforcementSurfaceRung string
 
+// AuthorityEnrollmentAuthorizer defines model for AuthorityEnrollmentAuthorizer.
+type AuthorityEnrollmentAuthorizer struct {
+	Email  *string            `json:"email,omitempty"`
+	UserId openapi_types.UUID `json:"user_id"`
+}
+
+// AuthorityEnrollmentDecisionRequest defines model for AuthorityEnrollmentDecisionRequest.
+type AuthorityEnrollmentDecisionRequest struct {
+	Reason           *string             `json:"reason,omitempty"`
+	ReviewedPermitId *openapi_types.UUID `json:"reviewed_permit_id,omitempty"`
+}
+
+// AuthorityEnrollmentDecisionResponse defines model for AuthorityEnrollmentDecisionResponse.
+type AuthorityEnrollmentDecisionResponse struct {
+	Grant   *AuthorityGrantLifecycleResponse `json:"grant,omitempty"`
+	Request AuthorityEnrollmentRequest       `json:"request"`
+}
+
+// AuthorityEnrollmentRequest defines model for AuthorityEnrollmentRequest.
+type AuthorityEnrollmentRequest struct {
+	AgentLabel                  *string                           `json:"agent_label,omitempty"`
+	AgentPrincipalId            openapi_types.UUID                `json:"agent_principal_id"`
+	AppliedAt                   *time.Time                        `json:"applied_at,omitempty"`
+	ApproverPrincipalSubject    *string                           `json:"approver_principal_subject,omitempty"`
+	CanDecide                   bool                              `json:"can_decide"`
+	ExpiresAt                   time.Time                         `json:"expires_at"`
+	GrantExpiresAt              time.Time                         `json:"grant_expires_at"`
+	GrantId                     *openapi_types.UUID               `json:"grant_id,omitempty"`
+	Id                          openapi_types.UUID                `json:"id"`
+	ProjectId                   openapi_types.UUID                `json:"project_id"`
+	Reason                      string                            `json:"reason"`
+	RejectedAt                  *time.Time                        `json:"rejected_at,omitempty"`
+	RejectionReason             *string                           `json:"rejection_reason,omitempty"`
+	RequestedAt                 time.Time                         `json:"requested_at"`
+	RequestedByEmail            *string                           `json:"requested_by_email,omitempty"`
+	RequestedByLabel            *string                           `json:"requested_by_label,omitempty"`
+	RequestedByMe               bool                              `json:"requested_by_me"`
+	RequestedByPrincipalSubject string                            `json:"requested_by_principal_subject"`
+	Scope                       map[string]interface{}            `json:"scope"`
+	Source                      *AuthorityEnrollmentRequestSource `json:"source,omitempty"`
+	Status                      AuthorityEnrollmentRequestStatus  `json:"status"`
+}
+
+// AuthorityEnrollmentRequestSource defines model for AuthorityEnrollmentRequest.Source.
+type AuthorityEnrollmentRequestSource string
+
+// AuthorityEnrollmentRequestStatus defines model for AuthorityEnrollmentRequest.Status.
+type AuthorityEnrollmentRequestStatus string
+
+// AuthorityEnrollmentRequestList defines model for AuthorityEnrollmentRequestList.
+type AuthorityEnrollmentRequestList struct {
+	Items []AuthorityEnrollmentRequest `json:"items"`
+}
+
+// AuthorityEnrollmentSettingsResponse defines model for AuthorityEnrollmentSettingsResponse.
+type AuthorityEnrollmentSettingsResponse struct {
+	AuthorizerCount              int                             `json:"authorizer_count"`
+	Authorizers                  []AuthorityEnrollmentAuthorizer `json:"authorizers"`
+	CanChangeSetting             bool                            `json:"can_change_setting"`
+	CanTurnOn                    bool                            `json:"can_turn_on"`
+	EnrollmentRequiresAuthorizer bool                            `json:"enrollment_requires_authorizer"`
+	ProjectId                    openapi_types.UUID              `json:"project_id"`
+}
+
+// AuthorityEnrollmentSettingsUpdateRequest defines model for AuthorityEnrollmentSettingsUpdateRequest.
+type AuthorityEnrollmentSettingsUpdateRequest struct {
+	EnrollmentRequiresAuthorizer bool `json:"enrollment_requires_authorizer"`
+}
+
 // AuthorityEnvelope defines model for AuthorityEnvelope.
 type AuthorityEnvelope struct {
 	Actions                      *[]string                              `json:"actions,omitempty"`
@@ -16647,7 +17279,7 @@ type AuthorityGrantAuthorityRequest struct {
 	NotBefore        *time.Time                           `json:"not_before,omitempty"`
 	Reason           string                               `json:"reason"`
 	ReviewedPermitId *openapi_types.UUID                  `json:"reviewed_permit_id,omitempty"`
-	Scope            AuthorityGrantScopeInput             `json:"scope"`
+	Scope            *AuthorityGrantScopeInput            `json:"scope,omitempty"`
 }
 
 // AuthorityGrantCreateRequest defines model for AuthorityGrantCreateRequest.
@@ -17978,6 +18610,23 @@ type DashboardBudgetResponse struct {
 	UpdatedAt                  time.Time                `json:"updated_at"`
 }
 
+// DashboardChangeMarkers defines model for DashboardChangeMarkers.
+type DashboardChangeMarkers struct {
+	Authority string `json:"authority"`
+	Events    string `json:"events"`
+	Permits   string `json:"permits"`
+	Policies  string `json:"policies"`
+	Usage     string `json:"usage"`
+}
+
+// DashboardChangesLatestResponse defines model for DashboardChangesLatestResponse.
+type DashboardChangesLatestResponse struct {
+	Areas         DashboardChangeMarkers `json:"areas"`
+	ProjectId     string                 `json:"project_id"`
+	SchemaVersion string                 `json:"schema_version"`
+	Version       string                 `json:"version"`
+}
+
 // DashboardCliSetupTokenRequest defines model for DashboardCliSetupTokenRequest.
 type DashboardCliSetupTokenRequest struct {
 	AgentPrincipalId       *openapi_types.UUID `json:"agent_principal_id,omitempty"`
@@ -18050,6 +18699,7 @@ type DashboardConnectorPatchRequest struct {
 	ForceDemote          *bool                   `json:"force_demote,omitempty"`
 	IsDefault            *bool                   `json:"is_default,omitempty"`
 	Metadata             *map[string]interface{} `json:"metadata,omitempty"`
+	Secret               interface{}             `json:"secret,omitempty"`
 }
 
 // DashboardConnectorRotateRequest defines model for DashboardConnectorRotateRequest.
@@ -18461,17 +19111,23 @@ type DashboardOrganizationInviteUnsupportedResponseSupported bool
 
 // DashboardOrganizationListItem defines model for DashboardOrganizationListItem.
 type DashboardOrganizationListItem struct {
-	CanUseOrganizationDashboard bool                                      `json:"can_use_organization_dashboard"`
-	Capabilities                DashboardOrganizationCapabilitiesResponse `json:"capabilities"`
-	CreatedAt                   time.Time                                 `json:"created_at"`
-	CurrentUserRole             string                                    `json:"current_user_role"`
-	Id                          openapi_types.UUID                        `json:"id"`
-	MemberCount                 int                                       `json:"member_count"`
-	Name                        string                                    `json:"name"`
-	Plan                        string                                    `json:"plan"`
-	ProjectCount                int                                       `json:"project_count"`
-	Slug                        string                                    `json:"slug"`
+	CanUseOrganizationDashboard bool                                            `json:"can_use_organization_dashboard"`
+	Capabilities                DashboardOrganizationCapabilitiesResponse       `json:"capabilities"`
+	CreatedAt                   time.Time                                       `json:"created_at"`
+	CurrentUserRole             string                                          `json:"current_user_role"`
+	Id                          openapi_types.UUID                              `json:"id"`
+	MemberCount                 int                                             `json:"member_count"`
+	Name                        string                                          `json:"name"`
+	Plan                        string                                          `json:"plan"`
+	ProjectCount                int                                             `json:"project_count"`
+	ProjectLimit                *int                                            `json:"project_limit,omitempty"`
+	ProjectLimitScope           *DashboardOrganizationListItemProjectLimitScope `json:"project_limit_scope,omitempty"`
+	ProjectLimitUsed            *int                                            `json:"project_limit_used,omitempty"`
+	Slug                        string                                          `json:"slug"`
 }
+
+// DashboardOrganizationListItemProjectLimitScope defines model for DashboardOrganizationListItem.ProjectLimitScope.
+type DashboardOrganizationListItemProjectLimitScope string
 
 // DashboardOrganizationMemberCapabilitiesResponse defines model for DashboardOrganizationMemberCapabilitiesResponse.
 type DashboardOrganizationMemberCapabilitiesResponse struct {
@@ -18550,24 +19206,30 @@ type DashboardOrganizationProjectsResponse struct {
 
 // DashboardOrganizationSummaryResponse defines model for DashboardOrganizationSummaryResponse.
 type DashboardOrganizationSummaryResponse struct {
-	CanUseOrganizationDashboard bool                                                `json:"can_use_organization_dashboard"`
-	CanUseTeams                 bool                                                `json:"can_use_teams"`
-	Capabilities                DashboardOrganizationCapabilitiesResponse           `json:"capabilities"`
-	CreatedAt                   time.Time                                           `json:"created_at"`
-	CurrentUserRole             string                                              `json:"current_user_role"`
-	Id                          openapi_types.UUID                                  `json:"id"`
-	Last30dGovernedRequests     *int                                                `json:"last_30d_governed_requests,omitempty"`
-	Last30dSpendUsdMicros       *int                                                `json:"last_30d_spend_usd_micros,omitempty"`
-	MemberCount                 int                                                 `json:"member_count"`
-	Name                        string                                              `json:"name"`
-	Plan                        string                                              `json:"plan"`
-	ProjectCount                int                                                 `json:"project_count"`
-	ProjectCreation             DashboardOrganizationSummaryResponseProjectCreation `json:"project_creation"`
-	Slug                        string                                              `json:"slug"`
+	CanUseOrganizationDashboard bool                                                   `json:"can_use_organization_dashboard"`
+	CanUseTeams                 bool                                                   `json:"can_use_teams"`
+	Capabilities                DashboardOrganizationCapabilitiesResponse              `json:"capabilities"`
+	CreatedAt                   time.Time                                              `json:"created_at"`
+	CurrentUserRole             string                                                 `json:"current_user_role"`
+	Id                          openapi_types.UUID                                     `json:"id"`
+	Last30dGovernedRequests     *int                                                   `json:"last_30d_governed_requests,omitempty"`
+	Last30dSpendUsdMicros       *int                                                   `json:"last_30d_spend_usd_micros,omitempty"`
+	MemberCount                 int                                                    `json:"member_count"`
+	Name                        string                                                 `json:"name"`
+	Plan                        string                                                 `json:"plan"`
+	ProjectCount                int                                                    `json:"project_count"`
+	ProjectCreation             DashboardOrganizationSummaryResponseProjectCreation    `json:"project_creation"`
+	ProjectLimit                *int                                                   `json:"project_limit,omitempty"`
+	ProjectLimitScope           *DashboardOrganizationSummaryResponseProjectLimitScope `json:"project_limit_scope,omitempty"`
+	ProjectLimitUsed            *int                                                   `json:"project_limit_used,omitempty"`
+	Slug                        string                                                 `json:"slug"`
 }
 
 // DashboardOrganizationSummaryResponseProjectCreation defines model for DashboardOrganizationSummaryResponse.ProjectCreation.
 type DashboardOrganizationSummaryResponseProjectCreation string
+
+// DashboardOrganizationSummaryResponseProjectLimitScope defines model for DashboardOrganizationSummaryResponse.ProjectLimitScope.
+type DashboardOrganizationSummaryResponseProjectLimitScope string
 
 // DashboardOrganizationUsageSummaryResponse defines model for DashboardOrganizationUsageSummaryResponse.
 type DashboardOrganizationUsageSummaryResponse struct {
@@ -18688,6 +19350,20 @@ type DashboardProjectExecutionResponse struct {
 	ExecutionEnabled bool               `json:"execution_enabled"`
 	ProjectId        openapi_types.UUID `json:"project_id"`
 }
+
+// DashboardProjectListItem defines model for DashboardProjectListItem.
+type DashboardProjectListItem struct {
+	Archived        *bool                                    `json:"archived,omitempty"`
+	CanDelete       bool                                     `json:"can_delete"`
+	EnvironmentType *DashboardProjectListItemEnvironmentType `json:"environment_type,omitempty"`
+	Icon            *string                                  `json:"icon,omitempty"`
+	Id              openapi_types.UUID                       `json:"id"`
+	Name            string                                   `json:"name"`
+	Plan            string                                   `json:"plan"`
+}
+
+// DashboardProjectListItemEnvironmentType defines model for DashboardProjectListItem.EnvironmentType.
+type DashboardProjectListItemEnvironmentType string
 
 // DashboardProjectPolicyPatchRequest defines model for DashboardProjectPolicyPatchRequest.
 type DashboardProjectPolicyPatchRequest struct {
@@ -20054,16 +20730,18 @@ type MCPServerListResponse struct {
 
 // MCPServerPatchRequest defines model for MCPServerPatchRequest.
 type MCPServerPatchRequest struct {
-	AllowedMethodsJson *[]string `json:"allowed_methods_json,omitempty"`
-	AllowedToolsJson   *[]string `json:"allowed_tools_json,omitempty"`
-	AuthMode           *string   `json:"auth_mode,omitempty"`
-	AuthSecretRef      *string   `json:"auth_secret_ref,omitempty"`
-	DisplayName        *string   `json:"display_name,omitempty"`
-	Enabled            *bool     `json:"enabled,omitempty"`
-	Slug               *string   `json:"slug,omitempty"`
-	StreamingEnabled   *bool     `json:"streaming_enabled,omitempty"`
-	Transport          *string   `json:"transport,omitempty"`
-	UpstreamUrl        *string   `json:"upstream_url,omitempty"`
+	AllowedMethodsJson *[]string  `json:"allowed_methods_json,omitempty"`
+	AllowedToolsJson   *[]string  `json:"allowed_tools_json,omitempty"`
+	AuthMode           *string    `json:"auth_mode,omitempty"`
+	AuthSecretRef      *string    `json:"auth_secret_ref,omitempty"`
+	DisplayName        *string    `json:"display_name,omitempty"`
+	Enabled            *bool      `json:"enabled,omitempty"`
+	RawSecret          *string    `json:"raw_secret,omitempty"`
+	SecretExpiresAt    *time.Time `json:"secret_expires_at,omitempty"`
+	Slug               *string    `json:"slug,omitempty"`
+	StreamingEnabled   *bool      `json:"streaming_enabled,omitempty"`
+	Transport          *string    `json:"transport,omitempty"`
+	UpstreamUrl        *string    `json:"upstream_url,omitempty"`
 }
 
 // MCPServerSecretDeleteResponse defines model for MCPServerSecretDeleteResponse.
@@ -20553,16 +21231,18 @@ type McpServerCreateRequest struct {
 
 // McpServerPatchRequest defines model for McpServerPatchRequest.
 type McpServerPatchRequest struct {
-	AllowedMethodsJson *[]string `json:"allowed_methods_json,omitempty"`
-	AllowedToolsJson   *[]string `json:"allowed_tools_json,omitempty"`
-	AuthMode           *string   `json:"auth_mode,omitempty"`
-	AuthSecretRef      *string   `json:"auth_secret_ref,omitempty"`
-	DisplayName        *string   `json:"display_name,omitempty"`
-	Enabled            *bool     `json:"enabled,omitempty"`
-	Slug               *string   `json:"slug,omitempty"`
-	StreamingEnabled   *bool     `json:"streaming_enabled,omitempty"`
-	Transport          *string   `json:"transport,omitempty"`
-	UpstreamUrl        *string   `json:"upstream_url,omitempty"`
+	AllowedMethodsJson *[]string  `json:"allowed_methods_json,omitempty"`
+	AllowedToolsJson   *[]string  `json:"allowed_tools_json,omitempty"`
+	AuthMode           *string    `json:"auth_mode,omitempty"`
+	AuthSecretRef      *string    `json:"auth_secret_ref,omitempty"`
+	DisplayName        *string    `json:"display_name,omitempty"`
+	Enabled            *bool      `json:"enabled,omitempty"`
+	RawSecret          *string    `json:"raw_secret,omitempty"`
+	SecretExpiresAt    *time.Time `json:"secret_expires_at,omitempty"`
+	Slug               *string    `json:"slug,omitempty"`
+	StreamingEnabled   *bool      `json:"streaming_enabled,omitempty"`
+	Transport          *string    `json:"transport,omitempty"`
+	UpstreamUrl        *string    `json:"upstream_url,omitempty"`
 }
 
 // McpServerResponse defines model for McpServerResponse.
@@ -21051,14 +21731,16 @@ type OpenAcpStripeSharedPaymentUsageLimits struct {
 
 // OperationalPendingChangeResponse defines model for OperationalPendingChangeResponse.
 type OperationalPendingChangeResponse struct {
-	ExpiresAt       time.Time           `json:"expires_at"`
-	Id              openapi_types.UUID  `json:"id"`
-	RequestedAt     time.Time           `json:"requested_at"`
-	Status          string              `json:"status"`
-	TargetId        *openapi_types.UUID `json:"target_id,omitempty"`
-	TargetProjectId *openapi_types.UUID `json:"target_project_id,omitempty"`
-	TargetRef       string              `json:"target_ref"`
-	TargetType      string              `json:"target_type"`
+	ApprovalRequirementType *string             `json:"approval_requirement_type,omitempty"`
+	ExpiresAt               time.Time           `json:"expires_at"`
+	Id                      openapi_types.UUID  `json:"id"`
+	RequestedAt             time.Time           `json:"requested_at"`
+	SelfConfirmPermitted    *bool               `json:"self_confirm_permitted,omitempty"`
+	Status                  string              `json:"status"`
+	TargetId                *openapi_types.UUID `json:"target_id,omitempty"`
+	TargetProjectId         *openapi_types.UUID `json:"target_project_id,omitempty"`
+	TargetRef               string              `json:"target_ref"`
+	TargetType              string              `json:"target_type"`
 }
 
 // OrgProjectsResponse defines model for OrgProjectsResponse.
@@ -21300,6 +21982,12 @@ type PendingApiKeyCreateResponse struct {
 // PendingApiKeyCreateResponseScope defines model for PendingApiKeyCreateResponse.Scope.
 type PendingApiKeyCreateResponseScope string
 
+// PendingChangeApprovalRequest defines model for PendingChangeApprovalRequest.
+type PendingChangeApprovalRequest struct {
+	Reason           *string             `json:"reason,omitempty"`
+	ReviewedPermitId *openapi_types.UUID `json:"reviewed_permit_id,omitempty"`
+}
+
 // PendingChangeDecisionRequest defines model for PendingChangeDecisionRequest.
 type PendingChangeDecisionRequest struct {
 	Reason *string `json:"reason,omitempty"`
@@ -21535,82 +22223,82 @@ type PermitAuditBundle map[string]interface{}
 
 // PermitAuditItem defines model for PermitAuditItem.
 type PermitAuditItem struct {
-	AccountingDisposition        *string                                 `json:"accounting_disposition,omitempty"`
-	ActionName                   string                                  `json:"action_name"`
-	ActionsJson                  []map[string]interface{}                `json:"actions_json"`
-	ActualUsageJson              *map[string]interface{}                 `json:"actual_usage_json,omitempty"`
-	BudgetEnvelope               *BudgetEnvelopeSummary                  `json:"budget_envelope,omitempty"`
-	BudgetsJson                  *map[string]interface{}                 `json:"budgets_json,omitempty"`
-	CanonicalRecord              CanonicalRecordIdentity                 `json:"canonical_record"`
-	ClientResponseDigestV1       *string                                 `json:"client_response_digest_v1,omitempty"`
-	ClosureCanonicalHash         *string                                 `json:"closure_canonical_hash,omitempty"`
-	ClosureSignatureB64          *string                                 `json:"closure_signature_b64,omitempty"`
-	ClosureSignedAt              *time.Time                              `json:"closure_signed_at,omitempty"`
-	ClosureStatus                *string                                 `json:"closure_status,omitempty"`
-	ConditionEvaluation          *PermitConditionEvaluation              `json:"condition_evaluation,omitempty"`
-	Conditions                   *PermitConditions                       `json:"conditions,omitempty"`
-	ConnectorDisplayName         *string                                 `json:"connector_display_name,omitempty"`
-	ConnectorId                  *string                                 `json:"connector_id,omitempty"`
-	ConnectorType                *string                                 `json:"connector_type,omitempty"`
-	ConstraintsJson              *map[string]interface{}                 `json:"constraints_json,omitempty"`
-	CreatedAt                    time.Time                               `json:"created_at"`
-	Decision                     PermitAuditItemDecision                 `json:"decision"`
-	DecisionDetails              *PermitDecisionDetails                  `json:"decision_details,omitempty"`
-	DecisionImpact               *DecisionImpact                         `json:"decision_impact,omitempty"`
-	DelegationDepth              *int                                    `json:"delegation_depth,omitempty"`
-	EstimatedInputTokens         int                                     `json:"estimated_input_tokens"`
-	EstimatedOutputTokens        int                                     `json:"estimated_output_tokens"`
-	ExactRequestReview           *PermitExactRequestReview               `json:"exact_request_review,omitempty"`
-	ExpiresAt                    *time.Time                              `json:"expires_at,omitempty"`
-	GovernanceRecordId           openapi_types.UUID                      `json:"governance_record_id"`
-	Id                           openapi_types.UUID                      `json:"id"`
-	IdempotencyKey               string                                  `json:"idempotency_key"`
-	Identity                     *Identity                               `json:"identity,omitempty"`
-	LegacyRepresentationNote     *string                                 `json:"legacy_representation_note,omitempty"`
-	MaxOutputTokensRequested     *int                                    `json:"max_output_tokens_requested,omitempty"`
-	Metadata                     PermitMetadata                          `json:"metadata"`
-	OutcomeKind                  PermitAuditItemOutcomeKind              `json:"outcome_kind"`
-	OutcomeKindClassifierVersion string                                  `json:"outcome_kind_classifier_version"`
-	ParentPermitId               *openapi_types.UUID                     `json:"parent_permit_id,omitempty"`
-	Permit                       PermitArtifactIdentity                  `json:"permit"`
-	PolicyId                     string                                  `json:"policy_id"`
-	PolicyName                   *string                                 `json:"policy_name,omitempty"`
-	PolicyVersion                string                                  `json:"policy_version"`
-	ProjectId                    openapi_types.UUID                      `json:"project_id"`
-	ProjectedCost                *ProjectedCost                          `json:"projected_cost,omitempty"`
-	ProviderResponseDigestV1     *string                                 `json:"provider_response_digest_v1,omitempty"`
-	Reason                       string                                  `json:"reason"`
-	Record                       GovernanceRecordIdentity                `json:"record"`
-	RecordChildren               *GovernanceRecordChildren               `json:"record_children,omitempty"`
-	RelationshipWarnings         *[]PermitRelationshipWarning            `json:"relationship_warnings,omitempty"`
-	RequestFingerprint           string                                  `json:"request_fingerprint"`
-	RequiresCounterSignature     *bool                                   `json:"requires_counter_signature,omitempty"`
-	RequiresDistinctApprover     *bool                                   `json:"requires_distinct_approver,omitempty"`
-	RequiresOperatorApproval     *bool                                   `json:"requires_operator_approval,omitempty"`
-	ResourceAttributesJson       *map[string]interface{}                 `json:"resource_attributes_json,omitempty"`
-	ResourceInputsJson           *[]map[string]interface{}               `json:"resource_inputs_json,omitempty"`
-	ResourceModality             *string                                 `json:"resource_modality,omitempty"`
-	ResourceModel                string                                  `json:"resource_model"`
-	ResourceOperation            *string                                 `json:"resource_operation,omitempty"`
-	ResourceProvider             string                                  `json:"resource_provider"`
-	RevocationCanonicalHash      *string                                 `json:"revocation_canonical_hash,omitempty"`
-	RevocationEventId            *string                                 `json:"revocation_event_id,omitempty"`
-	RevocationReasonCode         *string                                 `json:"revocation_reason_code,omitempty"`
-	RevocationSignature          *string                                 `json:"revocation_signature,omitempty"`
-	RevokedAt                    *time.Time                              `json:"revoked_at,omitempty"`
-	RevokedByActorId             *string                                 `json:"revoked_by_actor_id,omitempty"`
-	RevokedByActorKind           *PermitAuditItemRevokedByActorKind      `json:"revoked_by_actor_kind,omitempty"`
-	Routing                      *RoutingDecision                        `json:"routing,omitempty"`
-	Semantic                     *PermitSemanticPresentation             `json:"semantic,omitempty"`
-	Status                       *string                                 `json:"status,omitempty"`
-	SubjectId                    string                                  `json:"subject_id"`
-	SubjectType                  string                                  `json:"subject_type"`
-	UsageVerificationMethod      *PermitAuditItemUsageVerificationMethod `json:"usage_verification_method,omitempty"`
-	UsageVerificationStatus      *PermitAuditItemUsageVerificationStatus `json:"usage_verification_status,omitempty"`
-	UsageVerificationUpdatedAt   *time.Time                              `json:"usage_verification_updated_at,omitempty"`
-	ViewerDecision               *PermitViewerDecision                   `json:"viewer_decision,omitempty"`
-	Work                         *PermitAuditItem_Work                   `json:"work,omitempty"`
-	WouldRefuseWhileTesting      *[]PermitWouldRefuseWhileTesting        `json:"would_refuse_while_testing,omitempty"`
+	AccountingDisposition        *string                                  `json:"accounting_disposition,omitempty"`
+	ActionName                   string                                   `json:"action_name"`
+	ActionsJson                  []map[string]interface{}                 `json:"actions_json"`
+	ActualUsageJson              *map[string]interface{}                  `json:"actual_usage_json,omitempty"`
+	BudgetEnvelope               *BudgetEnvelopeSummary                   `json:"budget_envelope,omitempty"`
+	BudgetsJson                  *map[string]interface{}                  `json:"budgets_json,omitempty"`
+	CanonicalRecord              CanonicalRecordIdentity                  `json:"canonical_record"`
+	ClientResponseDigestV1       *string                                  `json:"client_response_digest_v1,omitempty"`
+	ClosureCanonicalHash         *string                                  `json:"closure_canonical_hash,omitempty"`
+	ClosureSignatureB64          *string                                  `json:"closure_signature_b64,omitempty"`
+	ClosureSignedAt              *time.Time                               `json:"closure_signed_at,omitempty"`
+	ClosureStatus                *string                                  `json:"closure_status,omitempty"`
+	ConditionEvaluation          *PermitConditionEvaluation               `json:"condition_evaluation,omitempty"`
+	Conditions                   *PermitConditions                        `json:"conditions,omitempty"`
+	ConnectorDisplayName         *string                                  `json:"connector_display_name,omitempty"`
+	ConnectorId                  *string                                  `json:"connector_id,omitempty"`
+	ConnectorType                *string                                  `json:"connector_type,omitempty"`
+	ConstraintsJson              *map[string]interface{}                  `json:"constraints_json,omitempty"`
+	CreatedAt                    time.Time                                `json:"created_at"`
+	Decision                     PermitAuditItemDecision                  `json:"decision"`
+	DecisionDetails              *PermitDecisionDetails                   `json:"decision_details,omitempty"`
+	DecisionImpact               *DecisionImpact                          `json:"decision_impact,omitempty"`
+	DelegationDepth              *int                                     `json:"delegation_depth,omitempty"`
+	EstimatedInputTokens         int                                      `json:"estimated_input_tokens"`
+	EstimatedOutputTokens        int                                      `json:"estimated_output_tokens"`
+	ExactRequestReview           *PermitExactRequestReview                `json:"exact_request_review,omitempty"`
+	ExpiresAt                    *time.Time                               `json:"expires_at,omitempty"`
+	GovernanceRecordId           openapi_types.UUID                       `json:"governance_record_id"`
+	Id                           openapi_types.UUID                       `json:"id"`
+	IdempotencyKey               string                                   `json:"idempotency_key"`
+	Identity                     *Identity                                `json:"identity,omitempty"`
+	LegacyRepresentationNote     *string                                  `json:"legacy_representation_note,omitempty"`
+	MaxOutputTokensRequested     *int                                     `json:"max_output_tokens_requested,omitempty"`
+	Metadata                     PermitMetadata                           `json:"metadata"`
+	OutcomeKind                  PermitAuditItemOutcomeKind               `json:"outcome_kind"`
+	OutcomeKindClassifierVersion string                                   `json:"outcome_kind_classifier_version"`
+	ParentPermitId               *openapi_types.UUID                      `json:"parent_permit_id,omitempty"`
+	Permit                       PermitArtifactIdentity                   `json:"permit"`
+	PolicyId                     string                                   `json:"policy_id"`
+	PolicyName                   *string                                  `json:"policy_name,omitempty"`
+	PolicyVersion                string                                   `json:"policy_version"`
+	ProjectId                    openapi_types.UUID                       `json:"project_id"`
+	ProjectedCost                *ProjectedCost                           `json:"projected_cost,omitempty"`
+	ProviderResponseDigestV1     *string                                  `json:"provider_response_digest_v1,omitempty"`
+	Reason                       string                                   `json:"reason"`
+	Record                       GovernanceRecordIdentity                 `json:"record"`
+	RecordChildren               *GovernanceRecordChildren                `json:"record_children,omitempty"`
+	RelationshipWarnings         *[]PermitRelationshipWarning             `json:"relationship_warnings,omitempty"`
+	RequestFingerprint           string                                   `json:"request_fingerprint"`
+	RequiresCounterSignature     *bool                                    `json:"requires_counter_signature,omitempty"`
+	RequiresDistinctApprover     *bool                                    `json:"requires_distinct_approver,omitempty"`
+	RequiresOperatorApproval     *bool                                    `json:"requires_operator_approval,omitempty"`
+	ResourceAttributesJson       *map[string]interface{}                  `json:"resource_attributes_json,omitempty"`
+	ResourceInputsJson           *[]map[string]interface{}                `json:"resource_inputs_json,omitempty"`
+	ResourceModality             *string                                  `json:"resource_modality,omitempty"`
+	ResourceModel                string                                   `json:"resource_model"`
+	ResourceOperation            *string                                  `json:"resource_operation,omitempty"`
+	ResourceProvider             string                                   `json:"resource_provider"`
+	RevocationCanonicalHash      *string                                  `json:"revocation_canonical_hash,omitempty"`
+	RevocationEventId            *string                                  `json:"revocation_event_id,omitempty"`
+	RevocationReasonCode         *string                                  `json:"revocation_reason_code,omitempty"`
+	RevocationSignature          *string                                  `json:"revocation_signature,omitempty"`
+	RevokedAt                    *time.Time                               `json:"revoked_at,omitempty"`
+	RevokedByActorId             *string                                  `json:"revoked_by_actor_id,omitempty"`
+	RevokedByActorKind           *PermitAuditItemRevokedByActorKind       `json:"revoked_by_actor_kind,omitempty"`
+	Routing                      *RoutingDecision                         `json:"routing,omitempty"`
+	Semantic                     *PermitSemanticPresentation              `json:"semantic,omitempty"`
+	Status                       *string                                  `json:"status,omitempty"`
+	SubjectId                    string                                   `json:"subject_id"`
+	SubjectType                  string                                   `json:"subject_type"`
+	UsageVerificationMethod      *PermitAuditItem_UsageVerificationMethod `json:"usage_verification_method,omitempty"`
+	UsageVerificationStatus      *PermitAuditItemUsageVerificationStatus  `json:"usage_verification_status,omitempty"`
+	UsageVerificationUpdatedAt   *time.Time                               `json:"usage_verification_updated_at,omitempty"`
+	ViewerDecision               *PermitViewerDecision                    `json:"viewer_decision,omitempty"`
+	Work                         *PermitAuditItem_Work                    `json:"work,omitempty"`
+	WouldRefuseWhileTesting      *[]PermitWouldRefuseWhileTesting         `json:"would_refuse_while_testing,omitempty"`
 }
 
 // PermitAuditItemDecision defines model for PermitAuditItem.Decision.
@@ -21622,8 +22310,16 @@ type PermitAuditItemOutcomeKind string
 // PermitAuditItemRevokedByActorKind defines model for PermitAuditItem.RevokedByActorKind.
 type PermitAuditItemRevokedByActorKind string
 
-// PermitAuditItemUsageVerificationMethod defines model for PermitAuditItem.UsageVerificationMethod.
-type PermitAuditItemUsageVerificationMethod string
+// PermitAuditItemUsageVerificationMethod0 defines model for PermitAuditItem.UsageVerificationMethod.0.
+type PermitAuditItemUsageVerificationMethod0 string
+
+// PermitAuditItemUsageVerificationMethod1 defines model for PermitAuditItem.UsageVerificationMethod.1.
+type PermitAuditItemUsageVerificationMethod1 string
+
+// PermitAuditItem_UsageVerificationMethod defines model for PermitAuditItem.UsageVerificationMethod.
+type PermitAuditItem_UsageVerificationMethod struct {
+	union json.RawMessage
+}
 
 // PermitAuditItemUsageVerificationStatus defines model for PermitAuditItem.UsageVerificationStatus.
 type PermitAuditItemUsageVerificationStatus string
@@ -22094,90 +22790,90 @@ type PermitLineageResponse struct {
 
 // PermitLogOut defines model for PermitLogOut.
 type PermitLogOut struct {
-	AccountingDisposition        *string                              `json:"accounting_disposition,omitempty"`
-	ActionName                   string                               `json:"action_name"`
-	ActionsJson                  []map[string]interface{}             `json:"actions_json"`
-	ActorIdentityVerified        *bool                                `json:"actor_identity_verified,omitempty"`
-	ActualCostUsdMicros          *int                                 `json:"actual_cost_usd_micros,omitempty"`
-	ActualTotalTokens            *int                                 `json:"actual_total_tokens,omitempty"`
-	ActualUsageJson              *map[string]interface{}              `json:"actual_usage_json,omitempty"`
-	BudgetEnvelope               *BudgetEnvelopeSummary               `json:"budget_envelope,omitempty"`
-	BudgetsJson                  *map[string]interface{}              `json:"budgets_json,omitempty"`
-	CanonicalRecord              CanonicalRecordIdentity              `json:"canonical_record"`
-	ClientResponseDigestV1       *string                              `json:"client_response_digest_v1,omitempty"`
-	ClosureCanonicalHash         *string                              `json:"closure_canonical_hash,omitempty"`
-	ClosureSignatureB64          *string                              `json:"closure_signature_b64,omitempty"`
-	ClosureSignedAt              *time.Time                           `json:"closure_signed_at,omitempty"`
-	ClosureStatus                *string                              `json:"closure_status,omitempty"`
-	ConditionEvaluation          *PermitConditionEvaluation           `json:"condition_evaluation,omitempty"`
-	Conditions                   *PermitConditions                    `json:"conditions,omitempty"`
-	ConnectorDisplayName         *string                              `json:"connector_display_name,omitempty"`
-	ConnectorId                  *string                              `json:"connector_id,omitempty"`
-	ConnectorType                *string                              `json:"connector_type,omitempty"`
-	ConstraintsJson              *map[string]interface{}              `json:"constraints_json,omitempty"`
-	CostUsdMicros                *int                                 `json:"cost_usd_micros,omitempty"`
-	CreatedAt                    time.Time                            `json:"created_at"`
-	Decision                     PermitLogOutDecision                 `json:"decision"`
-	DecisionDetails              *PermitDecisionDetails               `json:"decision_details,omitempty"`
-	DecisionImpact               *DecisionImpact                      `json:"decision_impact,omitempty"`
-	DelegationDepth              *int                                 `json:"delegation_depth,omitempty"`
-	EstimatedInputTokens         int                                  `json:"estimated_input_tokens"`
-	EstimatedOutputTokens        int                                  `json:"estimated_output_tokens"`
-	ExactRequestReview           *PermitExactRequestReview            `json:"exact_request_review,omitempty"`
-	ExpiresAt                    *time.Time                           `json:"expires_at,omitempty"`
-	GovernanceRecordId           openapi_types.UUID                   `json:"governance_record_id"`
-	Id                           openapi_types.UUID                   `json:"id"`
-	IdempotencyKey               string                               `json:"idempotency_key"`
-	Identity                     *Identity                            `json:"identity,omitempty"`
-	LegacyRepresentationNote     *string                              `json:"legacy_representation_note,omitempty"`
-	MaxOutputTokensRequested     *int                                 `json:"max_output_tokens_requested,omitempty"`
-	Metadata                     PermitMetadata                       `json:"metadata"`
-	Model                        string                               `json:"model"`
-	OutcomeKind                  PermitLogOutOutcomeKind              `json:"outcome_kind"`
-	OutcomeKindClassifierVersion string                               `json:"outcome_kind_classifier_version"`
-	ParentPermitId               *openapi_types.UUID                  `json:"parent_permit_id,omitempty"`
-	Permit                       PermitArtifactIdentity               `json:"permit"`
-	PolicyId                     string                               `json:"policy_id"`
-	PolicyName                   *string                              `json:"policy_name,omitempty"`
-	PolicyVersion                string                               `json:"policy_version"`
-	ProjectId                    openapi_types.UUID                   `json:"project_id"`
-	ProjectedCost                *ProjectedCost                       `json:"projected_cost,omitempty"`
-	Provider                     string                               `json:"provider"`
-	ProviderResponseDigestV1     *string                              `json:"provider_response_digest_v1,omitempty"`
-	Reason                       string                               `json:"reason"`
-	Record                       GovernanceRecordIdentity             `json:"record"`
-	RecordChildren               *GovernanceRecordChildren            `json:"record_children,omitempty"`
-	RelationshipWarnings         *[]PermitRelationshipWarning         `json:"relationship_warnings,omitempty"`
-	RequestFingerprint           string                               `json:"request_fingerprint"`
-	RequiresCounterSignature     *bool                                `json:"requires_counter_signature,omitempty"`
-	RequiresDistinctApprover     *bool                                `json:"requires_distinct_approver,omitempty"`
-	RequiresOperatorApproval     *bool                                `json:"requires_operator_approval,omitempty"`
-	ResourceAttributesJson       *map[string]interface{}              `json:"resource_attributes_json,omitempty"`
-	ResourceInputsJson           *[]map[string]interface{}            `json:"resource_inputs_json,omitempty"`
-	ResourceModality             *string                              `json:"resource_modality,omitempty"`
-	ResourceModel                string                               `json:"resource_model"`
-	ResourceOperation            *string                              `json:"resource_operation,omitempty"`
-	ResourceProvider             string                               `json:"resource_provider"`
-	RevocationCanonicalHash      *string                              `json:"revocation_canonical_hash,omitempty"`
-	RevocationEventId            *string                              `json:"revocation_event_id,omitempty"`
-	RevocationReasonCode         *string                              `json:"revocation_reason_code,omitempty"`
-	RevocationSignature          *string                              `json:"revocation_signature,omitempty"`
-	RevokedAt                    *time.Time                           `json:"revoked_at,omitempty"`
-	RevokedByActorId             *string                              `json:"revoked_by_actor_id,omitempty"`
-	RevokedByActorKind           *PermitLogOutRevokedByActorKind      `json:"revoked_by_actor_kind,omitempty"`
-	Routing                      *RoutingDecision                     `json:"routing,omitempty"`
-	Semantic                     *PermitSemanticPresentation          `json:"semantic,omitempty"`
-	Status                       *string                              `json:"status,omitempty"`
-	SubjectId                    string                               `json:"subject_id"`
-	SubjectType                  string                               `json:"subject_type"`
-	Surface                      string                               `json:"surface"`
-	UsageReportedAt              *time.Time                           `json:"usage_reported_at,omitempty"`
-	UsageVerificationMethod      *PermitLogOutUsageVerificationMethod `json:"usage_verification_method,omitempty"`
-	UsageVerificationStatus      *PermitLogOutUsageVerificationStatus `json:"usage_verification_status,omitempty"`
-	UsageVerificationUpdatedAt   *time.Time                           `json:"usage_verification_updated_at,omitempty"`
-	ViewerDecision               *PermitViewerDecision                `json:"viewer_decision,omitempty"`
-	Work                         *PermitLogOut_Work                   `json:"work,omitempty"`
-	WouldRefuseWhileTesting      *[]PermitWouldRefuseWhileTesting     `json:"would_refuse_while_testing,omitempty"`
+	AccountingDisposition        *string                               `json:"accounting_disposition,omitempty"`
+	ActionName                   string                                `json:"action_name"`
+	ActionsJson                  []map[string]interface{}              `json:"actions_json"`
+	ActorIdentityVerified        *bool                                 `json:"actor_identity_verified,omitempty"`
+	ActualCostUsdMicros          *int                                  `json:"actual_cost_usd_micros,omitempty"`
+	ActualTotalTokens            *int                                  `json:"actual_total_tokens,omitempty"`
+	ActualUsageJson              *map[string]interface{}               `json:"actual_usage_json,omitempty"`
+	BudgetEnvelope               *BudgetEnvelopeSummary                `json:"budget_envelope,omitempty"`
+	BudgetsJson                  *map[string]interface{}               `json:"budgets_json,omitempty"`
+	CanonicalRecord              CanonicalRecordIdentity               `json:"canonical_record"`
+	ClientResponseDigestV1       *string                               `json:"client_response_digest_v1,omitempty"`
+	ClosureCanonicalHash         *string                               `json:"closure_canonical_hash,omitempty"`
+	ClosureSignatureB64          *string                               `json:"closure_signature_b64,omitempty"`
+	ClosureSignedAt              *time.Time                            `json:"closure_signed_at,omitempty"`
+	ClosureStatus                *string                               `json:"closure_status,omitempty"`
+	ConditionEvaluation          *PermitConditionEvaluation            `json:"condition_evaluation,omitempty"`
+	Conditions                   *PermitConditions                     `json:"conditions,omitempty"`
+	ConnectorDisplayName         *string                               `json:"connector_display_name,omitempty"`
+	ConnectorId                  *string                               `json:"connector_id,omitempty"`
+	ConnectorType                *string                               `json:"connector_type,omitempty"`
+	ConstraintsJson              *map[string]interface{}               `json:"constraints_json,omitempty"`
+	CostUsdMicros                *int                                  `json:"cost_usd_micros,omitempty"`
+	CreatedAt                    time.Time                             `json:"created_at"`
+	Decision                     PermitLogOutDecision                  `json:"decision"`
+	DecisionDetails              *PermitDecisionDetails                `json:"decision_details,omitempty"`
+	DecisionImpact               *DecisionImpact                       `json:"decision_impact,omitempty"`
+	DelegationDepth              *int                                  `json:"delegation_depth,omitempty"`
+	EstimatedInputTokens         int                                   `json:"estimated_input_tokens"`
+	EstimatedOutputTokens        int                                   `json:"estimated_output_tokens"`
+	ExactRequestReview           *PermitExactRequestReview             `json:"exact_request_review,omitempty"`
+	ExpiresAt                    *time.Time                            `json:"expires_at,omitempty"`
+	GovernanceRecordId           openapi_types.UUID                    `json:"governance_record_id"`
+	Id                           openapi_types.UUID                    `json:"id"`
+	IdempotencyKey               string                                `json:"idempotency_key"`
+	Identity                     *Identity                             `json:"identity,omitempty"`
+	LegacyRepresentationNote     *string                               `json:"legacy_representation_note,omitempty"`
+	MaxOutputTokensRequested     *int                                  `json:"max_output_tokens_requested,omitempty"`
+	Metadata                     PermitMetadata                        `json:"metadata"`
+	Model                        string                                `json:"model"`
+	OutcomeKind                  PermitLogOutOutcomeKind               `json:"outcome_kind"`
+	OutcomeKindClassifierVersion string                                `json:"outcome_kind_classifier_version"`
+	ParentPermitId               *openapi_types.UUID                   `json:"parent_permit_id,omitempty"`
+	Permit                       PermitArtifactIdentity                `json:"permit"`
+	PolicyId                     string                                `json:"policy_id"`
+	PolicyName                   *string                               `json:"policy_name,omitempty"`
+	PolicyVersion                string                                `json:"policy_version"`
+	ProjectId                    openapi_types.UUID                    `json:"project_id"`
+	ProjectedCost                *ProjectedCost                        `json:"projected_cost,omitempty"`
+	Provider                     string                                `json:"provider"`
+	ProviderResponseDigestV1     *string                               `json:"provider_response_digest_v1,omitempty"`
+	Reason                       string                                `json:"reason"`
+	Record                       GovernanceRecordIdentity              `json:"record"`
+	RecordChildren               *GovernanceRecordChildren             `json:"record_children,omitempty"`
+	RelationshipWarnings         *[]PermitRelationshipWarning          `json:"relationship_warnings,omitempty"`
+	RequestFingerprint           string                                `json:"request_fingerprint"`
+	RequiresCounterSignature     *bool                                 `json:"requires_counter_signature,omitempty"`
+	RequiresDistinctApprover     *bool                                 `json:"requires_distinct_approver,omitempty"`
+	RequiresOperatorApproval     *bool                                 `json:"requires_operator_approval,omitempty"`
+	ResourceAttributesJson       *map[string]interface{}               `json:"resource_attributes_json,omitempty"`
+	ResourceInputsJson           *[]map[string]interface{}             `json:"resource_inputs_json,omitempty"`
+	ResourceModality             *string                               `json:"resource_modality,omitempty"`
+	ResourceModel                string                                `json:"resource_model"`
+	ResourceOperation            *string                               `json:"resource_operation,omitempty"`
+	ResourceProvider             string                                `json:"resource_provider"`
+	RevocationCanonicalHash      *string                               `json:"revocation_canonical_hash,omitempty"`
+	RevocationEventId            *string                               `json:"revocation_event_id,omitempty"`
+	RevocationReasonCode         *string                               `json:"revocation_reason_code,omitempty"`
+	RevocationSignature          *string                               `json:"revocation_signature,omitempty"`
+	RevokedAt                    *time.Time                            `json:"revoked_at,omitempty"`
+	RevokedByActorId             *string                               `json:"revoked_by_actor_id,omitempty"`
+	RevokedByActorKind           *PermitLogOutRevokedByActorKind       `json:"revoked_by_actor_kind,omitempty"`
+	Routing                      *RoutingDecision                      `json:"routing,omitempty"`
+	Semantic                     *PermitSemanticPresentation           `json:"semantic,omitempty"`
+	Status                       *string                               `json:"status,omitempty"`
+	SubjectId                    string                                `json:"subject_id"`
+	SubjectType                  string                                `json:"subject_type"`
+	Surface                      string                                `json:"surface"`
+	UsageReportedAt              *time.Time                            `json:"usage_reported_at,omitempty"`
+	UsageVerificationMethod      *PermitLogOut_UsageVerificationMethod `json:"usage_verification_method,omitempty"`
+	UsageVerificationStatus      *PermitLogOutUsageVerificationStatus  `json:"usage_verification_status,omitempty"`
+	UsageVerificationUpdatedAt   *time.Time                            `json:"usage_verification_updated_at,omitempty"`
+	ViewerDecision               *PermitViewerDecision                 `json:"viewer_decision,omitempty"`
+	Work                         *PermitLogOut_Work                    `json:"work,omitempty"`
+	WouldRefuseWhileTesting      *[]PermitWouldRefuseWhileTesting      `json:"would_refuse_while_testing,omitempty"`
 }
 
 // PermitLogOutDecision defines model for PermitLogOut.Decision.
@@ -22189,8 +22885,16 @@ type PermitLogOutOutcomeKind string
 // PermitLogOutRevokedByActorKind defines model for PermitLogOut.RevokedByActorKind.
 type PermitLogOutRevokedByActorKind string
 
-// PermitLogOutUsageVerificationMethod defines model for PermitLogOut.UsageVerificationMethod.
-type PermitLogOutUsageVerificationMethod string
+// PermitLogOutUsageVerificationMethod0 defines model for PermitLogOut.UsageVerificationMethod.0.
+type PermitLogOutUsageVerificationMethod0 string
+
+// PermitLogOutUsageVerificationMethod1 defines model for PermitLogOut.UsageVerificationMethod.1.
+type PermitLogOutUsageVerificationMethod1 string
+
+// PermitLogOut_UsageVerificationMethod defines model for PermitLogOut.UsageVerificationMethod.
+type PermitLogOut_UsageVerificationMethod struct {
+	union json.RawMessage
+}
 
 // PermitLogOutUsageVerificationStatus defines model for PermitLogOut.UsageVerificationStatus.
 type PermitLogOutUsageVerificationStatus string
@@ -22458,25 +23162,33 @@ type PermitReceiptActor struct {
 
 // PermitReceiptCost defines model for PermitReceiptCost.
 type PermitReceiptCost struct {
-	ActualCostUsdMicros        *int                                      `json:"actual_cost_usd_micros,omitempty"`
-	ActualInputTokens          *int                                      `json:"actual_input_tokens,omitempty"`
-	ActualOutputTokens         *int                                      `json:"actual_output_tokens,omitempty"`
-	ActualTotalTokens          *int                                      `json:"actual_total_tokens,omitempty"`
-	ActualUsageJson            *map[string]interface{}                   `json:"actual_usage_json,omitempty"`
-	EstimatedInputTokens       int                                       `json:"estimated_input_tokens"`
-	EstimatedOutputTokens      int                                       `json:"estimated_output_tokens"`
-	LatestUsageLedger          *AuditExportUsageLedgerSource             `json:"latest_usage_ledger,omitempty"`
-	MaxOutputTokensRequested   *int                                      `json:"max_output_tokens_requested,omitempty"`
-	UsageLog                   *AuditExportUsageLogSource                `json:"usage_log,omitempty"`
-	UsageReportedAt            *time.Time                                `json:"usage_reported_at,omitempty"`
-	UsageSource                *string                                   `json:"usage_source,omitempty"`
-	UsageVerificationMethod    *PermitReceiptCostUsageVerificationMethod `json:"usage_verification_method,omitempty"`
-	UsageVerificationStatus    *PermitReceiptCostUsageVerificationStatus `json:"usage_verification_status,omitempty"`
-	UsageVerificationUpdatedAt *time.Time                                `json:"usage_verification_updated_at,omitempty"`
+	ActualCostUsdMicros        *int                                       `json:"actual_cost_usd_micros,omitempty"`
+	ActualInputTokens          *int                                       `json:"actual_input_tokens,omitempty"`
+	ActualOutputTokens         *int                                       `json:"actual_output_tokens,omitempty"`
+	ActualTotalTokens          *int                                       `json:"actual_total_tokens,omitempty"`
+	ActualUsageJson            *map[string]interface{}                    `json:"actual_usage_json,omitempty"`
+	EstimatedInputTokens       int                                        `json:"estimated_input_tokens"`
+	EstimatedOutputTokens      int                                        `json:"estimated_output_tokens"`
+	LatestUsageLedger          *AuditExportUsageLedgerSource              `json:"latest_usage_ledger,omitempty"`
+	MaxOutputTokensRequested   *int                                       `json:"max_output_tokens_requested,omitempty"`
+	UsageLog                   *AuditExportUsageLogSource                 `json:"usage_log,omitempty"`
+	UsageReportedAt            *time.Time                                 `json:"usage_reported_at,omitempty"`
+	UsageSource                *string                                    `json:"usage_source,omitempty"`
+	UsageVerificationMethod    *PermitReceiptCost_UsageVerificationMethod `json:"usage_verification_method,omitempty"`
+	UsageVerificationStatus    *PermitReceiptCostUsageVerificationStatus  `json:"usage_verification_status,omitempty"`
+	UsageVerificationUpdatedAt *time.Time                                 `json:"usage_verification_updated_at,omitempty"`
 }
 
-// PermitReceiptCostUsageVerificationMethod defines model for PermitReceiptCost.UsageVerificationMethod.
-type PermitReceiptCostUsageVerificationMethod string
+// PermitReceiptCostUsageVerificationMethod0 defines model for PermitReceiptCost.UsageVerificationMethod.0.
+type PermitReceiptCostUsageVerificationMethod0 string
+
+// PermitReceiptCostUsageVerificationMethod1 defines model for PermitReceiptCost.UsageVerificationMethod.1.
+type PermitReceiptCostUsageVerificationMethod1 string
+
+// PermitReceiptCost_UsageVerificationMethod defines model for PermitReceiptCost.UsageVerificationMethod.
+type PermitReceiptCost_UsageVerificationMethod struct {
+	union json.RawMessage
+}
 
 // PermitReceiptCostUsageVerificationStatus defines model for PermitReceiptCost.UsageVerificationStatus.
 type PermitReceiptCostUsageVerificationStatus string
@@ -22938,25 +23650,33 @@ type PermitUsageVerificationInputMethod string
 
 // PermitUsageVerificationOut defines model for PermitUsageVerificationOut.
 type PermitUsageVerificationOut struct {
-	CreatedAt         time.Time                        `json:"created_at"`
-	EvidenceUrl       *string                          `json:"evidence_url,omitempty"`
-	Id                openapi_types.UUID               `json:"id"`
-	Metadata          *map[string]interface{}          `json:"metadata,omitempty"`
-	Method            PermitUsageVerificationOutMethod `json:"method"`
-	PermitId          openapi_types.UUID               `json:"permit_id"`
-	ProjectId         openapi_types.UUID               `json:"project_id"`
-	ProviderRequestId *string                          `json:"provider_request_id,omitempty"`
-	Reason            *string                          `json:"reason,omitempty"`
-	ReceiptJson       *map[string]interface{}          `json:"receipt_json,omitempty"`
-	ReceiptSha256     *string                          `json:"receipt_sha256,omitempty"`
-	SignatureKeyId    *string                          `json:"signature_key_id,omitempty"`
-	SignedAt          *time.Time                       `json:"signed_at,omitempty"`
-	Status            PermitUsageVerificationOutStatus `json:"status"`
-	VerifiedAt        *time.Time                       `json:"verified_at,omitempty"`
+	CreatedAt         time.Time                         `json:"created_at"`
+	EvidenceUrl       *string                           `json:"evidence_url,omitempty"`
+	Id                openapi_types.UUID                `json:"id"`
+	Metadata          *map[string]interface{}           `json:"metadata,omitempty"`
+	Method            PermitUsageVerificationOut_Method `json:"method"`
+	PermitId          openapi_types.UUID                `json:"permit_id"`
+	ProjectId         openapi_types.UUID                `json:"project_id"`
+	ProviderRequestId *string                           `json:"provider_request_id,omitempty"`
+	Reason            *string                           `json:"reason,omitempty"`
+	ReceiptJson       *map[string]interface{}           `json:"receipt_json,omitempty"`
+	ReceiptSha256     *string                           `json:"receipt_sha256,omitempty"`
+	SignatureKeyId    *string                           `json:"signature_key_id,omitempty"`
+	SignedAt          *time.Time                        `json:"signed_at,omitempty"`
+	Status            PermitUsageVerificationOutStatus  `json:"status"`
+	VerifiedAt        *time.Time                        `json:"verified_at,omitempty"`
 }
 
-// PermitUsageVerificationOutMethod defines model for PermitUsageVerificationOut.Method.
-type PermitUsageVerificationOutMethod string
+// PermitUsageVerificationOutMethod0 defines model for PermitUsageVerificationOut.Method.0.
+type PermitUsageVerificationOutMethod0 string
+
+// PermitUsageVerificationOutMethod1 defines model for PermitUsageVerificationOut.Method.1.
+type PermitUsageVerificationOutMethod1 string
+
+// PermitUsageVerificationOut_Method defines model for PermitUsageVerificationOut.Method.
+type PermitUsageVerificationOut_Method struct {
+	union json.RawMessage
+}
 
 // PermitUsageVerificationOutStatus defines model for PermitUsageVerificationOut.Status.
 type PermitUsageVerificationOutStatus string
@@ -22984,13 +23704,21 @@ type PermitUsageVerificationRequestStatus string
 
 // PermitUsageVerificationSummary defines model for PermitUsageVerificationSummary.
 type PermitUsageVerificationSummary struct {
-	Method    PermitUsageVerificationSummaryMethod `json:"method"`
-	Status    PermitUsageVerificationSummaryStatus `json:"status"`
-	UpdatedAt time.Time                            `json:"updated_at"`
+	Method    PermitUsageVerificationSummary_Method `json:"method"`
+	Status    PermitUsageVerificationSummaryStatus  `json:"status"`
+	UpdatedAt time.Time                             `json:"updated_at"`
 }
 
-// PermitUsageVerificationSummaryMethod defines model for PermitUsageVerificationSummary.Method.
-type PermitUsageVerificationSummaryMethod string
+// PermitUsageVerificationSummaryMethod0 defines model for PermitUsageVerificationSummary.Method.0.
+type PermitUsageVerificationSummaryMethod0 string
+
+// PermitUsageVerificationSummaryMethod1 defines model for PermitUsageVerificationSummary.Method.1.
+type PermitUsageVerificationSummaryMethod1 string
+
+// PermitUsageVerificationSummary_Method defines model for PermitUsageVerificationSummary.Method.
+type PermitUsageVerificationSummary_Method struct {
+	union json.RawMessage
+}
 
 // PermitUsageVerificationSummaryStatus defines model for PermitUsageVerificationSummary.Status.
 type PermitUsageVerificationSummaryStatus string
@@ -23128,6 +23856,23 @@ type PermitsListResponse struct {
 	Items      []PermitLogOut `json:"items"`
 	NextCursor *string        `json:"next_cursor"`
 }
+
+// PolicyAgentTargetResponse defines model for PolicyAgentTargetResponse.
+type PolicyAgentTargetResponse struct {
+	AgentPrincipalId       openapi_types.UUID               `json:"agent_principal_id"`
+	AppliesToAgent         bool                             `json:"applies_to_agent"`
+	AppliesToEveryAgent    bool                             `json:"applies_to_every_agent"`
+	Outcome                PolicyAgentTargetResponseOutcome `json:"outcome"`
+	PendingChangeExpiresAt *time.Time                       `json:"pending_change_expires_at,omitempty"`
+	PendingChangeId        *openapi_types.UUID              `json:"pending_change_id,omitempty"`
+	PolicyId               openapi_types.UUID               `json:"policy_id"`
+	PolicyVersion          int                              `json:"policy_version"`
+	RulesAdded             *int                             `json:"rules_added,omitempty"`
+	RulesRemoved           *int                             `json:"rules_removed,omitempty"`
+}
+
+// PolicyAgentTargetResponseOutcome defines model for PolicyAgentTargetResponse.Outcome.
+type PolicyAgentTargetResponseOutcome string
 
 // PolicyAuthoringAccessMode defines model for PolicyAuthoringAccessMode.
 type PolicyAuthoringAccessMode struct {
@@ -23549,7 +24294,8 @@ type PolicyEndorsementVersion string
 
 // PolicyListResponse defines model for PolicyListResponse.
 type PolicyListResponse struct {
-	Items []PolicyRecord `json:"items"`
+	Items                []PolicyRecord       `json:"items"`
+	PolicyScopeSelection PolicyScopeSelection `json:"policy_scope_selection"`
 }
 
 // PolicyMutationResponse defines model for PolicyMutationResponse.
@@ -23562,6 +24308,7 @@ type PolicyMutationResponse struct {
 	Name                     string                        `json:"name"`
 	OrgId                    *openapi_types.UUID           `json:"org_id,omitempty"`
 	PolicyJson               map[string]interface{}        `json:"policy_json"`
+	PolicyScopeSelection     PolicyScopeSelection          `json:"policy_scope_selection"`
 	ProjectId                *openapi_types.UUID           `json:"project_id,omitempty"`
 	R5ActionClassEnforcement *R5ActionClassEnforcementInfo `json:"r5_action_class_enforcement,omitempty"`
 	UpdatedAt                time.Time                     `json:"updated_at"`
@@ -23588,11 +24335,154 @@ type PolicyRecord struct {
 	Name                     string                        `json:"name"`
 	OrgId                    *openapi_types.UUID           `json:"org_id,omitempty"`
 	PolicyJson               map[string]interface{}        `json:"policy_json"`
+	PolicyScopeSelection     PolicyScopeSelection          `json:"policy_scope_selection"`
 	ProjectId                *openapi_types.UUID           `json:"project_id,omitempty"`
 	R5ActionClassEnforcement *R5ActionClassEnforcementInfo `json:"r5_action_class_enforcement,omitempty"`
 	UpdatedAt                time.Time                     `json:"updated_at"`
 	Version                  int                           `json:"version"`
 }
+
+// PolicyScopeSelection defines model for PolicyScopeSelection.
+type PolicyScopeSelection struct {
+	EvaluatedScope       PolicyScopeSelectionEvaluatedScope `json:"evaluated_scope"`
+	OrgPoliciesConsulted *bool                              `json:"org_policies_consulted"`
+}
+
+// PolicyScopeSelectionEvaluatedScope defines model for PolicyScopeSelection.EvaluatedScope.
+type PolicyScopeSelectionEvaluatedScope string
+
+// PolicySuggestionAcceptRequest defines model for PolicySuggestionAcceptRequest.
+type PolicySuggestionAcceptRequest struct {
+	Fingerprint string `json:"fingerprint"`
+}
+
+// PolicySuggestionCounts defines model for PolicySuggestionCounts.
+type PolicySuggestionCounts struct {
+	Approved                 int `json:"approved"`
+	DistinctApprovalDays     int `json:"distinct_approval_days"`
+	RanOut                   int `json:"ran_out"`
+	RanOutInsideRule         int `json:"ran_out_inside_rule"`
+	Rejected                 int `json:"rejected"`
+	RejectedThatWouldPass    int `json:"rejected_that_would_pass"`
+	WouldNotHaveNeededReview int `json:"would_not_have_needed_review"`
+}
+
+// PolicySuggestionDecisionItem defines model for PolicySuggestionDecisionItem.
+type PolicySuggestionDecisionItem struct {
+	AppliedPolicyVersion *int                                 `json:"applied_policy_version,omitempty"`
+	BasePolicyVersion    *int                                 `json:"base_policy_version,omitempty"`
+	CanUndo              bool                                 `json:"can_undo"`
+	CreatedAt            time.Time                            `json:"created_at"`
+	Decision             PolicySuggestionDecisionItemDecision `json:"decision"`
+	DismissedUntil       *time.Time                           `json:"dismissed_until,omitempty"`
+	Id                   openapi_types.UUID                   `json:"id"`
+	PendingChangeId      *openapi_types.UUID                  `json:"pending_change_id,omitempty"`
+	PolicyId             *openapi_types.UUID                  `json:"policy_id,omitempty"`
+	State                PolicySuggestionDecisionItemState    `json:"state"`
+	SuggestionKey        string                               `json:"suggestion_key"`
+	Summary              map[string]interface{}               `json:"summary"`
+	UndoPendingChangeId  *openapi_types.UUID                  `json:"undo_pending_change_id,omitempty"`
+	UpdatedAt            time.Time                            `json:"updated_at"`
+}
+
+// PolicySuggestionDecisionItemDecision defines model for PolicySuggestionDecisionItem.Decision.
+type PolicySuggestionDecisionItemDecision string
+
+// PolicySuggestionDecisionItemState defines model for PolicySuggestionDecisionItem.State.
+type PolicySuggestionDecisionItemState string
+
+// PolicySuggestionDecisionResponse defines model for PolicySuggestionDecisionResponse.
+type PolicySuggestionDecisionResponse struct {
+	Decision PolicySuggestionDecisionItem            `json:"decision"`
+	Outcome  PolicySuggestionDecisionResponseOutcome `json:"outcome"`
+}
+
+// PolicySuggestionDecisionResponseOutcome defines model for PolicySuggestionDecisionResponse.Outcome.
+type PolicySuggestionDecisionResponseOutcome string
+
+// PolicySuggestionDismissRequest defines model for PolicySuggestionDismissRequest.
+type PolicySuggestionDismissRequest struct {
+	Fingerprint *string `json:"fingerprint,omitempty"`
+}
+
+// PolicySuggestionDraft defines model for PolicySuggestionDraft.
+type PolicySuggestionDraft struct {
+	Condition        map[string]interface{} `json:"condition"`
+	PolicyJsonAfter  map[string]interface{} `json:"policy_json_after"`
+	PolicyJsonBefore map[string]interface{} `json:"policy_json_before"`
+}
+
+// PolicySuggestionGroup defines model for PolicySuggestionGroup.
+type PolicySuggestionGroup struct {
+	AgentPrincipalId   string  `json:"agent_principal_id"`
+	AmountCeilingMinor *int    `json:"amount_ceiling_minor,omitempty"`
+	Connector          string  `json:"connector"`
+	Currency           *string `json:"currency,omitempty"`
+	Tool               string  `json:"tool"`
+}
+
+// PolicySuggestionItem defines model for PolicySuggestionItem.
+type PolicySuggestionItem struct {
+	BlockedReason      *PolicySuggestionItemBlockedReason `json:"blocked_reason,omitempty"`
+	Counts             PolicySuggestionCounts             `json:"counts"`
+	Draft              PolicySuggestionDraft              `json:"draft"`
+	Fingerprint        string                             `json:"fingerprint"`
+	FirstApprovedAt    time.Time                          `json:"first_approved_at"`
+	Group              PolicySuggestionGroup              `json:"group"`
+	Key                string                             `json:"key"`
+	LastApprovedAt     time.Time                          `json:"last_approved_at"`
+	PolicyId           openapi_types.UUID                 `json:"policy_id"`
+	PolicyName         string                             `json:"policy_name"`
+	PolicyVersion      int                                `json:"policy_version"`
+	RuleIndex          int                                `json:"rule_index"`
+	Status             PolicySuggestionItemStatus         `json:"status"`
+	TimeSavings        PolicySuggestionTimeSavings        `json:"time_savings"`
+	ValidationMessages *[]map[string]interface{}          `json:"validation_messages,omitempty"`
+	ValueCap           *PolicySuggestionValueCap          `json:"value_cap,omitempty"`
+}
+
+// PolicySuggestionItemBlockedReason defines model for PolicySuggestionItem.BlockedReason.
+type PolicySuggestionItemBlockedReason string
+
+// PolicySuggestionItemStatus defines model for PolicySuggestionItem.Status.
+type PolicySuggestionItemStatus string
+
+// PolicySuggestionListResponse defines model for PolicySuggestionListResponse.
+type PolicySuggestionListResponse struct {
+	Decisions               []PolicySuggestionDecisionItem `json:"decisions"`
+	Items                   []PolicySuggestionItem         `json:"items"`
+	MoneySuggestionsEnabled bool                           `json:"money_suggestions_enabled"`
+	Thresholds              PolicySuggestionThresholds     `json:"thresholds"`
+}
+
+// PolicySuggestionThresholds defines model for PolicySuggestionThresholds.
+type PolicySuggestionThresholds struct {
+	DismissDays     int `json:"dismiss_days"`
+	HistoryLimit    int `json:"history_limit"`
+	MinApprovals    int `json:"min_approvals"`
+	MinDistinctDays int `json:"min_distinct_days"`
+}
+
+// PolicySuggestionTimeSavings defines model for PolicySuggestionTimeSavings.
+type PolicySuggestionTimeSavings struct {
+	HoursPerMonth    float32                                `json:"hours_per_month"`
+	IsEstimate       *PolicySuggestionTimeSavingsIsEstimate `json:"is_estimate,omitempty"`
+	MinutesPerReview int                                    `json:"minutes_per_review"`
+	ReviewsPerMonth  int                                    `json:"reviews_per_month"`
+}
+
+// PolicySuggestionTimeSavingsIsEstimate defines model for PolicySuggestionTimeSavings.IsEstimate.
+type PolicySuggestionTimeSavingsIsEstimate bool
+
+// PolicySuggestionValueCap defines model for PolicySuggestionValueCap.
+type PolicySuggestionValueCap struct {
+	Present  bool                              `json:"present"`
+	Required *PolicySuggestionValueCapRequired `json:"required,omitempty"`
+	Template map[string]interface{}            `json:"template"`
+}
+
+// PolicySuggestionValueCapRequired defines model for PolicySuggestionValueCap.Required.
+type PolicySuggestionValueCapRequired bool
 
 // PricingSummary defines model for PricingSummary.
 type PricingSummary struct {
@@ -24399,6 +25289,7 @@ type R5ActionClassEnforcementInfo struct {
 	EffectiveEnforcementMode R5ActionClassEnforcementInfoEffectiveEnforcementMode `json:"effective_enforcement_mode"`
 	EnforcementState         R5ActionClassEnforcementInfoEnforcementState         `json:"enforcement_state"`
 	NonEnforcementReason     *string                                              `json:"non_enforcement_reason"`
+	NotEnforced              bool                                                 `json:"not_enforced"`
 }
 
 // R5ActionClassEnforcementInfoEffectiveEnforcementMode defines model for R5ActionClassEnforcementInfo.EffectiveEnforcementMode.
@@ -25064,6 +25955,17 @@ type ReviewerSource struct {
 
 // ReviewerSourceStatus defines model for ReviewerSource.Status.
 type ReviewerSourceStatus string
+
+// RevokeChallengeRequest defines model for RevokeChallengeRequest.
+type RevokeChallengeRequest struct {
+	AccountCredentialId *openapi_types.UUID `json:"account_credential_id,omitempty"`
+}
+
+// RevokeRequest defines model for RevokeRequest.
+type RevokeRequest struct {
+	Assertion   StandingApprovalAssertion `json:"assertion"`
+	ChallengeId openapi_types.UUID        `json:"challenge_id"`
+}
 
 // RiskBudget defines model for RiskBudget.
 type RiskBudget struct {
@@ -25864,6 +26766,34 @@ type TemplateSummaryStarterGroup string
 // TemplateSummaryUiCategory defines model for TemplateSummary.UiCategory.
 type TemplateSummaryUiCategory string
 
+// ToolDescriptionItem defines model for ToolDescriptionItem.
+type ToolDescriptionItem struct {
+	Does                ToolDescriptionItemDoes `json:"does"`
+	ToolName            string                  `json:"tool_name"`
+	TouchesPersonalData *bool                   `json:"touches_personal_data,omitempty"`
+}
+
+// ToolDescriptionItemDoes defines model for ToolDescriptionItem.Does.
+type ToolDescriptionItemDoes string
+
+// ToolDescriptionsChallengeRequest defines model for ToolDescriptionsChallengeRequest.
+type ToolDescriptionsChallengeRequest struct {
+	AccountCredentialId *openapi_types.UUID   `json:"account_credential_id,omitempty"`
+	Items               []ToolDescriptionItem `json:"items"`
+}
+
+// ToolDescriptionsConfirmRequest defines model for ToolDescriptionsConfirmRequest.
+type ToolDescriptionsConfirmRequest struct {
+	Assertion   StandingApprovalAssertion `json:"assertion"`
+	ChallengeId openapi_types.UUID        `json:"challenge_id"`
+	Items       []ToolDescriptionItem     `json:"items"`
+}
+
+// ToolDescriptionsRequest defines model for ToolDescriptionsRequest.
+type ToolDescriptionsRequest struct {
+	Items []ToolDescriptionItem `json:"items"`
+}
+
 // TurnResponse defines model for TurnResponse.
 type TurnResponse struct {
 	Actions          *[]map[string]interface{}   `json:"actions,omitempty"`
@@ -25955,6 +26885,45 @@ type UnifiedPermitEnvelopeListResponse struct {
 // UnifiedPermitEnvelopeListResponse_Items_Item defines model for UnifiedPermitEnvelopeListResponse.items.Item.
 type UnifiedPermitEnvelopeListResponse_Items_Item struct {
 	union json.RawMessage
+}
+
+// UnknownToolSettingRequest defines model for UnknownToolSettingRequest.
+type UnknownToolSettingRequest struct {
+	AgentPrincipalIds *[]string                         `json:"agent_principal_ids,omitempty"`
+	BaselineRevision  *int                              `json:"baseline_revision,omitempty"`
+	Handling          UnknownToolSettingRequestHandling `json:"handling"`
+}
+
+// UnknownToolSettingRequestHandling defines model for UnknownToolSettingRequest.Handling.
+type UnknownToolSettingRequestHandling string
+
+// UnknownToolSettingResponse defines model for UnknownToolSettingResponse.
+type UnknownToolSettingResponse struct {
+	AgentPrincipalIds    *[]string                          `json:"agent_principal_ids"`
+	ChangedAt            *string                            `json:"changed_at"`
+	ChangedByUserId      *string                            `json:"changed_by_user_id"`
+	ConfigurableReasons  []string                           `json:"configurable_reasons"`
+	Configured           bool                               `json:"configured"`
+	Default              UnknownToolSettingResponseDefault  `json:"default"`
+	Handling             UnknownToolSettingResponseHandling `json:"handling"`
+	McpServerId          string                             `json:"mcp_server_id"`
+	Revision             *int                               `json:"revision"`
+	ServerBoundaryHash   *string                            `json:"server_boundary_hash"`
+	ServerSlug           string                             `json:"server_slug"`
+	SettingHash          *string                            `json:"setting_hash"`
+	SettingMatchesServer bool                               `json:"setting_matches_server"`
+}
+
+// UnknownToolSettingResponseDefault defines model for UnknownToolSettingResponse.Default.
+type UnknownToolSettingResponseDefault string
+
+// UnknownToolSettingResponseHandling defines model for UnknownToolSettingResponse.Handling.
+type UnknownToolSettingResponseHandling string
+
+// UnknownToolSettingsListResponse defines model for UnknownToolSettingsListResponse.
+type UnknownToolSettingsListResponse struct {
+	ProjectId string                       `json:"project_id"`
+	Servers   []UnknownToolSettingResponse `json:"servers"`
 }
 
 // UpdateIncidentRequest defines model for UpdateIncidentRequest.
@@ -26346,6 +27315,32 @@ type VoiceUsageSummary struct {
 	OutboundCallingEnabled bool       `json:"outbound_calling_enabled"`
 	Sessions30d            int        `json:"sessions_30d"`
 	WindowDays             *int       `json:"window_days,omitempty"`
+}
+
+// WaitingOnMeItem defines model for WaitingOnMeItem.
+type WaitingOnMeItem struct {
+	CreatedAt        *time.Time          `json:"created_at,omitempty"`
+	ExpiresAt        *time.Time          `json:"expires_at,omitempty"`
+	Id               string              `json:"id"`
+	Kind             WaitingOnMeItemKind `json:"kind"`
+	OrgId            *openapi_types.UUID `json:"org_id,omitempty"`
+	ProjectId        *openapi_types.UUID `json:"project_id,omitempty"`
+	ProjectName      *string             `json:"project_name,omitempty"`
+	RequestedByLabel *string             `json:"requested_by_label,omitempty"`
+	RequestedByMe    *bool               `json:"requested_by_me,omitempty"`
+	ReviewId         *string             `json:"review_id,omitempty"`
+	SubjectCode      string              `json:"subject_code"`
+	SubjectLabel     *string             `json:"subject_label,omitempty"`
+}
+
+// WaitingOnMeItemKind defines model for WaitingOnMeItem.Kind.
+type WaitingOnMeItemKind string
+
+// WaitingOnMeResponse defines model for WaitingOnMeResponse.
+type WaitingOnMeResponse struct {
+	Count     int               `json:"count"`
+	Items     []WaitingOnMeItem `json:"items"`
+	Truncated bool              `json:"truncated"`
 }
 
 // WebAuthnAssertionEnvelope defines model for WebAuthnAssertionEnvelope.
@@ -27287,6 +28282,7 @@ type AppApiV1RoutesIntegrityCheckpointsPendingChangeListItem struct {
 // AppApiV1RoutesPoliciesPendingChangeListItem defines model for app__api__v1__routes__policies__PendingChangeListItem.
 type AppApiV1RoutesPoliciesPendingChangeListItem struct {
 	AppliedAt                   *time.Time          `json:"applied_at,omitempty"`
+	ApprovalRequirementType     *string             `json:"approval_requirement_type,omitempty"`
 	ApproverPrincipalSubject    *string             `json:"approver_principal_subject,omitempty"`
 	ChangedFields               *[]string           `json:"changed_fields,omitempty"`
 	ExpiredAt                   *time.Time          `json:"expired_at,omitempty"`
@@ -27297,6 +28293,7 @@ type AppApiV1RoutesPoliciesPendingChangeListItem struct {
 	RequestedAt                 time.Time           `json:"requested_at"`
 	RequestedByPrincipalSubject string              `json:"requested_by_principal_subject"`
 	RuleCount                   *int                `json:"rule_count,omitempty"`
+	SelfConfirmPermitted        *bool               `json:"self_confirm_permitted,omitempty"`
 	Status                      string              `json:"status"`
 	TargetId                    *openapi_types.UUID `json:"target_id,omitempty"`
 	TargetOrgId                 *openapi_types.UUID `json:"target_org_id,omitempty"`
@@ -27480,7 +28477,7 @@ type RevokeApiKeyV1ApiKeysKeyIdRevokePostParams struct {
 
 // GetAssessmentV1AssessmentsAssessmentIdGetParams defines parameters for GetAssessmentV1AssessmentsAssessmentIdGet.
 type GetAssessmentV1AssessmentsAssessmentIdGetParams struct {
-	Email string `form:"email" json:"email"`
+	XAssessmentEmail string `json:"X-Assessment-Email"`
 }
 
 // VerifyCurrentStateV1AuditCheckpointsVerifyGetParams defines parameters for VerifyCurrentStateV1AuditCheckpointsVerifyGet.
@@ -27873,6 +28870,11 @@ type ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwa
 type GetDashboardProjectAgentBranchImpactV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdBranchImpactGetParams struct {
 	Operation           *string `form:"operation,omitempty" json:"operation,omitempty"`
 	IncludeDirectGrants *bool   `form:"include_direct_grants,omitempty" json:"include_direct_grants,omitempty"`
+}
+
+// ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetParams defines parameters for ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGet.
+type ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetParams struct {
+	Status *string `form:"status,omitempty" json:"status,omitempty"`
 }
 
 // CreateDashboardComplianceExportV1DashboardProjectsProjectIdComplianceExportsPostParams defines parameters for CreateDashboardComplianceExportV1DashboardProjectsProjectIdComplianceExportsPost.
@@ -29352,7 +30354,7 @@ type PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberI
 type PatchDashboardOrganizationMemberProjectCreationV1DashboardOrganizationsOrgIdMembersMemberIdProjectCreationPatchJSONRequestBody = DashboardOrganizationMemberProjectCreationRequest
 
 // ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostJSONRequestBody defines body for ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePost for application/json ContentType.
-type ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostJSONRequestBody = PendingChangeDecisionRequest
+type ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostJSONRequestBody = PendingChangeApprovalRequest
 
 // RejectOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdRejectPostJSONRequestBody defines body for RejectOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdRejectPost for application/json ContentType.
 type RejectOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdRejectPostJSONRequestBody = PendingChangeDecisionRequest
@@ -29423,6 +30425,15 @@ type PostDashboardProjectAuthorityVerifyAgentV1DashboardProjectsProjectIdAuthori
 // PostDashboardCliSetupTokenV1DashboardProjectsProjectIdAuthorityCliSetupTokensPostJSONRequestBody defines body for PostDashboardCliSetupTokenV1DashboardProjectsProjectIdAuthorityCliSetupTokensPost for application/json ContentType.
 type PostDashboardCliSetupTokenV1DashboardProjectsProjectIdAuthorityCliSetupTokensPostJSONRequestBody = DashboardCliSetupTokenRequest
 
+// ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostJSONRequestBody defines body for ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePost for application/json ContentType.
+type ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostJSONRequestBody = AuthorityEnrollmentDecisionRequest
+
+// RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostJSONRequestBody defines body for RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPost for application/json ContentType.
+type RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostJSONRequestBody = AuthorityEnrollmentDecisionRequest
+
+// PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchJSONRequestBody defines body for PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatch for application/json ContentType.
+type PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchJSONRequestBody = AuthorityEnrollmentSettingsUpdateRequest
+
 // PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostJSONRequestBody defines body for PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePost for application/json ContentType.
 type PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostJSONRequestBody = AuthorityReauthorizeRequest
 
@@ -29489,6 +30500,9 @@ type PostInvestigationReportV1DashboardProjectsProjectIdInvestigationsReportPost
 // CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostJSONRequestBody defines body for CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPost for application/json ContentType.
 type CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostJSONRequestBody = MCPServerCreateRequest
 
+// PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutJSONRequestBody defines body for PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPut for application/json ContentType.
+type PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutJSONRequestBody = UnknownToolSettingRequest
+
 // PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchJSONRequestBody defines body for PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatch for application/json ContentType.
 type PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchJSONRequestBody = MCPServerPatchRequest
 
@@ -29499,7 +30513,7 @@ type SetDashboardProjectMcpServerSecretEndpointV1DashboardProjectsProjectIdMcpSe
 type DiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpServersServerRefToolContractsDiscoverPostJSONRequestBody = DashboardMCPToolContractDiscoverRequest
 
 // ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostJSONRequestBody defines body for ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePost for application/json ContentType.
-type ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostJSONRequestBody = PendingChangeDecisionRequest
+type ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostJSONRequestBody = PendingChangeApprovalRequest
 
 // RejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdRejectPostJSONRequestBody defines body for RejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdRejectPost for application/json ContentType.
 type RejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdRejectPostJSONRequestBody = PendingChangeDecisionRequest
@@ -29536,6 +30550,12 @@ type SimulateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyA
 
 // ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostJSONRequestBody defines body for ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePost for application/json ContentType.
 type ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostJSONRequestBody = PolicyAuthoringValidationRequest
+
+// AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody defines body for AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost for application/json ContentType.
+type AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody = PolicySuggestionAcceptRequest
+
+// DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostJSONRequestBody defines body for DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPost for application/json ContentType.
+type DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostJSONRequestBody = PolicySuggestionDismissRequest
 
 // SetDashboardProjectProviderKeyV1DashboardProjectsProjectIdProvidersProviderKeyPutJSONRequestBody defines body for SetDashboardProjectProviderKeyV1DashboardProjectsProjectIdProvidersProviderKeyPut for application/json ContentType.
 type SetDashboardProjectProviderKeyV1DashboardProjectsProjectIdProvidersProviderKeyPutJSONRequestBody = DashboardProviderKeySetRequest
@@ -29707,6 +30727,21 @@ type ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostJSONR
 
 // ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostJSONRequestBody defines body for ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPost for application/json ContentType.
 type ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostJSONRequestBody = ApplyTemplateRequest
+
+// ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostJSONRequestBody defines body for ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPost for application/json ContentType.
+type ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostJSONRequestBody = ToolDescriptionsConfirmRequest
+
+// PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostJSONRequestBody defines body for PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPost for application/json ContentType.
+type PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostJSONRequestBody = ToolDescriptionsRequest
+
+// ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostJSONRequestBody defines body for ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePost for application/json ContentType.
+type ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostJSONRequestBody = ToolDescriptionsChallengeRequest
+
+// RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostJSONRequestBody defines body for RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePost for application/json ContentType.
+type RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostJSONRequestBody = RevokeRequest
+
+// ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostJSONRequestBody defines body for ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePost for application/json ContentType.
+type ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostJSONRequestBody = RevokeChallengeRequest
 
 // SetProjectMcpServerSecretEndpointV1ProjectsProjectIdMcpServersServerRefSecretPutJSONRequestBody defines body for SetProjectMcpServerSecretEndpointV1ProjectsProjectIdMcpServersServerRefSecretPut for application/json ContentType.
 type SetProjectMcpServerSecretEndpointV1ProjectsProjectIdMcpServersServerRefSecretPutJSONRequestBody = MCPServerSecretSetRequest
@@ -31782,6 +32817,68 @@ func (a XAIChatCompletionsProxyRequest) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
+// AsAuditExportPermitSourceUsageVerificationMethod0 returns the union data inside the AuditExportPermitSource_UsageVerificationMethod as a AuditExportPermitSourceUsageVerificationMethod0
+func (t AuditExportPermitSource_UsageVerificationMethod) AsAuditExportPermitSourceUsageVerificationMethod0() (AuditExportPermitSourceUsageVerificationMethod0, error) {
+	var body AuditExportPermitSourceUsageVerificationMethod0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAuditExportPermitSourceUsageVerificationMethod0 overwrites any union data inside the AuditExportPermitSource_UsageVerificationMethod as the provided AuditExportPermitSourceUsageVerificationMethod0
+func (t *AuditExportPermitSource_UsageVerificationMethod) FromAuditExportPermitSourceUsageVerificationMethod0(v AuditExportPermitSourceUsageVerificationMethod0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAuditExportPermitSourceUsageVerificationMethod0 performs a merge with any union data inside the AuditExportPermitSource_UsageVerificationMethod, using the provided AuditExportPermitSourceUsageVerificationMethod0
+func (t *AuditExportPermitSource_UsageVerificationMethod) MergeAuditExportPermitSourceUsageVerificationMethod0(v AuditExportPermitSourceUsageVerificationMethod0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAuditExportPermitSourceUsageVerificationMethod1 returns the union data inside the AuditExportPermitSource_UsageVerificationMethod as a AuditExportPermitSourceUsageVerificationMethod1
+func (t AuditExportPermitSource_UsageVerificationMethod) AsAuditExportPermitSourceUsageVerificationMethod1() (AuditExportPermitSourceUsageVerificationMethod1, error) {
+	var body AuditExportPermitSourceUsageVerificationMethod1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAuditExportPermitSourceUsageVerificationMethod1 overwrites any union data inside the AuditExportPermitSource_UsageVerificationMethod as the provided AuditExportPermitSourceUsageVerificationMethod1
+func (t *AuditExportPermitSource_UsageVerificationMethod) FromAuditExportPermitSourceUsageVerificationMethod1(v AuditExportPermitSourceUsageVerificationMethod1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAuditExportPermitSourceUsageVerificationMethod1 performs a merge with any union data inside the AuditExportPermitSource_UsageVerificationMethod, using the provided AuditExportPermitSourceUsageVerificationMethod1
+func (t *AuditExportPermitSource_UsageVerificationMethod) MergeAuditExportPermitSourceUsageVerificationMethod1(v AuditExportPermitSourceUsageVerificationMethod1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AuditExportPermitSource_UsageVerificationMethod) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AuditExportPermitSource_UsageVerificationMethod) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsObservabilityActivityItemPolicyVersion0 returns the union data inside the ObservabilityActivityItem_PolicyVersion as a ObservabilityActivityItemPolicyVersion0
 func (t ObservabilityActivityItem_PolicyVersion) AsObservabilityActivityItemPolicyVersion0() (ObservabilityActivityItemPolicyVersion0, error) {
 	var body ObservabilityActivityItemPolicyVersion0
@@ -31840,6 +32937,68 @@ func (t ObservabilityActivityItem_PolicyVersion) MarshalJSON() ([]byte, error) {
 }
 
 func (t *ObservabilityActivityItem_PolicyVersion) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPermitAuditItemUsageVerificationMethod0 returns the union data inside the PermitAuditItem_UsageVerificationMethod as a PermitAuditItemUsageVerificationMethod0
+func (t PermitAuditItem_UsageVerificationMethod) AsPermitAuditItemUsageVerificationMethod0() (PermitAuditItemUsageVerificationMethod0, error) {
+	var body PermitAuditItemUsageVerificationMethod0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitAuditItemUsageVerificationMethod0 overwrites any union data inside the PermitAuditItem_UsageVerificationMethod as the provided PermitAuditItemUsageVerificationMethod0
+func (t *PermitAuditItem_UsageVerificationMethod) FromPermitAuditItemUsageVerificationMethod0(v PermitAuditItemUsageVerificationMethod0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitAuditItemUsageVerificationMethod0 performs a merge with any union data inside the PermitAuditItem_UsageVerificationMethod, using the provided PermitAuditItemUsageVerificationMethod0
+func (t *PermitAuditItem_UsageVerificationMethod) MergePermitAuditItemUsageVerificationMethod0(v PermitAuditItemUsageVerificationMethod0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPermitAuditItemUsageVerificationMethod1 returns the union data inside the PermitAuditItem_UsageVerificationMethod as a PermitAuditItemUsageVerificationMethod1
+func (t PermitAuditItem_UsageVerificationMethod) AsPermitAuditItemUsageVerificationMethod1() (PermitAuditItemUsageVerificationMethod1, error) {
+	var body PermitAuditItemUsageVerificationMethod1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitAuditItemUsageVerificationMethod1 overwrites any union data inside the PermitAuditItem_UsageVerificationMethod as the provided PermitAuditItemUsageVerificationMethod1
+func (t *PermitAuditItem_UsageVerificationMethod) FromPermitAuditItemUsageVerificationMethod1(v PermitAuditItemUsageVerificationMethod1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitAuditItemUsageVerificationMethod1 performs a merge with any union data inside the PermitAuditItem_UsageVerificationMethod, using the provided PermitAuditItemUsageVerificationMethod1
+func (t *PermitAuditItem_UsageVerificationMethod) MergePermitAuditItemUsageVerificationMethod1(v PermitAuditItemUsageVerificationMethod1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermitAuditItem_UsageVerificationMethod) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermitAuditItem_UsageVerificationMethod) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -31906,6 +33065,68 @@ func (t *PermitAuditItem_Work) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsPermitLogOutUsageVerificationMethod0 returns the union data inside the PermitLogOut_UsageVerificationMethod as a PermitLogOutUsageVerificationMethod0
+func (t PermitLogOut_UsageVerificationMethod) AsPermitLogOutUsageVerificationMethod0() (PermitLogOutUsageVerificationMethod0, error) {
+	var body PermitLogOutUsageVerificationMethod0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitLogOutUsageVerificationMethod0 overwrites any union data inside the PermitLogOut_UsageVerificationMethod as the provided PermitLogOutUsageVerificationMethod0
+func (t *PermitLogOut_UsageVerificationMethod) FromPermitLogOutUsageVerificationMethod0(v PermitLogOutUsageVerificationMethod0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitLogOutUsageVerificationMethod0 performs a merge with any union data inside the PermitLogOut_UsageVerificationMethod, using the provided PermitLogOutUsageVerificationMethod0
+func (t *PermitLogOut_UsageVerificationMethod) MergePermitLogOutUsageVerificationMethod0(v PermitLogOutUsageVerificationMethod0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPermitLogOutUsageVerificationMethod1 returns the union data inside the PermitLogOut_UsageVerificationMethod as a PermitLogOutUsageVerificationMethod1
+func (t PermitLogOut_UsageVerificationMethod) AsPermitLogOutUsageVerificationMethod1() (PermitLogOutUsageVerificationMethod1, error) {
+	var body PermitLogOutUsageVerificationMethod1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitLogOutUsageVerificationMethod1 overwrites any union data inside the PermitLogOut_UsageVerificationMethod as the provided PermitLogOutUsageVerificationMethod1
+func (t *PermitLogOut_UsageVerificationMethod) FromPermitLogOutUsageVerificationMethod1(v PermitLogOutUsageVerificationMethod1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitLogOutUsageVerificationMethod1 performs a merge with any union data inside the PermitLogOut_UsageVerificationMethod, using the provided PermitLogOutUsageVerificationMethod1
+func (t *PermitLogOut_UsageVerificationMethod) MergePermitLogOutUsageVerificationMethod1(v PermitLogOutUsageVerificationMethod1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermitLogOut_UsageVerificationMethod) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermitLogOut_UsageVerificationMethod) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsWorkPermitProjection returns the union data inside the PermitLogOut_Work as a WorkPermitProjection
 func (t PermitLogOut_Work) AsWorkPermitProjection() (WorkPermitProjection, error) {
 	var body WorkPermitProjection
@@ -31964,6 +33185,68 @@ func (t PermitLogOut_Work) MarshalJSON() ([]byte, error) {
 }
 
 func (t *PermitLogOut_Work) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPermitReceiptCostUsageVerificationMethod0 returns the union data inside the PermitReceiptCost_UsageVerificationMethod as a PermitReceiptCostUsageVerificationMethod0
+func (t PermitReceiptCost_UsageVerificationMethod) AsPermitReceiptCostUsageVerificationMethod0() (PermitReceiptCostUsageVerificationMethod0, error) {
+	var body PermitReceiptCostUsageVerificationMethod0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitReceiptCostUsageVerificationMethod0 overwrites any union data inside the PermitReceiptCost_UsageVerificationMethod as the provided PermitReceiptCostUsageVerificationMethod0
+func (t *PermitReceiptCost_UsageVerificationMethod) FromPermitReceiptCostUsageVerificationMethod0(v PermitReceiptCostUsageVerificationMethod0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitReceiptCostUsageVerificationMethod0 performs a merge with any union data inside the PermitReceiptCost_UsageVerificationMethod, using the provided PermitReceiptCostUsageVerificationMethod0
+func (t *PermitReceiptCost_UsageVerificationMethod) MergePermitReceiptCostUsageVerificationMethod0(v PermitReceiptCostUsageVerificationMethod0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPermitReceiptCostUsageVerificationMethod1 returns the union data inside the PermitReceiptCost_UsageVerificationMethod as a PermitReceiptCostUsageVerificationMethod1
+func (t PermitReceiptCost_UsageVerificationMethod) AsPermitReceiptCostUsageVerificationMethod1() (PermitReceiptCostUsageVerificationMethod1, error) {
+	var body PermitReceiptCostUsageVerificationMethod1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitReceiptCostUsageVerificationMethod1 overwrites any union data inside the PermitReceiptCost_UsageVerificationMethod as the provided PermitReceiptCostUsageVerificationMethod1
+func (t *PermitReceiptCost_UsageVerificationMethod) FromPermitReceiptCostUsageVerificationMethod1(v PermitReceiptCostUsageVerificationMethod1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitReceiptCostUsageVerificationMethod1 performs a merge with any union data inside the PermitReceiptCost_UsageVerificationMethod, using the provided PermitReceiptCostUsageVerificationMethod1
+func (t *PermitReceiptCost_UsageVerificationMethod) MergePermitReceiptCostUsageVerificationMethod1(v PermitReceiptCostUsageVerificationMethod1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermitReceiptCost_UsageVerificationMethod) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermitReceiptCost_UsageVerificationMethod) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -32239,6 +33522,130 @@ func (t PermitUsageReportRequest_NormalizedUsage_AdditionalProperties) MarshalJS
 }
 
 func (t *PermitUsageReportRequest_NormalizedUsage_AdditionalProperties) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPermitUsageVerificationOutMethod0 returns the union data inside the PermitUsageVerificationOut_Method as a PermitUsageVerificationOutMethod0
+func (t PermitUsageVerificationOut_Method) AsPermitUsageVerificationOutMethod0() (PermitUsageVerificationOutMethod0, error) {
+	var body PermitUsageVerificationOutMethod0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitUsageVerificationOutMethod0 overwrites any union data inside the PermitUsageVerificationOut_Method as the provided PermitUsageVerificationOutMethod0
+func (t *PermitUsageVerificationOut_Method) FromPermitUsageVerificationOutMethod0(v PermitUsageVerificationOutMethod0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitUsageVerificationOutMethod0 performs a merge with any union data inside the PermitUsageVerificationOut_Method, using the provided PermitUsageVerificationOutMethod0
+func (t *PermitUsageVerificationOut_Method) MergePermitUsageVerificationOutMethod0(v PermitUsageVerificationOutMethod0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPermitUsageVerificationOutMethod1 returns the union data inside the PermitUsageVerificationOut_Method as a PermitUsageVerificationOutMethod1
+func (t PermitUsageVerificationOut_Method) AsPermitUsageVerificationOutMethod1() (PermitUsageVerificationOutMethod1, error) {
+	var body PermitUsageVerificationOutMethod1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitUsageVerificationOutMethod1 overwrites any union data inside the PermitUsageVerificationOut_Method as the provided PermitUsageVerificationOutMethod1
+func (t *PermitUsageVerificationOut_Method) FromPermitUsageVerificationOutMethod1(v PermitUsageVerificationOutMethod1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitUsageVerificationOutMethod1 performs a merge with any union data inside the PermitUsageVerificationOut_Method, using the provided PermitUsageVerificationOutMethod1
+func (t *PermitUsageVerificationOut_Method) MergePermitUsageVerificationOutMethod1(v PermitUsageVerificationOutMethod1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermitUsageVerificationOut_Method) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermitUsageVerificationOut_Method) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPermitUsageVerificationSummaryMethod0 returns the union data inside the PermitUsageVerificationSummary_Method as a PermitUsageVerificationSummaryMethod0
+func (t PermitUsageVerificationSummary_Method) AsPermitUsageVerificationSummaryMethod0() (PermitUsageVerificationSummaryMethod0, error) {
+	var body PermitUsageVerificationSummaryMethod0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitUsageVerificationSummaryMethod0 overwrites any union data inside the PermitUsageVerificationSummary_Method as the provided PermitUsageVerificationSummaryMethod0
+func (t *PermitUsageVerificationSummary_Method) FromPermitUsageVerificationSummaryMethod0(v PermitUsageVerificationSummaryMethod0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitUsageVerificationSummaryMethod0 performs a merge with any union data inside the PermitUsageVerificationSummary_Method, using the provided PermitUsageVerificationSummaryMethod0
+func (t *PermitUsageVerificationSummary_Method) MergePermitUsageVerificationSummaryMethod0(v PermitUsageVerificationSummaryMethod0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPermitUsageVerificationSummaryMethod1 returns the union data inside the PermitUsageVerificationSummary_Method as a PermitUsageVerificationSummaryMethod1
+func (t PermitUsageVerificationSummary_Method) AsPermitUsageVerificationSummaryMethod1() (PermitUsageVerificationSummaryMethod1, error) {
+	var body PermitUsageVerificationSummaryMethod1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermitUsageVerificationSummaryMethod1 overwrites any union data inside the PermitUsageVerificationSummary_Method as the provided PermitUsageVerificationSummaryMethod1
+func (t *PermitUsageVerificationSummary_Method) FromPermitUsageVerificationSummaryMethod1(v PermitUsageVerificationSummaryMethod1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermitUsageVerificationSummaryMethod1 performs a merge with any union data inside the PermitUsageVerificationSummary_Method, using the provided PermitUsageVerificationSummaryMethod1
+func (t *PermitUsageVerificationSummary_Method) MergePermitUsageVerificationSummaryMethod1(v PermitUsageVerificationSummaryMethod1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermitUsageVerificationSummary_Method) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermitUsageVerificationSummary_Method) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -37478,6 +38885,9 @@ type ClientInterface interface {
 	// GetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGet request
 	GetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGet(ctx context.Context, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetDashboardWaitingOnMeV1DashboardMeWaitingGet request
+	GetDashboardWaitingOnMeV1DashboardMeWaitingGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetDashboardObservabilityActivityV1DashboardObservabilityActivityGet request
 	GetDashboardObservabilityActivityV1DashboardObservabilityActivityGet(ctx context.Context, params *GetDashboardObservabilityActivityV1DashboardObservabilityActivityGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -37764,6 +39174,27 @@ type ClientInterface interface {
 
 	PostDashboardCliSetupTokenV1DashboardProjectsProjectIdAuthorityCliSetupTokensPost(ctx context.Context, projectId openapi_types.UUID, body PostDashboardCliSetupTokenV1DashboardProjectsProjectIdAuthorityCliSetupTokensPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGet request
+	ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGet(ctx context.Context, projectId openapi_types.UUID, params *ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostWithBody request with any body
+	ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostWithBody(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePost(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, body ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostWithBody request with any body
+	RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostWithBody(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPost(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, body RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGet request
+	GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGet(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBody request with any body
+	PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatch(ctx context.Context, projectId openapi_types.UUID, body PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostWithBody request with any body
 	PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostWithBody(ctx context.Context, projectId openapi_types.UUID, grantId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -37781,6 +39212,9 @@ type ClientInterface interface {
 	PatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAuthoritySupervisorPatchWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	PatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAuthoritySupervisorPatch(ctx context.Context, projectId openapi_types.UUID, body PatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAuthoritySupervisorPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGet request
+	GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDashboardComplianceControlsV1DashboardProjectsProjectIdComplianceControlsGet request
 	GetDashboardComplianceControlsV1DashboardProjectsProjectIdComplianceControlsGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -37974,6 +39408,9 @@ type ClientInterface interface {
 
 	PostInvestigationReportV1DashboardProjectsProjectIdInvestigationsReportPost(ctx context.Context, projectId string, body PostInvestigationReportV1DashboardProjectsProjectIdInvestigationsReportPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGet request
+	GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGet request
 	GetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -37987,6 +39424,14 @@ type ClientInterface interface {
 	CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPost(ctx context.Context, projectId string, body CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGet request
+	GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGet(ctx context.Context, projectId string, serverId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBody request with any body
+	PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBody(ctx context.Context, projectId string, serverId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPut(ctx context.Context, projectId string, serverId string, body PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteDashboardProjectMcpServerCompatV1DashboardProjectsProjectIdMcpServersServerRefDelete request
 	DeleteDashboardProjectMcpServerCompatV1DashboardProjectsProjectIdMcpServersServerRefDelete(ctx context.Context, projectId string, serverRef string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -38029,6 +39474,9 @@ type ClientInterface interface {
 	DiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpServersServerRefToolContractsDiscoverPostWithBody(ctx context.Context, projectId string, serverRef string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	DiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpServersServerRefToolContractsDiscoverPost(ctx context.Context, projectId string, serverRef string, body DiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpServersServerRefToolContractsDiscoverPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGet request
+	ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDashboardObservabilityAnomaliesV1DashboardProjectsProjectIdObservabilityAnomaliesGet request
 	GetDashboardObservabilityAnomaliesV1DashboardProjectsProjectIdObservabilityAnomaliesGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -38149,6 +39597,12 @@ type ClientInterface interface {
 
 	PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatch(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, body PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDelete request
+	DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDelete(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPut request
+	PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPut(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePost request
 	ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePost(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -38175,6 +39629,22 @@ type ClientInterface interface {
 	ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePost(ctx context.Context, projectId string, body ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGet request
+	ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGet(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost request
+	UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost(ctx context.Context, projectId openapi_types.UUID, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBody request with any body
+	AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBody(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBody request with any body
+	DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBody(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPost(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGet request
 	GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGet(ctx context.Context, projectId string, params *GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -38700,6 +40170,34 @@ type ClientInterface interface {
 
 	// ListProjectMcpServersV1ProjectsProjectIdMcpServersGet request
 	ListProjectMcpServersV1ProjectsProjectIdMcpServersGet(ctx context.Context, projectId string, params *ListProjectMcpServersV1ProjectsProjectIdMcpServersGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGet request
+	ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGet(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostWithBody request with any body
+	ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostWithBody(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPost(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, body ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostWithBody request with any body
+	PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostWithBody(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPost(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, body PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostWithBody request with any body
+	ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostWithBody(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePost(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, body ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostWithBody request with any body
+	RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostWithBody(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePost(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, body RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostWithBody request with any body
+	ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostWithBody(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePost(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, body ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListProjectMcpServerDecisionsV1ProjectsProjectIdMcpServersServerRefDecisionsGet request
 	ListProjectMcpServerDecisionsV1ProjectsProjectIdMcpServersServerRefDecisionsGet(ctx context.Context, projectId string, serverRef string, params *ListProjectMcpServerDecisionsV1ProjectsProjectIdMcpServersServerRefDecisionsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -40997,6 +42495,18 @@ func (c *KeelHTTPClient) GetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionI
 	return c.Client.Do(req)
 }
 
+func (c *KeelHTTPClient) GetDashboardWaitingOnMeV1DashboardMeWaitingGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDashboardWaitingOnMeV1DashboardMeWaitingGetRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *KeelHTTPClient) GetDashboardObservabilityActivityV1DashboardObservabilityActivityGet(ctx context.Context, params *GetDashboardObservabilityActivityV1DashboardObservabilityActivityGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDashboardObservabilityActivityV1DashboardObservabilityActivityGetRequest(c.Server, params)
 	if err != nil {
@@ -42281,6 +43791,102 @@ func (c *KeelHTTPClient) PostDashboardCliSetupTokenV1DashboardProjectsProjectIdA
 	return c.Client.Do(req)
 }
 
+func (c *KeelHTTPClient) ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGet(ctx context.Context, projectId openapi_types.UUID, params *ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetRequest(c.Server, projectId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostWithBody(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostRequestWithBody(c.Server, projectId, changeId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePost(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, body ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostRequest(c.Server, projectId, changeId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostWithBody(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostRequestWithBody(c.Server, projectId, changeId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPost(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, body RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostRequest(c.Server, projectId, changeId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGet(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetRequest(c.Server, projectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequestWithBody(c.Server, projectId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatch(ctx context.Context, projectId openapi_types.UUID, body PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequest(c.Server, projectId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostWithBody(ctx context.Context, projectId openapi_types.UUID, grantId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostRequestWithBody(c.Server, projectId, grantId, contentType, body)
 	if err != nil {
@@ -42355,6 +43961,18 @@ func (c *KeelHTTPClient) PatchDashboardProjectAuthoritySupervisorV1DashboardProj
 
 func (c *KeelHTTPClient) PatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAuthoritySupervisorPatch(ctx context.Context, projectId openapi_types.UUID, body PatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAuthoritySupervisorPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAuthoritySupervisorPatchRequest(c.Server, projectId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetRequest(c.Server, projectId)
 	if err != nil {
 		return nil, err
 	}
@@ -43205,6 +44823,18 @@ func (c *KeelHTTPClient) PostInvestigationReportV1DashboardProjectsProjectIdInve
 	return c.Client.Do(req)
 }
 
+func (c *KeelHTTPClient) GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetRequest(c.Server, projectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *KeelHTTPClient) GetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGetRequest(c.Server, projectId)
 	if err != nil {
@@ -43255,6 +44885,42 @@ func (c *KeelHTTPClient) CreateDashboardProjectMcpServerV1DashboardProjectsProje
 
 func (c *KeelHTTPClient) CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPost(ctx context.Context, projectId string, body CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostRequest(c.Server, projectId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGet(ctx context.Context, projectId string, serverId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetRequest(c.Server, projectId, serverId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBody(ctx context.Context, projectId string, serverId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequestWithBody(c.Server, projectId, serverId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPut(ctx context.Context, projectId string, serverId string, body PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequest(c.Server, projectId, serverId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -43435,6 +45101,18 @@ func (c *KeelHTTPClient) DiscoverDashboardProjectMcpToolContractsV1DashboardProj
 
 func (c *KeelHTTPClient) DiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpServersServerRefToolContractsDiscoverPost(ctx context.Context, projectId string, serverRef string, body DiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpServersServerRefToolContractsDiscoverPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpServersServerRefToolContractsDiscoverPostRequest(c.Server, projectId, serverRef, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetRequest(c.Server, projectId)
 	if err != nil {
 		return nil, err
 	}
@@ -43961,6 +45639,30 @@ func (c *KeelHTTPClient) PatchDashboardProjectPolicyV1DashboardProjectsProjectId
 	return c.Client.Do(req)
 }
 
+func (c *KeelHTTPClient) DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDelete(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteRequest(c.Server, projectId, policyId, principalId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPut(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutRequest(c.Server, projectId, policyId, principalId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *KeelHTTPClient) ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePost(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostRequest(c.Server, projectId, policyId)
 	if err != nil {
@@ -44071,6 +45773,78 @@ func (c *KeelHTTPClient) ValidateDashboardPolicyAuthoringDocumentV1DashboardProj
 
 func (c *KeelHTTPClient) ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePost(ctx context.Context, projectId string, body ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostRequest(c.Server, projectId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGet(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetRequest(c.Server, projectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost(ctx context.Context, projectId openapi_types.UUID, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostRequest(c.Server, projectId, decisionId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBody(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequestWithBody(c.Server, projectId, suggestionKey, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequest(c.Server, projectId, suggestionKey, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBody(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostRequestWithBody(c.Server, projectId, suggestionKey, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPost(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostRequest(c.Server, projectId, suggestionKey, body)
 	if err != nil {
 		return nil, err
 	}
@@ -46399,6 +48173,138 @@ func (c *KeelHTTPClient) GetProjectCostForecastV1ProjectsProjectIdCostForecastGe
 
 func (c *KeelHTTPClient) ListProjectMcpServersV1ProjectsProjectIdMcpServersGet(ctx context.Context, projectId string, params *ListProjectMcpServersV1ProjectsProjectIdMcpServersGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListProjectMcpServersV1ProjectsProjectIdMcpServersGetRequest(c.Server, projectId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGet(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetRequest(c.Server, projectId, serverId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostWithBody(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostRequestWithBody(c.Server, projectId, serverId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPost(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, body ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostRequest(c.Server, projectId, serverId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostWithBody(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostRequestWithBody(c.Server, projectId, serverId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPost(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, body PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostRequest(c.Server, projectId, serverId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostWithBody(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostRequestWithBody(c.Server, projectId, serverId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePost(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, body ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostRequest(c.Server, projectId, serverId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostWithBody(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostRequestWithBody(c.Server, projectId, serverId, toolName, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePost(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, body RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostRequest(c.Server, projectId, serverId, toolName, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostWithBody(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostRequestWithBody(c.Server, projectId, serverId, toolName, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePost(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, body ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostRequest(c.Server, projectId, serverId, toolName, body)
 	if err != nil {
 		return nil, err
 	}
@@ -49958,32 +51864,22 @@ func NewGetAssessmentV1AssessmentsAssessmentIdGetRequest(server string, assessme
 		return nil, err
 	}
 
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "email", params.Email, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+
+		var headerParam0 string
+
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Assessment-Email", params.XAssessmentEmail, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("X-Assessment-Email", headerParam0)
+
 	}
 
 	return req, nil
@@ -53308,6 +55204,33 @@ func NewGetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGetRequest(serve
 	}
 
 	operationPath := fmt.Sprintf("/v1/dashboard/mcp/decisions/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetDashboardWaitingOnMeV1DashboardMeWaitingGetRequest generates requests for GetDashboardWaitingOnMeV1DashboardMeWaitingGet
+func NewGetDashboardWaitingOnMeV1DashboardMeWaitingGetRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/me/waiting")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -57255,6 +59178,256 @@ func NewPostDashboardCliSetupTokenV1DashboardProjectsProjectIdAuthorityCliSetupT
 	return req, nil
 }
 
+// NewListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetRequest generates requests for ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGet
+func NewListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetRequest(server string, projectId openapi_types.UUID, params *ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/authority/enrollment-requests", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostRequest calls the generic ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePost builder with application/json body
+func NewApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostRequest(server string, projectId openapi_types.UUID, changeId openapi_types.UUID, body ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostRequestWithBody(server, projectId, changeId, "application/json", bodyReader)
+}
+
+// NewApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostRequestWithBody generates requests for ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePost with any type of body
+func NewApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostRequestWithBody(server string, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "change_id", changeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/authority/enrollment-requests/%s/approve", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostRequest calls the generic RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPost builder with application/json body
+func NewRejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostRequest(server string, projectId openapi_types.UUID, changeId openapi_types.UUID, body RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostRequestWithBody(server, projectId, changeId, "application/json", bodyReader)
+}
+
+// NewRejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostRequestWithBody generates requests for RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPost with any type of body
+func NewRejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostRequestWithBody(server string, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "change_id", changeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/authority/enrollment-requests/%s/reject", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetRequest generates requests for GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGet
+func NewGetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetRequest(server string, projectId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/authority/enrollment-settings", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequest calls the generic PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatch builder with application/json body
+func NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequest(server string, projectId openapi_types.UUID, body PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequestWithBody(server, projectId, "application/json", bodyReader)
+}
+
+// NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequestWithBody generates requests for PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatch with any type of body
+func NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequestWithBody(server string, projectId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/authority/enrollment-settings", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewPostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostRequest calls the generic PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePost builder with application/json body
 func NewPostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostRequest(server string, projectId openapi_types.UUID, grantId openapi_types.UUID, body PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -57440,6 +59613,40 @@ func NewPatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAuth
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetRequest generates requests for GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGet
+func NewGetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetRequest(server string, projectId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/changes/latest", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -59960,6 +62167,40 @@ func NewPostInvestigationReportV1DashboardProjectsProjectIdInvestigationsReportP
 	return req, nil
 }
 
+// NewGetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetRequest generates requests for GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGet
+func NewGetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetRequest(server string, projectId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/keel-rules", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGetRequest generates requests for GetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGet
 func NewGetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGetRequest(server string, projectId string) (*http.Request, error) {
 	var err error
@@ -60166,6 +62407,101 @@ func NewCreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPos
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetRequest generates requests for GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGet
+func NewGetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetRequest(server string, projectId string, serverId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "server_id", serverId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/mcp/servers/%s/unknown-tools", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequest calls the generic PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPut builder with application/json body
+func NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequest(server string, projectId string, serverId string, body PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequestWithBody(server, projectId, serverId, "application/json", bodyReader)
+}
+
+// NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequestWithBody generates requests for PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPut with any type of body
+func NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequestWithBody(server string, projectId string, serverId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "server_id", serverId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/mcp/servers/%s/unknown-tools", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -60864,6 +63200,40 @@ func NewDiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpS
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetRequest generates requests for ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGet
+func NewListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetRequest(server string, projectId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/mcp/unknown-tools", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -62936,6 +65306,102 @@ func NewPatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdP
 	return req, nil
 }
 
+// NewDeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteRequest generates requests for DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDelete
+func NewDeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteRequest(server string, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "policy_id", policyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "principal_id", principalId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/policies/%s/agents/%s", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutRequest generates requests for PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPut
+func NewPutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutRequest(server string, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "policy_id", policyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "principal_id", principalId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/policies/%s/agents/%s", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostRequest generates requests for ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePost
 func NewArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostRequest(server string, projectId openapi_types.UUID, policyId openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -63201,6 +65667,189 @@ func NewValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPoli
 	}
 
 	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/policy-authoring/validate", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetRequest generates requests for ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGet
+func NewListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetRequest(server string, projectId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/policy-suggestions", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostRequest generates requests for UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost
+func NewUndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostRequest(server string, projectId openapi_types.UUID, decisionId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "decision_id", decisionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/policy-suggestions/decisions/%s/undo", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequest calls the generic AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost builder with application/json body
+func NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequest(server string, projectId openapi_types.UUID, suggestionKey string, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequestWithBody(server, projectId, suggestionKey, "application/json", bodyReader)
+}
+
+// NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequestWithBody generates requests for AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost with any type of body
+func NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequestWithBody(server string, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "suggestion_key", suggestionKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/policy-suggestions/%s/accept", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostRequest calls the generic DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPost builder with application/json body
+func NewDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostRequest(server string, projectId openapi_types.UUID, suggestionKey string, body DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostRequestWithBody(server, projectId, suggestionKey, "application/json", bodyReader)
+}
+
+// NewDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostRequestWithBody generates requests for DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPost with any type of body
+func NewDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostRequestWithBody(server string, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "suggestion_key", suggestionKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/policy-suggestions/%s/dismiss", pathParam0, pathParam1)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -70542,6 +73191,331 @@ func NewListProjectMcpServersV1ProjectsProjectIdMcpServersGetRequest(server stri
 	return req, nil
 }
 
+// NewListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetRequest generates requests for ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGet
+func NewListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetRequest(server string, projectId openapi_types.UUID, serverId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "server_id", serverId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/mcp/servers/%s/tool-descriptions", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostRequest calls the generic ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPost builder with application/json body
+func NewConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostRequest(server string, projectId openapi_types.UUID, serverId openapi_types.UUID, body ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostRequestWithBody(server, projectId, serverId, "application/json", bodyReader)
+}
+
+// NewConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostRequestWithBody generates requests for ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPost with any type of body
+func NewConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostRequestWithBody(server string, projectId openapi_types.UUID, serverId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "server_id", serverId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/mcp/servers/%s/tool-descriptions", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostRequest calls the generic PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPost builder with application/json body
+func NewPreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostRequest(server string, projectId openapi_types.UUID, serverId openapi_types.UUID, body PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostRequestWithBody(server, projectId, serverId, "application/json", bodyReader)
+}
+
+// NewPreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostRequestWithBody generates requests for PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPost with any type of body
+func NewPreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostRequestWithBody(server string, projectId openapi_types.UUID, serverId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "server_id", serverId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/mcp/servers/%s/tool-descriptions/preview", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostRequest calls the generic ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePost builder with application/json body
+func NewToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostRequest(server string, projectId openapi_types.UUID, serverId openapi_types.UUID, body ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostRequestWithBody(server, projectId, serverId, "application/json", bodyReader)
+}
+
+// NewToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostRequestWithBody generates requests for ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePost with any type of body
+func NewToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostRequestWithBody(server string, projectId openapi_types.UUID, serverId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "server_id", serverId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/mcp/servers/%s/tool-descriptions/step-up/challenge", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostRequest calls the generic RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePost builder with application/json body
+func NewRevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostRequest(server string, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, body RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostRequestWithBody(server, projectId, serverId, toolName, "application/json", bodyReader)
+}
+
+// NewRevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostRequestWithBody generates requests for RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePost with any type of body
+func NewRevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostRequestWithBody(server string, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "server_id", serverId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "tool_name", toolName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/mcp/servers/%s/tool-descriptions/%s/revoke", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostRequest calls the generic ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePost builder with application/json body
+func NewToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostRequest(server string, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, body ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostRequestWithBody(server, projectId, serverId, toolName, "application/json", bodyReader)
+}
+
+// NewToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostRequestWithBody generates requests for ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePost with any type of body
+func NewToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostRequestWithBody(server string, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "server_id", serverId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "tool_name", toolName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/mcp/servers/%s/tool-descriptions/%s/revoke/step-up/challenge", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListProjectMcpServerDecisionsV1ProjectsProjectIdMcpServersServerRefDecisionsGetRequest generates requests for ListProjectMcpServerDecisionsV1ProjectsProjectIdMcpServersServerRefDecisionsGet
 func NewListProjectMcpServerDecisionsV1ProjectsProjectIdMcpServersServerRefDecisionsGetRequest(server string, projectId string, serverRef string, params *ListProjectMcpServerDecisionsV1ProjectsProjectIdMcpServersServerRefDecisionsGetParams) (*http.Request, error) {
 	var err error
@@ -76071,6 +79045,9 @@ type ClientWithResponsesInterface interface {
 	// GetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGetWithResponse request
 	GetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGetWithResponse(ctx context.Context, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGetResponse, error)
 
+	// GetDashboardWaitingOnMeV1DashboardMeWaitingGetWithResponse request
+	GetDashboardWaitingOnMeV1DashboardMeWaitingGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetDashboardWaitingOnMeV1DashboardMeWaitingGetResponse, error)
+
 	// GetDashboardObservabilityActivityV1DashboardObservabilityActivityGetWithResponse request
 	GetDashboardObservabilityActivityV1DashboardObservabilityActivityGetWithResponse(ctx context.Context, params *GetDashboardObservabilityActivityV1DashboardObservabilityActivityGetParams, reqEditors ...RequestEditorFn) (*GetDashboardObservabilityActivityV1DashboardObservabilityActivityGetResponse, error)
 
@@ -76357,6 +79334,27 @@ type ClientWithResponsesInterface interface {
 
 	PostDashboardCliSetupTokenV1DashboardProjectsProjectIdAuthorityCliSetupTokensPostWithResponse(ctx context.Context, projectId openapi_types.UUID, body PostDashboardCliSetupTokenV1DashboardProjectsProjectIdAuthorityCliSetupTokensPostJSONRequestBody, reqEditors ...RequestEditorFn) (*PostDashboardCliSetupTokenV1DashboardProjectsProjectIdAuthorityCliSetupTokensPostResponse, error)
 
+	// ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetWithResponse request
+	ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetWithResponse(ctx context.Context, projectId openapi_types.UUID, params *ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetParams, reqEditors ...RequestEditorFn) (*ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetResponse, error)
+
+	// ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostWithBodyWithResponse request with any body
+	ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostResponse, error)
+
+	ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostWithResponse(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, body ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostResponse, error)
+
+	// RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostWithBodyWithResponse request with any body
+	RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostResponse, error)
+
+	RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostWithResponse(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, body RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostJSONRequestBody, reqEditors ...RequestEditorFn) (*RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostResponse, error)
+
+	// GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetWithResponse request
+	GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetResponse, error)
+
+	// PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBodyWithResponse request with any body
+	PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse, error)
+
+	PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, body PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse, error)
+
 	// PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostWithBodyWithResponse request with any body
 	PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, grantId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostResponse, error)
 
@@ -76374,6 +79372,9 @@ type ClientWithResponsesInterface interface {
 	PatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAuthoritySupervisorPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAuthoritySupervisorPatchResponse, error)
 
 	PatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAuthoritySupervisorPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, body PatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAuthoritySupervisorPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAuthoritySupervisorPatchResponse, error)
+
+	// GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetWithResponse request
+	GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetResponse, error)
 
 	// GetDashboardComplianceControlsV1DashboardProjectsProjectIdComplianceControlsGetWithResponse request
 	GetDashboardComplianceControlsV1DashboardProjectsProjectIdComplianceControlsGetWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*GetDashboardComplianceControlsV1DashboardProjectsProjectIdComplianceControlsGetResponse, error)
@@ -76567,6 +79568,9 @@ type ClientWithResponsesInterface interface {
 
 	PostInvestigationReportV1DashboardProjectsProjectIdInvestigationsReportPostWithResponse(ctx context.Context, projectId string, body PostInvestigationReportV1DashboardProjectsProjectIdInvestigationsReportPostJSONRequestBody, reqEditors ...RequestEditorFn) (*PostInvestigationReportV1DashboardProjectsProjectIdInvestigationsReportPostResponse, error)
 
+	// GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetWithResponse request
+	GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetResponse, error)
+
 	// GetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGetWithResponse request
 	GetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGetWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*GetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGetResponse, error)
 
@@ -76580,6 +79584,14 @@ type ClientWithResponsesInterface interface {
 	CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithBodyWithResponse(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostResponse, error)
 
 	CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithResponse(ctx context.Context, projectId string, body CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostResponse, error)
+
+	// GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetWithResponse request
+	GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetWithResponse(ctx context.Context, projectId string, serverId string, reqEditors ...RequestEditorFn) (*GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetResponse, error)
+
+	// PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBodyWithResponse request with any body
+	PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBodyWithResponse(ctx context.Context, projectId string, serverId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse, error)
+
+	PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithResponse(ctx context.Context, projectId string, serverId string, body PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutJSONRequestBody, reqEditors ...RequestEditorFn) (*PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse, error)
 
 	// DeleteDashboardProjectMcpServerCompatV1DashboardProjectsProjectIdMcpServersServerRefDeleteWithResponse request
 	DeleteDashboardProjectMcpServerCompatV1DashboardProjectsProjectIdMcpServersServerRefDeleteWithResponse(ctx context.Context, projectId string, serverRef string, reqEditors ...RequestEditorFn) (*DeleteDashboardProjectMcpServerCompatV1DashboardProjectsProjectIdMcpServersServerRefDeleteResponse, error)
@@ -76622,6 +79634,9 @@ type ClientWithResponsesInterface interface {
 	DiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpServersServerRefToolContractsDiscoverPostWithBodyWithResponse(ctx context.Context, projectId string, serverRef string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpServersServerRefToolContractsDiscoverPostResponse, error)
 
 	DiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpServersServerRefToolContractsDiscoverPostWithResponse(ctx context.Context, projectId string, serverRef string, body DiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpServersServerRefToolContractsDiscoverPostJSONRequestBody, reqEditors ...RequestEditorFn) (*DiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpServersServerRefToolContractsDiscoverPostResponse, error)
+
+	// ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetWithResponse request
+	ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetResponse, error)
 
 	// GetDashboardObservabilityAnomaliesV1DashboardProjectsProjectIdObservabilityAnomaliesGetWithResponse request
 	GetDashboardObservabilityAnomaliesV1DashboardProjectsProjectIdObservabilityAnomaliesGetWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*GetDashboardObservabilityAnomaliesV1DashboardProjectsProjectIdObservabilityAnomaliesGetResponse, error)
@@ -76742,6 +79757,12 @@ type ClientWithResponsesInterface interface {
 
 	PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, body PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchResponse, error)
 
+	// DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteWithResponse request
+	DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteResponse, error)
+
+	// PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutWithResponse request
+	PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutResponse, error)
+
 	// ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithResponse request
 	ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostResponse, error)
 
@@ -76768,6 +79789,22 @@ type ClientWithResponsesInterface interface {
 	ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostWithBodyWithResponse(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostResponse, error)
 
 	ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostWithResponse(ctx context.Context, projectId string, body ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostResponse, error)
+
+	// ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetWithResponse request
+	ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse, error)
+
+	// UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostWithResponse request
+	UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostWithResponse(ctx context.Context, projectId openapi_types.UUID, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse, error)
+
+	// AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBodyWithResponse request with any body
+	AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse, error)
+
+	AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse, error)
+
+	// DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBodyWithResponse request with any body
+	DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse, error)
+
+	DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostJSONRequestBody, reqEditors ...RequestEditorFn) (*DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse, error)
 
 	// GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetWithResponse request
 	GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetWithResponse(ctx context.Context, projectId string, params *GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetParams, reqEditors ...RequestEditorFn) (*GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetResponse, error)
@@ -77293,6 +80330,34 @@ type ClientWithResponsesInterface interface {
 
 	// ListProjectMcpServersV1ProjectsProjectIdMcpServersGetWithResponse request
 	ListProjectMcpServersV1ProjectsProjectIdMcpServersGetWithResponse(ctx context.Context, projectId string, params *ListProjectMcpServersV1ProjectsProjectIdMcpServersGetParams, reqEditors ...RequestEditorFn) (*ListProjectMcpServersV1ProjectsProjectIdMcpServersGetResponse, error)
+
+	// ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetWithResponse request
+	ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetResponse, error)
+
+	// ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostWithBodyWithResponse request with any body
+	ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostResponse, error)
+
+	ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, body ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostResponse, error)
+
+	// PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostWithBodyWithResponse request with any body
+	PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostResponse, error)
+
+	PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, body PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostResponse, error)
+
+	// ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostWithBodyWithResponse request with any body
+	ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostResponse, error)
+
+	ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, body ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostResponse, error)
+
+	// RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostWithBodyWithResponse request with any body
+	RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostResponse, error)
+
+	RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, body RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostResponse, error)
+
+	// ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostWithBodyWithResponse request with any body
+	ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostResponse, error)
+
+	ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, body ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostResponse, error)
 
 	// ListProjectMcpServerDecisionsV1ProjectsProjectIdMcpServersServerRefDecisionsGetWithResponse request
 	ListProjectMcpServerDecisionsV1ProjectsProjectIdMcpServersServerRefDecisionsGetWithResponse(ctx context.Context, projectId string, serverRef string, params *ListProjectMcpServerDecisionsV1ProjectsProjectIdMcpServersServerRefDecisionsGetParams, reqEditors ...RequestEditorFn) (*ListProjectMcpServerDecisionsV1ProjectsProjectIdMcpServersServerRefDecisionsGetResponse, error)
@@ -79267,6 +82332,7 @@ type PostAuthorityGrantV1AuthorityGrantsPostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON201      *AuthorityGrantResponse
+	JSON202      *AuthorityEnrollmentRequest
 	JSON422      *HTTPValidationError
 }
 
@@ -81024,6 +84090,36 @@ func (r GetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGetResponse) Con
 	return ""
 }
 
+type GetDashboardWaitingOnMeV1DashboardMeWaitingGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *WaitingOnMeResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDashboardWaitingOnMeV1DashboardMeWaitingGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDashboardWaitingOnMeV1DashboardMeWaitingGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDashboardWaitingOnMeV1DashboardMeWaitingGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetDashboardObservabilityActivityV1DashboardObservabilityActivityGetResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -82203,7 +85299,7 @@ func (r GetDashboardOrganizationUsageSummaryV1DashboardOrganizationsOrgIdUsageSu
 type ListDashboardProjectsV1DashboardProjectsGetResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON200      *[]SessionProject
+	JSON200      *[]DashboardProjectListItem
 	JSON422      *HTTPValidationError
 }
 
@@ -83067,6 +86163,7 @@ type PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorit
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON201      *AuthorityGrantLifecycleResponse
+	JSON202      *AuthorityEnrollmentRequest
 	JSON422      *HTTPValidationError
 }
 
@@ -83249,6 +86346,161 @@ func (r PostDashboardCliSetupTokenV1DashboardProjectsProjectIdAuthorityCliSetupT
 	return ""
 }
 
+type ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *AuthorityEnrollmentRequestList
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *AuthorityEnrollmentDecisionResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *AuthorityEnrollmentDecisionResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *AuthorityEnrollmentSettingsResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *AuthorityEnrollmentSettingsResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -83367,6 +86619,37 @@ func (r PatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAuth
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAuthoritySupervisorPatchResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *DashboardChangesLatestResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -84986,6 +88269,37 @@ func (r PostInvestigationReportV1DashboardProjectsProjectIdInvestigationsReportP
 	return ""
 }
 
+type GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *map[string]interface{}
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGetResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -85104,6 +88418,68 @@ func (r CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPos
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *UnknownToolSettingResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *UnknownToolSettingResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -85476,6 +88852,37 @@ func (r DiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpS
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r DiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpServersServerRefToolContractsDiscoverPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *UnknownToolSettingsListResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -86503,6 +89910,70 @@ func (r PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdP
 	return ""
 }
 
+type DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *PolicyAgentTargetResponse
+	JSON202      *PolicyAgentTargetResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *PolicyAgentTargetResponse
+	JSON202      *PolicyAgentTargetResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -86714,6 +90185,132 @@ func (r ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPoli
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *PolicySuggestionListResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *PolicySuggestionDecisionResponse
+	JSON202      *PolicySuggestionDecisionResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *PolicySuggestionDecisionResponse
+	JSON202      *PolicySuggestionDecisionResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *PolicySuggestionDecisionResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -90949,6 +94546,192 @@ func (r ListProjectMcpServersV1ProjectsProjectIdMcpServersGetResponse) StatusCod
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListProjectMcpServersV1ProjectsProjectIdMcpServersGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *interface{}
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *interface{}
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *interface{}
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *interface{}
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *interface{}
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *interface{}
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -95288,6 +99071,15 @@ func (c *ClientWithResponses) GetDashboardMcpDecisionV1DashboardMcpDecisionsDeci
 	return ParseGetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGetResponse(rsp)
 }
 
+// GetDashboardWaitingOnMeV1DashboardMeWaitingGetWithResponse request returning *GetDashboardWaitingOnMeV1DashboardMeWaitingGetResponse
+func (c *ClientWithResponses) GetDashboardWaitingOnMeV1DashboardMeWaitingGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetDashboardWaitingOnMeV1DashboardMeWaitingGetResponse, error) {
+	rsp, err := c.GetDashboardWaitingOnMeV1DashboardMeWaitingGet(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDashboardWaitingOnMeV1DashboardMeWaitingGetResponse(rsp)
+}
+
 // GetDashboardObservabilityActivityV1DashboardObservabilityActivityGetWithResponse request returning *GetDashboardObservabilityActivityV1DashboardObservabilityActivityGetResponse
 func (c *ClientWithResponses) GetDashboardObservabilityActivityV1DashboardObservabilityActivityGetWithResponse(ctx context.Context, params *GetDashboardObservabilityActivityV1DashboardObservabilityActivityGetParams, reqEditors ...RequestEditorFn) (*GetDashboardObservabilityActivityV1DashboardObservabilityActivityGetResponse, error) {
 	rsp, err := c.GetDashboardObservabilityActivityV1DashboardObservabilityActivityGet(ctx, params, reqEditors...)
@@ -96216,6 +100008,75 @@ func (c *ClientWithResponses) PostDashboardCliSetupTokenV1DashboardProjectsProje
 	return ParsePostDashboardCliSetupTokenV1DashboardProjectsProjectIdAuthorityCliSetupTokensPostResponse(rsp)
 }
 
+// ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetWithResponse request returning *ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetResponse
+func (c *ClientWithResponses) ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetWithResponse(ctx context.Context, projectId openapi_types.UUID, params *ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetParams, reqEditors ...RequestEditorFn) (*ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetResponse, error) {
+	rsp, err := c.ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGet(ctx, projectId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetResponse(rsp)
+}
+
+// ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostWithBodyWithResponse request with arbitrary body returning *ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostResponse
+func (c *ClientWithResponses) ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostResponse, error) {
+	rsp, err := c.ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostWithBody(ctx, projectId, changeId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostResponse(rsp)
+}
+
+func (c *ClientWithResponses) ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostWithResponse(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, body ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostResponse, error) {
+	rsp, err := c.ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePost(ctx, projectId, changeId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostResponse(rsp)
+}
+
+// RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostWithBodyWithResponse request with arbitrary body returning *RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostResponse
+func (c *ClientWithResponses) RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostResponse, error) {
+	rsp, err := c.RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostWithBody(ctx, projectId, changeId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostResponse(rsp)
+}
+
+func (c *ClientWithResponses) RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostWithResponse(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, body RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostJSONRequestBody, reqEditors ...RequestEditorFn) (*RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostResponse, error) {
+	rsp, err := c.RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPost(ctx, projectId, changeId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostResponse(rsp)
+}
+
+// GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetWithResponse request returning *GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetResponse
+func (c *ClientWithResponses) GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetResponse, error) {
+	rsp, err := c.GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGet(ctx, projectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetResponse(rsp)
+}
+
+// PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBodyWithResponse request with arbitrary body returning *PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse
+func (c *ClientWithResponses) PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse, error) {
+	rsp, err := c.PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBody(ctx, projectId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse(rsp)
+}
+
+func (c *ClientWithResponses) PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, body PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse, error) {
+	rsp, err := c.PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatch(ctx, projectId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse(rsp)
+}
+
 // PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostWithBodyWithResponse request with arbitrary body returning *PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostResponse
 func (c *ClientWithResponses) PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, grantId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostResponse, error) {
 	rsp, err := c.PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostWithBody(ctx, projectId, grantId, contentType, body, reqEditors...)
@@ -96274,6 +100135,15 @@ func (c *ClientWithResponses) PatchDashboardProjectAuthoritySupervisorV1Dashboar
 		return nil, err
 	}
 	return ParsePatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAuthoritySupervisorPatchResponse(rsp)
+}
+
+// GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetWithResponse request returning *GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetResponse
+func (c *ClientWithResponses) GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetResponse, error) {
+	rsp, err := c.GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGet(ctx, projectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetResponse(rsp)
 }
 
 // GetDashboardComplianceControlsV1DashboardProjectsProjectIdComplianceControlsGetWithResponse request returning *GetDashboardComplianceControlsV1DashboardProjectsProjectIdComplianceControlsGetResponse
@@ -96888,6 +100758,15 @@ func (c *ClientWithResponses) PostInvestigationReportV1DashboardProjectsProjectI
 	return ParsePostInvestigationReportV1DashboardProjectsProjectIdInvestigationsReportPostResponse(rsp)
 }
 
+// GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetWithResponse request returning *GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetResponse
+func (c *ClientWithResponses) GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetResponse, error) {
+	rsp, err := c.GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGet(ctx, projectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetResponse(rsp)
+}
+
 // GetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGetWithResponse request returning *GetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGetResponse
 func (c *ClientWithResponses) GetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGetWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*GetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGetResponse, error) {
 	rsp, err := c.GetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGet(ctx, projectId, reqEditors...)
@@ -96930,6 +100809,32 @@ func (c *ClientWithResponses) CreateDashboardProjectMcpServerV1DashboardProjects
 		return nil, err
 	}
 	return ParseCreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostResponse(rsp)
+}
+
+// GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetWithResponse request returning *GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetResponse
+func (c *ClientWithResponses) GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetWithResponse(ctx context.Context, projectId string, serverId string, reqEditors ...RequestEditorFn) (*GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetResponse, error) {
+	rsp, err := c.GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGet(ctx, projectId, serverId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetResponse(rsp)
+}
+
+// PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBodyWithResponse request with arbitrary body returning *PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse
+func (c *ClientWithResponses) PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBodyWithResponse(ctx context.Context, projectId string, serverId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse, error) {
+	rsp, err := c.PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBody(ctx, projectId, serverId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse(rsp)
+}
+
+func (c *ClientWithResponses) PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithResponse(ctx context.Context, projectId string, serverId string, body PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutJSONRequestBody, reqEditors ...RequestEditorFn) (*PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse, error) {
+	rsp, err := c.PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPut(ctx, projectId, serverId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse(rsp)
 }
 
 // DeleteDashboardProjectMcpServerCompatV1DashboardProjectsProjectIdMcpServersServerRefDeleteWithResponse request returning *DeleteDashboardProjectMcpServerCompatV1DashboardProjectsProjectIdMcpServersServerRefDeleteResponse
@@ -97062,6 +100967,15 @@ func (c *ClientWithResponses) DiscoverDashboardProjectMcpToolContractsV1Dashboar
 		return nil, err
 	}
 	return ParseDiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpServersServerRefToolContractsDiscoverPostResponse(rsp)
+}
+
+// ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetWithResponse request returning *ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetResponse
+func (c *ClientWithResponses) ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetResponse, error) {
+	rsp, err := c.ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGet(ctx, projectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetResponse(rsp)
 }
 
 // GetDashboardObservabilityAnomaliesV1DashboardProjectsProjectIdObservabilityAnomaliesGetWithResponse request returning *GetDashboardObservabilityAnomaliesV1DashboardProjectsProjectIdObservabilityAnomaliesGetResponse
@@ -97441,6 +101355,24 @@ func (c *ClientWithResponses) PatchDashboardProjectPolicyV1DashboardProjectsProj
 	return ParsePatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchResponse(rsp)
 }
 
+// DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteWithResponse request returning *DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteResponse
+func (c *ClientWithResponses) DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteResponse, error) {
+	rsp, err := c.DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDelete(ctx, projectId, policyId, principalId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteResponse(rsp)
+}
+
+// PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutWithResponse request returning *PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutResponse
+func (c *ClientWithResponses) PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutResponse, error) {
+	rsp, err := c.PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPut(ctx, projectId, policyId, principalId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutResponse(rsp)
+}
+
 // ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithResponse request returning *ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostResponse
 func (c *ClientWithResponses) ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostResponse, error) {
 	rsp, err := c.ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePost(ctx, projectId, policyId, reqEditors...)
@@ -97526,6 +101458,58 @@ func (c *ClientWithResponses) ValidateDashboardPolicyAuthoringDocumentV1Dashboar
 		return nil, err
 	}
 	return ParseValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostResponse(rsp)
+}
+
+// ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetWithResponse request returning *ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse
+func (c *ClientWithResponses) ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse, error) {
+	rsp, err := c.ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGet(ctx, projectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse(rsp)
+}
+
+// UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostWithResponse request returning *UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse
+func (c *ClientWithResponses) UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostWithResponse(ctx context.Context, projectId openapi_types.UUID, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse, error) {
+	rsp, err := c.UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost(ctx, projectId, decisionId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse(rsp)
+}
+
+// AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBodyWithResponse request with arbitrary body returning *AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse
+func (c *ClientWithResponses) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse, error) {
+	rsp, err := c.AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBody(ctx, projectId, suggestionKey, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse(rsp)
+}
+
+func (c *ClientWithResponses) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse, error) {
+	rsp, err := c.AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost(ctx, projectId, suggestionKey, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse(rsp)
+}
+
+// DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBodyWithResponse request with arbitrary body returning *DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse
+func (c *ClientWithResponses) DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse, error) {
+	rsp, err := c.DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBody(ctx, projectId, suggestionKey, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse(rsp)
+}
+
+func (c *ClientWithResponses) DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostJSONRequestBody, reqEditors ...RequestEditorFn) (*DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse, error) {
+	rsp, err := c.DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPost(ctx, projectId, suggestionKey, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse(rsp)
 }
 
 // GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetWithResponse request returning *GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetResponse
@@ -99215,6 +103199,100 @@ func (c *ClientWithResponses) ListProjectMcpServersV1ProjectsProjectIdMcpServers
 		return nil, err
 	}
 	return ParseListProjectMcpServersV1ProjectsProjectIdMcpServersGetResponse(rsp)
+}
+
+// ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetWithResponse request returning *ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetResponse
+func (c *ClientWithResponses) ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetResponse, error) {
+	rsp, err := c.ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGet(ctx, projectId, serverId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetResponse(rsp)
+}
+
+// ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostWithBodyWithResponse request with arbitrary body returning *ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostResponse
+func (c *ClientWithResponses) ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostResponse, error) {
+	rsp, err := c.ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostWithBody(ctx, projectId, serverId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostResponse(rsp)
+}
+
+func (c *ClientWithResponses) ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, body ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostResponse, error) {
+	rsp, err := c.ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPost(ctx, projectId, serverId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostResponse(rsp)
+}
+
+// PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostWithBodyWithResponse request with arbitrary body returning *PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostResponse
+func (c *ClientWithResponses) PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostResponse, error) {
+	rsp, err := c.PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostWithBody(ctx, projectId, serverId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostResponse(rsp)
+}
+
+func (c *ClientWithResponses) PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, body PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostResponse, error) {
+	rsp, err := c.PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPost(ctx, projectId, serverId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostResponse(rsp)
+}
+
+// ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostWithBodyWithResponse request with arbitrary body returning *ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostResponse
+func (c *ClientWithResponses) ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostResponse, error) {
+	rsp, err := c.ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostWithBody(ctx, projectId, serverId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostResponse(rsp)
+}
+
+func (c *ClientWithResponses) ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, body ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostResponse, error) {
+	rsp, err := c.ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePost(ctx, projectId, serverId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostResponse(rsp)
+}
+
+// RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostWithBodyWithResponse request with arbitrary body returning *RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostResponse
+func (c *ClientWithResponses) RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostResponse, error) {
+	rsp, err := c.RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostWithBody(ctx, projectId, serverId, toolName, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostResponse(rsp)
+}
+
+func (c *ClientWithResponses) RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, body RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostResponse, error) {
+	rsp, err := c.RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePost(ctx, projectId, serverId, toolName, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostResponse(rsp)
+}
+
+// ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostWithBodyWithResponse request with arbitrary body returning *ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostResponse
+func (c *ClientWithResponses) ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostResponse, error) {
+	rsp, err := c.ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostWithBody(ctx, projectId, serverId, toolName, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostResponse(rsp)
+}
+
+func (c *ClientWithResponses) ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostWithResponse(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, body ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostResponse, error) {
+	rsp, err := c.ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePost(ctx, projectId, serverId, toolName, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostResponse(rsp)
 }
 
 // ListProjectMcpServerDecisionsV1ProjectsProjectIdMcpServersServerRefDecisionsGetWithResponse request returning *ListProjectMcpServerDecisionsV1ProjectsProjectIdMcpServersServerRefDecisionsGetResponse
@@ -102072,6 +106150,13 @@ func ParsePostAuthorityGrantV1AuthorityGrantsPostResponse(rsp *http.Response) (*
 		}
 		response.JSON201 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest AuthorityEnrollmentRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -103893,6 +107978,32 @@ func ParseGetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGetResponse(rs
 	return response, nil
 }
 
+// ParseGetDashboardWaitingOnMeV1DashboardMeWaitingGetResponse parses an HTTP response from a GetDashboardWaitingOnMeV1DashboardMeWaitingGetWithResponse call
+func ParseGetDashboardWaitingOnMeV1DashboardMeWaitingGetResponse(rsp *http.Response) (*GetDashboardWaitingOnMeV1DashboardMeWaitingGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDashboardWaitingOnMeV1DashboardMeWaitingGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WaitingOnMeResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetDashboardObservabilityActivityV1DashboardObservabilityActivityGetResponse parses an HTTP response from a GetDashboardObservabilityActivityV1DashboardObservabilityActivityGetWithResponse call
 func ParseGetDashboardObservabilityActivityV1DashboardObservabilityActivityGetResponse(rsp *http.Response) (*GetDashboardObservabilityActivityV1DashboardObservabilityActivityGetResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -105148,7 +109259,7 @@ func ParseListDashboardProjectsV1DashboardProjectsGetResponse(rsp *http.Response
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []SessionProject
+		var dest []DashboardProjectListItem
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -106043,6 +110154,13 @@ func ParsePostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAut
 		}
 		response.JSON201 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest AuthorityEnrollmentRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -106220,6 +110338,171 @@ func ParsePostDashboardCliSetupTokenV1DashboardProjectsProjectIdAuthorityCliSetu
 	return response, nil
 }
 
+// ParseListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetResponse parses an HTTP response from a ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetWithResponse call
+func ParseListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetResponse(rsp *http.Response) (*ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AuthorityEnrollmentRequestList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostResponse parses an HTTP response from a ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostWithResponse call
+func ParseApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostResponse(rsp *http.Response) (*ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AuthorityEnrollmentDecisionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostResponse parses an HTTP response from a RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostWithResponse call
+func ParseRejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostResponse(rsp *http.Response) (*RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AuthorityEnrollmentDecisionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetResponse parses an HTTP response from a GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetWithResponse call
+func ParseGetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetResponse(rsp *http.Response) (*GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AuthorityEnrollmentSettingsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse parses an HTTP response from a PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithResponse call
+func ParsePatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse(rsp *http.Response) (*PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AuthorityEnrollmentSettingsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParsePostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostResponse parses an HTTP response from a PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostWithResponse call
 func ParsePostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostResponse(rsp *http.Response) (*PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -106335,6 +110618,39 @@ func ParsePatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAu
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest DashboardAuthorityResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetResponse parses an HTTP response from a GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetWithResponse call
+func ParseGetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetResponse(rsp *http.Response) (*GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DashboardChangesLatestResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -108078,6 +112394,39 @@ func ParsePostInvestigationReportV1DashboardProjectsProjectIdInvestigationsRepor
 	return response, nil
 }
 
+// ParseGetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetResponse parses an HTTP response from a GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetWithResponse call
+func ParseGetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetResponse(rsp *http.Response) (*GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest map[string]interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGetResponse parses an HTTP response from a GetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGetWithResponse call
 func ParseGetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGetResponse(rsp *http.Response) (*GetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGetResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -108197,6 +112546,72 @@ func ParseCreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersP
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetResponse parses an HTTP response from a GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetWithResponse call
+func ParseGetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetResponse(rsp *http.Response) (*GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UnknownToolSettingResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse parses an HTTP response from a PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithResponse call
+func ParsePutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse(rsp *http.Response) (*PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UnknownToolSettingResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
@@ -108589,6 +113004,39 @@ func ParseDiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMc
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest DashboardMCPToolContractDiscoveryResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetResponse parses an HTTP response from a ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetWithResponse call
+func ParseListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetResponse(rsp *http.Response) (*ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UnknownToolSettingsListResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -109681,6 +114129,86 @@ func ParsePatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyI
 	return response, nil
 }
 
+// ParseDeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteResponse parses an HTTP response from a DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteWithResponse call
+func ParseDeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteResponse(rsp *http.Response) (*DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PolicyAgentTargetResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest PolicyAgentTargetResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutResponse parses an HTTP response from a PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutWithResponse call
+func ParsePutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutResponse(rsp *http.Response) (*PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PolicyAgentTargetResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest PolicyAgentTargetResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostResponse parses an HTTP response from a ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithResponse call
 func ParseArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostResponse(rsp *http.Response) (*ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -109895,6 +114423,152 @@ func ParseValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest PolicyAuthoringValidationResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse parses an HTTP response from a ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetWithResponse call
+func ParseListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse(rsp *http.Response) (*ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PolicySuggestionListResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse parses an HTTP response from a UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostWithResponse call
+func ParseUndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse(rsp *http.Response) (*UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PolicySuggestionDecisionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest PolicySuggestionDecisionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse parses an HTTP response from a AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithResponse call
+func ParseAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse(rsp *http.Response) (*AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PolicySuggestionDecisionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest PolicySuggestionDecisionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse parses an HTTP response from a DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithResponse call
+func ParseDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse(rsp *http.Response) (*DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PolicySuggestionDecisionResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -114345,6 +119019,204 @@ func ParseListProjectMcpServersV1ProjectsProjectIdMcpServersGetResponse(rsp *htt
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetResponse parses an HTTP response from a ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetWithResponse call
+func ParseListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetResponse(rsp *http.Response) (*ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostResponse parses an HTTP response from a ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostWithResponse call
+func ParseConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostResponse(rsp *http.Response) (*ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostResponse parses an HTTP response from a PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostWithResponse call
+func ParsePreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostResponse(rsp *http.Response) (*PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostResponse parses an HTTP response from a ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostWithResponse call
+func ParseToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostResponse(rsp *http.Response) (*ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostResponse parses an HTTP response from a RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostWithResponse call
+func ParseRevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostResponse(rsp *http.Response) (*RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostResponse parses an HTTP response from a ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostWithResponse call
+func ParseToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostResponse(rsp *http.Response) (*ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
