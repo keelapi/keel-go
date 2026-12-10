@@ -2,9 +2,9 @@
 
 keel-go follows Go module versioning. While the major version is 0, a minor release (v0.x.0) can contain breaking changes.
 
-## Unreleased
+## v0.7.0 (2026-12-09)
 
-A regeneration from keel-api (`SPEC_SOURCE`). The client adds 23 operations and removes none. **This release breaks code written against v0.6.0**; see [Migrating from v0.6.0](#migrating-from-v060).
+A regeneration from keel-api `823a2c3d` (`SPEC_SOURCE`), the revision live in production on 2026-12-09. The client adds 23 operations and removes none. **This release breaks code written against v0.6.0**; see [Migrating from v0.6.0](#migrating-from-v060).
 
 ### Added
 
