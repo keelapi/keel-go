@@ -4,11 +4,11 @@ keel-go follows Go module versioning. While the major version is 0, a minor rele
 
 ## Unreleased
 
-A regeneration from keel-api (`SPEC_SOURCE`). The client adds 19 operations and removes none. **This release breaks code written against v0.6.0**; see [Migrating from v0.6.0](#migrating-from-v060).
+A regeneration from keel-api (`SPEC_SOURCE`). The client adds 23 operations and removes none. **This release breaks code written against v0.6.0**; see [Migrating from v0.6.0](#migrating-from-v060).
 
 ### Added
 
-- 19 operations: agent enrollment settings and decisions, policy-agent assignments, project changes, waiting items, Keel rules, unknown-tool settings and tool descriptions.
+- 23 operations: agent enrollment settings and decisions, policy-agent assignments, project changes, waiting items, Keel rules, unknown-tool settings, tool descriptions, and policy suggestions (list, accept, dismiss, undo a decision).
 - `JSON202 *AuthorityEnrollmentRequest` on the signed grant (`POST /v1/authority/grants`) and dashboard agent grant (`POST /v1/dashboard/projects/{project_id}/authority/agents/{principal_id}/grant`) responses. keel-api answers 202 when the project needs an authorizer to enroll an agent.
 - `Outcome()` on both grant responses. It returns the grant on 201 or the enrollment request on 202, and `ErrUnexpectedGrantResponse` for any other status or for a body without its identifiers. A 202 enrollment approved before keel-api answered has status `approved_applied` and may carry `GrantId`; the agent is then authorized.
 - `CanDelete` on each project in the dashboard project list, and `ProjectCount` on `AuthSessionResponse`.

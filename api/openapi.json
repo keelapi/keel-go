@@ -6213,6 +6213,220 @@
         }
       }
     },
+    "/v1/dashboard/projects/{project_id}/policy-suggestions": {
+      "get": {
+        "operationId": "list_policy_suggestions_v1_dashboard_projects__project_id__policy_suggestions_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicySuggestionListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/projects/{project_id}/policy-suggestions/{suggestion_key}/accept": {
+      "post": {
+        "operationId": "accept_policy_suggestion_v1_dashboard_projects__project_id__policy_suggestions__suggestion_key__accept_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "suggestion_key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Suggestion Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PolicySuggestionAcceptRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicySuggestionDecisionResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicySuggestionDecisionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/projects/{project_id}/policy-suggestions/{suggestion_key}/dismiss": {
+      "post": {
+        "operationId": "dismiss_policy_suggestion_v1_dashboard_projects__project_id__policy_suggestions__suggestion_key__dismiss_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "suggestion_key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Suggestion Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PolicySuggestionDismissRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicySuggestionDecisionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/projects/{project_id}/policy-suggestions/decisions/{decision_id}/undo": {
+      "post": {
+        "operationId": "undo_policy_suggestion_v1_dashboard_projects__project_id__policy_suggestions_decisions__decision_id__undo_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "decision_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Decision Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicySuggestionDecisionResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicySuggestionDecisionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/principals": {
       "post": {
         "operationId": "post_principal_v1_principals_post",
@@ -73436,6 +73650,549 @@
           "org_policies_consulted"
         ],
         "title": "PolicyScopeSelection"
+      },
+      "PolicySuggestionAcceptRequest": {
+        "properties": {
+          "fingerprint": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 64,
+            "title": "Fingerprint"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "fingerprint"
+        ],
+        "title": "PolicySuggestionAcceptRequest"
+      },
+      "PolicySuggestionCounts": {
+        "properties": {
+          "approved": {
+            "type": "integer",
+            "title": "Approved"
+          },
+          "rejected": {
+            "type": "integer",
+            "title": "Rejected"
+          },
+          "ran_out": {
+            "type": "integer",
+            "title": "Ran Out"
+          },
+          "distinct_approval_days": {
+            "type": "integer",
+            "title": "Distinct Approval Days"
+          },
+          "would_not_have_needed_review": {
+            "type": "integer",
+            "title": "Would Not Have Needed Review"
+          },
+          "rejected_that_would_pass": {
+            "type": "integer",
+            "title": "Rejected That Would Pass"
+          },
+          "ran_out_inside_rule": {
+            "type": "integer",
+            "title": "Ran Out Inside Rule"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "approved",
+          "rejected",
+          "ran_out",
+          "distinct_approval_days",
+          "would_not_have_needed_review",
+          "rejected_that_would_pass",
+          "ran_out_inside_rule"
+        ],
+        "title": "PolicySuggestionCounts"
+      },
+      "PolicySuggestionDecisionItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "suggestion_key": {
+            "type": "string",
+            "title": "Suggestion Key"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "dismissed"
+            ],
+            "title": "Decision"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "change_pending",
+              "applied",
+              "change_not_applied",
+              "undo_pending",
+              "undone",
+              "dismissed"
+            ],
+            "title": "State"
+          },
+          "policy_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Id"
+          },
+          "base_policy_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Policy Version"
+          },
+          "applied_policy_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Applied Policy Version"
+          },
+          "pending_change_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pending Change Id"
+          },
+          "undo_pending_change_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Undo Pending Change Id"
+          },
+          "summary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Summary"
+          },
+          "dismissed_until": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dismissed Until"
+          },
+          "can_undo": {
+            "type": "boolean",
+            "title": "Can Undo"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "suggestion_key",
+          "decision",
+          "state",
+          "summary",
+          "can_undo",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "PolicySuggestionDecisionItem"
+      },
+      "PolicySuggestionDecisionResponse": {
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "applied",
+              "pending_review",
+              "dismissed"
+            ],
+            "title": "Outcome"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/PolicySuggestionDecisionItem"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "outcome",
+          "decision"
+        ],
+        "title": "PolicySuggestionDecisionResponse"
+      },
+      "PolicySuggestionDismissRequest": {
+        "properties": {
+          "fingerprint": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fingerprint"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PolicySuggestionDismissRequest"
+      },
+      "PolicySuggestionDraft": {
+        "properties": {
+          "condition": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Condition"
+          },
+          "policy_json_before": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Policy Json Before"
+          },
+          "policy_json_after": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Policy Json After"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "condition",
+          "policy_json_before",
+          "policy_json_after"
+        ],
+        "title": "PolicySuggestionDraft"
+      },
+      "PolicySuggestionGroup": {
+        "properties": {
+          "connector": {
+            "type": "string",
+            "title": "Connector"
+          },
+          "tool": {
+            "type": "string",
+            "title": "Tool"
+          },
+          "agent_principal_id": {
+            "type": "string",
+            "title": "Agent Principal Id"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "amount_ceiling_minor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount Ceiling Minor"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "connector",
+          "tool",
+          "agent_principal_id"
+        ],
+        "title": "PolicySuggestionGroup"
+      },
+      "PolicySuggestionItem": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "fingerprint": {
+            "type": "string",
+            "title": "Fingerprint"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "blocked"
+            ],
+            "title": "Status"
+          },
+          "blocked_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "value_cap_unavailable",
+                  "value_cap_required",
+                  "plan_authoring_unavailable",
+                  "holding_rule_not_narrowable",
+                  "edit_changes_other_requests"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blocked Reason"
+          },
+          "policy_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Policy Id"
+          },
+          "policy_name": {
+            "type": "string",
+            "title": "Policy Name"
+          },
+          "policy_version": {
+            "type": "integer",
+            "title": "Policy Version"
+          },
+          "rule_index": {
+            "type": "integer",
+            "title": "Rule Index"
+          },
+          "group": {
+            "$ref": "#/components/schemas/PolicySuggestionGroup"
+          },
+          "counts": {
+            "$ref": "#/components/schemas/PolicySuggestionCounts"
+          },
+          "time_savings": {
+            "$ref": "#/components/schemas/PolicySuggestionTimeSavings"
+          },
+          "first_approved_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "First Approved At"
+          },
+          "last_approved_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Approved At"
+          },
+          "draft": {
+            "$ref": "#/components/schemas/PolicySuggestionDraft"
+          },
+          "value_cap": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PolicySuggestionValueCap"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "validation_messages": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Validation Messages"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "key",
+          "fingerprint",
+          "status",
+          "policy_id",
+          "policy_name",
+          "policy_version",
+          "rule_index",
+          "group",
+          "counts",
+          "time_savings",
+          "first_approved_at",
+          "last_approved_at",
+          "draft"
+        ],
+        "title": "PolicySuggestionItem"
+      },
+      "PolicySuggestionListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PolicySuggestionItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "decisions": {
+            "items": {
+              "$ref": "#/components/schemas/PolicySuggestionDecisionItem"
+            },
+            "type": "array",
+            "title": "Decisions"
+          },
+          "money_suggestions_enabled": {
+            "type": "boolean",
+            "title": "Money Suggestions Enabled"
+          },
+          "thresholds": {
+            "$ref": "#/components/schemas/PolicySuggestionThresholds"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "decisions",
+          "money_suggestions_enabled",
+          "thresholds"
+        ],
+        "title": "PolicySuggestionListResponse"
+      },
+      "PolicySuggestionThresholds": {
+        "properties": {
+          "min_approvals": {
+            "type": "integer",
+            "title": "Min Approvals"
+          },
+          "min_distinct_days": {
+            "type": "integer",
+            "title": "Min Distinct Days"
+          },
+          "history_limit": {
+            "type": "integer",
+            "title": "History Limit"
+          },
+          "dismiss_days": {
+            "type": "integer",
+            "title": "Dismiss Days"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "min_approvals",
+          "min_distinct_days",
+          "history_limit",
+          "dismiss_days"
+        ],
+        "title": "PolicySuggestionThresholds"
+      },
+      "PolicySuggestionTimeSavings": {
+        "properties": {
+          "reviews_per_month": {
+            "type": "integer",
+            "title": "Reviews Per Month"
+          },
+          "minutes_per_review": {
+            "type": "integer",
+            "title": "Minutes Per Review"
+          },
+          "hours_per_month": {
+            "type": "number",
+            "title": "Hours Per Month"
+          },
+          "is_estimate": {
+            "type": "boolean",
+            "const": true,
+            "title": "Is Estimate",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reviews_per_month",
+          "minutes_per_review",
+          "hours_per_month"
+        ],
+        "title": "PolicySuggestionTimeSavings"
+      },
+      "PolicySuggestionValueCap": {
+        "properties": {
+          "required": {
+            "type": "boolean",
+            "const": true,
+            "title": "Required",
+            "default": true
+          },
+          "present": {
+            "type": "boolean",
+            "title": "Present"
+          },
+          "template": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Template"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "present",
+          "template"
+        ],
+        "title": "PolicySuggestionValueCap"
       },
       "PricingSummary": {
         "properties": {

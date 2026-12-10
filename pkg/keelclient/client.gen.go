@@ -9275,6 +9275,150 @@ func (e PolicyScopeSelectionEvaluatedScope) Valid() bool {
 	}
 }
 
+// Defines values for PolicySuggestionDecisionItemDecision.
+const (
+	PolicySuggestionDecisionItemDecisionAccepted  PolicySuggestionDecisionItemDecision = "accepted"
+	PolicySuggestionDecisionItemDecisionDismissed PolicySuggestionDecisionItemDecision = "dismissed"
+)
+
+// Valid indicates whether the value is a known member of the PolicySuggestionDecisionItemDecision enum.
+func (e PolicySuggestionDecisionItemDecision) Valid() bool {
+	switch e {
+	case PolicySuggestionDecisionItemDecisionAccepted:
+		return true
+	case PolicySuggestionDecisionItemDecisionDismissed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PolicySuggestionDecisionItemState.
+const (
+	PolicySuggestionDecisionItemStateApplied          PolicySuggestionDecisionItemState = "applied"
+	PolicySuggestionDecisionItemStateChangeNotApplied PolicySuggestionDecisionItemState = "change_not_applied"
+	PolicySuggestionDecisionItemStateChangePending    PolicySuggestionDecisionItemState = "change_pending"
+	PolicySuggestionDecisionItemStateDismissed        PolicySuggestionDecisionItemState = "dismissed"
+	PolicySuggestionDecisionItemStateUndoPending      PolicySuggestionDecisionItemState = "undo_pending"
+	PolicySuggestionDecisionItemStateUndone           PolicySuggestionDecisionItemState = "undone"
+)
+
+// Valid indicates whether the value is a known member of the PolicySuggestionDecisionItemState enum.
+func (e PolicySuggestionDecisionItemState) Valid() bool {
+	switch e {
+	case PolicySuggestionDecisionItemStateApplied:
+		return true
+	case PolicySuggestionDecisionItemStateChangeNotApplied:
+		return true
+	case PolicySuggestionDecisionItemStateChangePending:
+		return true
+	case PolicySuggestionDecisionItemStateDismissed:
+		return true
+	case PolicySuggestionDecisionItemStateUndoPending:
+		return true
+	case PolicySuggestionDecisionItemStateUndone:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PolicySuggestionDecisionResponseOutcome.
+const (
+	PolicySuggestionDecisionResponseOutcomeApplied       PolicySuggestionDecisionResponseOutcome = "applied"
+	PolicySuggestionDecisionResponseOutcomeDismissed     PolicySuggestionDecisionResponseOutcome = "dismissed"
+	PolicySuggestionDecisionResponseOutcomePendingReview PolicySuggestionDecisionResponseOutcome = "pending_review"
+)
+
+// Valid indicates whether the value is a known member of the PolicySuggestionDecisionResponseOutcome enum.
+func (e PolicySuggestionDecisionResponseOutcome) Valid() bool {
+	switch e {
+	case PolicySuggestionDecisionResponseOutcomeApplied:
+		return true
+	case PolicySuggestionDecisionResponseOutcomeDismissed:
+		return true
+	case PolicySuggestionDecisionResponseOutcomePendingReview:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PolicySuggestionItemBlockedReason.
+const (
+	PolicySuggestionItemBlockedReasonEditChangesOtherRequests PolicySuggestionItemBlockedReason = "edit_changes_other_requests"
+	PolicySuggestionItemBlockedReasonHoldingRuleNotNarrowable PolicySuggestionItemBlockedReason = "holding_rule_not_narrowable"
+	PolicySuggestionItemBlockedReasonPlanAuthoringUnavailable PolicySuggestionItemBlockedReason = "plan_authoring_unavailable"
+	PolicySuggestionItemBlockedReasonValueCapRequired         PolicySuggestionItemBlockedReason = "value_cap_required"
+	PolicySuggestionItemBlockedReasonValueCapUnavailable      PolicySuggestionItemBlockedReason = "value_cap_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the PolicySuggestionItemBlockedReason enum.
+func (e PolicySuggestionItemBlockedReason) Valid() bool {
+	switch e {
+	case PolicySuggestionItemBlockedReasonEditChangesOtherRequests:
+		return true
+	case PolicySuggestionItemBlockedReasonHoldingRuleNotNarrowable:
+		return true
+	case PolicySuggestionItemBlockedReasonPlanAuthoringUnavailable:
+		return true
+	case PolicySuggestionItemBlockedReasonValueCapRequired:
+		return true
+	case PolicySuggestionItemBlockedReasonValueCapUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PolicySuggestionItemStatus.
+const (
+	PolicySuggestionItemStatusAvailable PolicySuggestionItemStatus = "available"
+	PolicySuggestionItemStatusBlocked   PolicySuggestionItemStatus = "blocked"
+)
+
+// Valid indicates whether the value is a known member of the PolicySuggestionItemStatus enum.
+func (e PolicySuggestionItemStatus) Valid() bool {
+	switch e {
+	case PolicySuggestionItemStatusAvailable:
+		return true
+	case PolicySuggestionItemStatusBlocked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PolicySuggestionTimeSavingsIsEstimate.
+const (
+	PolicySuggestionTimeSavingsIsEstimateTrue PolicySuggestionTimeSavingsIsEstimate = true
+)
+
+// Valid indicates whether the value is a known member of the PolicySuggestionTimeSavingsIsEstimate enum.
+func (e PolicySuggestionTimeSavingsIsEstimate) Valid() bool {
+	switch e {
+	case PolicySuggestionTimeSavingsIsEstimateTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PolicySuggestionValueCapRequired.
+const (
+	PolicySuggestionValueCapRequiredTrue PolicySuggestionValueCapRequired = true
+)
+
+// Valid indicates whether the value is a known member of the PolicySuggestionValueCapRequired enum.
+func (e PolicySuggestionValueCapRequired) Valid() bool {
+	switch e {
+	case PolicySuggestionValueCapRequiredTrue:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ProjectApiKeyCreateRequestScope.
 const (
 	ProjectApiKeyCreateRequestScopeAdmin          ProjectApiKeyCreateRequestScope = "admin"
@@ -24207,6 +24351,139 @@ type PolicyScopeSelection struct {
 // PolicyScopeSelectionEvaluatedScope defines model for PolicyScopeSelection.EvaluatedScope.
 type PolicyScopeSelectionEvaluatedScope string
 
+// PolicySuggestionAcceptRequest defines model for PolicySuggestionAcceptRequest.
+type PolicySuggestionAcceptRequest struct {
+	Fingerprint string `json:"fingerprint"`
+}
+
+// PolicySuggestionCounts defines model for PolicySuggestionCounts.
+type PolicySuggestionCounts struct {
+	Approved                 int `json:"approved"`
+	DistinctApprovalDays     int `json:"distinct_approval_days"`
+	RanOut                   int `json:"ran_out"`
+	RanOutInsideRule         int `json:"ran_out_inside_rule"`
+	Rejected                 int `json:"rejected"`
+	RejectedThatWouldPass    int `json:"rejected_that_would_pass"`
+	WouldNotHaveNeededReview int `json:"would_not_have_needed_review"`
+}
+
+// PolicySuggestionDecisionItem defines model for PolicySuggestionDecisionItem.
+type PolicySuggestionDecisionItem struct {
+	AppliedPolicyVersion *int                                 `json:"applied_policy_version,omitempty"`
+	BasePolicyVersion    *int                                 `json:"base_policy_version,omitempty"`
+	CanUndo              bool                                 `json:"can_undo"`
+	CreatedAt            time.Time                            `json:"created_at"`
+	Decision             PolicySuggestionDecisionItemDecision `json:"decision"`
+	DismissedUntil       *time.Time                           `json:"dismissed_until,omitempty"`
+	Id                   openapi_types.UUID                   `json:"id"`
+	PendingChangeId      *openapi_types.UUID                  `json:"pending_change_id,omitempty"`
+	PolicyId             *openapi_types.UUID                  `json:"policy_id,omitempty"`
+	State                PolicySuggestionDecisionItemState    `json:"state"`
+	SuggestionKey        string                               `json:"suggestion_key"`
+	Summary              map[string]interface{}               `json:"summary"`
+	UndoPendingChangeId  *openapi_types.UUID                  `json:"undo_pending_change_id,omitempty"`
+	UpdatedAt            time.Time                            `json:"updated_at"`
+}
+
+// PolicySuggestionDecisionItemDecision defines model for PolicySuggestionDecisionItem.Decision.
+type PolicySuggestionDecisionItemDecision string
+
+// PolicySuggestionDecisionItemState defines model for PolicySuggestionDecisionItem.State.
+type PolicySuggestionDecisionItemState string
+
+// PolicySuggestionDecisionResponse defines model for PolicySuggestionDecisionResponse.
+type PolicySuggestionDecisionResponse struct {
+	Decision PolicySuggestionDecisionItem            `json:"decision"`
+	Outcome  PolicySuggestionDecisionResponseOutcome `json:"outcome"`
+}
+
+// PolicySuggestionDecisionResponseOutcome defines model for PolicySuggestionDecisionResponse.Outcome.
+type PolicySuggestionDecisionResponseOutcome string
+
+// PolicySuggestionDismissRequest defines model for PolicySuggestionDismissRequest.
+type PolicySuggestionDismissRequest struct {
+	Fingerprint *string `json:"fingerprint,omitempty"`
+}
+
+// PolicySuggestionDraft defines model for PolicySuggestionDraft.
+type PolicySuggestionDraft struct {
+	Condition        map[string]interface{} `json:"condition"`
+	PolicyJsonAfter  map[string]interface{} `json:"policy_json_after"`
+	PolicyJsonBefore map[string]interface{} `json:"policy_json_before"`
+}
+
+// PolicySuggestionGroup defines model for PolicySuggestionGroup.
+type PolicySuggestionGroup struct {
+	AgentPrincipalId   string  `json:"agent_principal_id"`
+	AmountCeilingMinor *int    `json:"amount_ceiling_minor,omitempty"`
+	Connector          string  `json:"connector"`
+	Currency           *string `json:"currency,omitempty"`
+	Tool               string  `json:"tool"`
+}
+
+// PolicySuggestionItem defines model for PolicySuggestionItem.
+type PolicySuggestionItem struct {
+	BlockedReason      *PolicySuggestionItemBlockedReason `json:"blocked_reason,omitempty"`
+	Counts             PolicySuggestionCounts             `json:"counts"`
+	Draft              PolicySuggestionDraft              `json:"draft"`
+	Fingerprint        string                             `json:"fingerprint"`
+	FirstApprovedAt    time.Time                          `json:"first_approved_at"`
+	Group              PolicySuggestionGroup              `json:"group"`
+	Key                string                             `json:"key"`
+	LastApprovedAt     time.Time                          `json:"last_approved_at"`
+	PolicyId           openapi_types.UUID                 `json:"policy_id"`
+	PolicyName         string                             `json:"policy_name"`
+	PolicyVersion      int                                `json:"policy_version"`
+	RuleIndex          int                                `json:"rule_index"`
+	Status             PolicySuggestionItemStatus         `json:"status"`
+	TimeSavings        PolicySuggestionTimeSavings        `json:"time_savings"`
+	ValidationMessages *[]map[string]interface{}          `json:"validation_messages,omitempty"`
+	ValueCap           *PolicySuggestionValueCap          `json:"value_cap,omitempty"`
+}
+
+// PolicySuggestionItemBlockedReason defines model for PolicySuggestionItem.BlockedReason.
+type PolicySuggestionItemBlockedReason string
+
+// PolicySuggestionItemStatus defines model for PolicySuggestionItem.Status.
+type PolicySuggestionItemStatus string
+
+// PolicySuggestionListResponse defines model for PolicySuggestionListResponse.
+type PolicySuggestionListResponse struct {
+	Decisions               []PolicySuggestionDecisionItem `json:"decisions"`
+	Items                   []PolicySuggestionItem         `json:"items"`
+	MoneySuggestionsEnabled bool                           `json:"money_suggestions_enabled"`
+	Thresholds              PolicySuggestionThresholds     `json:"thresholds"`
+}
+
+// PolicySuggestionThresholds defines model for PolicySuggestionThresholds.
+type PolicySuggestionThresholds struct {
+	DismissDays     int `json:"dismiss_days"`
+	HistoryLimit    int `json:"history_limit"`
+	MinApprovals    int `json:"min_approvals"`
+	MinDistinctDays int `json:"min_distinct_days"`
+}
+
+// PolicySuggestionTimeSavings defines model for PolicySuggestionTimeSavings.
+type PolicySuggestionTimeSavings struct {
+	HoursPerMonth    float32                                `json:"hours_per_month"`
+	IsEstimate       *PolicySuggestionTimeSavingsIsEstimate `json:"is_estimate,omitempty"`
+	MinutesPerReview int                                    `json:"minutes_per_review"`
+	ReviewsPerMonth  int                                    `json:"reviews_per_month"`
+}
+
+// PolicySuggestionTimeSavingsIsEstimate defines model for PolicySuggestionTimeSavings.IsEstimate.
+type PolicySuggestionTimeSavingsIsEstimate bool
+
+// PolicySuggestionValueCap defines model for PolicySuggestionValueCap.
+type PolicySuggestionValueCap struct {
+	Present  bool                              `json:"present"`
+	Required *PolicySuggestionValueCapRequired `json:"required,omitempty"`
+	Template map[string]interface{}            `json:"template"`
+}
+
+// PolicySuggestionValueCapRequired defines model for PolicySuggestionValueCap.Required.
+type PolicySuggestionValueCapRequired bool
+
 // PricingSummary defines model for PricingSummary.
 type PricingSummary struct {
 	Defaults     *map[string]interface{} `json:"defaults,omitempty"`
@@ -30273,6 +30550,12 @@ type SimulateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyA
 
 // ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostJSONRequestBody defines body for ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePost for application/json ContentType.
 type ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostJSONRequestBody = PolicyAuthoringValidationRequest
+
+// AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody defines body for AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost for application/json ContentType.
+type AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody = PolicySuggestionAcceptRequest
+
+// DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostJSONRequestBody defines body for DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPost for application/json ContentType.
+type DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostJSONRequestBody = PolicySuggestionDismissRequest
 
 // SetDashboardProjectProviderKeyV1DashboardProjectsProjectIdProvidersProviderKeyPutJSONRequestBody defines body for SetDashboardProjectProviderKeyV1DashboardProjectsProjectIdProvidersProviderKeyPut for application/json ContentType.
 type SetDashboardProjectProviderKeyV1DashboardProjectsProjectIdProvidersProviderKeyPutJSONRequestBody = DashboardProviderKeySetRequest
@@ -39347,6 +39630,22 @@ type ClientInterface interface {
 
 	ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePost(ctx context.Context, projectId string, body ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGet request
+	ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGet(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost request
+	UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost(ctx context.Context, projectId openapi_types.UUID, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBody request with any body
+	AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBody(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBody request with any body
+	DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBody(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPost(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGet request
 	GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGet(ctx context.Context, projectId string, params *GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -45474,6 +45773,78 @@ func (c *KeelHTTPClient) ValidateDashboardPolicyAuthoringDocumentV1DashboardProj
 
 func (c *KeelHTTPClient) ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePost(ctx context.Context, projectId string, body ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostRequest(c.Server, projectId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGet(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetRequest(c.Server, projectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost(ctx context.Context, projectId openapi_types.UUID, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostRequest(c.Server, projectId, decisionId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBody(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequestWithBody(c.Server, projectId, suggestionKey, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequest(c.Server, projectId, suggestionKey, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBody(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostRequestWithBody(c.Server, projectId, suggestionKey, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPost(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostRequest(c.Server, projectId, suggestionKey, body)
 	if err != nil {
 		return nil, err
 	}
@@ -65315,6 +65686,189 @@ func NewValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPoli
 	return req, nil
 }
 
+// NewListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetRequest generates requests for ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGet
+func NewListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetRequest(server string, projectId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/policy-suggestions", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostRequest generates requests for UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost
+func NewUndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostRequest(server string, projectId openapi_types.UUID, decisionId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "decision_id", decisionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/policy-suggestions/decisions/%s/undo", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequest calls the generic AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost builder with application/json body
+func NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequest(server string, projectId openapi_types.UUID, suggestionKey string, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequestWithBody(server, projectId, suggestionKey, "application/json", bodyReader)
+}
+
+// NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequestWithBody generates requests for AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost with any type of body
+func NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequestWithBody(server string, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "suggestion_key", suggestionKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/policy-suggestions/%s/accept", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostRequest calls the generic DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPost builder with application/json body
+func NewDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostRequest(server string, projectId openapi_types.UUID, suggestionKey string, body DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostRequestWithBody(server, projectId, suggestionKey, "application/json", bodyReader)
+}
+
+// NewDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostRequestWithBody generates requests for DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPost with any type of body
+func NewDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostRequestWithBody(server string, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "suggestion_key", suggestionKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/policy-suggestions/%s/dismiss", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetRequest generates requests for GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGet
 func NewGetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetRequest(server string, projectId string, params *GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetParams) (*http.Request, error) {
 	var err error
@@ -79236,6 +79790,22 @@ type ClientWithResponsesInterface interface {
 
 	ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostWithResponse(ctx context.Context, projectId string, body ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostResponse, error)
 
+	// ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetWithResponse request
+	ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse, error)
+
+	// UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostWithResponse request
+	UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostWithResponse(ctx context.Context, projectId openapi_types.UUID, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse, error)
+
+	// AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBodyWithResponse request with any body
+	AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse, error)
+
+	AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse, error)
+
+	// DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBodyWithResponse request with any body
+	DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse, error)
+
+	DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostJSONRequestBody, reqEditors ...RequestEditorFn) (*DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse, error)
+
 	// GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetWithResponse request
 	GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetWithResponse(ctx context.Context, projectId string, params *GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetParams, reqEditors ...RequestEditorFn) (*GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetResponse, error)
 
@@ -89615,6 +90185,132 @@ func (r ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPoli
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *PolicySuggestionListResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *PolicySuggestionDecisionResponse
+	JSON202      *PolicySuggestionDecisionResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *PolicySuggestionDecisionResponse
+	JSON202      *PolicySuggestionDecisionResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *PolicySuggestionDecisionResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -100762,6 +101458,58 @@ func (c *ClientWithResponses) ValidateDashboardPolicyAuthoringDocumentV1Dashboar
 		return nil, err
 	}
 	return ParseValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostResponse(rsp)
+}
+
+// ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetWithResponse request returning *ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse
+func (c *ClientWithResponses) ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse, error) {
+	rsp, err := c.ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGet(ctx, projectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse(rsp)
+}
+
+// UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostWithResponse request returning *UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse
+func (c *ClientWithResponses) UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostWithResponse(ctx context.Context, projectId openapi_types.UUID, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse, error) {
+	rsp, err := c.UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost(ctx, projectId, decisionId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse(rsp)
+}
+
+// AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBodyWithResponse request with arbitrary body returning *AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse
+func (c *ClientWithResponses) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse, error) {
+	rsp, err := c.AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBody(ctx, projectId, suggestionKey, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse(rsp)
+}
+
+func (c *ClientWithResponses) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse, error) {
+	rsp, err := c.AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost(ctx, projectId, suggestionKey, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse(rsp)
+}
+
+// DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBodyWithResponse request with arbitrary body returning *DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse
+func (c *ClientWithResponses) DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse, error) {
+	rsp, err := c.DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBody(ctx, projectId, suggestionKey, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse(rsp)
+}
+
+func (c *ClientWithResponses) DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostJSONRequestBody, reqEditors ...RequestEditorFn) (*DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse, error) {
+	rsp, err := c.DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPost(ctx, projectId, suggestionKey, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse(rsp)
 }
 
 // GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetWithResponse request returning *GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetResponse
@@ -113675,6 +114423,152 @@ func ParseValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest PolicyAuthoringValidationResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse parses an HTTP response from a ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetWithResponse call
+func ParseListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse(rsp *http.Response) (*ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PolicySuggestionListResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse parses an HTTP response from a UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostWithResponse call
+func ParseUndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse(rsp *http.Response) (*UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PolicySuggestionDecisionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest PolicySuggestionDecisionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse parses an HTTP response from a AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithResponse call
+func ParseAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse(rsp *http.Response) (*AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PolicySuggestionDecisionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest PolicySuggestionDecisionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse parses an HTTP response from a DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithResponse call
+func ParseDismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse(rsp *http.Response) (*DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PolicySuggestionDecisionResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
