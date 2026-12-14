@@ -965,6 +965,81 @@ func (e ArtifactRefType) Valid() bool {
 	}
 }
 
+// Defines values for AuditExportHeldPermitAuthorizationOutcome.
+const (
+	AuditExportHeldPermitAuthorizationOutcomeHeld AuditExportHeldPermitAuthorizationOutcome = "Held"
+)
+
+// Valid indicates whether the value is a known member of the AuditExportHeldPermitAuthorizationOutcome enum.
+func (e AuditExportHeldPermitAuthorizationOutcome) Valid() bool {
+	switch e {
+	case AuditExportHeldPermitAuthorizationOutcomeHeld:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AuditExportHeldPermitBlockingOutcome.
+const (
+	AuditExportHeldPermitBlockingOutcomeTimestampUnavailable AuditExportHeldPermitBlockingOutcome = "timestamp_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the AuditExportHeldPermitBlockingOutcome enum.
+func (e AuditExportHeldPermitBlockingOutcome) Valid() bool {
+	switch e {
+	case AuditExportHeldPermitBlockingOutcomeTimestampUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AuditExportHeldPermitFault.
+const (
+	AuditExportHeldPermitFaultKeel AuditExportHeldPermitFault = "keel"
+)
+
+// Valid indicates whether the value is a known member of the AuditExportHeldPermitFault enum.
+func (e AuditExportHeldPermitFault) Valid() bool {
+	switch e {
+	case AuditExportHeldPermitFaultKeel:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AuditExportHeldPermitOutcomeKind.
+const (
+	AuditExportHeldPermitOutcomeKindPrecondition AuditExportHeldPermitOutcomeKind = "precondition"
+)
+
+// Valid indicates whether the value is a known member of the AuditExportHeldPermitOutcomeKind enum.
+func (e AuditExportHeldPermitOutcomeKind) Valid() bool {
+	switch e {
+	case AuditExportHeldPermitOutcomeKindPrecondition:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AuditExportHeldPermitReasonCode.
+const (
+	AuditExportHeldPermitReasonCodePermitTimestampUnavailable AuditExportHeldPermitReasonCode = "permit.timestamp_unavailable"
+)
+
+// Valid indicates whether the value is a known member of the AuditExportHeldPermitReasonCode enum.
+func (e AuditExportHeldPermitReasonCode) Valid() bool {
+	switch e {
+	case AuditExportHeldPermitReasonCodePermitTimestampUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AuditExportMCPToolDecisionSourceDecision.
 const (
 	AuditExportMCPToolDecisionSourceDecisionAllow    AuditExportMCPToolDecisionSourceDecision = "allow"
@@ -4655,6 +4730,24 @@ func (e EvidencePrivacyDisclosureAccess) Valid() bool {
 	}
 }
 
+// Defines values for ExecutionDispatchOwnerAttestationFinalOutcome.
+const (
+	ExecutionDispatchOwnerAttestationFinalOutcomeFailed    ExecutionDispatchOwnerAttestationFinalOutcome = "failed"
+	ExecutionDispatchOwnerAttestationFinalOutcomeSucceeded ExecutionDispatchOwnerAttestationFinalOutcome = "succeeded"
+)
+
+// Valid indicates whether the value is a known member of the ExecutionDispatchOwnerAttestationFinalOutcome enum.
+func (e ExecutionDispatchOwnerAttestationFinalOutcome) Valid() bool {
+	switch e {
+	case ExecutionDispatchOwnerAttestationFinalOutcomeFailed:
+		return true
+	case ExecutionDispatchOwnerAttestationFinalOutcomeSucceeded:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ExecutionDispatchSignedProviderReceiptFinalOutcome.
 const (
 	ExecutionDispatchSignedProviderReceiptFinalOutcomeFailed    ExecutionDispatchSignedProviderReceiptFinalOutcome = "failed"
@@ -4706,6 +4799,108 @@ func (e ExecutionMetricsResponseWindow) Valid() bool {
 	case ExecutionMetricsResponseWindowN30d:
 		return true
 	case ExecutionMetricsResponseWindowN7d:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ExecutionTimelineDispatchDispatchState.
+const (
+	ExecutionTimelineDispatchDispatchStateDispatchStarted  ExecutionTimelineDispatchDispatchState = "dispatch_started"
+	ExecutionTimelineDispatchDispatchStateFailed           ExecutionTimelineDispatchDispatchState = "failed"
+	ExecutionTimelineDispatchDispatchStateNotAttempted     ExecutionTimelineDispatchDispatchState = "not_attempted"
+	ExecutionTimelineDispatchDispatchStateOutcomeUnknown   ExecutionTimelineDispatchDispatchState = "outcome_unknown"
+	ExecutionTimelineDispatchDispatchStateProviderAccepted ExecutionTimelineDispatchDispatchState = "provider_accepted"
+	ExecutionTimelineDispatchDispatchStateReconciled       ExecutionTimelineDispatchDispatchState = "reconciled"
+	ExecutionTimelineDispatchDispatchStateSucceeded        ExecutionTimelineDispatchDispatchState = "succeeded"
+)
+
+// Valid indicates whether the value is a known member of the ExecutionTimelineDispatchDispatchState enum.
+func (e ExecutionTimelineDispatchDispatchState) Valid() bool {
+	switch e {
+	case ExecutionTimelineDispatchDispatchStateDispatchStarted:
+		return true
+	case ExecutionTimelineDispatchDispatchStateFailed:
+		return true
+	case ExecutionTimelineDispatchDispatchStateNotAttempted:
+		return true
+	case ExecutionTimelineDispatchDispatchStateOutcomeUnknown:
+		return true
+	case ExecutionTimelineDispatchDispatchStateProviderAccepted:
+		return true
+	case ExecutionTimelineDispatchDispatchStateReconciled:
+		return true
+	case ExecutionTimelineDispatchDispatchStateSucceeded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ExecutionTimelineDispatchFinalOutcome.
+const (
+	ExecutionTimelineDispatchFinalOutcomeFailed    ExecutionTimelineDispatchFinalOutcome = "failed"
+	ExecutionTimelineDispatchFinalOutcomeSucceeded ExecutionTimelineDispatchFinalOutcome = "succeeded"
+)
+
+// Valid indicates whether the value is a known member of the ExecutionTimelineDispatchFinalOutcome enum.
+func (e ExecutionTimelineDispatchFinalOutcome) Valid() bool {
+	switch e {
+	case ExecutionTimelineDispatchFinalOutcomeFailed:
+		return true
+	case ExecutionTimelineDispatchFinalOutcomeSucceeded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ExecutionTimelineDispatchOutcomeEvidenceLabel.
+const (
+	ExecutionTimelineDispatchOutcomeEvidenceLabelKeelObservedProviderReadback ExecutionTimelineDispatchOutcomeEvidenceLabel = "keel_observed_provider_readback"
+	ExecutionTimelineDispatchOutcomeEvidenceLabelKeelObservedProviderResponse ExecutionTimelineDispatchOutcomeEvidenceLabel = "keel_observed_provider_response"
+	ExecutionTimelineDispatchOutcomeEvidenceLabelNotProviderConfirmed         ExecutionTimelineDispatchOutcomeEvidenceLabel = "not_provider_confirmed"
+	ExecutionTimelineDispatchOutcomeEvidenceLabelProviderSigned               ExecutionTimelineDispatchOutcomeEvidenceLabel = "provider_signed"
+)
+
+// Valid indicates whether the value is a known member of the ExecutionTimelineDispatchOutcomeEvidenceLabel enum.
+func (e ExecutionTimelineDispatchOutcomeEvidenceLabel) Valid() bool {
+	switch e {
+	case ExecutionTimelineDispatchOutcomeEvidenceLabelKeelObservedProviderReadback:
+		return true
+	case ExecutionTimelineDispatchOutcomeEvidenceLabelKeelObservedProviderResponse:
+		return true
+	case ExecutionTimelineDispatchOutcomeEvidenceLabelNotProviderConfirmed:
+		return true
+	case ExecutionTimelineDispatchOutcomeEvidenceLabelProviderSigned:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ExecutionTimelineDispatchOutcomeEvidenceSource.
+const (
+	ExecutionTimelineDispatchOutcomeEvidenceSourceKeelObservedResponse  ExecutionTimelineDispatchOutcomeEvidenceSource = "keel_observed_response"
+	ExecutionTimelineDispatchOutcomeEvidenceSourceOwnerAttested         ExecutionTimelineDispatchOutcomeEvidenceSource = "owner_attested"
+	ExecutionTimelineDispatchOutcomeEvidenceSourceOwnerStreamCompletion ExecutionTimelineDispatchOutcomeEvidenceSource = "owner_stream_completion"
+	ExecutionTimelineDispatchOutcomeEvidenceSourceProviderLookup        ExecutionTimelineDispatchOutcomeEvidenceSource = "provider_lookup"
+	ExecutionTimelineDispatchOutcomeEvidenceSourceSignedProviderReceipt ExecutionTimelineDispatchOutcomeEvidenceSource = "signed_provider_receipt"
+)
+
+// Valid indicates whether the value is a known member of the ExecutionTimelineDispatchOutcomeEvidenceSource enum.
+func (e ExecutionTimelineDispatchOutcomeEvidenceSource) Valid() bool {
+	switch e {
+	case ExecutionTimelineDispatchOutcomeEvidenceSourceKeelObservedResponse:
+		return true
+	case ExecutionTimelineDispatchOutcomeEvidenceSourceOwnerAttested:
+		return true
+	case ExecutionTimelineDispatchOutcomeEvidenceSourceOwnerStreamCompletion:
+		return true
+	case ExecutionTimelineDispatchOutcomeEvidenceSourceProviderLookup:
+		return true
+	case ExecutionTimelineDispatchOutcomeEvidenceSourceSignedProviderReceipt:
 		return true
 	default:
 		return false
@@ -14407,6 +14602,7 @@ const (
 	AppApiV1RoutesDashboardObservabilityRequestTimelineEventEventPermitAllowed           AppApiV1RoutesDashboardObservabilityRequestTimelineEventEvent = "permit.allowed"
 	AppApiV1RoutesDashboardObservabilityRequestTimelineEventEventPermitChallenged        AppApiV1RoutesDashboardObservabilityRequestTimelineEventEvent = "permit.challenged"
 	AppApiV1RoutesDashboardObservabilityRequestTimelineEventEventPermitDenied            AppApiV1RoutesDashboardObservabilityRequestTimelineEventEvent = "permit.denied"
+	AppApiV1RoutesDashboardObservabilityRequestTimelineEventEventPermitHeld              AppApiV1RoutesDashboardObservabilityRequestTimelineEventEvent = "permit.held"
 	AppApiV1RoutesDashboardObservabilityRequestTimelineEventEventRequestCompleted        AppApiV1RoutesDashboardObservabilityRequestTimelineEventEvent = "request.completed"
 	AppApiV1RoutesDashboardObservabilityRequestTimelineEventEventRequestCorrected        AppApiV1RoutesDashboardObservabilityRequestTimelineEventEvent = "request.corrected"
 	AppApiV1RoutesDashboardObservabilityRequestTimelineEventEventRequestDenied           AppApiV1RoutesDashboardObservabilityRequestTimelineEventEvent = "request.denied"
@@ -14430,6 +14626,8 @@ func (e AppApiV1RoutesDashboardObservabilityRequestTimelineEventEvent) Valid() b
 	case AppApiV1RoutesDashboardObservabilityRequestTimelineEventEventPermitChallenged:
 		return true
 	case AppApiV1RoutesDashboardObservabilityRequestTimelineEventEventPermitDenied:
+		return true
+	case AppApiV1RoutesDashboardObservabilityRequestTimelineEventEventPermitHeld:
 		return true
 	case AppApiV1RoutesDashboardObservabilityRequestTimelineEventEventRequestCompleted:
 		return true
@@ -16584,6 +16782,31 @@ type AssessmentStatusResponse struct {
 // AuditExportBundle defines model for AuditExportBundle.
 type AuditExportBundle map[string]interface{}
 
+// AuditExportHeldPermit defines model for AuditExportHeldPermit.
+type AuditExportHeldPermit struct {
+	AuthorizationOutcome *AuditExportHeldPermitAuthorizationOutcome `json:"authorization_outcome,omitempty"`
+	BlockingOutcome      *AuditExportHeldPermitBlockingOutcome      `json:"blocking_outcome,omitempty"`
+	Fault                *AuditExportHeldPermitFault                `json:"fault,omitempty"`
+	OutcomeKind          *AuditExportHeldPermitOutcomeKind          `json:"outcome_kind,omitempty"`
+	Reason               *string                                    `json:"reason,omitempty"`
+	ReasonCode           *AuditExportHeldPermitReasonCode           `json:"reason_code,omitempty"`
+}
+
+// AuditExportHeldPermitAuthorizationOutcome defines model for AuditExportHeldPermit.AuthorizationOutcome.
+type AuditExportHeldPermitAuthorizationOutcome string
+
+// AuditExportHeldPermitBlockingOutcome defines model for AuditExportHeldPermit.BlockingOutcome.
+type AuditExportHeldPermitBlockingOutcome string
+
+// AuditExportHeldPermitFault defines model for AuditExportHeldPermit.Fault.
+type AuditExportHeldPermitFault string
+
+// AuditExportHeldPermitOutcomeKind defines model for AuditExportHeldPermit.OutcomeKind.
+type AuditExportHeldPermitOutcomeKind string
+
+// AuditExportHeldPermitReasonCode defines model for AuditExportHeldPermit.ReasonCode.
+type AuditExportHeldPermitReasonCode string
+
 // AuditExportMCPToolDecisionSource defines model for AuditExportMCPToolDecisionSource.
 type AuditExportMCPToolDecisionSource struct {
 	ActorId                            *string                                  `json:"actor_id,omitempty"`
@@ -16644,6 +16867,7 @@ type AuditExportPermitSource struct {
 	EstimatedInputTokens           int                                              `json:"estimated_input_tokens"`
 	EstimatedOutputTokens          int                                              `json:"estimated_output_tokens"`
 	ExpiresAt                      *time.Time                                       `json:"expires_at,omitempty"`
+	Held                           *AuditExportHeldPermit                           `json:"held,omitempty"`
 	Id                             openapi_types.UUID                               `json:"id"`
 	IdempotencyKey                 string                                           `json:"idempotency_key"`
 	IssuerSignatureHash            *string                                          `json:"issuer_signature_hash,omitempty"`
@@ -16926,9 +17150,15 @@ type AuthorityAgentDispositionResponse struct {
 	Disposition                AuthorityAgentDispositionResponseDisposition `json:"disposition"`
 	DispositionAt              *time.Time                                   `json:"disposition_at,omitempty"`
 	DispositionReason          *string                                      `json:"disposition_reason,omitempty"`
+	KilledAsyncJobCount        *int                                         `json:"killed_async_job_count,omitempty"`
+	KilledGovernedRequestCount *int                                         `json:"killed_governed_request_count,omitempty"`
+	KilledRealtimeSessionCount *int                                         `json:"killed_realtime_session_count,omitempty"`
 	OutstandingAuthorityNotice *string                                      `json:"outstanding_authority_notice,omitempty"`
 	OutstandingLiveGrantCount  *int                                         `json:"outstanding_live_grant_count,omitempty"`
+	PermitRevocationEventIds   *[]string                                    `json:"permit_revocation_event_ids,omitempty"`
 	RevokedLiveGrantCount      *int                                         `json:"revoked_live_grant_count,omitempty"`
+	RevokedOpenPermitCount     *int                                         `json:"revoked_open_permit_count,omitempty"`
+	SkippedWorkRootPermitCount *int                                         `json:"skipped_work_root_permit_count,omitempty"`
 	Status                     string                                       `json:"status"`
 }
 
@@ -17049,8 +17279,8 @@ type AuthorityBranchImpactResponseWouldWrite bool
 
 // AuthorityBranchOperationRequest defines model for AuthorityBranchOperationRequest.
 type AuthorityBranchOperationRequest struct {
-	IncludeDirectGrants *bool  `json:"include_direct_grants,omitempty"`
-	Reason              string `json:"reason"`
+	IncludeDirectGrants *bool   `json:"include_direct_grants,omitempty"`
+	Reason              *string `json:"reason,omitempty"`
 }
 
 // AuthorityBranchOperationResponse defines model for AuthorityBranchOperationResponse.
@@ -17061,13 +17291,19 @@ type AuthorityBranchOperationResponse struct {
 	DelegatedGrantsRevokedCount  *int                                      `json:"delegated_grants_revoked_count,omitempty"`
 	DirectGrantRootsRevokedCount *int                                      `json:"direct_grant_roots_revoked_count,omitempty"`
 	DirectGrantsPreserved        *[]AuthorityBranchImpactGrant             `json:"direct_grants_preserved,omitempty"`
+	KilledAsyncJobCount          *int                                      `json:"killed_async_job_count,omitempty"`
+	KilledGovernedRequestCount   *int                                      `json:"killed_governed_request_count,omitempty"`
+	KilledRealtimeSessionCount   *int                                      `json:"killed_realtime_session_count,omitempty"`
 	NewlyQuarantinedAgentCount   int                                       `json:"newly_quarantined_agent_count"`
 	Operation                    AuthorityBranchOperationResponseOperation `json:"operation"`
 	OperationEventId             string                                    `json:"operation_event_id"`
+	PermitRevocationEventIds     *[]string                                 `json:"permit_revocation_event_ids,omitempty"`
 	ProjectId                    openapi_types.UUID                        `json:"project_id"`
+	RevokedOpenPermitCount       *int                                      `json:"revoked_open_permit_count,omitempty"`
 	RootAgentPrincipalId         openapi_types.UUID                        `json:"root_agent_principal_id"`
 	SignedRevocationEventHashes  *[]string                                 `json:"signed_revocation_event_hashes,omitempty"`
 	SignedRevocationEventIds     *[]string                                 `json:"signed_revocation_event_ids,omitempty"`
+	SkippedWorkRootPermitCount   *int                                      `json:"skipped_work_root_permit_count,omitempty"`
 }
 
 // AuthorityBranchOperationResponseOperation defines model for AuthorityBranchOperationResponse.Operation.
@@ -19870,9 +20106,27 @@ type EvidencePrivacyPatch struct {
 	Settings EvidencePrivacy `json:"settings"`
 }
 
+// ExecutionDispatchOwnerAttestation defines model for ExecutionDispatchOwnerAttestation.
+type ExecutionDispatchOwnerAttestation struct {
+	FinalOutcome      ExecutionDispatchOwnerAttestationFinalOutcome `json:"final_outcome"`
+	ProviderReference *string                                       `json:"provider_reference,omitempty"`
+	Statement         string                                        `json:"statement"`
+}
+
+// ExecutionDispatchOwnerAttestationFinalOutcome defines model for ExecutionDispatchOwnerAttestation.FinalOutcome.
+type ExecutionDispatchOwnerAttestationFinalOutcome string
+
+// ExecutionDispatchProviderLookup defines model for ExecutionDispatchProviderLookup.
+type ExecutionDispatchProviderLookup struct {
+	KeelRequestReference string  `json:"keel_request_reference"`
+	PaymentIntent        *string `json:"payment_intent,omitempty"`
+}
+
 // ExecutionDispatchReconcileRequest defines model for ExecutionDispatchReconcileRequest.
 type ExecutionDispatchReconcileRequest struct {
-	ProviderReceipt ExecutionDispatchSignedProviderReceipt `json:"provider_receipt"`
+	OwnerAttestation *ExecutionDispatchOwnerAttestation      `json:"owner_attestation,omitempty"`
+	ProviderLookup   *ExecutionDispatchProviderLookup        `json:"provider_lookup,omitempty"`
+	ProviderReceipt  *ExecutionDispatchSignedProviderReceipt `json:"provider_receipt,omitempty"`
 }
 
 // ExecutionDispatchSignedProviderReceipt defines model for ExecutionDispatchSignedProviderReceipt.
@@ -19911,6 +20165,30 @@ type ExecutionMetricsResponse struct {
 // ExecutionMetricsResponseWindow defines model for ExecutionMetricsResponse.Window.
 type ExecutionMetricsResponseWindow string
 
+// ExecutionTimelineDispatch defines model for ExecutionTimelineDispatch.
+type ExecutionTimelineDispatch struct {
+	ApprovalConsumedAt    *time.Time                                      `json:"approval_consumed_at,omitempty"`
+	DispatchStartedAt     *time.Time                                      `json:"dispatch_started_at,omitempty"`
+	DispatchState         ExecutionTimelineDispatchDispatchState          `json:"dispatch_state"`
+	FinalOutcome          *ExecutionTimelineDispatchFinalOutcome          `json:"final_outcome,omitempty"`
+	OutcomeEvidenceLabel  *ExecutionTimelineDispatchOutcomeEvidenceLabel  `json:"outcome_evidence_label,omitempty"`
+	OutcomeEvidenceSource *ExecutionTimelineDispatchOutcomeEvidenceSource `json:"outcome_evidence_source,omitempty"`
+	ProviderReference     *string                                         `json:"provider_reference,omitempty"`
+	RetrySafe             bool                                            `json:"retry_safe"`
+}
+
+// ExecutionTimelineDispatchDispatchState defines model for ExecutionTimelineDispatch.DispatchState.
+type ExecutionTimelineDispatchDispatchState string
+
+// ExecutionTimelineDispatchFinalOutcome defines model for ExecutionTimelineDispatch.FinalOutcome.
+type ExecutionTimelineDispatchFinalOutcome string
+
+// ExecutionTimelineDispatchOutcomeEvidenceLabel defines model for ExecutionTimelineDispatch.OutcomeEvidenceLabel.
+type ExecutionTimelineDispatchOutcomeEvidenceLabel string
+
+// ExecutionTimelineDispatchOutcomeEvidenceSource defines model for ExecutionTimelineDispatch.OutcomeEvidenceSource.
+type ExecutionTimelineDispatchOutcomeEvidenceSource string
+
 // ExecutionTimelineExecution defines model for ExecutionTimelineExecution.
 type ExecutionTimelineExecution struct {
 	CompletedAt *time.Time `json:"completed_at,omitempty"`
@@ -19936,6 +20214,7 @@ type ExecutionTimelineQueue struct {
 
 // ExecutionTimelineResponse defines model for ExecutionTimelineResponse.
 type ExecutionTimelineResponse struct {
+	Dispatch  *ExecutionTimelineDispatch `json:"dispatch,omitempty"`
 	Execution ExecutionTimelineExecution `json:"execution"`
 	Permit    ExecutionTimelinePermit    `json:"permit"`
 	Queue     ExecutionTimelineQueue     `json:"queue"`
@@ -22246,6 +22525,7 @@ type PermitAuditItem struct {
 	DecisionDetails              *PermitDecisionDetails                   `json:"decision_details,omitempty"`
 	DecisionImpact               *DecisionImpact                          `json:"decision_impact,omitempty"`
 	DelegationDepth              *int                                     `json:"delegation_depth,omitempty"`
+	Dispatch                     *ExecutionTimelineDispatch               `json:"dispatch,omitempty"`
 	EstimatedInputTokens         int                                      `json:"estimated_input_tokens"`
 	EstimatedOutputTokens        int                                      `json:"estimated_output_tokens"`
 	ExactRequestReview           *PermitExactRequestReview                `json:"exact_request_review,omitempty"`
@@ -22817,6 +23097,7 @@ type PermitLogOut struct {
 	DecisionDetails              *PermitDecisionDetails                `json:"decision_details,omitempty"`
 	DecisionImpact               *DecisionImpact                       `json:"decision_impact,omitempty"`
 	DelegationDepth              *int                                  `json:"delegation_depth,omitempty"`
+	Dispatch                     *ExecutionTimelineDispatch            `json:"dispatch,omitempty"`
 	EstimatedInputTokens         int                                   `json:"estimated_input_tokens"`
 	EstimatedOutputTokens        int                                   `json:"estimated_output_tokens"`
 	ExactRequestReview           *PermitExactRequestReview             `json:"exact_request_review,omitempty"`
@@ -23197,6 +23478,7 @@ type PermitReceiptCostUsageVerificationStatus string
 type PermitReceiptDecision struct {
 	CreatedAt time.Time                     `json:"created_at"`
 	Decision  PermitReceiptDecisionDecision `json:"decision"`
+	Held      *AuditExportHeldPermit        `json:"held,omitempty"`
 	Reason    string                        `json:"reason"`
 	Status    *string                       `json:"status,omitempty"`
 }
@@ -25536,6 +25818,7 @@ type ResourceAttributes struct {
 	EstimatedOutputTokens        int                              `json:"estimated_output_tokens"`
 	ExecutionMode                *ResourceAttributesExecutionMode `json:"execution_mode,omitempty"`
 	GenerateTextExactCandidateV1 *map[string]interface{}          `json:"generate_text_exact_candidate_v1,omitempty"`
+	GenerateTextExactCandidateV2 *map[string]interface{}          `json:"generate_text_exact_candidate_v2,omitempty"`
 	ImageRequest                 *ImageRequestAttributes          `json:"image_request,omitempty"`
 	Inputs                       *[]PermitInput                   `json:"inputs,omitempty"`
 	L402                         *L402Evidence                    `json:"l402,omitempty"`
@@ -92978,6 +93261,8 @@ type CreatePermitV1PermitsPostResponse struct {
 	JSON200      *PermitResponse
 	JSON403      *PermitStructuralRefusalResponse
 	JSON422      *HTTPValidationError
+	JSON429      *PermitStructuralRefusalResponse
+	JSON503      *PermitStructuralRefusalResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -93010,6 +93295,8 @@ type CreatePermitDryRunV1PermitsDryRunPostResponse struct {
 	JSON200      *PermitDryRunResponse
 	JSON403      *PermitStructuralRefusalResponse
 	JSON422      *HTTPValidationError
+	JSON429      *PermitStructuralRefusalResponse
+	JSON503      *PermitStructuralRefusalResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -93568,6 +93855,8 @@ type CreateSuccessorPermitV1PermitsPermitIdSuccessorPostResponse struct {
 	JSON200      *PermitResponse
 	JSON403      *PermitStructuralRefusalResponse
 	JSON422      *HTTPValidationError
+	JSON429      *PermitStructuralRefusalResponse
+	JSON503      *PermitStructuralRefusalResponse
 }
 
 // Status returns HTTPResponse.Status
@@ -117391,6 +117680,20 @@ func ParseCreatePermitV1PermitsPostResponse(rsp *http.Response) (*CreatePermitV1
 		}
 		response.JSON422 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest PermitStructuralRefusalResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest PermitStructuralRefusalResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	return response, nil
@@ -117430,6 +117733,20 @@ func ParseCreatePermitDryRunV1PermitsDryRunPostResponse(rsp *http.Response) (*Cr
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest PermitStructuralRefusalResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest PermitStructuralRefusalResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -118024,6 +118341,20 @@ func ParseCreateSuccessorPermitV1PermitsPermitIdSuccessorPostResponse(rsp *http.
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest PermitStructuralRefusalResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest PermitStructuralRefusalResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 

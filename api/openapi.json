@@ -472,6 +472,24 @@
               }
             }
           },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermitStructuralRefusalResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermitStructuralRefusalResponse"
+                }
+              }
+            }
+          },
           "422": {
             "content": {
               "application/json": {
@@ -848,6 +866,24 @@
               }
             }
           },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermitStructuralRefusalResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermitStructuralRefusalResponse"
+                }
+              }
+            }
+          },
           "422": {
             "content": {
               "application/json": {
@@ -909,6 +945,24 @@
             }
           },
           "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermitStructuralRefusalResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermitStructuralRefusalResponse"
+                }
+              }
+            }
+          },
+          "503": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33924,6 +33978,48 @@
         "additionalProperties": true,
         "type": "object"
       },
+      "AuditExportHeldPermit": {
+        "properties": {
+          "reason_code": {
+            "type": "string",
+            "const": "permit.timestamp_unavailable",
+            "title": "Reason Code",
+            "default": "permit.timestamp_unavailable"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason",
+            "default": "Awaiting the required decision timestamp."
+          },
+          "outcome_kind": {
+            "type": "string",
+            "const": "precondition",
+            "title": "Outcome Kind",
+            "default": "precondition"
+          },
+          "fault": {
+            "type": "string",
+            "const": "keel",
+            "title": "Fault",
+            "default": "keel"
+          },
+          "authorization_outcome": {
+            "type": "string",
+            "const": "Held",
+            "title": "Authorization Outcome",
+            "default": "Held"
+          },
+          "blocking_outcome": {
+            "type": "string",
+            "const": "timestamp_unavailable",
+            "title": "Blocking Outcome",
+            "default": "timestamp_unavailable"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "AuditExportHeldPermit"
+      },
       "AuditExportMCPToolDecisionSource": {
         "properties": {
           "id": {
@@ -34751,6 +34847,16 @@
             "type": "string",
             "format": "date-time",
             "title": "Created At"
+          },
+          "held": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AuditExportHeldPermit"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -35961,6 +36067,38 @@
             "type": "integer",
             "title": "Revoked Live Grant Count",
             "default": 0
+          },
+          "revoked_open_permit_count": {
+            "type": "integer",
+            "title": "Revoked Open Permit Count",
+            "default": 0
+          },
+          "permit_revocation_event_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Permit Revocation Event Ids"
+          },
+          "skipped_work_root_permit_count": {
+            "type": "integer",
+            "title": "Skipped Work Root Permit Count",
+            "default": 0
+          },
+          "killed_governed_request_count": {
+            "type": "integer",
+            "title": "Killed Governed Request Count",
+            "default": 0
+          },
+          "killed_async_job_count": {
+            "type": "integer",
+            "title": "Killed Async Job Count",
+            "default": 0
+          },
+          "killed_realtime_session_count": {
+            "type": "integer",
+            "title": "Killed Realtime Session Count",
+            "default": 0
           }
         },
         "additionalProperties": false,
@@ -36415,9 +36553,15 @@
       "AuthorityBranchOperationRequest": {
         "properties": {
           "reason": {
-            "type": "string",
-            "maxLength": 500,
-            "minLength": 1,
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Reason"
           },
           "include_direct_grants": {
@@ -36428,9 +36572,6 @@
         },
         "additionalProperties": false,
         "type": "object",
-        "required": [
-          "reason"
-        ],
         "title": "AuthorityBranchOperationRequest"
       },
       "AuthorityBranchOperationResponse": {
@@ -36504,6 +36645,38 @@
             "type": "boolean",
             "title": "Authority Unchanged",
             "default": false
+          },
+          "revoked_open_permit_count": {
+            "type": "integer",
+            "title": "Revoked Open Permit Count",
+            "default": 0
+          },
+          "permit_revocation_event_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Permit Revocation Event Ids"
+          },
+          "skipped_work_root_permit_count": {
+            "type": "integer",
+            "title": "Skipped Work Root Permit Count",
+            "default": 0
+          },
+          "killed_governed_request_count": {
+            "type": "integer",
+            "title": "Killed Governed Request Count",
+            "default": 0
+          },
+          "killed_async_job_count": {
+            "type": "integer",
+            "title": "Killed Async Job Count",
+            "default": 0
+          },
+          "killed_realtime_session_count": {
+            "type": "integer",
+            "title": "Killed Realtime Session Count",
+            "default": 0
           }
         },
         "additionalProperties": false,
@@ -50096,17 +50269,108 @@
         ],
         "title": "EvidencePrivacyPatch"
       },
-      "ExecutionDispatchReconcileRequest": {
+      "ExecutionDispatchOwnerAttestation": {
         "properties": {
-          "provider_receipt": {
-            "$ref": "#/components/schemas/ExecutionDispatchSignedProviderReceipt"
+          "final_outcome": {
+            "type": "string",
+            "enum": [
+              "succeeded",
+              "failed"
+            ],
+            "title": "Final Outcome"
+          },
+          "statement": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Statement"
+          },
+          "provider_reference": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 512,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Reference"
           }
         },
         "additionalProperties": false,
         "type": "object",
         "required": [
-          "provider_receipt"
+          "final_outcome",
+          "statement"
         ],
+        "title": "ExecutionDispatchOwnerAttestation"
+      },
+      "ExecutionDispatchProviderLookup": {
+        "properties": {
+          "keel_request_reference": {
+            "type": "string",
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Keel Request Reference"
+          },
+          "payment_intent": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payment Intent"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "keel_request_reference"
+        ],
+        "title": "ExecutionDispatchProviderLookup"
+      },
+      "ExecutionDispatchReconcileRequest": {
+        "properties": {
+          "provider_receipt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExecutionDispatchSignedProviderReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provider_lookup": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExecutionDispatchProviderLookup"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "owner_attestation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExecutionDispatchOwnerAttestation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
         "title": "ExecutionDispatchReconcileRequest"
       },
       "ExecutionDispatchSignedProviderReceipt": {
@@ -50251,6 +50515,119 @@
         ],
         "title": "ExecutionMetricsResponse"
       },
+      "ExecutionTimelineDispatch": {
+        "properties": {
+          "dispatch_state": {
+            "type": "string",
+            "enum": [
+              "not_attempted",
+              "dispatch_started",
+              "provider_accepted",
+              "outcome_unknown",
+              "succeeded",
+              "failed",
+              "reconciled"
+            ],
+            "title": "Dispatch State"
+          },
+          "dispatch_started_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dispatch Started At"
+          },
+          "approval_consumed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approval Consumed At"
+          },
+          "retry_safe": {
+            "type": "boolean",
+            "title": "Retry Safe"
+          },
+          "final_outcome": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "succeeded",
+                  "failed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Outcome"
+          },
+          "provider_reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Reference"
+          },
+          "outcome_evidence_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "keel_observed_response",
+                  "signed_provider_receipt",
+                  "provider_lookup",
+                  "owner_attested",
+                  "owner_stream_completion"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome Evidence Source"
+          },
+          "outcome_evidence_label": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "provider_signed",
+                  "keel_observed_provider_response",
+                  "keel_observed_provider_readback",
+                  "not_provider_confirmed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome Evidence Label"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dispatch_state",
+          "retry_safe"
+        ],
+        "title": "ExecutionTimelineDispatch"
+      },
       "ExecutionTimelineExecution": {
         "properties": {
           "started_at": {
@@ -50389,6 +50766,16 @@
           },
           "usage": {
             "$ref": "#/components/schemas/ExecutionTimelineUsage"
+          },
+          "dispatch": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExecutionTimelineDispatch"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -63627,6 +64014,16 @@
               }
             ]
           },
+          "dispatch": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExecutionTimelineDispatch"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "canonical_record": {
             "$ref": "#/components/schemas/CanonicalRecordIdentity",
             "readOnly": true
@@ -66458,6 +66855,16 @@
               }
             ]
           },
+          "dispatch": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExecutionTimelineDispatch"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "surface": {
             "type": "string",
             "title": "Surface"
@@ -67930,6 +68337,16 @@
             "type": "string",
             "format": "date-time",
             "title": "Created At"
+          },
+          "held": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AuditExportHeldPermit"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -79011,6 +79428,18 @@
               }
             ],
             "title": "Generate Text Exact Candidate V1"
+          },
+          "generate_text_exact_candidate_v2": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generate Text Exact Candidate V2"
           },
           "image_request": {
             "anyOf": [
@@ -91544,6 +91973,7 @@
             "enum": [
               "permit.allowed",
               "permit.denied",
+              "permit.held",
               "permit.challenged",
               "firewall.blocked",
               "routing.recorded",
