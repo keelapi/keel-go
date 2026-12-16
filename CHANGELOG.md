@@ -2,6 +2,26 @@
 
 keel-go follows Go module versioning. While the major version is 0, a minor release (v0.x.0) can contain breaking changes.
 
+## v0.8.0 (2026-12-16)
+
+A regeneration from keel-api `23e03073` (`SPEC_SOURCE`), the revision being deployed on 2026-12-16. The client adds 2 operations and removes none. **This release breaks code written against v0.7.0** in one field; see [Migrating from v0.7.0](#migrating-from-v070).
+
+### Added
+
+- `SignedRefusal()` on the Permit create response (`CreatePermitV1PermitsPostResponse`) and the managed MCP tool-call response (`PostMcpToolCallV1McpServersServerRefToolsToolNameCallPostResponse`). It returns the top-level `signed_refusal` object as raw JSON when Keel refuses a request before evaluation (for example a 403, 429 or 503), and `nil` otherwise. Save it and verify it offline with `keel-verify refusal.json --public-key ...`; the client does not verify it. A signed refusal grants no authority.
+- 2 operations to export Permit decision records: `GET /v1/permits/decision-records` and the dashboard route `GET /v1/dashboard/projects/{project_id}/permit-decision-records`.
+- `ExecutionDispatchOwnerAttestation` and `ExecutionDispatchProviderLookup` on `ExecutionDispatchReconcileRequest`, as other ways to settle a dispatch besides a signed provider receipt.
+- `ExecutionTimelineDispatch` with its dispatch state, final outcome and outcome evidence, and `AuditExportHeldPermit` with its outcome, fault and reason code.
+
+### Changed
+
+- **Breaking:** `ExecutionDispatchReconcileRequest.ProviderReceipt` is now `*ExecutionDispatchSignedProviderReceipt` with `omitempty`, because a reconcile request can carry an owner attestation or a provider lookup instead.
+
+### Migrating from v0.7.0
+
+1. Run `go get github.com/keelapi/keel-go@v0.8.0`, then build your application. The compiler lists each call site.
+2. Where you set `ProviderReceipt` on a reconcile request, pass a pointer: `ProviderReceipt: &receipt`.
+
 ## v0.7.0 (2026-12-09)
 
 A regeneration from keel-api `823a2c3d` (`SPEC_SOURCE`), the revision live in production on 2026-12-09. The client adds 23 operations and removes none. **This release breaks code written against v0.6.0**; see [Migrating from v0.6.0](#migrating-from-v060).
