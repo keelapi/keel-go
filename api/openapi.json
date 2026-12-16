@@ -1275,6 +1275,72 @@
         }
       }
     },
+    "/v1/permits/decision-records": {
+      "get": {
+        "operationId": "export_decision_records_v1_permits_decision_records_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "title": "To"
+            }
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/permits/export": {
       "get": {
         "operationId": "export_permits_v1_permits_export_get",
@@ -20988,6 +21054,88 @@
         }
       }
     },
+    "/v1/dashboard/projects/{project_id}/permit-decision-records": {
+      "get": {
+        "operationId": "export_dashboard_decision_records_v1_dashboard_projects__project_id__permit_decision_records_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "title": "To"
+            }
+          },
+          {
+            "name": "include_openings",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Openings"
+            }
+          },
+          {
+            "name": "disclosure_reason",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Disclosure Reason"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/dashboard/projects/{project_id}/permits/{permit_id}/artifact": {
       "get": {
         "operationId": "get_dashboard_project_permit_human_artifact_v1_dashboard_projects__project_id__permits__permit_id__artifact_get",
@@ -32436,8 +32584,22 @@
           },
           "allocated_usd_micros": {
             "type": "integer",
+            "maximum": 9007199254740991.0,
             "exclusiveMinimum": 0.0,
             "title": "Allocated Usd Micros"
+          },
+          "allocated_calls": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9007199254740991.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allocated Calls"
           }
         },
         "additionalProperties": false,
@@ -41941,6 +42103,20 @@
             "type": "boolean",
             "title": "Compress Gzip",
             "default": false
+          },
+          "ledger_freshness_challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256,
+                "minLength": 16,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ledger Freshness Challenge"
           },
           "filters": {
             "$ref": "#/components/schemas/ComplianceExportFilters"
@@ -56996,6 +57172,18 @@
           },
           "permit": {
             "$ref": "#/components/schemas/McpCallPermitRef"
+          },
+          "signed_refusal": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signed Refusal"
           }
         },
         "type": "object",
@@ -57246,6 +57434,18 @@
               }
             ],
             "title": "Permit Ref"
+          },
+          "signed_refusal": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signed Refusal"
           }
         },
         "type": "object",
@@ -70248,6 +70448,18 @@
               }
             ],
             "title": "Governance Event Id"
+          },
+          "signed_refusal": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signed Refusal"
           }
         },
         "additionalProperties": false,

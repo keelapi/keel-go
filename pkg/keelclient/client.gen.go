@@ -16486,6 +16486,7 @@ type AgentSpawnAuthorityScopeInput struct {
 
 // AgentSpawnBudgetPartitionInput defines model for AgentSpawnBudgetPartitionInput.
 type AgentSpawnBudgetPartitionInput struct {
+	AllocatedCalls         *int               `json:"allocated_calls,omitempty"`
 	AllocatedUsdMicros     int                `json:"allocated_usd_micros"`
 	BudgetEnvelopeId       openapi_types.UUID `json:"budget_envelope_id"`
 	ParentBudgetEnvelopeId openapi_types.UUID `json:"parent_budget_envelope_id"`
@@ -18364,11 +18365,12 @@ type ComplianceControlMappingResponseSource string
 
 // ComplianceExportCreateRequest defines model for ComplianceExportCreateRequest.
 type ComplianceExportCreateRequest struct {
-	CompressGzip *bool                                   `json:"compress_gzip,omitempty"`
-	ExportType   ComplianceExportCreateRequestExportType `json:"export_type"`
-	Filters      *ComplianceExportFilters                `json:"filters,omitempty"`
-	Format       *ComplianceExportCreateRequestFormat    `json:"format,omitempty"`
-	VantaWebhook *ComplianceExportVantaWebhook           `json:"vanta_webhook,omitempty"`
+	CompressGzip             *bool                                   `json:"compress_gzip,omitempty"`
+	ExportType               ComplianceExportCreateRequestExportType `json:"export_type"`
+	Filters                  *ComplianceExportFilters                `json:"filters,omitempty"`
+	Format                   *ComplianceExportCreateRequestFormat    `json:"format,omitempty"`
+	LedgerFreshnessChallenge *string                                 `json:"ledger_freshness_challenge,omitempty"`
+	VantaWebhook             *ComplianceExportVantaWebhook           `json:"vanta_webhook,omitempty"`
 }
 
 // ComplianceExportCreateRequestExportType defines model for ComplianceExportCreateRequest.ExportType.
@@ -21271,6 +21273,7 @@ type McpCallPreconditionRefusalResponse struct {
 	Permit                       McpCallPermitRef                                           `json:"permit"`
 	PermitLifecycleRequired      *McpCallPreconditionRefusalResponsePermitLifecycleRequired `json:"permit_lifecycle_required,omitempty"`
 	Record                       McpCallRecordRef                                           `json:"record"`
+	SignedRefusal                *map[string]interface{}                                    `json:"signed_refusal,omitempty"`
 	UpstreamCalled               *McpCallPreconditionRefusalResponseUpstreamCalled          `json:"upstream_called,omitempty"`
 }
 
@@ -21362,6 +21365,7 @@ type McpCallThrottledResponse struct {
 	PermitLifecycleRequired *McpCallThrottledResponsePermitLifecycleRequired `json:"permit_lifecycle_required,omitempty"`
 	PermitRef               *string                                          `json:"permit_ref,omitempty"`
 	Record                  McpCallRecordRef                                 `json:"record"`
+	SignedRefusal           *map[string]interface{}                          `json:"signed_refusal,omitempty"`
 	UpstreamCalled          *McpCallThrottledResponseUpstreamCalled          `json:"upstream_called,omitempty"`
 }
 
@@ -23839,6 +23843,7 @@ type PermitStructuralRefusalResponse struct {
 	ProjectId                    openapi_types.UUID                                      `json:"project_id"`
 	Reason                       string                                                  `json:"reason"`
 	ReasonCode                   string                                                  `json:"reason_code"`
+	SignedRefusal                *map[string]interface{}                                 `json:"signed_refusal,omitempty"`
 	UpstreamCalled               *PermitStructuralRefusalResponseUpstreamCalled          `json:"upstream_called,omitempty"`
 }
 
@@ -29343,6 +29348,14 @@ type GetDashboardAnomalyStatsV1DashboardProjectsProjectIdObservabilityAnomalySta
 	Window *string `form:"window,omitempty" json:"window,omitempty"`
 }
 
+// ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetParams defines parameters for ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGet.
+type ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetParams struct {
+	From             time.Time `form:"from" json:"from"`
+	To               time.Time `form:"to" json:"to"`
+	IncludeOpenings  *bool     `form:"include_openings,omitempty" json:"include_openings,omitempty"`
+	DisclosureReason *string   `form:"disclosure_reason,omitempty" json:"disclosure_reason,omitempty"`
+}
+
 // ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetParams defines parameters for ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGet.
 type ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetParams struct {
 	StartDate *string                                                                                    `form:"start_date,omitempty" json:"start_date,omitempty"`
@@ -29829,6 +29842,13 @@ type CreatePermitV1PermitsPostJSONBody map[string]interface{}
 // CreatePermitV1PermitsPostParams defines parameters for CreatePermitV1PermitsPost.
 type CreatePermitV1PermitsPostParams struct {
 	XAPIKey *string `json:"X-API-Key,omitempty"`
+}
+
+// ExportDecisionRecordsV1PermitsDecisionRecordsGetParams defines parameters for ExportDecisionRecordsV1PermitsDecisionRecordsGet.
+type ExportDecisionRecordsV1PermitsDecisionRecordsGetParams struct {
+	From    time.Time `form:"from" json:"from"`
+	To      time.Time `form:"to" json:"to"`
+	XAPIKey *string   `json:"X-API-Key,omitempty"`
 }
 
 // CreatePermitDryRunV1PermitsDryRunPostJSONBody defines parameters for CreatePermitDryRunV1PermitsDryRunPost.
@@ -39780,6 +39800,9 @@ type ClientInterface interface {
 
 	RejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdRejectPost(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, body RejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdRejectPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGet request
+	ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGet(ctx context.Context, projectId string, params *ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGet request
 	ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGet(ctx context.Context, projectId string, params *ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -40257,6 +40280,9 @@ type ClientInterface interface {
 	CreatePermitV1PermitsPostWithBody(ctx context.Context, params *CreatePermitV1PermitsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	CreatePermitV1PermitsPost(ctx context.Context, params *CreatePermitV1PermitsPostParams, body CreatePermitV1PermitsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ExportDecisionRecordsV1PermitsDecisionRecordsGet request
+	ExportDecisionRecordsV1PermitsDecisionRecordsGet(ctx context.Context, params *ExportDecisionRecordsV1PermitsDecisionRecordsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreatePermitDryRunV1PermitsDryRunPostWithBody request with any body
 	CreatePermitDryRunV1PermitsDryRunPostWithBody(ctx context.Context, params *CreatePermitDryRunV1PermitsDryRunPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -45490,6 +45516,18 @@ func (c *KeelHTTPClient) RejectProjectPendingChangeV1DashboardProjectsProjectIdP
 	return c.Client.Do(req)
 }
 
+func (c *KeelHTTPClient) ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGet(ctx context.Context, projectId string, params *ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetRequest(c.Server, projectId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *KeelHTTPClient) ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGet(ctx context.Context, projectId string, params *ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetRequest(c.Server, projectId, params)
 	if err != nil {
@@ -47580,6 +47618,18 @@ func (c *KeelHTTPClient) CreatePermitV1PermitsPostWithBody(ctx context.Context, 
 
 func (c *KeelHTTPClient) CreatePermitV1PermitsPost(ctx context.Context, params *CreatePermitV1PermitsPostParams, body CreatePermitV1PermitsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreatePermitV1PermitsPostRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *KeelHTTPClient) ExportDecisionRecordsV1PermitsDecisionRecordsGet(ctx context.Context, params *ExportDecisionRecordsV1PermitsDecisionRecordsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewExportDecisionRecordsV1PermitsDecisionRecordsGetRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -63758,6 +63808,95 @@ func NewRejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChan
 	return req, nil
 }
 
+// NewExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetRequest generates requests for ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGet
+func NewExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetRequest(server string, projectId string, params *ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/projects/%s/permit-decision-records", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.IncludeOpenings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_openings", *params.IncludeOpenings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DisclosureReason != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "disclosure_reason", *params.DisclosureReason, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetRequest generates requests for ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGet
 func NewListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetRequest(server string, projectId string, params *ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetParams) (*http.Request, error) {
 	var err error
@@ -70781,6 +70920,79 @@ func NewCreatePermitV1PermitsPostRequestWithBody(server string, params *CreatePe
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XAPIKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-API-Key", *params.XAPIKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-API-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewExportDecisionRecordsV1PermitsDecisionRecordsGetRequest generates requests for ExportDecisionRecordsV1PermitsDecisionRecordsGet
+func NewExportDecisionRecordsV1PermitsDecisionRecordsGetRequest(server string, params *ExportDecisionRecordsV1PermitsDecisionRecordsGetParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/permits/decision-records")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	if params != nil {
 
@@ -79940,6 +80152,9 @@ type ClientWithResponsesInterface interface {
 
 	RejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdRejectPostWithResponse(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, body RejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdRejectPostJSONRequestBody, reqEditors ...RequestEditorFn) (*RejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdRejectPostResponse, error)
 
+	// ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetWithResponse request
+	ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetWithResponse(ctx context.Context, projectId string, params *ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetParams, reqEditors ...RequestEditorFn) (*ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetResponse, error)
+
 	// ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetWithResponse request
 	ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetWithResponse(ctx context.Context, projectId string, params *ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetParams, reqEditors ...RequestEditorFn) (*ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetResponse, error)
 
@@ -80417,6 +80632,9 @@ type ClientWithResponsesInterface interface {
 	CreatePermitV1PermitsPostWithBodyWithResponse(ctx context.Context, params *CreatePermitV1PermitsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePermitV1PermitsPostResponse, error)
 
 	CreatePermitV1PermitsPostWithResponse(ctx context.Context, params *CreatePermitV1PermitsPostParams, body CreatePermitV1PermitsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePermitV1PermitsPostResponse, error)
+
+	// ExportDecisionRecordsV1PermitsDecisionRecordsGetWithResponse request
+	ExportDecisionRecordsV1PermitsDecisionRecordsGetWithResponse(ctx context.Context, params *ExportDecisionRecordsV1PermitsDecisionRecordsGetParams, reqEditors ...RequestEditorFn) (*ExportDecisionRecordsV1PermitsDecisionRecordsGetResponse, error)
 
 	// CreatePermitDryRunV1PermitsDryRunPostWithBodyWithResponse request with any body
 	CreatePermitDryRunV1PermitsDryRunPostWithBodyWithResponse(ctx context.Context, params *CreatePermitDryRunV1PermitsDryRunPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePermitDryRunV1PermitsDryRunPostResponse, error)
@@ -89327,6 +89545,37 @@ func (r RejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChan
 	return ""
 }
 
+type ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *interface{}
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -93283,6 +93532,37 @@ func (r CreatePermitV1PermitsPostResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreatePermitV1PermitsPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ExportDecisionRecordsV1PermitsDecisionRecordsGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *interface{}
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r ExportDecisionRecordsV1PermitsDecisionRecordsGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ExportDecisionRecordsV1PermitsDecisionRecordsGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ExportDecisionRecordsV1PermitsDecisionRecordsGetResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -101328,6 +101608,15 @@ func (c *ClientWithResponses) RejectProjectPendingChangeV1DashboardProjectsProje
 	return ParseRejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdRejectPostResponse(rsp)
 }
 
+// ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetWithResponse request returning *ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetResponse
+func (c *ClientWithResponses) ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetWithResponse(ctx context.Context, projectId string, params *ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetParams, reqEditors ...RequestEditorFn) (*ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetResponse, error) {
+	rsp, err := c.ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGet(ctx, projectId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetResponse(rsp)
+}
+
 // ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetWithResponse request returning *ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetResponse
 func (c *ClientWithResponses) ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetWithResponse(ctx context.Context, projectId string, params *ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetParams, reqEditors ...RequestEditorFn) (*ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetResponse, error) {
 	rsp, err := c.ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGet(ctx, projectId, params, reqEditors...)
@@ -102854,6 +103143,15 @@ func (c *ClientWithResponses) CreatePermitV1PermitsPostWithResponse(ctx context.
 		return nil, err
 	}
 	return ParseCreatePermitV1PermitsPostResponse(rsp)
+}
+
+// ExportDecisionRecordsV1PermitsDecisionRecordsGetWithResponse request returning *ExportDecisionRecordsV1PermitsDecisionRecordsGetResponse
+func (c *ClientWithResponses) ExportDecisionRecordsV1PermitsDecisionRecordsGetWithResponse(ctx context.Context, params *ExportDecisionRecordsV1PermitsDecisionRecordsGetParams, reqEditors ...RequestEditorFn) (*ExportDecisionRecordsV1PermitsDecisionRecordsGetResponse, error) {
+	rsp, err := c.ExportDecisionRecordsV1PermitsDecisionRecordsGet(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseExportDecisionRecordsV1PermitsDecisionRecordsGetResponse(rsp)
 }
 
 // CreatePermitDryRunV1PermitsDryRunPostWithBodyWithResponse request with arbitrary body returning *CreatePermitDryRunV1PermitsDryRunPostResponse
@@ -113508,6 +113806,39 @@ func ParseRejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesCh
 	return response, nil
 }
 
+// ParseExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetResponse parses an HTTP response from a ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetWithResponse call
+func ParseExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetResponse(rsp *http.Response) (*ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetResponse parses an HTTP response from a ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetWithResponse call
 func ParseListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetResponse(rsp *http.Response) (*ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -117693,6 +118024,39 @@ func ParseCreatePermitV1PermitsPostResponse(rsp *http.Response) (*CreatePermitV1
 			return nil, err
 		}
 		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseExportDecisionRecordsV1PermitsDecisionRecordsGetResponse parses an HTTP response from a ExportDecisionRecordsV1PermitsDecisionRecordsGetWithResponse call
+func ParseExportDecisionRecordsV1PermitsDecisionRecordsGetResponse(rsp *http.Response) (*ExportDecisionRecordsV1PermitsDecisionRecordsGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ExportDecisionRecordsV1PermitsDecisionRecordsGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	}
 
