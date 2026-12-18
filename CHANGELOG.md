@@ -2,6 +2,16 @@
 
 keel-go follows Go module versioning. While the major version is 0, a minor release (v0.x.0) can contain breaking changes.
 
+## Unreleased
+
+A regeneration from keel-api `0926e6b39` (`SPEC_SOURCE`), plus helpers for binding v10 and offline observations. No operation is added or removed.
+
+### Added
+
+- `AuthorizesOnline` and `Authorizes()` on the Permit create, action Permit, successor and attestation responses. They return nil only for an online Permit whose decision is allow, and fail closed otherwise. A record with status `offline_observed`, purpose or `record_purpose` `offline_observation`, or decision context mode `offline` is refused with `ErrOfflineObservation`: an offline observation records a site's decision and never authorizes an online action. Unknown binding versions (`ErrUnsupportedBindingVersion`), unknown or non-online decision contexts (`ErrUnsupportedDecisionContext`) and other decisions (`ErrDecisionNotAllowed`) are refused too; all match `ErrNotAuthorized`.
+- `ParseSignedBinding`, `ParseBindingPayload`, `SignedBinding.Verify` and `SignedBinding()` on the action Permit response. They read bindings v1 to v10 from the raw body, keep the payload's exact bytes and v10's signed `decision_context` block (keel-permit `permit-decision-context-v2`), and verify the canonical hash (RFC 8785 for v5 and later) and Ed25519 signature.
+- `CapCalls`, `SpentCalls` and `RemainingCalls` on agent budget allocations.
+
 ## v0.8.0 (2026-12-16)
 
 A regeneration from keel-api `23e03073` (`SPEC_SOURCE`), the revision being deployed on 2026-12-16. The client adds 2 operations and removes none. **This release breaks code written against v0.7.0** in one field; see [Migrating from v0.7.0](#migrating-from-v070).
