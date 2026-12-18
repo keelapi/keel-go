@@ -2863,6 +2863,7 @@ const (
 	CanonicalRecordIdentityKindCostPermit          CanonicalRecordIdentityKind = "cost_permit"
 	CanonicalRecordIdentityKindGovernanceRecord    CanonicalRecordIdentityKind = "governance_record"
 	CanonicalRecordIdentityKindMcpDecision         CanonicalRecordIdentityKind = "mcp_decision"
+	CanonicalRecordIdentityKindOfflineObservation  CanonicalRecordIdentityKind = "offline_observation"
 	CanonicalRecordIdentityKindPermit              CanonicalRecordIdentityKind = "permit"
 	CanonicalRecordIdentityKindWorkflowDeclaration CanonicalRecordIdentityKind = "workflow_declaration"
 )
@@ -2875,6 +2876,8 @@ func (e CanonicalRecordIdentityKind) Valid() bool {
 	case CanonicalRecordIdentityKindGovernanceRecord:
 		return true
 	case CanonicalRecordIdentityKindMcpDecision:
+		return true
+	case CanonicalRecordIdentityKindOfflineObservation:
 		return true
 	case CanonicalRecordIdentityKindPermit:
 		return true
@@ -3221,6 +3224,24 @@ func (e CostPermitEnvelopeDisplayDecision) Valid() bool {
 	case CostPermitEnvelopeDisplayDecisionReview:
 		return true
 	case CostPermitEnvelopeDisplayDecisionThrottle:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CostPermitEnvelopeMode.
+const (
+	CostPermitEnvelopeModeOffline CostPermitEnvelopeMode = "offline"
+	CostPermitEnvelopeModeOnline  CostPermitEnvelopeMode = "online"
+)
+
+// Valid indicates whether the value is a known member of the CostPermitEnvelopeMode enum.
+func (e CostPermitEnvelopeMode) Valid() bool {
+	switch e {
+	case CostPermitEnvelopeModeOffline:
+		return true
+	case CostPermitEnvelopeModeOnline:
 		return true
 	default:
 		return false
@@ -5861,6 +5882,24 @@ func (e MCPToolPermitEnvelopeDisplayDecision) Valid() bool {
 	}
 }
 
+// Defines values for MCPToolPermitEnvelopeMode.
+const (
+	MCPToolPermitEnvelopeModeOffline MCPToolPermitEnvelopeMode = "offline"
+	MCPToolPermitEnvelopeModeOnline  MCPToolPermitEnvelopeMode = "online"
+)
+
+// Valid indicates whether the value is a known member of the MCPToolPermitEnvelopeMode enum.
+func (e MCPToolPermitEnvelopeMode) Valid() bool {
+	switch e {
+	case MCPToolPermitEnvelopeModeOffline:
+		return true
+	case MCPToolPermitEnvelopeModeOnline:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for MCPToolPermitEnvelopeOutcomeKind.
 const (
 	MCPToolPermitEnvelopeOutcomeKindDecision     MCPToolPermitEnvelopeOutcomeKind = "decision"
@@ -6407,6 +6446,24 @@ func (e ModelCallPermitEnvelopeDisplayDecision) Valid() bool {
 	}
 }
 
+// Defines values for ModelCallPermitEnvelopeMode.
+const (
+	ModelCallPermitEnvelopeModeOffline ModelCallPermitEnvelopeMode = "offline"
+	ModelCallPermitEnvelopeModeOnline  ModelCallPermitEnvelopeMode = "online"
+)
+
+// Valid indicates whether the value is a known member of the ModelCallPermitEnvelopeMode enum.
+func (e ModelCallPermitEnvelopeMode) Valid() bool {
+	switch e {
+	case ModelCallPermitEnvelopeModeOffline:
+		return true
+	case ModelCallPermitEnvelopeModeOnline:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ModelCallPermitEnvelopeOutcomeKind.
 const (
 	ModelCallPermitEnvelopeOutcomeKindDecision     ModelCallPermitEnvelopeOutcomeKind = "decision"
@@ -6515,6 +6572,150 @@ func (e ObservabilityWindowInfoKey) Valid() bool {
 	case ObservabilityWindowInfoKeyN30d:
 		return true
 	case ObservabilityWindowInfoKeyN7d:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OfflineObservationEnvelopeAuthorizesOnline.
+const (
+	OfflineObservationEnvelopeAuthorizesOnlineFalse OfflineObservationEnvelopeAuthorizesOnline = false
+)
+
+// Valid indicates whether the value is a known member of the OfflineObservationEnvelopeAuthorizesOnline enum.
+func (e OfflineObservationEnvelopeAuthorizesOnline) Valid() bool {
+	switch e {
+	case OfflineObservationEnvelopeAuthorizesOnlineFalse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OfflineObservationEnvelopeDecision.
+const (
+	OfflineObservationEnvelopeDecisionAllow    OfflineObservationEnvelopeDecision = "allow"
+	OfflineObservationEnvelopeDecisionDeny     OfflineObservationEnvelopeDecision = "deny"
+	OfflineObservationEnvelopeDecisionReview   OfflineObservationEnvelopeDecision = "review"
+	OfflineObservationEnvelopeDecisionThrottle OfflineObservationEnvelopeDecision = "throttle"
+)
+
+// Valid indicates whether the value is a known member of the OfflineObservationEnvelopeDecision enum.
+func (e OfflineObservationEnvelopeDecision) Valid() bool {
+	switch e {
+	case OfflineObservationEnvelopeDecisionAllow:
+		return true
+	case OfflineObservationEnvelopeDecisionDeny:
+		return true
+	case OfflineObservationEnvelopeDecisionReview:
+		return true
+	case OfflineObservationEnvelopeDecisionThrottle:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OfflineObservationEnvelopeDisplayDecision.
+const (
+	OfflineObservationEnvelopeDisplayDecisionAllow    OfflineObservationEnvelopeDisplayDecision = "allow"
+	OfflineObservationEnvelopeDisplayDecisionDeny     OfflineObservationEnvelopeDisplayDecision = "deny"
+	OfflineObservationEnvelopeDisplayDecisionReview   OfflineObservationEnvelopeDisplayDecision = "review"
+	OfflineObservationEnvelopeDisplayDecisionThrottle OfflineObservationEnvelopeDisplayDecision = "throttle"
+)
+
+// Valid indicates whether the value is a known member of the OfflineObservationEnvelopeDisplayDecision enum.
+func (e OfflineObservationEnvelopeDisplayDecision) Valid() bool {
+	switch e {
+	case OfflineObservationEnvelopeDisplayDecisionAllow:
+		return true
+	case OfflineObservationEnvelopeDisplayDecisionDeny:
+		return true
+	case OfflineObservationEnvelopeDisplayDecisionReview:
+		return true
+	case OfflineObservationEnvelopeDisplayDecisionThrottle:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OfflineObservationEnvelopeMode.
+const (
+	OfflineObservationEnvelopeModeOffline OfflineObservationEnvelopeMode = "offline"
+)
+
+// Valid indicates whether the value is a known member of the OfflineObservationEnvelopeMode enum.
+func (e OfflineObservationEnvelopeMode) Valid() bool {
+	switch e {
+	case OfflineObservationEnvelopeModeOffline:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OfflineObservationEnvelopeObject.
+const (
+	OfflineObservationEnvelopeObjectOfflineObservation OfflineObservationEnvelopeObject = "offline_observation"
+)
+
+// Valid indicates whether the value is a known member of the OfflineObservationEnvelopeObject enum.
+func (e OfflineObservationEnvelopeObject) Valid() bool {
+	switch e {
+	case OfflineObservationEnvelopeObjectOfflineObservation:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OfflineObservationEnvelopeOutcomeKind.
+const (
+	OfflineObservationEnvelopeOutcomeKindDecision     OfflineObservationEnvelopeOutcomeKind = "decision"
+	OfflineObservationEnvelopeOutcomeKindPrecondition OfflineObservationEnvelopeOutcomeKind = "precondition"
+	OfflineObservationEnvelopeOutcomeKindUnclassified OfflineObservationEnvelopeOutcomeKind = "unclassified"
+)
+
+// Valid indicates whether the value is a known member of the OfflineObservationEnvelopeOutcomeKind enum.
+func (e OfflineObservationEnvelopeOutcomeKind) Valid() bool {
+	switch e {
+	case OfflineObservationEnvelopeOutcomeKindDecision:
+		return true
+	case OfflineObservationEnvelopeOutcomeKindPrecondition:
+		return true
+	case OfflineObservationEnvelopeOutcomeKindUnclassified:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OfflineObservationEnvelopePermitType.
+const (
+	OfflineObservationEnvelopePermitTypeOfflineObservation OfflineObservationEnvelopePermitType = "offline_observation"
+)
+
+// Valid indicates whether the value is a known member of the OfflineObservationEnvelopePermitType enum.
+func (e OfflineObservationEnvelopePermitType) Valid() bool {
+	switch e {
+	case OfflineObservationEnvelopePermitTypeOfflineObservation:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OfflineObservationEnvelopeStatus.
+const (
+	OfflineObservationEnvelopeStatusOfflineObserved OfflineObservationEnvelopeStatus = "offline_observed"
+)
+
+// Valid indicates whether the value is a known member of the OfflineObservationEnvelopeStatus enum.
+func (e OfflineObservationEnvelopeStatus) Valid() bool {
+	switch e {
+	case OfflineObservationEnvelopeStatusOfflineObserved:
 		return true
 	default:
 		return false
@@ -14465,6 +14666,24 @@ func (e WorkflowPermitEnvelopeDisplayDecision) Valid() bool {
 	}
 }
 
+// Defines values for WorkflowPermitEnvelopeMode.
+const (
+	WorkflowPermitEnvelopeModeOffline WorkflowPermitEnvelopeMode = "offline"
+	WorkflowPermitEnvelopeModeOnline  WorkflowPermitEnvelopeMode = "online"
+)
+
+// Valid indicates whether the value is a known member of the WorkflowPermitEnvelopeMode enum.
+func (e WorkflowPermitEnvelopeMode) Valid() bool {
+	switch e {
+	case WorkflowPermitEnvelopeModeOffline:
+		return true
+	case WorkflowPermitEnvelopeModeOnline:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for WorkflowPermitEnvelopeOutcomeKind.
 const (
 	WorkflowPermitEnvelopeOutcomeKindDecision     WorkflowPermitEnvelopeOutcomeKind = "decision"
@@ -16237,6 +16456,7 @@ type ActionPermitIssueResponse struct {
 	Constraints             *map[string]interface{}                     `json:"constraints,omitempty"`
 	CredentialRef           *map[string]interface{}                     `json:"credential_ref,omitempty"`
 	Decision                ActionPermitIssueResponseDecision           `json:"decision"`
+	DecisionContext         *map[string]interface{}                     `json:"decision_context,omitempty"`
 	DecisionProvenance      ActionPermitIssueResponseDecisionProvenance `json:"decision_provenance"`
 	DisplayDecision         ActionPermitIssueResponseDisplayDecision    `json:"display_decision"`
 	ExpiresAt               time.Time                                   `json:"expires_at"`
@@ -16337,6 +16557,7 @@ type AgentBudgetAllocationListResponse struct {
 type AgentBudgetAllocationRecord struct {
 	AgentPrincipalId         openapi_types.UUID                                  `json:"agent_principal_id"`
 	BudgetEnvelopeId         openapi_types.UUID                                  `json:"budget_envelope_id"`
+	CapCalls                 *int                                                `json:"cap_calls,omitempty"`
 	CapUsdMicros             int                                                 `json:"cap_usd_micros"`
 	CreatedAt                time.Time                                           `json:"created_at"`
 	EffectiveEnforcementMode AgentBudgetAllocationRecordEffectiveEnforcementMode `json:"effective_enforcement_mode"`
@@ -16347,8 +16568,10 @@ type AgentBudgetAllocationRecord struct {
 	NotEnforced              bool                                                `json:"not_enforced"`
 	ProjectId                openapi_types.UUID                                  `json:"project_id"`
 	RemainingBudgetUsdMicros int                                                 `json:"remaining_budget_usd_micros"`
+	RemainingCalls           *int                                                `json:"remaining_calls,omitempty"`
 	ReservedBudgetUsdMicros  int                                                 `json:"reserved_budget_usd_micros"`
 	SpentBudgetUsdMicros     int                                                 `json:"spent_budget_usd_micros"`
+	SpentCalls               *int                                                `json:"spent_calls,omitempty"`
 	UpdatedAt                time.Time                                           `json:"updated_at"`
 }
 
@@ -16360,6 +16583,7 @@ type AgentBudgetAllocationRecordEnforcementState string
 
 // AgentBudgetAllocationUpdateRequest defines model for AgentBudgetAllocationUpdateRequest.
 type AgentBudgetAllocationUpdateRequest struct {
+	CapCalls     *int  `json:"cap_calls,omitempty"`
 	CapUsdMicros *int  `json:"cap_usd_micros,omitempty"`
 	IsActive     *bool `json:"is_active,omitempty"`
 }
@@ -16367,6 +16591,7 @@ type AgentBudgetAllocationUpdateRequest struct {
 // AgentBudgetAllocationUpsertRequest defines model for AgentBudgetAllocationUpsertRequest.
 type AgentBudgetAllocationUpsertRequest struct {
 	AgentPrincipalId openapi_types.UUID `json:"agent_principal_id"`
+	CapCalls         *int               `json:"cap_calls,omitempty"`
 	CapUsdMicros     int                `json:"cap_usd_micros"`
 	IsActive         *bool              `json:"is_active,omitempty"`
 }
@@ -18506,9 +18731,11 @@ type CostPermitEnvelope struct {
 	AuthorityEnvelope            *AuthorityEnvelope                `json:"authority_envelope,omitempty"`
 	AuthorityEnvelopeVersion     *string                           `json:"authority_envelope_version,omitempty"`
 	AuthorizationFacts           *map[string]interface{}           `json:"authorization_facts,omitempty"`
+	BindingVersion               *string                           `json:"binding_version,omitempty"`
 	CanonicalRecord              CanonicalRecordIdentity           `json:"canonical_record"`
 	CreatedAt                    time.Time                         `json:"created_at"`
 	Decision                     CostPermitEnvelopeDecision        `json:"decision"`
+	DecisionContext              *map[string]interface{}           `json:"decision_context,omitempty"`
 	DecisionImpact               *DecisionImpact                   `json:"decision_impact,omitempty"`
 	DisplayDecision              CostPermitEnvelopeDisplayDecision `json:"display_decision"`
 	EstimatedCostUsd             *float32                          `json:"estimated_cost_usd,omitempty"`
@@ -18517,6 +18744,7 @@ type CostPermitEnvelope struct {
 	IssuedAt                     time.Time                         `json:"issued_at"`
 	LegacyRepresentationNote     *string                           `json:"legacy_representation_note,omitempty"`
 	McpDecisionIds               *[]openapi_types.UUID             `json:"mcp_decision_ids,omitempty"`
+	Mode                         *CostPermitEnvelopeMode           `json:"mode,omitempty"`
 	OutcomeKind                  CostPermitEnvelopeOutcomeKind     `json:"outcome_kind"`
 	OutcomeKindClassifierVersion string                            `json:"outcome_kind_classifier_version"`
 	ParentPermitId               *openapi_types.UUID               `json:"parent_permit_id,omitempty"`
@@ -18548,6 +18776,9 @@ type CostPermitEnvelopeDecision string
 
 // CostPermitEnvelopeDisplayDecision defines model for CostPermitEnvelope.DisplayDecision.
 type CostPermitEnvelopeDisplayDecision string
+
+// CostPermitEnvelopeMode defines model for CostPermitEnvelope.Mode.
+type CostPermitEnvelopeMode string
 
 // CostPermitEnvelopeOutcomeKind defines model for CostPermitEnvelope.OutcomeKind.
 type CostPermitEnvelopeOutcomeKind string
@@ -21140,9 +21371,11 @@ type MCPToolPermitEnvelope struct {
 	AuthorityEnvelope            *AuthorityEnvelope                   `json:"authority_envelope,omitempty"`
 	AuthorityEnvelopeVersion     *string                              `json:"authority_envelope_version,omitempty"`
 	AuthorizationFacts           *map[string]interface{}              `json:"authorization_facts,omitempty"`
+	BindingVersion               *string                              `json:"binding_version,omitempty"`
 	CanonicalRecord              CanonicalRecordIdentity              `json:"canonical_record"`
 	CreatedAt                    time.Time                            `json:"created_at"`
 	Decision                     MCPToolPermitEnvelopeDecision        `json:"decision"`
+	DecisionContext              *map[string]interface{}              `json:"decision_context,omitempty"`
 	DecisionImpact               *DecisionImpact                      `json:"decision_impact,omitempty"`
 	DisplayDecision              MCPToolPermitEnvelopeDisplayDecision `json:"display_decision"`
 	EstimatedCostUsd             *float32                             `json:"estimated_cost_usd,omitempty"`
@@ -21151,6 +21384,7 @@ type MCPToolPermitEnvelope struct {
 	IssuedAt                     time.Time                            `json:"issued_at"`
 	LegacyRepresentationNote     *string                              `json:"legacy_representation_note,omitempty"`
 	McpDecisionIds               *[]openapi_types.UUID                `json:"mcp_decision_ids,omitempty"`
+	Mode                         *MCPToolPermitEnvelopeMode           `json:"mode,omitempty"`
 	OutcomeKind                  MCPToolPermitEnvelopeOutcomeKind     `json:"outcome_kind"`
 	OutcomeKindClassifierVersion string                               `json:"outcome_kind_classifier_version"`
 	ParentPermitId               *openapi_types.UUID                  `json:"parent_permit_id,omitempty"`
@@ -21182,6 +21416,9 @@ type MCPToolPermitEnvelopeDecision string
 
 // MCPToolPermitEnvelopeDisplayDecision defines model for MCPToolPermitEnvelope.DisplayDecision.
 type MCPToolPermitEnvelopeDisplayDecision string
+
+// MCPToolPermitEnvelopeMode defines model for MCPToolPermitEnvelope.Mode.
+type MCPToolPermitEnvelopeMode string
 
 // MCPToolPermitEnvelopeOutcomeKind defines model for MCPToolPermitEnvelope.OutcomeKind.
 type MCPToolPermitEnvelopeOutcomeKind string
@@ -21658,9 +21895,11 @@ type ModelCallPermitEnvelope struct {
 	AuthorityEnvelope            *AuthorityEnvelope                     `json:"authority_envelope,omitempty"`
 	AuthorityEnvelopeVersion     *string                                `json:"authority_envelope_version,omitempty"`
 	AuthorizationFacts           *map[string]interface{}                `json:"authorization_facts,omitempty"`
+	BindingVersion               *string                                `json:"binding_version,omitempty"`
 	CanonicalRecord              CanonicalRecordIdentity                `json:"canonical_record"`
 	CreatedAt                    time.Time                              `json:"created_at"`
 	Decision                     ModelCallPermitEnvelopeDecision        `json:"decision"`
+	DecisionContext              *map[string]interface{}                `json:"decision_context,omitempty"`
 	DecisionImpact               *DecisionImpact                        `json:"decision_impact,omitempty"`
 	DisplayDecision              ModelCallPermitEnvelopeDisplayDecision `json:"display_decision"`
 	EstimatedCostUsd             *float32                               `json:"estimated_cost_usd,omitempty"`
@@ -21669,6 +21908,7 @@ type ModelCallPermitEnvelope struct {
 	IssuedAt                     time.Time                              `json:"issued_at"`
 	LegacyRepresentationNote     *string                                `json:"legacy_representation_note,omitempty"`
 	McpDecisionIds               *[]openapi_types.UUID                  `json:"mcp_decision_ids,omitempty"`
+	Mode                         *ModelCallPermitEnvelopeMode           `json:"mode,omitempty"`
 	OutcomeKind                  ModelCallPermitEnvelopeOutcomeKind     `json:"outcome_kind"`
 	OutcomeKindClassifierVersion string                                 `json:"outcome_kind_classifier_version"`
 	ParentPermitId               *openapi_types.UUID                    `json:"parent_permit_id,omitempty"`
@@ -21700,6 +21940,9 @@ type ModelCallPermitEnvelopeDecision string
 
 // ModelCallPermitEnvelopeDisplayDecision defines model for ModelCallPermitEnvelope.DisplayDecision.
 type ModelCallPermitEnvelopeDisplayDecision string
+
+// ModelCallPermitEnvelopeMode defines model for ModelCallPermitEnvelope.Mode.
+type ModelCallPermitEnvelopeMode string
 
 // ModelCallPermitEnvelopeOutcomeKind defines model for ModelCallPermitEnvelope.OutcomeKind.
 type ModelCallPermitEnvelopeOutcomeKind string
@@ -21817,6 +22060,81 @@ type ObservabilityWindowInfo struct {
 
 // ObservabilityWindowInfoKey defines model for ObservabilityWindowInfo.Key.
 type ObservabilityWindowInfoKey string
+
+// OfflineObservationEnvelope defines model for OfflineObservationEnvelope.
+type OfflineObservationEnvelope struct {
+	ActorIdentityVerified        *bool                                       `json:"actor_identity_verified,omitempty"`
+	ActorRef                     *ActorRef                                   `json:"actor_ref,omitempty"`
+	AuditEventN                  *int                                        `json:"audit_event_n,omitempty"`
+	AuthorityEnvelope            *AuthorityEnvelope                          `json:"authority_envelope,omitempty"`
+	AuthorityEnvelopeVersion     *string                                     `json:"authority_envelope_version,omitempty"`
+	AuthorizationFacts           *map[string]interface{}                     `json:"authorization_facts,omitempty"`
+	AuthorizesOnline             *OfflineObservationEnvelopeAuthorizesOnline `json:"authorizes_online,omitempty"`
+	BindingVersion               *string                                     `json:"binding_version,omitempty"`
+	CanonicalRecord              CanonicalRecordIdentity                     `json:"canonical_record"`
+	CreatedAt                    time.Time                                   `json:"created_at"`
+	Decision                     OfflineObservationEnvelopeDecision          `json:"decision"`
+	DecisionContext              *map[string]interface{}                     `json:"decision_context,omitempty"`
+	DecisionImpact               *DecisionImpact                             `json:"decision_impact,omitempty"`
+	DisplayDecision              OfflineObservationEnvelopeDisplayDecision   `json:"display_decision"`
+	EstimatedCostUsd             *float32                                    `json:"estimated_cost_usd,omitempty"`
+	ExpiresAt                    *time.Time                                  `json:"expires_at,omitempty"`
+	GovernanceEventIds           *[]string                                   `json:"governance_event_ids,omitempty"`
+	IssuedAt                     time.Time                                   `json:"issued_at"`
+	LegacyRepresentationNote     *string                                     `json:"legacy_representation_note,omitempty"`
+	McpDecisionIds               *[]openapi_types.UUID                       `json:"mcp_decision_ids,omitempty"`
+	Mode                         *OfflineObservationEnvelopeMode             `json:"mode,omitempty"`
+	Object                       *OfflineObservationEnvelopeObject           `json:"object,omitempty"`
+	OutcomeKind                  OfflineObservationEnvelopeOutcomeKind       `json:"outcome_kind"`
+	OutcomeKindClassifierVersion string                                      `json:"outcome_kind_classifier_version"`
+	ParentPermitId               *openapi_types.UUID                         `json:"parent_permit_id,omitempty"`
+	ParentPermitRef              *string                                     `json:"parent_permit_ref,omitempty"`
+	Payload                      map[string]interface{}                      `json:"payload"`
+	Permit                       *PermitArtifactIdentity                     `json:"permit,omitempty"`
+	PermitId                     openapi_types.UUID                          `json:"permit_id"`
+	PermitRef                    string                                      `json:"permit_ref"`
+	PermitType                   OfflineObservationEnvelopePermitType        `json:"permit_type"`
+	Permits                      *[]PermitArtifactIdentity                   `json:"permits,omitempty"`
+	PolicyVersionOrHash          *string                                     `json:"policy_version_or_hash,omitempty"`
+	ProjectId                    openapi_types.UUID                          `json:"project_id"`
+	ProjectedCost                *PermitEnvelopeProjectedCost                `json:"projected_cost,omitempty"`
+	Reason                       string                                      `json:"reason"`
+	ReasonCode                   string                                      `json:"reason_code"`
+	Record                       *GovernanceRecordIdentity                   `json:"record,omitempty"`
+	RelatedPermitsCount          *int                                        `json:"related_permits_count,omitempty"`
+	Relationships                *[]PermitRelationship                       `json:"relationships,omitempty"`
+	Semantic                     *PermitSemanticPresentation                 `json:"semantic,omitempty"`
+	Signed                       *bool                                       `json:"signed,omitempty"`
+	SignedAt                     *time.Time                                  `json:"signed_at,omitempty"`
+	Status                       *OfflineObservationEnvelopeStatus           `json:"status,omitempty"`
+	TaskDescription              *string                                     `json:"task_description,omitempty"`
+	UsageLimits                  *UsageLimits                                `json:"usage_limits,omitempty"`
+	ViewerDecision               *PermitViewerDecision                       `json:"viewer_decision,omitempty"`
+}
+
+// OfflineObservationEnvelopeAuthorizesOnline defines model for OfflineObservationEnvelope.AuthorizesOnline.
+type OfflineObservationEnvelopeAuthorizesOnline bool
+
+// OfflineObservationEnvelopeDecision defines model for OfflineObservationEnvelope.Decision.
+type OfflineObservationEnvelopeDecision string
+
+// OfflineObservationEnvelopeDisplayDecision defines model for OfflineObservationEnvelope.DisplayDecision.
+type OfflineObservationEnvelopeDisplayDecision string
+
+// OfflineObservationEnvelopeMode defines model for OfflineObservationEnvelope.Mode.
+type OfflineObservationEnvelopeMode string
+
+// OfflineObservationEnvelopeObject defines model for OfflineObservationEnvelope.Object.
+type OfflineObservationEnvelopeObject string
+
+// OfflineObservationEnvelopeOutcomeKind defines model for OfflineObservationEnvelope.OutcomeKind.
+type OfflineObservationEnvelopeOutcomeKind string
+
+// OfflineObservationEnvelopePermitType defines model for OfflineObservationEnvelope.PermitType.
+type OfflineObservationEnvelopePermitType string
+
+// OfflineObservationEnvelopeStatus defines model for OfflineObservationEnvelope.Status.
+type OfflineObservationEnvelopeStatus string
 
 // OpenAIChatCompletionsProxyRequest defines model for OpenAIChatCompletionsProxyRequest.
 type OpenAIChatCompletionsProxyRequest struct {
@@ -23547,6 +23865,7 @@ type PermitReceiptSignatures struct {
 	ClosureSignatureB64 *string                   `json:"closure_signature_b64,omitempty"`
 	ClosureSignatures   *[]map[string]interface{} `json:"closure_signatures,omitempty"`
 	CounterSignature    *map[string]interface{}   `json:"counter_signature,omitempty"`
+	DecisionContext     *map[string]interface{}   `json:"decision_context,omitempty"`
 	OperatorApproval    *map[string]interface{}   `json:"operator_approval,omitempty"`
 	RevocationSignature *string                   `json:"revocation_signature,omitempty"`
 }
@@ -28373,9 +28692,11 @@ type WorkflowPermitEnvelope struct {
 	AuthorityEnvelope            *AuthorityEnvelope                    `json:"authority_envelope,omitempty"`
 	AuthorityEnvelopeVersion     *string                               `json:"authority_envelope_version,omitempty"`
 	AuthorizationFacts           *map[string]interface{}               `json:"authorization_facts,omitempty"`
+	BindingVersion               *string                               `json:"binding_version,omitempty"`
 	CanonicalRecord              CanonicalRecordIdentity               `json:"canonical_record"`
 	CreatedAt                    time.Time                             `json:"created_at"`
 	Decision                     WorkflowPermitEnvelopeDecision        `json:"decision"`
+	DecisionContext              *map[string]interface{}               `json:"decision_context,omitempty"`
 	DecisionImpact               *DecisionImpact                       `json:"decision_impact,omitempty"`
 	DisplayDecision              WorkflowPermitEnvelopeDisplayDecision `json:"display_decision"`
 	EstimatedCostUsd             *float32                              `json:"estimated_cost_usd,omitempty"`
@@ -28384,6 +28705,7 @@ type WorkflowPermitEnvelope struct {
 	IssuedAt                     time.Time                             `json:"issued_at"`
 	LegacyRepresentationNote     *string                               `json:"legacy_representation_note,omitempty"`
 	McpDecisionIds               *[]openapi_types.UUID                 `json:"mcp_decision_ids,omitempty"`
+	Mode                         *WorkflowPermitEnvelopeMode           `json:"mode,omitempty"`
 	OutcomeKind                  WorkflowPermitEnvelopeOutcomeKind     `json:"outcome_kind"`
 	OutcomeKindClassifierVersion string                                `json:"outcome_kind_classifier_version"`
 	ParentPermitId               *openapi_types.UUID                   `json:"parent_permit_id,omitempty"`
@@ -28415,6 +28737,9 @@ type WorkflowPermitEnvelopeDecision string
 
 // WorkflowPermitEnvelopeDisplayDecision defines model for WorkflowPermitEnvelope.DisplayDecision.
 type WorkflowPermitEnvelopeDisplayDecision string
+
+// WorkflowPermitEnvelopeMode defines model for WorkflowPermitEnvelope.Mode.
+type WorkflowPermitEnvelopeMode string
 
 // WorkflowPermitEnvelopeOutcomeKind defines model for WorkflowPermitEnvelope.OutcomeKind.
 type WorkflowPermitEnvelopeOutcomeKind string
@@ -34375,6 +34700,34 @@ func (t *UnifiedPermitEnvelopeListResponse_Items_Item) MergeCostPermitEnvelope(v
 	return err
 }
 
+// AsOfflineObservationEnvelope returns the union data inside the UnifiedPermitEnvelopeListResponse_Items_Item as a OfflineObservationEnvelope
+func (t UnifiedPermitEnvelopeListResponse_Items_Item) AsOfflineObservationEnvelope() (OfflineObservationEnvelope, error) {
+	var body OfflineObservationEnvelope
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOfflineObservationEnvelope overwrites any union data inside the UnifiedPermitEnvelopeListResponse_Items_Item as the provided OfflineObservationEnvelope
+func (t *UnifiedPermitEnvelopeListResponse_Items_Item) FromOfflineObservationEnvelope(v OfflineObservationEnvelope) error {
+	v.PermitType = "offline_observation"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOfflineObservationEnvelope performs a merge with any union data inside the UnifiedPermitEnvelopeListResponse_Items_Item, using the provided OfflineObservationEnvelope
+func (t *UnifiedPermitEnvelopeListResponse_Items_Item) MergeOfflineObservationEnvelope(v OfflineObservationEnvelope) error {
+	v.PermitType = "offline_observation"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t UnifiedPermitEnvelopeListResponse_Items_Item) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"permit_type"`
@@ -34395,6 +34748,8 @@ func (t UnifiedPermitEnvelopeListResponse_Items_Item) ValueByDiscriminator() (in
 		return t.AsMCPToolPermitEnvelope()
 	case "model_call":
 		return t.AsModelCallPermitEnvelope()
+	case "offline_observation":
+		return t.AsOfflineObservationEnvelope()
 	case "workflow":
 		return t.AsWorkflowPermitEnvelope()
 	default:
@@ -36756,6 +37111,34 @@ func (t *GetDashboardProjectPermitByIdV1DashboardProjectsProjectIdPermitsPermitI
 	return err
 }
 
+// AsOfflineObservationEnvelope returns the union data inside the GetDashboardProjectPermitByIdV1DashboardProjectsProjectIdPermitsPermitIdGet200JSONResponseBody1 as a OfflineObservationEnvelope
+func (t GetDashboardProjectPermitByIdV1DashboardProjectsProjectIdPermitsPermitIdGet200JSONResponseBody1) AsOfflineObservationEnvelope() (OfflineObservationEnvelope, error) {
+	var body OfflineObservationEnvelope
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOfflineObservationEnvelope overwrites any union data inside the GetDashboardProjectPermitByIdV1DashboardProjectsProjectIdPermitsPermitIdGet200JSONResponseBody1 as the provided OfflineObservationEnvelope
+func (t *GetDashboardProjectPermitByIdV1DashboardProjectsProjectIdPermitsPermitIdGet200JSONResponseBody1) FromOfflineObservationEnvelope(v OfflineObservationEnvelope) error {
+	v.PermitType = "offline_observation"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOfflineObservationEnvelope performs a merge with any union data inside the GetDashboardProjectPermitByIdV1DashboardProjectsProjectIdPermitsPermitIdGet200JSONResponseBody1, using the provided OfflineObservationEnvelope
+func (t *GetDashboardProjectPermitByIdV1DashboardProjectsProjectIdPermitsPermitIdGet200JSONResponseBody1) MergeOfflineObservationEnvelope(v OfflineObservationEnvelope) error {
+	v.PermitType = "offline_observation"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t GetDashboardProjectPermitByIdV1DashboardProjectsProjectIdPermitsPermitIdGet200JSONResponseBody1) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"permit_type"`
@@ -36776,6 +37159,8 @@ func (t GetDashboardProjectPermitByIdV1DashboardProjectsProjectIdPermitsPermitId
 		return t.AsMCPToolPermitEnvelope()
 	case "model_call":
 		return t.AsModelCallPermitEnvelope()
+	case "offline_observation":
+		return t.AsOfflineObservationEnvelope()
 	case "workflow":
 		return t.AsWorkflowPermitEnvelope()
 	default:
@@ -37975,6 +38360,34 @@ func (t *GetPermitByIdV1PermitsPermitIdGet200JSONResponseBody1) MergeCostPermitE
 	return err
 }
 
+// AsOfflineObservationEnvelope returns the union data inside the GetPermitByIdV1PermitsPermitIdGet200JSONResponseBody1 as a OfflineObservationEnvelope
+func (t GetPermitByIdV1PermitsPermitIdGet200JSONResponseBody1) AsOfflineObservationEnvelope() (OfflineObservationEnvelope, error) {
+	var body OfflineObservationEnvelope
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOfflineObservationEnvelope overwrites any union data inside the GetPermitByIdV1PermitsPermitIdGet200JSONResponseBody1 as the provided OfflineObservationEnvelope
+func (t *GetPermitByIdV1PermitsPermitIdGet200JSONResponseBody1) FromOfflineObservationEnvelope(v OfflineObservationEnvelope) error {
+	v.PermitType = "offline_observation"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOfflineObservationEnvelope performs a merge with any union data inside the GetPermitByIdV1PermitsPermitIdGet200JSONResponseBody1, using the provided OfflineObservationEnvelope
+func (t *GetPermitByIdV1PermitsPermitIdGet200JSONResponseBody1) MergeOfflineObservationEnvelope(v OfflineObservationEnvelope) error {
+	v.PermitType = "offline_observation"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t GetPermitByIdV1PermitsPermitIdGet200JSONResponseBody1) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"permit_type"`
@@ -37995,6 +38408,8 @@ func (t GetPermitByIdV1PermitsPermitIdGet200JSONResponseBody1) ValueByDiscrimina
 		return t.AsMCPToolPermitEnvelope()
 	case "model_call":
 		return t.AsModelCallPermitEnvelope()
+	case "offline_observation":
+		return t.AsOfflineObservationEnvelope()
 	case "workflow":
 		return t.AsWorkflowPermitEnvelope()
 	default:

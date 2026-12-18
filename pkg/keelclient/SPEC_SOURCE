@@ -1,9 +1,9 @@
 # Source of client.gen.go. Written by make regenerate; do not edit.
 keel_api_repository: keelapi/keel-api
-keel_api_commit: 23e03073d890ec408080df80503a6019909b75ca
+keel_api_commit: 3a565f2e95bbb2f5762dd8534e1c53342074e32c
 spec_path: docs/public-artifacts/openapi.json
-source_sha256: a353a906745adb6b0c87c9b3ba2debbd79488766fe8e672425005a1fbad337fa
-spec_sha256: 9dede8cfbfb0b9cc88cd96f931e75d307d60165812e29088d94fdf407e5f41ba
+source_sha256: 6da735b066702d6d872a0ce97ab52a20929682ff30ddc56bada3c6c904a3ea5d
+spec_sha256: 285d00673caae08349a8ff337d0e134c4264ac0c5cf0ba3de5b302a6e21709f1
 redactor: scripts/redact_openapi.py
 generator: github.com/oapi-codegen/oapi-codegen/v2 v2.7.0
 generator_config: oapi-codegen.yaml

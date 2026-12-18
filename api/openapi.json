@@ -1515,6 +1515,9 @@
                         },
                         {
                           "$ref": "#/components/schemas/CostPermitEnvelope"
+                        },
+                        {
+                          "$ref": "#/components/schemas/OfflineObservationEnvelope"
                         }
                       ],
                       "discriminator": {
@@ -1523,7 +1526,8 @@
                           "model_call": "#/components/schemas/ModelCallPermitEnvelope",
                           "workflow": "#/components/schemas/WorkflowPermitEnvelope",
                           "mcp_tool": "#/components/schemas/MCPToolPermitEnvelope",
-                          "cost_permit": "#/components/schemas/CostPermitEnvelope"
+                          "cost_permit": "#/components/schemas/CostPermitEnvelope",
+                          "offline_observation": "#/components/schemas/OfflineObservationEnvelope"
                         }
                       }
                     }
@@ -20820,6 +20824,9 @@
                         },
                         {
                           "$ref": "#/components/schemas/CostPermitEnvelope"
+                        },
+                        {
+                          "$ref": "#/components/schemas/OfflineObservationEnvelope"
                         }
                       ],
                       "discriminator": {
@@ -20828,7 +20835,8 @@
                           "model_call": "#/components/schemas/ModelCallPermitEnvelope",
                           "workflow": "#/components/schemas/WorkflowPermitEnvelope",
                           "mcp_tool": "#/components/schemas/MCPToolPermitEnvelope",
-                          "cost_permit": "#/components/schemas/CostPermitEnvelope"
+                          "cost_permit": "#/components/schemas/CostPermitEnvelope",
+                          "offline_observation": "#/components/schemas/OfflineObservationEnvelope"
                         }
                       }
                     }
@@ -31498,6 +31506,18 @@
             "type": "string",
             "title": "Binding Version"
           },
+          "decision_context": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Context"
+          },
           "binding_key_id": {
             "type": "string",
             "title": "Binding Key Id"
@@ -31958,6 +31978,33 @@
             "type": "integer",
             "title": "Remaining Budget Usd Micros"
           },
+          "cap_calls": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap Calls"
+          },
+          "spent_calls": {
+            "type": "integer",
+            "title": "Spent Calls",
+            "default": 0
+          },
+          "remaining_calls": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remaining Calls"
+          },
           "is_active": {
             "type": "boolean",
             "title": "Is Active"
@@ -32033,6 +32080,7 @@
             "anyOf": [
               {
                 "type": "integer",
+                "maximum": 9007199254740991.0,
                 "minimum": 0.0
               },
               {
@@ -32040,6 +32088,19 @@
               }
             ],
             "title": "Cap Usd Micros"
+          },
+          "cap_calls": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap Calls"
           },
           "is_active": {
             "anyOf": [
@@ -32066,8 +32127,22 @@
           },
           "cap_usd_micros": {
             "type": "integer",
+            "maximum": 9007199254740991.0,
             "minimum": 0.0,
             "title": "Cap Usd Micros"
+          },
+          "cap_calls": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap Calls"
           },
           "is_active": {
             "type": "boolean",
@@ -41721,7 +41796,8 @@
               "permit",
               "mcp_decision",
               "workflow_declaration",
-              "cost_permit"
+              "cost_permit",
+              "offline_observation"
             ],
             "title": "Kind"
           }
@@ -43197,6 +43273,38 @@
               }
             ],
             "title": "Policy Version Or Hash"
+          },
+          "binding_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Binding Version"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "online",
+              "offline"
+            ],
+            "title": "Mode",
+            "default": "online"
+          },
+          "decision_context": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Context"
           },
           "semantic": {
             "anyOf": [
@@ -56713,6 +56821,38 @@
             ],
             "title": "Policy Version Or Hash"
           },
+          "binding_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Binding Version"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "online",
+              "offline"
+            ],
+            "title": "Mode",
+            "default": "online"
+          },
+          "decision_context": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Context"
+          },
           "semantic": {
             "anyOf": [
               {
@@ -59405,6 +59545,38 @@
             ],
             "title": "Policy Version Or Hash"
           },
+          "binding_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Binding Version"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "online",
+              "offline"
+            ],
+            "title": "Mode",
+            "default": "online"
+          },
+          "decision_context": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Context"
+          },
           "semantic": {
             "anyOf": [
               {
@@ -60103,6 +60275,421 @@
           "to"
         ],
         "title": "ObservabilityWindowInfo"
+      },
+      "OfflineObservationEnvelope": {
+        "properties": {
+          "viewer_decision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PermitViewerDecision"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "permit_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Permit Id"
+          },
+          "permit_ref": {
+            "type": "string",
+            "title": "Permit Ref"
+          },
+          "permit_type": {
+            "type": "string",
+            "const": "offline_observation",
+            "title": "Permit Type"
+          },
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "record": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GovernanceRecordIdentity"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "permit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PermitArtifactIdentity"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "permits": {
+            "items": {
+              "$ref": "#/components/schemas/PermitArtifactIdentity"
+            },
+            "type": "array",
+            "title": "Permits"
+          },
+          "mcp_decision_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Mcp Decision Ids"
+          },
+          "governance_event_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Governance Event Ids"
+          },
+          "parent_permit_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Permit Id"
+          },
+          "parent_permit_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Permit Ref"
+          },
+          "relationships": {
+            "items": {
+              "$ref": "#/components/schemas/PermitRelationship"
+            },
+            "type": "array",
+            "title": "Relationships"
+          },
+          "related_permits_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Related Permits Count",
+            "default": 0
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "allow",
+              "deny",
+              "review",
+              "throttle"
+            ],
+            "title": "Decision"
+          },
+          "display_decision": {
+            "type": "string",
+            "enum": [
+              "allow",
+              "deny",
+              "review",
+              "throttle"
+            ],
+            "title": "Display Decision"
+          },
+          "reason_code": {
+            "type": "string",
+            "title": "Reason Code"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "outcome_kind": {
+            "type": "string",
+            "enum": [
+              "decision",
+              "precondition",
+              "unclassified"
+            ],
+            "title": "Outcome Kind"
+          },
+          "outcome_kind_classifier_version": {
+            "type": "string",
+            "title": "Outcome Kind Classifier Version"
+          },
+          "legacy_representation_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Legacy Representation Note"
+          },
+          "task_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Description"
+          },
+          "projected_cost": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PermitEnvelopeProjectedCost"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "decision_impact": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DecisionImpact"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estimated_cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Cost Usd"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "issued_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Issued At"
+          },
+          "signed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signed At"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "signed": {
+            "type": "boolean",
+            "title": "Signed",
+            "default": false
+          },
+          "audit_event_n": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audit Event N"
+          },
+          "actor_ref": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActorRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actor_identity_verified": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor Identity Verified"
+          },
+          "authority_envelope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AuthorityEnvelope"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "authority_envelope_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Authority Envelope Version"
+          },
+          "usage_limits": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UsageLimits"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "policy_version_or_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Version Or Hash"
+          },
+          "binding_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Binding Version"
+          },
+          "mode": {
+            "type": "string",
+            "const": "offline",
+            "title": "Mode",
+            "default": "offline"
+          },
+          "decision_context": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Context"
+          },
+          "semantic": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PermitSemanticPresentation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "authorization_facts": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Authorization Facts"
+          },
+          "object": {
+            "type": "string",
+            "const": "offline_observation",
+            "title": "Object",
+            "default": "offline_observation"
+          },
+          "status": {
+            "type": "string",
+            "const": "offline_observed",
+            "title": "Status",
+            "default": "offline_observed"
+          },
+          "authorizes_online": {
+            "type": "boolean",
+            "const": false,
+            "title": "Authorizes Online",
+            "default": false
+          },
+          "payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Payload"
+          },
+          "canonical_record": {
+            "$ref": "#/components/schemas/CanonicalRecordIdentity",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "permit_id",
+          "permit_ref",
+          "permit_type",
+          "project_id",
+          "decision",
+          "display_decision",
+          "reason_code",
+          "reason",
+          "outcome_kind",
+          "outcome_kind_classifier_version",
+          "created_at",
+          "issued_at",
+          "payload",
+          "canonical_record"
+        ],
+        "title": "OfflineObservationEnvelope"
       },
       "OpenAIChatCompletionsProxyRequest": {
         "properties": {
@@ -68891,6 +69478,18 @@
               }
             ],
             "title": "Binding Version"
+          },
+          "decision_context": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Context"
           },
           "binding_key_id": {
             "anyOf": [
@@ -85980,6 +86579,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/CostPermitEnvelope"
+                },
+                {
+                  "$ref": "#/components/schemas/OfflineObservationEnvelope"
                 }
               ],
               "discriminator": {
@@ -85988,6 +86590,7 @@
                   "cost_permit": "#/components/schemas/CostPermitEnvelope",
                   "mcp_tool": "#/components/schemas/MCPToolPermitEnvelope",
                   "model_call": "#/components/schemas/ModelCallPermitEnvelope",
+                  "offline_observation": "#/components/schemas/OfflineObservationEnvelope",
                   "workflow": "#/components/schemas/WorkflowPermitEnvelope"
                 }
               }
@@ -91587,6 +92190,38 @@
               }
             ],
             "title": "Policy Version Or Hash"
+          },
+          "binding_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Binding Version"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "online",
+              "offline"
+            ],
+            "title": "Mode",
+            "default": "online"
+          },
+          "decision_context": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Context"
           },
           "semantic": {
             "anyOf": [

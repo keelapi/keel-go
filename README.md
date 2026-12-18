@@ -115,9 +115,14 @@ Generation writes `pkg/keelclient/client.gen.go`. The Makefile first runs a loca
 
 ## Generated Surface
 
-`pkg/keelclient/client.gen.go` contains the generated operations. The hand-written request defaults live in `request_defaults.go`. `pkg/keelclient/SPEC_SOURCE` records what the client was generated from: the keel-api commit, the SHA-256 of the source and redacted OpenAPI documents, the oapi-codegen version, and the generator settings.
+`pkg/keelclient/client.gen.go` contains the generated operations. The hand-written request defaults live in `request_defaults.go`.
 
-This repository does not maintain provider-specific wrappers, permit-chain helpers, streaming helpers, custom retry/backoff, or custom error types. Any language-specific surface beyond generated OpenAPI bindings is out of scope for this Tier 4 client.
+Two hand-written helpers read Permits safely:
+
+- `AuthorizesOnline(body)` and the `Authorizes()` methods on Permit issue and attestation responses return nil only for an online Permit that allows the action. They fail closed: an offline observation (status `offline_observed`, purpose `offline_observation`, or decision context mode `offline`) is history and never authorizes an online action, and an unknown binding version, an unknown decision context or any decision other than allow is refused. They do not check signatures, expiry or revocation.
+- `ParseSignedBinding(body)` reads a Permit binding (v1 to v10, including v10's signed `decision_context`) from the raw response body, keeps the payload's exact bytes, and `Verify` checks its canonical hash and Ed25519 signature against a key you trust. Read bindings from `Body`: the generated models decode the payload into a map and drop members the spec does not list, so marshalling them again does not reproduce the signed bytes. `pkg/keelclient/SPEC_SOURCE` records what the client was generated from: the keel-api commit, the SHA-256 of the source and redacted OpenAPI documents, the oapi-codegen version, and the generator settings.
+
+Beyond these and the small response helpers above, this repository does not maintain provider-specific wrappers, permit-chain helpers, streaming helpers or custom retry/backoff. Any other language-specific surface beyond generated OpenAPI bindings is out of scope for this Tier 4 client.
 
 ## License
 
