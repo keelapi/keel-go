@@ -16337,6 +16337,7 @@ type AgentBudgetAllocationListResponse struct {
 type AgentBudgetAllocationRecord struct {
 	AgentPrincipalId         openapi_types.UUID                                  `json:"agent_principal_id"`
 	BudgetEnvelopeId         openapi_types.UUID                                  `json:"budget_envelope_id"`
+	CapCalls                 *int                                                `json:"cap_calls,omitempty"`
 	CapUsdMicros             int                                                 `json:"cap_usd_micros"`
 	CreatedAt                time.Time                                           `json:"created_at"`
 	EffectiveEnforcementMode AgentBudgetAllocationRecordEffectiveEnforcementMode `json:"effective_enforcement_mode"`
@@ -16347,8 +16348,10 @@ type AgentBudgetAllocationRecord struct {
 	NotEnforced              bool                                                `json:"not_enforced"`
 	ProjectId                openapi_types.UUID                                  `json:"project_id"`
 	RemainingBudgetUsdMicros int                                                 `json:"remaining_budget_usd_micros"`
+	RemainingCalls           *int                                                `json:"remaining_calls,omitempty"`
 	ReservedBudgetUsdMicros  int                                                 `json:"reserved_budget_usd_micros"`
 	SpentBudgetUsdMicros     int                                                 `json:"spent_budget_usd_micros"`
+	SpentCalls               *int                                                `json:"spent_calls,omitempty"`
 	UpdatedAt                time.Time                                           `json:"updated_at"`
 }
 
@@ -16360,6 +16363,7 @@ type AgentBudgetAllocationRecordEnforcementState string
 
 // AgentBudgetAllocationUpdateRequest defines model for AgentBudgetAllocationUpdateRequest.
 type AgentBudgetAllocationUpdateRequest struct {
+	CapCalls     *int  `json:"cap_calls,omitempty"`
 	CapUsdMicros *int  `json:"cap_usd_micros,omitempty"`
 	IsActive     *bool `json:"is_active,omitempty"`
 }
@@ -16367,6 +16371,7 @@ type AgentBudgetAllocationUpdateRequest struct {
 // AgentBudgetAllocationUpsertRequest defines model for AgentBudgetAllocationUpsertRequest.
 type AgentBudgetAllocationUpsertRequest struct {
 	AgentPrincipalId openapi_types.UUID `json:"agent_principal_id"`
+	CapCalls         *int               `json:"cap_calls,omitempty"`
 	CapUsdMicros     int                `json:"cap_usd_micros"`
 	IsActive         *bool              `json:"is_active,omitempty"`
 }

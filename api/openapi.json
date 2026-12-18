@@ -31958,6 +31958,33 @@
             "type": "integer",
             "title": "Remaining Budget Usd Micros"
           },
+          "cap_calls": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap Calls"
+          },
+          "spent_calls": {
+            "type": "integer",
+            "title": "Spent Calls",
+            "default": 0
+          },
+          "remaining_calls": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remaining Calls"
+          },
           "is_active": {
             "type": "boolean",
             "title": "Is Active"
@@ -32033,6 +32060,7 @@
             "anyOf": [
               {
                 "type": "integer",
+                "maximum": 9007199254740991.0,
                 "minimum": 0.0
               },
               {
@@ -32040,6 +32068,19 @@
               }
             ],
             "title": "Cap Usd Micros"
+          },
+          "cap_calls": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap Calls"
           },
           "is_active": {
             "anyOf": [
@@ -32066,8 +32107,22 @@
           },
           "cap_usd_micros": {
             "type": "integer",
+            "maximum": 9007199254740991.0,
             "minimum": 0.0,
             "title": "Cap Usd Micros"
+          },
+          "cap_calls": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap Calls"
           },
           "is_active": {
             "type": "boolean",
