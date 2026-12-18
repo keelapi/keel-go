@@ -2,9 +2,9 @@
 
 keel-go follows Go module versioning. While the major version is 0, a minor release (v0.x.0) can contain breaking changes.
 
-## Unreleased
+## v0.9.0 (2026-12-18)
 
-A regeneration from keel-api `0926e6b39` (`SPEC_SOURCE`), plus helpers for binding v10 and offline observations. No operation is added or removed.
+A regeneration from keel-api `3a565f2e` (`SPEC_SOURCE`), the merged keel-api#916; offline enforcement ships off there. The client adds no operations and removes none; it adds 13 types (`OfflineObservationEnvelope` and its enums, and a `Mode` enum on the cost, MCP tool, model call and workflow permit envelopes). It also adds helpers for binding v10 and offline observations. Nothing is removed, so code written against v0.8.0 still compiles. Released together with keel-sdk (Python) 0.6.0 and keel-sdk-js 0.6.0.
 
 ### Added
 
