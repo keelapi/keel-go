@@ -109,13 +109,21 @@ make regenerate
 OPENAPI_SPEC=/path/to/openapi.json make generate
 ```
 
+To take only some newer schemas from a keel-api commit and leave the rest of the vendored spec alone:
+
+```bash
+make backport-schemas KEEL_API_REF=<commit> SCHEMAS="AgentSpawnBudgetPartitionInput AuthorityBudgetSnapshot"
+```
+
+`SPEC_SOURCE` then also records the backport's commit, source SHA-256 and schema names. The next `make regenerate` replaces the whole spec and drops that record.
+
 The `Regenerate OpenAPI client` workflow runs `make regenerate` weekly against keel-api's default branch, checks that the vendored spec remains redacted, runs the build, vet, race tests, gofmt and README checks on the result, and opens a pull request when the generated output changes. It needs the two repository secrets described in `.github/workflows/regenerate.yml`: without the keel-api read token it skips with a notice, and without the pull request token it regenerates and verifies but opens no pull request. The generated code still exposes the API's structural operations and schemas; the redaction only removes the extra prose and metadata from the vendored document.
 
-Generation writes `pkg/keelclient/client.gen.go`. The Makefile first runs a local normalizer (`cmd/normalize-openapi`) that adapts the OpenAPI 3.1 document for oapi-codegen's OpenAPI 3.0 parser without modifying the source specification.
+Generation writes `pkg/keelclient/client.gen.go`. The Makefile first runs a local normalizer (`cmd/normalize-openapi`) that adapts the OpenAPI 3.1 document for oapi-codegen's OpenAPI 3.0 parser without modifying the source specification. `api/oapi-codegen-overlay.yaml` then overrides the Go type of single fields where Go's zero value would change what a request or response means.
 
 ## Generated Surface
 
-`pkg/keelclient/client.gen.go` contains the generated operations. The hand-written request defaults live in `request_defaults.go`.
+`pkg/keelclient/client.gen.go` contains the generated operations. The hand-written request defaults live in `request_defaults.go`. `agent_spawn_budget.go` adds strict JSON encoding to `AgentSpawnBudgetPartitionInput`; see [Agent spawn limits](#agent-spawn-limits).
 
 Two hand-written helpers read Permits safely:
 
@@ -123,6 +131,26 @@ Two hand-written helpers read Permits safely:
 - `ParseSignedBinding(body)` reads a Permit binding (v1 to v10, including v10's signed `decision_context`) from the raw response body, keeps the payload's exact bytes, and `Verify` checks its canonical hash and Ed25519 signature against a key you trust. Read bindings from `Body`: the generated models decode the payload into a map and drop members the spec does not list, so marshalling them again does not reproduce the signed bytes. `pkg/keelclient/SPEC_SOURCE` records what the client was generated from: the keel-api commit, the SHA-256 of the source and redacted OpenAPI documents, the oapi-codegen version, and the generator settings.
 
 Beyond these and the small response helpers above, this repository does not maintain provider-specific wrappers, permit-chain helpers, streaming helpers or custom retry/backoff. Any other language-specific surface beyond generated OpenAPI bindings is out of scope for this Tier 4 client.
+
+## Agent spawn limits
+
+`AgentSpawnBudgetPartitionInput` carries what a spawned child may use. An explicit `0` in `AllocatedUsdMicros` means no money at all and needs `AllocatedCalls`:
+
+```go
+noMoney, calls := 0, 50
+partition := keelclient.AgentSpawnBudgetPartitionInput{
+    BudgetEnvelopeId:       childEnvelope,
+    ParentBudgetEnvelopeId: parentEnvelope,
+    AllocatedUsdMicros:     &noMoney,
+    AllocatedCalls:         &calls,
+}
+```
+
+The client refuses a partition with `ErrInvalidBudgetPartition`, and sends nothing, when `AllocatedUsdMicros` is nil, when it is 0 without `AllocatedCalls`, or when a limit is out of range (money 0 to 2^53-1, calls 1 to 2^53-1). Decoding a partition from JSON is equally strict and also refuses unknown and duplicate fields. A nil `AllocatedCalls` is left out of the request and means no call limit.
+
+These checks cover the typed request. The `…WithBody` methods send your bytes as they are, and Keel validates them. `Scope.Constraints` is sent as given, too.
+
+When a spawn response carries `DelegatedAuthorityRequestId`, the child's grant waits for a different person to approve it. `AuthorityEnrollmentRequest` shows the budget that grant asks for. On that type, a nil `HasBudgetPartition` means the API is too old to say; only an explicit false means no budget was asked for.
 
 ## License
 
