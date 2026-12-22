@@ -4,7 +4,7 @@ keel-go follows Go module versioning. While the major version is 0, a minor rele
 
 ## Unreleased
 
-Backports four schemas from keel-api `6f37fb8e7d80cf566e220faa3590e19a87501613`, recorded in `SPEC_SOURCE`, for grants that carry calls and no money. No operation is added or removed.
+Backports five schemas from keel-api `62c39b6b50851dd48ed00174ad4e32a845b12262`, recorded in `SPEC_SOURCE`, for grants that carry calls and no money and for the terms a reviewer sees. No operation is added or removed.
 
 ### Fixed
 
@@ -13,6 +13,7 @@ Backports four schemas from keel-api `6f37fb8e7d80cf566e220faa3590e19a87501613`,
 ### Added
 
 - `HasBudgetPartition`, `AllocatedUsdMicros`, `BudgetCurrency` and `AllocatedCalls` on `AuthorityEnrollmentRequest`, so a reviewer sees the budget a held grant asks for. All are pointers; nil means the API did not say.
+- `CreationPolicy`, `NotBefore` and `DelegationTermsKnown` on `AuthorityEnrollmentRequest`, so a reviewer sees whether the new agent may create agents of its own, how many and how deep, and when the grant starts. When `DelegationTermsKnown` is not true, the API could not say what was asked for: show the terms as unknown, never as absent.
 - `AllocatedCalls` and `UsedCalls` on `AuthorityBudgetSnapshot`.
 - The `tools` value of `AuthorityActionLimit.OtherConstraints`.
 

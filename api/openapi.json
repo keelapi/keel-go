@@ -37570,6 +37570,33 @@
             ],
             "title": "Allocated Calls"
           },
+          "delegation_terms_known": {
+            "type": "boolean",
+            "title": "Delegation Terms Known",
+            "default": false
+          },
+          "creation_policy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AuthorityEnrollmentCreationPolicy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "not_before": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Not Before"
+          },
           "source": {
             "type": "string",
             "enum": [
@@ -93388,6 +93415,36 @@
           "phase"
         ],
         "title": "RequestTimelineEvent"
+      },
+      "AuthorityEnrollmentCreationPolicy": {
+        "properties": {
+          "may_delegate": {
+            "type": "boolean",
+            "title": "May Delegate"
+          },
+          "max_children": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Children"
+          },
+          "remaining_depth": {
+            "type": "integer",
+            "title": "Remaining Depth"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "may_delegate",
+          "remaining_depth"
+        ],
+        "title": "AuthorityEnrollmentCreationPolicy"
       }
     },
     "securitySchemes": {

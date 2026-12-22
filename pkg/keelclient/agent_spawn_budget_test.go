@@ -355,6 +355,9 @@ func TestLimitsAnOlderAPIOmitsReadAsNil(t *testing.T) {
 	if err := json.Unmarshal([]byte(`{"id":"`+enrollment+`","status":"requested"}`), &waiting); err != nil {
 		t.Fatal(err)
 	}
+	if waiting.DelegationTermsKnown != nil || waiting.CreationPolicy != nil || waiting.NotBefore != nil {
+		t.Errorf("delegation terms = %+v", waiting)
+	}
 	if waiting.HasBudgetPartition != nil || waiting.AllocatedUsdMicros != nil || waiting.AllocatedCalls != nil || waiting.BudgetCurrency != nil {
 		t.Errorf("enrollment request = %+v", waiting)
 	}
@@ -412,5 +415,26 @@ func TestAgentSpawnSendsToolLimitsUnchanged(t *testing.T) {
 		if !strings.Contains(body, `"constraints":`+constraints+`}`) {
 			t.Errorf("%s: sent %s\nwant constraints %s", name, body, constraints)
 		}
+	}
+}
+
+func TestEnrollmentRequestReadsTheDelegationTerms(t *testing.T) {
+	var waiting AuthorityEnrollmentRequest
+	if err := json.Unmarshal([]byte(`{"id":"`+enrollment+`","status":"requested","delegation_terms_known":true,
+		"creation_policy":{"may_delegate":true,"max_children":2,"remaining_depth":1},"not_before":"2026-12-22T00:00:00Z"}`), &waiting); err != nil {
+		t.Fatal(err)
+	}
+	policy := waiting.CreationPolicy
+	if !*waiting.DelegationTermsKnown || !policy.MayDelegate || *policy.MaxChildren != 2 || policy.RemainingDepth != 1 ||
+		waiting.NotBefore.UTC().Format("2006-01-02") != "2026-12-22" {
+		t.Fatalf("delegation terms = %+v", waiting)
+	}
+	// The API says when it cannot tell what was asked for.
+	waiting = AuthorityEnrollmentRequest{}
+	if err := json.Unmarshal([]byte(`{"delegation_terms_known":false,"creation_policy":null,"not_before":null}`), &waiting); err != nil {
+		t.Fatal(err)
+	}
+	if waiting.DelegationTermsKnown == nil || *waiting.DelegationTermsKnown || waiting.CreationPolicy != nil || waiting.NotBefore != nil {
+		t.Fatalf("unknown delegation terms = %+v", waiting)
 	}
 }

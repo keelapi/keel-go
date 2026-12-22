@@ -17663,6 +17663,13 @@ type AuthorityEnrollmentAuthorizer struct {
 	UserId openapi_types.UUID `json:"user_id"`
 }
 
+// AuthorityEnrollmentCreationPolicy defines model for AuthorityEnrollmentCreationPolicy.
+type AuthorityEnrollmentCreationPolicy struct {
+	MaxChildren    *int `json:"max_children,omitempty"`
+	MayDelegate    bool `json:"may_delegate"`
+	RemainingDepth int  `json:"remaining_depth"`
+}
+
 // AuthorityEnrollmentDecisionRequest defines model for AuthorityEnrollmentDecisionRequest.
 type AuthorityEnrollmentDecisionRequest struct {
 	Reason           *string             `json:"reason,omitempty"`
@@ -17685,11 +17692,14 @@ type AuthorityEnrollmentRequest struct {
 	ApproverPrincipalSubject    *string                                   `json:"approver_principal_subject,omitempty"`
 	BudgetCurrency              *AuthorityEnrollmentRequestBudgetCurrency `json:"budget_currency,omitempty"`
 	CanDecide                   bool                                      `json:"can_decide"`
+	CreationPolicy              *AuthorityEnrollmentCreationPolicy        `json:"creation_policy,omitempty"`
+	DelegationTermsKnown        *bool                                     `json:"delegation_terms_known,omitempty"`
 	ExpiresAt                   time.Time                                 `json:"expires_at"`
 	GrantExpiresAt              time.Time                                 `json:"grant_expires_at"`
 	GrantId                     *openapi_types.UUID                       `json:"grant_id,omitempty"`
 	HasBudgetPartition          *bool                                     `json:"has_budget_partition"`
 	Id                          openapi_types.UUID                        `json:"id"`
+	NotBefore                   *time.Time                                `json:"not_before,omitempty"`
 	ProjectId                   openapi_types.UUID                        `json:"project_id"`
 	Reason                      string                                    `json:"reason"`
 	RejectedAt                  *time.Time                                `json:"rejected_at,omitempty"`
