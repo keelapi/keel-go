@@ -31,8 +31,30 @@ regenerate:
 	fi; \
 	$(MAKE) spec-source OPENAPI_SPEC=$(VENDORED_SPEC) KEEL_API_COMMIT=$$commit KEEL_API_SOURCE_HASH=$$source_hash
 
+# Copy only SCHEMAS (space separated) from the spec committed at KEEL_API_REF
+# of a keel-api checkout into the vendored spec, then regenerate. The rest of
+# the vendored spec keeps its recorded source. SPEC_SOURCE records one
+# backport, so list every backported schema each time.
+KEEL_API_REF ?= HEAD
+.PHONY: backport-schemas
+backport-schemas:
+	@test -n '$(SCHEMAS)' || { echo 'SCHEMAS is not set' >&2; exit 1; }
+	mkdir -p .tmp
+	git -C $(KEEL_API_DIR) show $(KEEL_API_REF):docs/public-artifacts/openapi.json > .tmp/backport-source.json
+	PYTHONDONTWRITEBYTECODE=1 python3 scripts/backport_schemas.py --source .tmp/backport-source.json --vendored $(VENDORED_SPEC) $(SCHEMAS)
+	$(MAKE) generate OPENAPI_SPEC=$(VENDORED_SPEC)
+	$(MAKE) spec-source OPENAPI_SPEC=$(VENDORED_SPEC) $(RECORDED_SOURCE) \
+	  BACKPORT_COMMIT=$$(git -C $(KEEL_API_DIR) rev-parse '$(KEEL_API_REF)^{commit}') \
+	  BACKPORT_SOURCE_HASH=$$($(SHA256) .tmp/backport-source.json | cut -d ' ' -f 1) \
+	  BACKPORT_SCHEMAS='$(sort $(SCHEMAS))'
+
+# The source that SPEC_SOURCE already records, as arguments for spec-source.
+recorded = $$(sed -n 's/^$(1): //p' $(SPEC_SOURCE))
+RECORDED_SOURCE = KEEL_API_COMMIT=$(call recorded,keel_api_commit) KEEL_API_SOURCE_HASH=$(call recorded,source_sha256)
+RECORDED_BACKPORT = BACKPORT_COMMIT=$(call recorded,backport_keel_api_commit) BACKPORT_SOURCE_HASH=$(call recorded,backport_source_sha256) BACKPORT_SCHEMAS="$(call recorded,backport_schemas)"
+
 # Write $(SPEC_SOURCE) for OPENAPI_SPEC, which came from keel-api at
-# KEEL_API_COMMIT.
+# KEEL_API_COMMIT, plus BACKPORT_SCHEMAS from BACKPORT_COMMIT if that is set.
 .PHONY: spec-source
 spec-source:
 	@test -n '$(KEEL_API_COMMIT)' || { echo 'KEEL_API_COMMIT is not set' >&2; exit 1; }
@@ -49,16 +71,22 @@ spec-source:
 	  echo 'generator_config: oapi-codegen.yaml'; \
 	  echo "generator_flags: $$(awk '$$2 == "true" { sub(":", "", $$1); printf "%s%s", sep, $$1; sep = " " }' oapi-codegen.yaml)"; \
 	  echo 'normalizer: cmd/normalize-openapi'; \
+	  if [ -n '$(BACKPORT_COMMIT)' ]; then \
+	    echo 'backport_keel_api_commit: $(BACKPORT_COMMIT)'; \
+	    echo 'backport_source_sha256: $(BACKPORT_SOURCE_HASH)'; \
+	    echo 'backport_schemas: $(BACKPORT_SCHEMAS)'; \
+	    echo 'backporter: scripts/backport_schemas.py'; \
+	  fi; \
 	} > $(SPEC_SOURCE)
 
 # Regenerate from $(VENDORED_SPEC) and fail if the committed client or
 # $(SPEC_SOURCE) differs from the result.
 .PHONY: check-generated
 check-generated:
-	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_redact_openapi.py
+	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p 'test_*.py'
 	python3 scripts/check_redacted_spec.py $(VENDORED_SPEC)
 	$(MAKE) generate OPENAPI_SPEC=$(VENDORED_SPEC)
-	$(MAKE) spec-source OPENAPI_SPEC=$(VENDORED_SPEC) KEEL_API_COMMIT=$$(sed -n 's/^keel_api_commit: //p' $(SPEC_SOURCE)) KEEL_API_SOURCE_HASH=$$(sed -n 's/^source_sha256: //p' $(SPEC_SOURCE))
+	$(MAKE) spec-source OPENAPI_SPEC=$(VENDORED_SPEC) $(RECORDED_SOURCE) $(RECORDED_BACKPORT)
 	@git diff --exit-code --stat -- $(GENERATED_CLIENT) $(SPEC_SOURCE) || { echo 'Generated files do not match $(VENDORED_SPEC): run make generate or make regenerate, and commit the result.' >&2; exit 1; }
 
 README_EXAMPLE := .tmp/readme-example/main.go
