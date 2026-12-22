@@ -7,6 +7,9 @@ output-options:
   # Keep every component schema the spec publishes, including the evidence
   # schemas that no operation references directly.
   skip-prune: true
+  # Go type overrides for single fields.
+  overlay:
+    path: api/oapi-codegen-overlay.yaml
 compatibility:
   # Name every enum constant <TypeName><Value>, so that adding an enum
   # elsewhere in the spec cannot rename existing constants.

@@ -1,0 +1,18 @@
+# oapi-codegen applies this to its own input (see oapi-codegen.yaml). It changes
+# how Go represents a field, never the contract in api/openapi.json.
+overlay: 1.0.0
+info:
+  title: keel-go generator overrides
+  version: 1.0.0
+actions:
+  # An explicit 0 means "no money at all" here, so a caller who forgot the field
+  # must not send 0. A pointer tells the two apart; agent_spawn_budget.go
+  # refuses nil.
+  - target: $.components.schemas.AgentSpawnBudgetPartitionInput.properties.allocated_usd_micros
+    update:
+      x-go-type: "*int"
+  # Keel versions before calls-only grants do not send this. nil means the API
+  # did not say; false means it said no budget was asked for.
+  - target: $.components.schemas.AuthorityEnrollmentRequest.properties.has_budget_partition
+    update:
+      x-go-type: "*bool"
