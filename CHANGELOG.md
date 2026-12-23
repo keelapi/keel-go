@@ -2,7 +2,7 @@
 
 keel-go follows Go module versioning. While the major version is 0, a minor release (v0.x.0) can contain breaking changes.
 
-## Unreleased
+## v0.10.0 (2026-12-22)
 
 Backports five schemas from keel-api `62c39b6b50851dd48ed00174ad4e32a845b12262`, recorded in `SPEC_SOURCE`, for grants that carry calls and no money and for the terms a reviewer sees. No operation is added or removed.
 
