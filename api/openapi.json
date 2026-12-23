@@ -32660,7 +32660,7 @@
           "allocated_usd_micros": {
             "type": "integer",
             "maximum": 9007199254740991.0,
-            "exclusiveMinimum": 0.0,
+            "minimum": 0.0,
             "title": "Allocated Usd Micros"
           },
           "allocated_calls": {
@@ -36102,7 +36102,8 @@
                 "allow_domains",
                 "deny_external_domains",
                 "allowed_hours",
-                "purpose"
+                "purpose",
+                "tools"
               ]
             },
             "type": "array",
@@ -36946,6 +36947,28 @@
           "remaining_usd_micros": {
             "type": "integer",
             "title": "Remaining Usd Micros"
+          },
+          "allocated_calls": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allocated Calls"
+          },
+          "used_calls": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Used Calls"
           }
         },
         "additionalProperties": false,
@@ -37509,6 +37532,71 @@
             "format": "date-time",
             "title": "Grant Expires At"
           },
+          "has_budget_partition": {
+            "type": "boolean",
+            "title": "Has Budget Partition"
+          },
+          "allocated_usd_micros": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allocated Usd Micros"
+          },
+          "budget_currency": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "USD"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Currency"
+          },
+          "allocated_calls": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allocated Calls"
+          },
+          "delegation_terms_known": {
+            "type": "boolean",
+            "title": "Delegation Terms Known",
+            "default": false
+          },
+          "creation_policy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AuthorityEnrollmentCreationPolicy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "not_before": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Not Before"
+          },
           "source": {
             "type": "string",
             "enum": [
@@ -37632,6 +37720,7 @@
           "scope",
           "reason",
           "grant_expires_at",
+          "has_budget_partition",
           "requested_by_principal_subject",
           "requested_by_me",
           "requested_at",
@@ -93326,6 +93415,36 @@
           "phase"
         ],
         "title": "RequestTimelineEvent"
+      },
+      "AuthorityEnrollmentCreationPolicy": {
+        "properties": {
+          "may_delegate": {
+            "type": "boolean",
+            "title": "May Delegate"
+          },
+          "max_children": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Children"
+          },
+          "remaining_depth": {
+            "type": "integer",
+            "title": "Remaining Depth"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "may_delegate",
+          "remaining_depth"
+        ],
+        "title": "AuthorityEnrollmentCreationPolicy"
       }
     },
     "securitySchemes": {

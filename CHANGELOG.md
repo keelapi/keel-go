@@ -2,6 +2,29 @@
 
 keel-go follows Go module versioning. While the major version is 0, a minor release (v0.x.0) can contain breaking changes.
 
+## v0.10.0 (2026-12-22)
+
+Backports five schemas from keel-api `62c39b6b50851dd48ed00174ad4e32a845b12262`, recorded in `SPEC_SOURCE`, for grants that carry calls and no money and for the terms a reviewer sees. No operation is added or removed.
+
+### Fixed
+
+- `AgentSpawnBudgetPartitionInput` turned a missing or null `allocated_usd_micros` into `0`. Together with `allocated_calls`, that is a valid request for a child with no money at all. The client now refuses it with `ErrInvalidBudgetPartition` and sends nothing. The same applies to other limits Keel refuses: 0 money without calls, values out of range, and, when decoding JSON, fractions, strings, booleans, unknown fields and duplicate fields.
+
+### Added
+
+- `HasBudgetPartition`, `AllocatedUsdMicros`, `BudgetCurrency` and `AllocatedCalls` on `AuthorityEnrollmentRequest`, so a reviewer sees the budget a held grant asks for. All are pointers; nil means the API did not say.
+- `CreationPolicy`, `NotBefore` and `DelegationTermsKnown` on `AuthorityEnrollmentRequest`, so a reviewer sees whether the new agent may create agents of its own, how many and how deep, and when the grant starts. When `DelegationTermsKnown` is not true, the API could not say what was asked for: show the terms as unknown, never as absent.
+- `AllocatedCalls` and `UsedCalls` on `AuthorityBudgetSnapshot`.
+- The `tools` value of `AuthorityActionLimit.OtherConstraints`.
+
+### Changed (breaking)
+
+- `AgentSpawnBudgetPartitionInput.AllocatedUsdMicros` is now `*int`, because an `int` cannot tell a forgotten value from an explicit 0. Pass a pointer: `AllocatedUsdMicros: &micros`. The bytes sent for a partition with money and no call limit are unchanged.
+
+### Tooling
+
+- `make backport-schemas` copies named schemas from a keel-api commit into the vendored spec. `api/oapi-codegen-overlay.yaml` overrides the Go type of single fields.
+
 ## v0.9.0 (2026-12-18)
 
 A regeneration from keel-api `3a565f2e` (`SPEC_SOURCE`), the merged keel-api#916; offline enforcement ships off there. The client adds no operations and removes none; it adds 13 types (`OfflineObservationEnvelope` and its enums, and a `Mode` enum on the cost, MCP tool, model call and workflow permit envelopes). It also adds helpers for binding v10 and offline observations. Nothing is removed, so code written against v0.8.0 still compiles. Released together with keel-sdk (Python) 0.6.0 and keel-sdk-js 0.6.0.

@@ -1511,6 +1511,7 @@ const (
 	AuthorityActionLimitOtherConstraintsAllowedHours        AuthorityActionLimitOtherConstraints = "allowed_hours"
 	AuthorityActionLimitOtherConstraintsDenyExternalDomains AuthorityActionLimitOtherConstraints = "deny_external_domains"
 	AuthorityActionLimitOtherConstraintsPurpose             AuthorityActionLimitOtherConstraints = "purpose"
+	AuthorityActionLimitOtherConstraintsTools               AuthorityActionLimitOtherConstraints = "tools"
 )
 
 // Valid indicates whether the value is a known member of the AuthorityActionLimitOtherConstraints enum.
@@ -1523,6 +1524,8 @@ func (e AuthorityActionLimitOtherConstraints) Valid() bool {
 	case AuthorityActionLimitOtherConstraintsDenyExternalDomains:
 		return true
 	case AuthorityActionLimitOtherConstraintsPurpose:
+		return true
+	case AuthorityActionLimitOtherConstraintsTools:
 		return true
 	default:
 		return false
@@ -2012,6 +2015,21 @@ func (e AuthorityEnforcementSurfaceRung) Valid() bool {
 	case AuthorityEnforcementSurfaceRungObserve:
 		return true
 	case AuthorityEnforcementSurfaceRungShadow:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AuthorityEnrollmentRequestBudgetCurrency.
+const (
+	AuthorityEnrollmentRequestBudgetCurrencyUSD AuthorityEnrollmentRequestBudgetCurrency = "USD"
+)
+
+// Valid indicates whether the value is a known member of the AuthorityEnrollmentRequestBudgetCurrency enum.
+func (e AuthorityEnrollmentRequestBudgetCurrency) Valid() bool {
+	switch e {
+	case AuthorityEnrollmentRequestBudgetCurrencyUSD:
 		return true
 	default:
 		return false
@@ -16712,7 +16730,7 @@ type AgentSpawnAuthorityScopeInput struct {
 // AgentSpawnBudgetPartitionInput defines model for AgentSpawnBudgetPartitionInput.
 type AgentSpawnBudgetPartitionInput struct {
 	AllocatedCalls         *int               `json:"allocated_calls,omitempty"`
-	AllocatedUsdMicros     int                `json:"allocated_usd_micros"`
+	AllocatedUsdMicros     *int               `json:"allocated_usd_micros"`
 	BudgetEnvelopeId       openapi_types.UUID `json:"budget_envelope_id"`
 	ParentBudgetEnvelopeId openapi_types.UUID `json:"parent_budget_envelope_id"`
 }
@@ -17537,10 +17555,12 @@ type AuthorityBranchOperationResponseOperation string
 
 // AuthorityBudgetSnapshot defines model for AuthorityBudgetSnapshot.
 type AuthorityBudgetSnapshot struct {
-	AllocatedUsdMicros int `json:"allocated_usd_micros"`
-	RemainingUsdMicros int `json:"remaining_usd_micros"`
-	ReservedUsdMicros  int `json:"reserved_usd_micros"`
-	UsedUsdMicros      int `json:"used_usd_micros"`
+	AllocatedCalls     *int `json:"allocated_calls,omitempty"`
+	AllocatedUsdMicros int  `json:"allocated_usd_micros"`
+	RemainingUsdMicros int  `json:"remaining_usd_micros"`
+	ReservedUsdMicros  int  `json:"reserved_usd_micros"`
+	UsedCalls          *int `json:"used_calls,omitempty"`
+	UsedUsdMicros      int  `json:"used_usd_micros"`
 }
 
 // AuthorityComputeRelationship defines model for AuthorityComputeRelationship.
@@ -17643,6 +17663,13 @@ type AuthorityEnrollmentAuthorizer struct {
 	UserId openapi_types.UUID `json:"user_id"`
 }
 
+// AuthorityEnrollmentCreationPolicy defines model for AuthorityEnrollmentCreationPolicy.
+type AuthorityEnrollmentCreationPolicy struct {
+	MaxChildren    *int `json:"max_children,omitempty"`
+	MayDelegate    bool `json:"may_delegate"`
+	RemainingDepth int  `json:"remaining_depth"`
+}
+
 // AuthorityEnrollmentDecisionRequest defines model for AuthorityEnrollmentDecisionRequest.
 type AuthorityEnrollmentDecisionRequest struct {
 	Reason           *string             `json:"reason,omitempty"`
@@ -17657,28 +17684,38 @@ type AuthorityEnrollmentDecisionResponse struct {
 
 // AuthorityEnrollmentRequest defines model for AuthorityEnrollmentRequest.
 type AuthorityEnrollmentRequest struct {
-	AgentLabel                  *string                           `json:"agent_label,omitempty"`
-	AgentPrincipalId            openapi_types.UUID                `json:"agent_principal_id"`
-	AppliedAt                   *time.Time                        `json:"applied_at,omitempty"`
-	ApproverPrincipalSubject    *string                           `json:"approver_principal_subject,omitempty"`
-	CanDecide                   bool                              `json:"can_decide"`
-	ExpiresAt                   time.Time                         `json:"expires_at"`
-	GrantExpiresAt              time.Time                         `json:"grant_expires_at"`
-	GrantId                     *openapi_types.UUID               `json:"grant_id,omitempty"`
-	Id                          openapi_types.UUID                `json:"id"`
-	ProjectId                   openapi_types.UUID                `json:"project_id"`
-	Reason                      string                            `json:"reason"`
-	RejectedAt                  *time.Time                        `json:"rejected_at,omitempty"`
-	RejectionReason             *string                           `json:"rejection_reason,omitempty"`
-	RequestedAt                 time.Time                         `json:"requested_at"`
-	RequestedByEmail            *string                           `json:"requested_by_email,omitempty"`
-	RequestedByLabel            *string                           `json:"requested_by_label,omitempty"`
-	RequestedByMe               bool                              `json:"requested_by_me"`
-	RequestedByPrincipalSubject string                            `json:"requested_by_principal_subject"`
-	Scope                       map[string]interface{}            `json:"scope"`
-	Source                      *AuthorityEnrollmentRequestSource `json:"source,omitempty"`
-	Status                      AuthorityEnrollmentRequestStatus  `json:"status"`
+	AgentLabel                  *string                                   `json:"agent_label,omitempty"`
+	AgentPrincipalId            openapi_types.UUID                        `json:"agent_principal_id"`
+	AllocatedCalls              *int                                      `json:"allocated_calls,omitempty"`
+	AllocatedUsdMicros          *int                                      `json:"allocated_usd_micros,omitempty"`
+	AppliedAt                   *time.Time                                `json:"applied_at,omitempty"`
+	ApproverPrincipalSubject    *string                                   `json:"approver_principal_subject,omitempty"`
+	BudgetCurrency              *AuthorityEnrollmentRequestBudgetCurrency `json:"budget_currency,omitempty"`
+	CanDecide                   bool                                      `json:"can_decide"`
+	CreationPolicy              *AuthorityEnrollmentCreationPolicy        `json:"creation_policy,omitempty"`
+	DelegationTermsKnown        *bool                                     `json:"delegation_terms_known,omitempty"`
+	ExpiresAt                   time.Time                                 `json:"expires_at"`
+	GrantExpiresAt              time.Time                                 `json:"grant_expires_at"`
+	GrantId                     *openapi_types.UUID                       `json:"grant_id,omitempty"`
+	HasBudgetPartition          *bool                                     `json:"has_budget_partition"`
+	Id                          openapi_types.UUID                        `json:"id"`
+	NotBefore                   *time.Time                                `json:"not_before,omitempty"`
+	ProjectId                   openapi_types.UUID                        `json:"project_id"`
+	Reason                      string                                    `json:"reason"`
+	RejectedAt                  *time.Time                                `json:"rejected_at,omitempty"`
+	RejectionReason             *string                                   `json:"rejection_reason,omitempty"`
+	RequestedAt                 time.Time                                 `json:"requested_at"`
+	RequestedByEmail            *string                                   `json:"requested_by_email,omitempty"`
+	RequestedByLabel            *string                                   `json:"requested_by_label,omitempty"`
+	RequestedByMe               bool                                      `json:"requested_by_me"`
+	RequestedByPrincipalSubject string                                    `json:"requested_by_principal_subject"`
+	Scope                       map[string]interface{}                    `json:"scope"`
+	Source                      *AuthorityEnrollmentRequestSource         `json:"source,omitempty"`
+	Status                      AuthorityEnrollmentRequestStatus          `json:"status"`
 }
+
+// AuthorityEnrollmentRequestBudgetCurrency defines model for AuthorityEnrollmentRequest.BudgetCurrency.
+type AuthorityEnrollmentRequestBudgetCurrency string
 
 // AuthorityEnrollmentRequestSource defines model for AuthorityEnrollmentRequest.Source.
 type AuthorityEnrollmentRequestSource string
