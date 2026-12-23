@@ -115,7 +115,7 @@ To take only some newer schemas from a keel-api commit and leave the rest of the
 make backport-schemas KEEL_API_REF=<commit> SCHEMAS="AgentSpawnBudgetPartitionInput AuthorityBudgetSnapshot"
 ```
 
-`SPEC_SOURCE` then also records the backport's commit, source SHA-256 and schema names. The next `make regenerate` replaces the whole spec and drops that record.
+`SPEC_SOURCE` then also records the backport's commit, source SHA-256 and schema names. It holds one backport, so list every backported schema each time, all from one commit. The next `make regenerate` replaces the whole spec and drops that record.
 
 The `Regenerate OpenAPI client` workflow runs `make regenerate` weekly against keel-api's default branch, checks that the vendored spec remains redacted, runs the build, vet, race tests, gofmt and README checks on the result, and opens a pull request when the generated output changes. It needs the two repository secrets described in `.github/workflows/regenerate.yml`: without the keel-api read token it skips with a notice, and without the pull request token it regenerates and verifies but opens no pull request. The generated code still exposes the API's structural operations and schemas; the redaction only removes the extra prose and metadata from the vendored document.
 
