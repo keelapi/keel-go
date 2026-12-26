@@ -10,6 +10,7 @@ generator_config: oapi-codegen.yaml
 generator_flags: client models skip-prune always-prefix-enum-values
 generator_overlay: api/oapi-codegen-overlay.yaml
 normalizer: cmd/normalize-openapi
+finisher: cmd/finish-client
 backport_keel_api_commit: 62c39b6b50851dd48ed00174ad4e32a845b12262
 backport_source_sha256: 5aad58222fe38be5b6d8446d3d89dff4e846f0fef758c475b7a16f385c6bd74b
 backport_schemas: AgentSpawnBudgetPartitionInput AuthorityActionLimit AuthorityBudgetSnapshot AuthorityEnrollmentCreationPolicy AuthorityEnrollmentRequest

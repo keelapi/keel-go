@@ -13,6 +13,7 @@ generate:
 	mkdir -p pkg/keelclient .tmp
 	go run ./cmd/normalize-openapi -in $(OPENAPI_SPEC) -out $(NORMALIZED_OPENAPI)
 	$(OAPI_CODEGEN) -config oapi-codegen.yaml -o $(GENERATED_CLIENT) $(NORMALIZED_OPENAPI)
+	go run ./cmd/finish-client $(GENERATED_CLIENT)
 
 # Redact prose from the spec committed at HEAD of a keel-api checkout,
 # regenerate the client, and record both the source and vendored digests.
@@ -72,6 +73,7 @@ spec-source:
 	  echo "generator_flags: $$(awk '$$2 == "true" { sub(":", "", $$1); printf "%s%s", sep, $$1; sep = " " }' oapi-codegen.yaml)"; \
 	  echo 'generator_overlay: api/oapi-codegen-overlay.yaml'; \
 	  echo 'normalizer: cmd/normalize-openapi'; \
+	  echo 'finisher: cmd/finish-client'; \
 	  if [ -n '$(BACKPORT_COMMIT)' ]; then \
 	    echo 'backport_keel_api_commit: $(BACKPORT_COMMIT)'; \
 	    echo 'backport_source_sha256: $(BACKPORT_SOURCE_HASH)'; \

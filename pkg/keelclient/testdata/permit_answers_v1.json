@@ -1,0 +1,7409 @@
+{
+ "schema": "keel.sdk.permit_answers.v1",
+ "now": "2026-12-25T12:00:00Z",
+ "note": "Sample Permit answers and what every Keel SDK must decide about them. The same bytes are committed to keel-python, keel-sdk-js and keel-go; change all three together. `record` is the decoded answer, `raw` the exact text. `caller` says which model the caller calls, which project it asked for and which constraints it applies itself. `now` is the local clock to decide at. Each refused sample has one fault. `approvals_satisfied` is what Keel says about each required signature; signatures shown in an answer are placeholders and prove nothing.",
+ "vectors": [
+  {
+   "id": "allow-plain",
+   "why": "An ordinary online allow.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "allow-minimal",
+   "why": "Only a decision and a Permit id.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow"
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "allow-id-instead-of-permit-id",
+   "why": "A Permit read by id names itself with id.",
+   "record": {
+    "id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow"
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "allow-attested",
+   "why": "An attested Permit with no signature required.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "attested",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "allow-null-status-and-constraints",
+   "why": "Null means not set.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": null,
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": null
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "decision-deny",
+   "why": "Only the exact string allow authorizes.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "deny",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "decision_not_allow"
+  },
+  {
+   "id": "decision-review",
+   "why": "Only the exact string allow authorizes.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "review",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "decision_not_allow"
+  },
+  {
+   "id": "decision-throttle",
+   "why": "Only the exact string allow authorizes.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "throttle",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "decision_not_allow"
+  },
+  {
+   "id": "decision-challenge",
+   "why": "Only the exact string allow authorizes.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "challenge",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "decision_not_allow"
+  },
+  {
+   "id": "decision-uppercase",
+   "why": "Only the exact string allow authorizes.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "ALLOW",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "decision_not_allow"
+  },
+  {
+   "id": "decision-trailing-space",
+   "why": "Only the exact string allow authorizes.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow ",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "decision_not_allow"
+  },
+  {
+   "id": "decision-empty",
+   "why": "Only the exact string allow authorizes.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "decision_not_allow"
+  },
+  {
+   "id": "decision-true",
+   "why": "A boolean is not a decision.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": true,
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "decision_not_allow"
+  },
+  {
+   "id": "decision-null",
+   "why": "A null decision is no decision.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": null,
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "decision_not_allow"
+  },
+  {
+   "id": "decision-missing",
+   "why": "No decision.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "decision_not_allow"
+  },
+  {
+   "id": "decision-only-in-permit",
+   "why": "An allow inside another member is not the answer's decision.",
+   "record": {
+    "permit": {
+     "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+     "decision": "allow",
+     "status": "evaluated"
+    }
+   },
+   "authorized": false,
+   "reason": "decision_not_allow"
+  },
+  {
+   "id": "decision-only-in-payload",
+   "why": "An allow inside another member is not the answer's decision.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "payload": {
+     "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+     "decision": "allow"
+    }
+   },
+   "authorized": false,
+   "reason": "decision_not_allow"
+  },
+  {
+   "id": "decision-only-in-record",
+   "why": "An allow inside another member is not the answer's decision.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "record": {
+     "decision": "allow"
+    }
+   },
+   "authorized": false,
+   "reason": "decision_not_allow"
+  },
+  {
+   "id": "decision-object-allow",
+   "why": "A decision that is an object is not the string allow.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": {
+     "decision": "allow"
+    }
+   },
+   "authorized": false,
+   "reason": "decision_not_allow"
+  },
+  {
+   "id": "nested-payload-deny",
+   "why": "A nested decision disagrees with the allow.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "payload": {
+     "decision": "deny"
+    }
+   },
+   "authorized": false,
+   "reason": "decision_conflict"
+  },
+  {
+   "id": "nested-permit-deny",
+   "why": "A nested decision disagrees with the allow.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "permit": {
+     "decision": "deny"
+    }
+   },
+   "authorized": false,
+   "reason": "decision_conflict"
+  },
+  {
+   "id": "nested-binding-deny",
+   "why": "A nested decision disagrees with the allow.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "binding": {
+     "decision": "deny"
+    }
+   },
+   "authorized": false,
+   "reason": "decision_conflict"
+  },
+  {
+   "id": "nested-canonical-payload-deny",
+   "why": "A nested decision disagrees with the allow.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "canonical_payload": {
+     "decision": "deny"
+    }
+   },
+   "authorized": false,
+   "reason": "decision_conflict"
+  },
+  {
+   "id": "nested-canonical-binding-payload-deny",
+   "why": "A nested decision disagrees with the allow.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "canonical_binding_payload": {
+     "decision": "deny"
+    }
+   },
+   "authorized": false,
+   "reason": "decision_conflict"
+  },
+  {
+   "id": "nested-record-deny",
+   "why": "A nested decision disagrees with the allow.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "decision": "deny"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "decision_conflict"
+  },
+  {
+   "id": "nested-deep-deny",
+   "why": "Disagreement two levels down.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "payload": {
+      "decision": "deny"
+     }
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "decision_conflict"
+  },
+  {
+   "id": "nested-decision-null",
+   "why": "A nested null decision does not agree.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "payload": {
+     "decision": null
+    }
+   },
+   "authorized": false,
+   "reason": "decision_conflict"
+  },
+  {
+   "id": "nested-allow-agrees",
+   "why": "A nested decision that agrees.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "canonical_binding_payload": {
+     "decision": "allow",
+     "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+     "binding_version": "v9"
+    }
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "root-array",
+   "why": "The answer is not a JSON object.",
+   "record": [
+    {
+     "decision": "allow",
+     "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10"
+    }
+   ],
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "root-string",
+   "why": "The answer is not a JSON object.",
+   "record": "allow",
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "root-null",
+   "why": "The answer is not a JSON object.",
+   "record": null,
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "root-number",
+   "why": "The answer is not a JSON object.",
+   "record": 1,
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "permit-id-missing",
+   "why": "An allow must name its Permit.",
+   "record": {
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "permit-id-empty",
+   "why": "An allow must name its Permit.",
+   "record": {
+    "permit_id": "",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "permit-id-blank",
+   "why": "An allow must name its Permit.",
+   "record": {
+    "permit_id": "  ",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "permit-id-number",
+   "why": "A Permit id is a string.",
+   "record": {
+    "permit_id": 7,
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "nested-payload-string",
+   "why": "A nested record that is not an object cannot be read.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "payload": "{\"decision\":\"deny\"}"
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "nested-permit-array",
+   "why": "A nested record that is not an object cannot be read.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "permit": [
+     {
+      "decision": "deny"
+     }
+    ]
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "nested-too-deep",
+   "why": "Records nested deeper than the SDK reads.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "payload": {
+     "payload": {
+      "payload": {
+       "payload": {
+        "payload": {
+         "payload": {
+          "payload": {
+           "payload": {
+            "payload": {}
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "constraints-array",
+   "why": "Constraints must be an object.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": []
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "constraints-string",
+   "why": "Constraints must be an object.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": "max_output_tokens=1"
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "status-revoked",
+   "why": "Keel does not let this status run.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "revoked",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "permit_not_executable"
+  },
+  {
+   "id": "status-expired",
+   "why": "Keel does not let this status run.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "expired",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "permit_not_executable"
+  },
+  {
+   "id": "status-pending",
+   "why": "Keel does not let this status run.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "pending",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "permit_not_executable"
+  },
+  {
+   "id": "status-awaiting-attestation",
+   "why": "Keel does not let this status run.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "awaiting_attestation",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "permit_not_executable"
+  },
+  {
+   "id": "status-closed",
+   "why": "Keel does not let this status run.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "closed",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "permit_not_executable"
+  },
+  {
+   "id": "status-wrong-case",
+   "why": "Keel does not let this status run.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "Evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "permit_not_executable"
+  },
+  {
+   "id": "status-empty",
+   "why": "Keel does not let this status run.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "permit_not_executable"
+  },
+  {
+   "id": "status-number",
+   "why": "A status is a string.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": 1,
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "permit_not_executable"
+  },
+  {
+   "id": "nested-permit-revoked",
+   "why": "The nested Permit is revoked.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "permit": {
+     "id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+     "status": "revoked"
+    }
+   },
+   "authorized": false,
+   "reason": "permit_not_executable"
+  },
+  {
+   "id": "dry-run",
+   "why": "A dry run authorizes nothing.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": true,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "permit_not_executable"
+  },
+  {
+   "id": "is-dry-run-signed",
+   "why": "The signed payload says dry run.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "canonical_binding_payload": {
+     "decision": "allow",
+     "is_dry_run": true
+    }
+   },
+   "authorized": false,
+   "reason": "permit_not_executable"
+  },
+  {
+   "id": "dry-run-string",
+   "why": "Anything but false is not a real run.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": "false",
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "permit_not_executable"
+  },
+  {
+   "id": "blocking-outcome",
+   "why": "An allow with a blocking outcome.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": {
+     "type": "budget"
+    },
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "permit_not_executable"
+  },
+  {
+   "id": "offline-status",
+   "why": "An offline observation never authorizes.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "offline_observed",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "offline_observation_not_authority"
+  },
+  {
+   "id": "offline-purpose",
+   "why": "An offline observation never authorizes.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "purpose": "offline_observation"
+   },
+   "authorized": false,
+   "reason": "offline_observation_not_authority"
+  },
+  {
+   "id": "offline-record-purpose",
+   "why": "An offline observation never authorizes.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "record_purpose": "offline_observation"
+   },
+   "authorized": false,
+   "reason": "offline_observation_not_authority"
+  },
+  {
+   "id": "offline-object",
+   "why": "An offline observation never authorizes.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "object": "offline_observation"
+   },
+   "authorized": false,
+   "reason": "offline_observation_not_authority"
+  },
+  {
+   "id": "offline-type",
+   "why": "An offline observation never authorizes.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "type": "keel.offline_observation.v1"
+   },
+   "authorized": false,
+   "reason": "offline_observation_not_authority"
+  },
+  {
+   "id": "offline-type-v2",
+   "why": "An offline observation never authorizes.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "type": "keel.offline_observation.v2"
+   },
+   "authorized": false,
+   "reason": "offline_observation_not_authority"
+  },
+  {
+   "id": "offline-mode",
+   "why": "An offline observation never authorizes.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "mode": "offline"
+   },
+   "authorized": false,
+   "reason": "offline_observation_not_authority"
+  },
+  {
+   "id": "offline-authorizes-online",
+   "why": "An offline observation never authorizes.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "authorizes_online": false
+   },
+   "authorized": false,
+   "reason": "offline_observation_not_authority"
+  },
+  {
+   "id": "offline-authorizes-online-string",
+   "why": "An offline observation never authorizes.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "authorizes_online": "true"
+   },
+   "authorized": false,
+   "reason": "offline_observation_not_authority"
+  },
+  {
+   "id": "offline-observed-decision",
+   "why": "An offline observation never authorizes.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "observed_decision": "allow"
+   },
+   "authorized": false,
+   "reason": "offline_observation_not_authority"
+  },
+  {
+   "id": "offline-in-payload",
+   "why": "The nested record is an offline observation.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "payload": {
+     "status": "offline_observed"
+    }
+   },
+   "authorized": false,
+   "reason": "offline_observation_not_authority"
+  },
+  {
+   "id": "offline-in-permit",
+   "why": "The nested record is an offline observation.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "permit": {
+     "status": "offline_observed"
+    }
+   },
+   "authorized": false,
+   "reason": "offline_observation_not_authority"
+  },
+  {
+   "id": "offline-in-binding",
+   "why": "The nested record is an offline observation.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "binding": {
+     "status": "offline_observed"
+    }
+   },
+   "authorized": false,
+   "reason": "offline_observation_not_authority"
+  },
+  {
+   "id": "offline-in-canonical-payload",
+   "why": "The nested record is an offline observation.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "canonical_payload": {
+     "status": "offline_observed"
+    }
+   },
+   "authorized": false,
+   "reason": "offline_observation_not_authority"
+  },
+  {
+   "id": "offline-in-canonical-binding-payload",
+   "why": "The nested record is an offline observation.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "canonical_binding_payload": {
+     "status": "offline_observed"
+    }
+   },
+   "authorized": false,
+   "reason": "offline_observation_not_authority"
+  },
+  {
+   "id": "offline-in-record",
+   "why": "The nested record is an offline observation.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "status": "offline_observed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "offline_observation_not_authority"
+  },
+  {
+   "id": "offline-context",
+   "why": "The context says offline.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "decision_context": {
+     "context_version": "keel.permit_decision_context.v2",
+     "mode": "offline",
+     "record_purpose": "authorization",
+     "status": {
+      "effective_result": "allowed"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "offline_observation_not_authority"
+  },
+  {
+   "id": "offline-context-in-constraints",
+   "why": "The context says offline.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "decision_context": {
+      "mode": "offline",
+      "approval": "within_lease"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "offline_observation_not_authority"
+  },
+  {
+   "id": "authorizes-online-true",
+   "why": "Says it authorizes online.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "authorizes_online": true
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "binding-v11",
+   "why": "A version the SDK does not know.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "binding_version": "v11"
+   },
+   "authorized": false,
+   "reason": "binding_version_unsupported"
+  },
+  {
+   "id": "binding-number",
+   "why": "A version is a string.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "binding_version": 9
+   },
+   "authorized": false,
+   "reason": "binding_version_unsupported"
+  },
+  {
+   "id": "binding-v99-nested",
+   "why": "The signed payload has an unknown version.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "canonical_binding_payload": {
+     "decision": "allow",
+     "binding_version": "v99"
+    }
+   },
+   "authorized": false,
+   "reason": "binding_version_unsupported"
+  },
+  {
+   "id": "binding-v9",
+   "why": "A known version without a context.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "binding_version": "v9"
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "v10-without-context",
+   "why": "v10 always carries a context.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "binding_version": "v10"
+   },
+   "authorized": false,
+   "reason": "decision_context_invalid"
+  },
+  {
+   "id": "v10-with-context",
+   "why": "v10 online authorization.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "binding_version": "v10",
+    "decision_context": {
+     "context_version": "keel.permit_decision_context.v2",
+     "mode": "online",
+     "record_purpose": "authorization",
+     "status": {
+      "effective_result": "allowed"
+     }
+    }
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "v10-context-in-signed-payload",
+   "why": "An action Permit answer keeps the context in its signed payload.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "binding_version": "v10",
+    "canonical_binding_payload": {
+     "decision": "allow",
+     "binding_version": "v10",
+     "decision_context": {
+      "context_version": "keel.permit_decision_context.v2",
+      "mode": "online",
+      "record_purpose": "authorization",
+      "status": {
+       "effective_result": "allowed"
+      }
+     }
+    }
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "v10-context-only-in-canonical-payload",
+   "why": "Beside canonical_payload, the answer repeats the context at the top.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "binding_version": "v10",
+    "canonical_payload": {
+     "decision": "allow",
+     "binding_version": "v10",
+     "decision_context": {
+      "context_version": "keel.permit_decision_context.v2",
+      "mode": "online",
+      "record_purpose": "authorization",
+      "status": {
+       "effective_result": "allowed"
+      }
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "decision_context_invalid"
+  },
+  {
+   "id": "context-string",
+   "why": "A context is an object.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "decision_context": "online"
+   },
+   "authorized": false,
+   "reason": "decision_context_invalid"
+  },
+  {
+   "id": "context-unknown-version",
+   "why": "A context version the SDK does not know.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "decision_context": {
+     "context_version": "keel.permit_decision_context.v3",
+     "mode": "online",
+     "record_purpose": "authorization",
+     "status": {
+      "effective_result": "allowed"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "decision_context_invalid"
+  },
+  {
+   "id": "context-null-version",
+   "why": "A null version is not the older unversioned block.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "decision_context": {
+     "mode": "online",
+     "approval": "within_policy",
+     "context_version": null
+    }
+   },
+   "authorized": false,
+   "reason": "decision_context_invalid"
+  },
+  {
+   "id": "context-without-mode",
+   "why": "No mode.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "decision_context": {
+     "approval": "within_policy"
+    }
+   },
+   "authorized": false,
+   "reason": "decision_context_invalid"
+  },
+  {
+   "id": "context-other-purpose",
+   "why": "Not an authorization.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "decision_context": {
+     "context_version": "keel.permit_decision_context.v2",
+     "mode": "online",
+     "record_purpose": "history",
+     "status": {
+      "effective_result": "allowed"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "decision_context_invalid"
+  },
+  {
+   "id": "context-pending-review",
+   "why": "The context disagrees with the allow.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "decision_context": {
+     "context_version": "keel.permit_decision_context.v2",
+     "mode": "online",
+     "record_purpose": "authorization",
+     "status": {
+      "effective_result": "pending_review"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "decision_context_mismatch"
+  },
+  {
+   "id": "context-v1-within-policy",
+   "why": "The older unversioned block.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "decision_context": {
+     "mode": "online",
+     "approval": "within_policy"
+    }
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "context-v1-denied",
+   "why": "The older block with an approval that does not allow.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "decision_context": {
+     "mode": "online",
+     "approval": "denied"
+    }
+   },
+   "authorized": false,
+   "reason": "decision_context_mismatch"
+  },
+  {
+   "id": "context-v1-no-approval",
+   "why": "The older block without an approval.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "decision_context": {
+     "mode": "online"
+    }
+   },
+   "authorized": false,
+   "reason": "decision_context_mismatch"
+  },
+  {
+   "id": "requires-operator-approval-unsigned",
+   "why": "A required signature is not there.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "requires-counter-signature-unsigned",
+   "why": "A required signature is not there.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": true,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "requires-distinct-approver-unsigned",
+   "why": "A required signature is not there.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": true,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "requires-operator-approval-string",
+   "why": "A flag that is not false counts as set.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": "false",
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "requires-operator-approval-in-permit",
+   "why": "The nested Permit needs a signature.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "permit": {
+     "id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+     "requires_operator_approval": true
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "requires-counter-signature-in-constraints",
+   "why": "The constraint needs a signature.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "requires_counter_signature": true
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "registered-key-counter-signature-unsigned",
+   "why": "The constraint needs a registered-key signature.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "registered_key_counter_signature": {
+      "required": true,
+      "assurance": "A3-K"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "operator-approval-unconfirmed",
+   "why": "A signature in the answer does not show that Keel verified it.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "operator_approval": {
+     "payload_type": "permit.operator_approval.v1",
+     "signer_id": "usr_1",
+     "key_id": "key_1",
+     "signed_at": "2026-12-24T00:00:00Z",
+     "signed_payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "signature": "c2lnbmF0dXJl"
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "operator-approval-stored-name-unconfirmed",
+   "why": "Nor does one under its stored name.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "operator_approval_jsonb": {
+     "payload_type": "permit.operator_approval.v1",
+     "signer_id": "usr_1",
+     "key_id": "key_1",
+     "signed_at": "2026-12-24T00:00:00Z",
+     "signed_payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "signature": "c2lnbmF0dXJl"
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "counter-signature-unconfirmed",
+   "why": "A signature in the answer does not show that Keel verified it.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": true,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "counter_signature": {
+     "payload_type": "permit.counter_signature.v1",
+     "signer_id": "usr_1",
+     "key_id": "key_1",
+     "signed_at": "2026-12-24T00:00:00Z",
+     "signed_payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "signature": "c2lnbmF0dXJl"
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "registered-key-counter-signature-unconfirmed",
+   "why": "A signature in the answer does not show that Keel verified it.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "registered_key_counter_signature": {
+      "required": true,
+      "assurance": "A3-K"
+     }
+    },
+    "counter_signature": {
+     "payload_type": "permit.counter_signature.v1",
+     "signer_id": "usr_1",
+     "key_id": "key_1",
+     "signed_at": "2026-12-24T00:00:00Z",
+     "signed_payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "signature": "c2lnbmF0dXJl"
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "distinct-approver-unconfirmed",
+   "why": "A signature in the answer does not show that Keel verified it.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": true,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "operator_approval": {
+     "payload_type": "permit.operator_approval.v1",
+     "signer_id": "usr_1",
+     "key_id": "key_1",
+     "signed_at": "2026-12-24T00:00:00Z",
+     "signed_payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "signature": "c2lnbmF0dXJl"
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "both-required-one-signed",
+   "why": "One of two signatures is missing.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": true,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "operator_approval": {
+     "payload_type": "permit.operator_approval.v1",
+     "signer_id": "usr_1",
+     "key_id": "key_1",
+     "signed_at": "2026-12-24T00:00:00Z",
+     "signed_payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "signature": "c2lnbmF0dXJl"
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "both-required-unconfirmed",
+   "why": "Signatures in the answer do not show that Keel verified them.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": true,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "operator_approval": {
+     "payload_type": "permit.operator_approval.v1",
+     "signer_id": "usr_1",
+     "key_id": "key_1",
+     "signed_at": "2026-12-24T00:00:00Z",
+     "signed_payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "signature": "c2lnbmF0dXJl"
+    },
+    "counter_signature": {
+     "payload_type": "permit.counter_signature.v1",
+     "signer_id": "usr_1",
+     "key_id": "key_1",
+     "signed_at": "2026-12-24T00:00:00Z",
+     "signed_payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "signature": "c2lnbmF0dXJl"
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "operator-approval-wrong-type",
+   "why": "Another kind of signature does not count.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "operator_approval": {
+     "payload_type": "permit.counter_signature.v1",
+     "signer_id": "usr_1",
+     "key_id": "key_1",
+     "signed_at": "2026-12-24T00:00:00Z",
+     "signed_payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "signature": "c2lnbmF0dXJl"
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "operator-approval-empty-signature",
+   "why": "An empty signature is no signature.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "operator_approval": {
+     "payload_type": "permit.operator_approval.v1",
+     "signer_id": "usr_1",
+     "key_id": "key_1",
+     "signed_at": "2026-12-24T00:00:00Z",
+     "signed_payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "signature": ""
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "operator-approval-true",
+   "why": "A flag is not a signature.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "operator_approval": true
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "operator-approval-nested-only",
+   "why": "A signature inside another member does not count.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "operator_approval": {
+      "payload_type": "permit.operator_approval.v1",
+      "signer_id": "usr_1",
+      "key_id": "key_1",
+      "signed_at": "2026-12-24T00:00:00Z",
+      "signed_payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "signature": "c2lnbmF0dXJl"
+     }
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "review-approved-unconfirmed",
+   "why": "The review status does not show that Keel verified the signature.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "exact_request_review": {
+     "schema_version": "keel.exact_request_review.v1",
+     "status": "approved",
+     "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10"
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "review-pending",
+   "why": "The review is not finished.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "exact_request_review": {
+     "schema_version": "keel.exact_request_review.v1",
+     "status": "pending",
+     "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10"
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "review-rejected",
+   "why": "The review was refused.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "exact_request_review": {
+     "schema_version": "keel.exact_request_review.v1",
+     "status": "rejected",
+     "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10"
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "review-other-permit",
+   "why": "The review is for another Permit.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "exact_request_review": {
+     "schema_version": "keel.exact_request_review.v1",
+     "status": "approved",
+     "permit_id": "00000000-0000-0000-0000-000000000001"
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "review-unknown-version",
+   "why": "A review version the SDK does not know.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "exact_request_review": {
+     "schema_version": "keel.exact_request_review.v2",
+     "status": "approved",
+     "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10"
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "review-approved-status-attested",
+   "why": "For an attested Permit the review status does not prove the required signature.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "attested",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "exact_request_review": {
+     "schema_version": "keel.exact_request_review.v1",
+     "status": "approved",
+     "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10"
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "status-attested-unconfirmed",
+   "why": "Attested, with a signature Keel does not say it verified.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "attested",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "operator_approval": {
+     "payload_type": "permit.operator_approval.v1",
+     "signer_id": "usr_1",
+     "key_id": "key_1",
+     "signed_at": "2026-12-24T00:00:00Z",
+     "signed_payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "signature": "c2lnbmF0dXJl"
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-operator",
+   "why": "Keel verified the approval.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": true
+    }
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "satisfied-counter-signature",
+   "why": "Keel verified the signature.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": true,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "counter_signature": true
+    }
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "satisfied-distinct-approver",
+   "why": "Keel verified an approval by someone else.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": true,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "distinct_approver": true
+    }
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "satisfied-operator-and-distinct-approver",
+   "why": "Keel verified both.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": true,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": true,
+     "distinct_approver": true
+    }
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "satisfied-all-three",
+   "why": "Keel verified every requirement.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": true,
+    "requires_counter_signature": true,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": true,
+     "distinct_approver": true,
+     "counter_signature": true
+    }
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "satisfied-attested",
+   "why": "Attested, and Keel verified the signature it also needs.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "attested",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": true,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "exact_request_review": {
+     "schema_version": "keel.exact_request_review.v1",
+     "status": "approved",
+     "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10"
+    },
+    "approvals_satisfied": {
+     "counter_signature": true
+    }
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "satisfied-registered-key",
+   "why": "The constraint needs a registered-key signature, and Keel verified it.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": true,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "registered_key_counter_signature": {
+      "required": true,
+      "assurance": "A3-K"
+     }
+    },
+    "approvals_satisfied": {
+     "counter_signature": true
+    }
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "satisfied-flag-in-permit",
+   "why": "The nested Permit needs a signature, and Keel verified it.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "permit": {
+     "id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+     "requires_operator_approval": true
+    },
+    "approvals_satisfied": {
+     "operator_approval": true
+    }
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "satisfied-unknown-key-true",
+   "why": "Another requirement, also verified.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": true,
+     "second_approver": true
+    }
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "satisfied-null-none-required",
+   "why": "Null when no signature is required.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": null
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "satisfied-empty-none-required",
+   "why": "Nothing is required and nothing is waiting.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {}
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "satisfied-attested-missing",
+   "why": "An older Keel: attested, waiting for its signature, no field.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "attested",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": true,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "exact_request_review": {
+     "schema_version": "keel.exact_request_review.v1",
+     "status": "approved",
+     "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10"
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-attested-false",
+   "why": "Attested, still waiting for its signature.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "attested",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": true,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "exact_request_review": {
+     "schema_version": "keel.exact_request_review.v1",
+     "status": "approved",
+     "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10"
+    },
+    "approvals_satisfied": {
+     "counter_signature": false
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-null",
+   "why": "Keel did not check, as in a list.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": null
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-empty",
+   "why": "The requirement is not named.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {}
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-false",
+   "why": "The signature is missing or not confirmed.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": false
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-one-of-two-false",
+   "why": "One of two is not verified.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": true,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": true,
+     "counter_signature": false
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-one-of-two-absent",
+   "why": "One of two is not named.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": true,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": true
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-distinct-approver-false",
+   "why": "The approval is by the requester.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": true,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "distinct_approver": false
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-distinct-approver-absent",
+   "why": "An approval does not say it is by someone else.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": true,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": true
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-distinct-approver-counter-signature",
+   "why": "A counter-signature is not a distinct approval.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": true,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "counter_signature": true
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-other-requirement",
+   "why": "The verified one is not the required one.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "counter_signature": true
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-registered-key-absent",
+   "why": "The constraint needs a signature that is not named.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "registered_key_counter_signature": {
+      "required": true,
+      "assurance": "A3-K"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": true
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-string",
+   "why": "A string is not true.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": "true"
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-number",
+   "why": "A number is not true.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": 1
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-value-null",
+   "why": "Null is not true.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": null
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-value-object",
+   "why": "An object is not true.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": {
+      "verified": true
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-value-list",
+   "why": "A list is not true.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": [
+      true
+     ]
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-key-other-case",
+   "why": "A key in another spelling is not the requirement.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "Operator_Approval": true
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-key-is-flag-name",
+   "why": "The flag name is not the requirement name.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "requires_operator_approval": true
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-field-true",
+   "why": "The field is not an object.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": true
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-field-string",
+   "why": "The field is not an object.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": "operator_approval"
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-field-list",
+   "why": "The field is not an object.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": [
+     "operator_approval"
+    ]
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-field-true-none-required",
+   "why": "The field cannot be read.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": true
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-unknown-key-false",
+   "why": "A requirement this SDK does not know is not verified.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": true,
+     "second_approver": false
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-unknown-key-null",
+   "why": "A requirement this SDK does not know is not verified.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": true,
+     "second_approver": null
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-unknown-key-string",
+   "why": "A requirement this SDK does not know is not verified.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": true,
+     "second_approver": "true"
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-false-without-flag",
+   "why": "A signature is waiting although no flag asks for one.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "counter_signature": false
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-unknown-key-false-without-flag",
+   "why": "An unknown requirement is waiting although no flag is set.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "second_approver": false
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-nested-only",
+   "why": "The field inside another member does not count.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "permit": {
+     "id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+     "approvals_satisfied": {
+      "operator_approval": true
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-nested-false",
+   "why": "A nested record says it is not verified.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": true
+    },
+    "permit": {
+     "id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+     "approvals_satisfied": {
+      "operator_approval": false
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "approval_outstanding"
+  },
+  {
+   "id": "satisfied-deny",
+   "why": "A verified signature does not turn a deny into an allow.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "deny",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": true
+    }
+   },
+   "authorized": false,
+   "reason": "decision_not_allow"
+  },
+  {
+   "id": "satisfied-revoked",
+   "why": "A verified signature does not revive a revoked Permit.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "revoked",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": true
+    }
+   },
+   "authorized": false,
+   "reason": "permit_not_executable"
+  },
+  {
+   "id": "satisfied-expired",
+   "why": "A verified signature does not extend a Permit.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": true
+    },
+    "expires_at": "2026-12-25T11:00:00Z"
+   },
+   "authorized": false,
+   "reason": "permit_expired"
+  },
+  {
+   "id": "satisfied-constraint-not-applied",
+   "why": "A verified signature does not apply a constraint.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "max_output_tokens": 100
+    },
+    "approvals_satisfied": {
+     "operator_approval": true
+    }
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "satisfied-other-project",
+   "why": "A verified signature does not change the project.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": true
+    },
+    "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900002222"
+   },
+   "caller": {
+    "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900001111"
+   },
+   "authorized": false,
+   "reason": "project_mismatch"
+  },
+  {
+   "id": "satisfied-nested-deny",
+   "why": "A verified signature does not outweigh a nested deny.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": true,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "approvals_satisfied": {
+     "operator_approval": true
+    },
+    "payload": {
+     "decision": "deny"
+    }
+   },
+   "authorized": false,
+   "reason": "decision_conflict"
+  },
+  {
+   "id": "satisfied-repeated-key",
+   "why": "The requirement is named twice.",
+   "raw": "{\"permit_id\":\"7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10\",\"decision\":\"allow\",\"requires_operator_approval\":true,\"approvals_satisfied\":{\"operator_approval\":false,\"operator_approval\":true}}",
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "cap-not-applied",
+   "why": "The caller does not say it applies the cap.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "max_output_tokens": 256
+    }
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "cap-applied",
+   "why": "The caller applies the cap.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "max_output_tokens": 256
+    }
+   },
+   "caller": {
+    "applies": [
+     "max_output_tokens"
+    ]
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "cap-null",
+   "why": "Not a usable cap.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "max_output_tokens": null
+    }
+   },
+   "caller": {
+    "applies": [
+     "max_output_tokens"
+    ]
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "cap-zero",
+   "why": "Not a usable cap.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "max_output_tokens": 0
+    }
+   },
+   "caller": {
+    "applies": [
+     "max_output_tokens"
+    ]
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "cap-negative",
+   "why": "Not a usable cap.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "max_output_tokens": -1
+    }
+   },
+   "caller": {
+    "applies": [
+     "max_output_tokens"
+    ]
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "cap-fraction",
+   "why": "Not a usable cap.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "max_output_tokens": 1.5
+    }
+   },
+   "caller": {
+    "applies": [
+     "max_output_tokens"
+    ]
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "cap-string",
+   "why": "Not a usable cap.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "max_output_tokens": "256"
+    }
+   },
+   "caller": {
+    "applies": [
+     "max_output_tokens"
+    ]
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "cap-true",
+   "why": "Not a usable cap.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "max_output_tokens": true
+    }
+   },
+   "caller": {
+    "applies": [
+     "max_output_tokens"
+    ]
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "cap-too-large",
+   "why": "Not a usable cap.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "max_output_tokens": 9007199254740992
+    }
+   },
+   "caller": {
+    "applies": [
+     "max_output_tokens"
+    ]
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "cap-object",
+   "why": "Not a usable cap.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "max_output_tokens": {}
+    }
+   },
+   "caller": {
+    "applies": [
+     "max_output_tokens"
+    ]
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "cap-integral-decimal",
+   "why": "256.0 is 256.",
+   "raw": "{\"permit_id\":\"7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10\",\"decision\":\"allow\",\"constraints\":{\"max_output_tokens\":256.0}}",
+   "caller": {
+    "applies": [
+     "max_output_tokens"
+    ]
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "cap-signed-only",
+   "why": "The signed payload carries a cap the caller does not apply.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "canonical_binding_payload": {
+     "decision": "allow",
+     "constraints": {
+      "max_output_tokens": 10
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "cap-in-constraints-json",
+   "why": "The stored name of constraints.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "constraints_json": {
+     "max_output_tokens": 10
+    }
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "models-unchecked",
+   "why": "The caller does not say which model it calls.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "allowed_models": [
+      "gpt-4o"
+     ]
+    }
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "models-match",
+   "why": "The model is on the list.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "allowed_models": [
+      "gpt-4o-mini",
+      "gpt-4o"
+     ]
+    }
+   },
+   "caller": {
+    "model": "gpt-4o"
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "models-match-case",
+   "why": "Names compare without case.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "allowed_models": [
+      "gpt-4o"
+     ]
+    }
+   },
+   "caller": {
+    "model": "GPT-4o"
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "models-match-google-prefix",
+   "why": "models/ is Google's resource prefix.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "allowed_models": [
+      "gemini-2.5-pro"
+     ]
+    }
+   },
+   "caller": {
+    "model": "models/gemini-2.5-pro"
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "models-match-dated-snapshot",
+   "why": "A dated snapshot of a listed model.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "allowed_models": [
+      "gpt-4o"
+     ]
+    }
+   },
+   "caller": {
+    "model": "gpt-4o-2024-08-06"
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "models-match-undated-alias",
+   "why": "The undated name of a listed snapshot.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "allowed_models": [
+      "claude-sonnet-4-20250514"
+     ]
+    }
+   },
+   "caller": {
+    "model": "claude-sonnet-4"
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "models-two-snapshots",
+   "why": "Two different snapshots are different models.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "allowed_models": [
+      "gpt-4o-2024-08-06"
+     ]
+    }
+   },
+   "caller": {
+    "model": "gpt-4o-2024-05-13"
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "models-other",
+   "why": "The model is not on the list.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "allowed_models": [
+      "gpt-4o-mini"
+     ]
+    }
+   },
+   "caller": {
+    "model": "gpt-4o"
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "models-prefix-only",
+   "why": "A longer name is another model.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "allowed_models": [
+      "gpt-4o"
+     ]
+    }
+   },
+   "caller": {
+    "model": "gpt-4o-mini"
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "models-empty",
+   "why": "Not a usable list.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "allowed_models": []
+    }
+   },
+   "caller": {
+    "model": "gpt-4o"
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "models-null",
+   "why": "Not a usable list.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "allowed_models": null
+    }
+   },
+   "caller": {
+    "model": "gpt-4o"
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "models-string",
+   "why": "Not a usable list.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "allowed_models": "gpt-4o"
+    }
+   },
+   "caller": {
+    "model": "gpt-4o"
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "models-bad-entry",
+   "why": "Not a usable list.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "allowed_models": [
+      "gpt-4o",
+      1
+     ]
+    }
+   },
+   "caller": {
+    "model": "gpt-4o"
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "cap-and-models-applied",
+   "why": "Both applied.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "max_output_tokens": 256,
+     "allowed_models": [
+      "gpt-4o"
+     ]
+    }
+   },
+   "caller": {
+    "model": "gpt-4o",
+    "applies": [
+     "max_output_tokens"
+    ]
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "unknown-constraint",
+   "why": "A constraint the SDK does not know.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "max_cost_usd": 1
+    }
+   },
+   "caller": {
+    "model": "gpt-4o",
+    "applies": [
+     "max_output_tokens"
+    ]
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "unknown-constraint-null",
+   "why": "Unknown even when null.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "region": null
+    }
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "keel-evidence",
+   "why": "Members Keel applies itself or records as evidence.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "positive_authority_v1": {},
+     "permit_target": {},
+     "permit_subject": {},
+     "identity_assurance": {},
+     "work": {},
+     "mcp_review_resume_v1": {},
+     "mcp_decision_inputs_v1": {},
+     "native_decision_inputs_v1": {},
+     "mcp_action_mapping_evidence_v1": {},
+     "mcp_classification_basis_v1": {},
+     "offline_report_digest": "a"
+    }
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "usage-one-call",
+   "why": "One call is what an allow covers.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "usage_limits": {
+      "max_calls": 1,
+      "max_tokens": null,
+      "estimated_cost_ceiling": null,
+      "count_mode": "accepted_dispatch"
+     }
+    }
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "usage-zero-calls",
+   "why": "No call is left.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "usage_limits": {
+      "max_calls": 0
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "usage-max-tokens",
+   "why": "A total token limit nobody applies.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "usage_limits": {
+      "max_calls": 1,
+      "max_tokens": 100
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "usage-cost-ceiling",
+   "why": "A cost ceiling nobody applies.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "usage_limits": {
+      "estimated_cost_ceiling": 0.5
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "usage-unknown",
+   "why": "A limit the SDK does not know.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "usage_limits": {
+      "max_images": 1
+     }
+    }
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "usage-string",
+   "why": "Limits are an object.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "usage_limits": "1"
+    }
+   },
+   "authorized": false,
+   "reason": "constraint_not_applied"
+  },
+  {
+   "id": "usage-applied-by-caller",
+   "why": "The caller applies the totals.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     },
+     "usage_limits": {
+      "max_calls": 1,
+      "max_tokens": 100
+     }
+    }
+   },
+   "caller": {
+    "applies": [
+     "usage_limits"
+    ]
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "expires-later",
+   "why": "Five minutes are left.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "issued_at": "2026-12-25T11:55:00Z",
+    "expires_at": "2026-12-25T12:05:00Z"
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "expires-null",
+   "why": "Keel sends null when it sets no expiry.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "issued_at": "2026-12-25T11:55:00Z",
+    "expires_at": null
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "expired-an-hour-ago",
+   "why": "The Permit has expired.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "issued_at": "2026-12-25T10:55:00Z",
+    "expires_at": "2026-12-25T11:00:00Z"
+   },
+   "authorized": false,
+   "reason": "permit_expired"
+  },
+  {
+   "id": "expired-without-issued-at",
+   "why": "The Permit has expired.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "expires_at": "2026-12-25T11:00:00Z"
+   },
+   "authorized": false,
+   "reason": "permit_expired"
+  },
+  {
+   "id": "expired-31-seconds-ago",
+   "why": "More than the 30 seconds allowed for clock difference.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "issued_at": "2026-12-25T11:55:00Z",
+    "expires_at": "2026-12-25T11:59:29Z"
+   },
+   "authorized": false,
+   "reason": "permit_expired"
+  },
+  {
+   "id": "expired-30-seconds-ago",
+   "why": "The 30 seconds allowed for clock difference have run out.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "issued_at": "2026-12-25T11:55:00Z",
+    "expires_at": "2026-12-25T11:59:30Z"
+   },
+   "authorized": false,
+   "reason": "permit_expired"
+  },
+  {
+   "id": "expired-29-seconds-ago",
+   "why": "Within the 30 seconds allowed for clock difference.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "issued_at": "2026-12-25T11:55:00Z",
+    "expires_at": "2026-12-25T11:59:31Z"
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "expires-when-issued",
+   "why": "By the server's own times nothing is left; no clock difference explains it.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "issued_at": "2026-12-25T12:00:00Z",
+    "expires_at": "2026-12-25T12:00:00Z"
+   },
+   "authorized": false,
+   "reason": "permit_expired"
+  },
+  {
+   "id": "expires-before-issued",
+   "why": "The server's own times say it has expired, whatever the local clock says.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "issued_at": "2026-12-25T12:10:00Z",
+    "expires_at": "2026-12-25T12:05:00Z"
+   },
+   "authorized": false,
+   "reason": "permit_expired"
+  },
+  {
+   "id": "issued-after-local-now",
+   "why": "The local clock is behind; the Permit is fresh.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "issued_at": "2026-12-25T12:10:00Z",
+    "expires_at": "2026-12-25T12:15:00Z"
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "expires-other-offset",
+   "why": "13:30 UTC.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "expires_at": "2026-12-25T11:30:00-02:00"
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "expired-other-offset",
+   "why": "11:30 UTC.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "expires_at": "2026-12-25T13:30:00+02:00"
+   },
+   "authorized": false,
+   "reason": "permit_expired"
+  },
+  {
+   "id": "expires-microseconds",
+   "why": "The form signed records use.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "issued_at": "2026-12-25T11:55:00.482000+00:00",
+    "expires_at": "2026-12-25T12:05:00.482000+00:00"
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "expires-at-empty",
+   "why": "An expiry that is not a date-time with an offset cannot be read.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "expires_at": ""
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "expires-at-words",
+   "why": "An expiry that is not a date-time with an offset cannot be read.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "expires_at": "tomorrow"
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "expires-at-number",
+   "why": "An expiry that is not a date-time with an offset cannot be read.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "expires_at": 1798203600
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "expires-at-true",
+   "why": "An expiry that is not a date-time with an offset cannot be read.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "expires_at": true
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "expires-at-object",
+   "why": "An expiry that is not a date-time with an offset cannot be read.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "expires_at": {}
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "expires-at-no-offset",
+   "why": "An expiry that is not a date-time with an offset cannot be read.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "expires_at": "2026-12-25T13:00:00"
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "expires-at-date-only",
+   "why": "An expiry that is not a date-time with an offset cannot be read.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "expires_at": "2026-12-26"
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "expires-at-space",
+   "why": "An expiry that is not a date-time with an offset cannot be read.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "expires_at": "2026-12-25 13:00:00Z"
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "expires-at-newline",
+   "why": "An expiry that is not a date-time with an offset cannot be read.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "expires_at": "2026-12-25T13:00:00Z\n"
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "expires-at-no-such-day",
+   "why": "An expiry that is not a date-time with an offset cannot be read.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "expires_at": "2027-02-30T00:00:00Z"
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "expires-at-hour-24",
+   "why": "An expiry that is not a date-time with an offset cannot be read.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "expires_at": "2026-12-25T24:00:00Z"
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "expires-at-second-60",
+   "why": "An expiry that is not a date-time with an offset cannot be read.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "expires_at": "2026-12-25T23:59:60Z"
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "issued-at-words",
+   "why": "An issue time that cannot be read.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "issued_at": "yesterday",
+    "expires_at": "2026-12-25T12:05:00Z"
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "signed-payload-expired",
+   "why": "The signed payload has expired.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "canonical_binding_payload": {
+     "decision": "allow",
+     "binding_version": "v9",
+     "issued_at": "2026-12-25T10:55:00Z",
+     "expires_at": "2026-12-25T11:00:00Z"
+    }
+   },
+   "authorized": false,
+   "reason": "permit_expired"
+  },
+  {
+   "id": "signed-payload-expired-answer-not",
+   "why": "The earliest expiry counts.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "expires_at": "2026-12-25T13:00:00Z",
+    "canonical_binding_payload": {
+     "decision": "allow",
+     "expires_at": "2026-12-25T11:00:00Z"
+    }
+   },
+   "authorized": false,
+   "reason": "permit_expired"
+  },
+  {
+   "id": "signed-payload-expires-at-number",
+   "why": "A nested expiry that cannot be read.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "canonical_binding_payload": {
+     "decision": "allow",
+     "expires_at": 1
+    }
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "nested-permit-expired",
+   "why": "The nested Permit has expired.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "permit": {
+     "id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+     "expires_at": "2026-12-25T11:00:00Z"
+    }
+   },
+   "authorized": false,
+   "reason": "permit_expired"
+  },
+  {
+   "id": "project-match",
+   "why": "The project the caller asked for.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900001111"
+   },
+   "caller": {
+    "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900001111"
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "project-match-case",
+   "why": "A UUID compares without case.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "project_id": "0B0B0B0B-4444-4C4C-8D8D-999900001111"
+   },
+   "caller": {
+    "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900001111"
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "project-match-no-hyphens",
+   "why": "The same UUID, as the caller wrote it.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900001111"
+   },
+   "caller": {
+    "project_id": "0b0b0b0b44444c4c8d8d999900001111"
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "project-other",
+   "why": "The Permit is for another project.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900002222"
+   },
+   "caller": {
+    "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900001111"
+   },
+   "authorized": false,
+   "reason": "project_mismatch"
+  },
+  {
+   "id": "project-not-uuid-differs",
+   "why": "Names that are not UUIDs compare exactly.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "project_id": "proj1"
+   },
+   "caller": {
+    "project_id": "proj-1"
+   },
+   "authorized": false,
+   "reason": "project_mismatch"
+  },
+  {
+   "id": "project-unchecked",
+   "why": "The caller does not say which project it asked for.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900002222"
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "project-missing",
+   "why": "keel-api always names the project.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    }
+   },
+   "caller": {
+    "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900001111"
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "project-null",
+   "why": "keel-api always names the project.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "project_id": null
+   },
+   "caller": {
+    "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900001111"
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "project-number",
+   "why": "A project id is a string.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "project_id": 7
+   },
+   "caller": {
+    "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900001111"
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "project-in-signed-payload-other",
+   "why": "The signed payload is for another project.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900001111",
+    "canonical_binding_payload": {
+     "decision": "allow",
+     "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900002222"
+    }
+   },
+   "caller": {
+    "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900001111"
+   },
+   "authorized": false,
+   "reason": "project_mismatch"
+  },
+  {
+   "id": "project-in-signed-payload-match",
+   "why": "The signed payload is for the same project.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900001111",
+    "canonical_binding_payload": {
+     "decision": "allow",
+     "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900001111"
+    }
+   },
+   "caller": {
+    "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900001111"
+   },
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "project-only-in-signed-payload",
+   "why": "The answer itself must name the project.",
+   "record": {
+    "permit_id": "7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10",
+    "decision": "allow",
+    "reason": "ok",
+    "status": "evaluated",
+    "dry_run": false,
+    "blocking_outcome": null,
+    "requires_operator_approval": false,
+    "requires_distinct_approver": false,
+    "requires_counter_signature": false,
+    "record": {
+     "id": "rec_1",
+     "kind": "governance_record",
+     "state": "committed"
+    },
+    "constraints": {
+     "schema_version": "1",
+     "permit_lifetime": {
+      "expires_at": "2030-01-01T00:00:00Z"
+     }
+    },
+    "canonical_binding_payload": {
+     "decision": "allow",
+     "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900001111"
+    }
+   },
+   "caller": {
+    "project_id": "0b0b0b0b-4444-4c4c-8d8d-999900001111"
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "raw-duplicate-decision",
+   "why": "Two decisions in one object.",
+   "raw": "{\"permit_id\":\"7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10\",\"decision\":\"deny\",\"decision\":\"allow\"}",
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "raw-duplicate-nested",
+   "why": "A repeated member below the root.",
+   "raw": "{\"permit_id\":\"7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10\",\"decision\":\"allow\",\"constraints\":{\"max_output_tokens\":1,\"max_output_tokens\":100000}}",
+   "caller": {
+    "applies": [
+     "max_output_tokens"
+    ]
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "raw-duplicate-escaped",
+   "why": "The same name spelled with an escape.",
+   "raw": "{\"permit_id\":\"7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10\",\"decision\":\"deny\",\"d\\u0065cision\":\"allow\"}",
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "raw-repeated-name-in-other-objects",
+   "why": "The same name in different objects is fine.",
+   "raw": "{\"permit_id\":\"7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10\",\"decision\":\"allow\",\"record\":{\"id\":\"a\",\"decision\":\"allow\"},\"notes\":[{\"id\":\"b\"},{\"id\":\"c\"}],\"text\":\"{\\\"id\\\":1,\\\"id\\\":2}\"}",
+   "authorized": true,
+   "reason": null
+  },
+  {
+   "id": "raw-not-json",
+   "why": "Not JSON.",
+   "raw": "{\"decision\":\"allow\"",
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "raw-trailing-data",
+   "why": "Two values.",
+   "raw": "{\"permit_id\":\"7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10\",\"decision\":\"allow\"} {}",
+   "authorized": false,
+   "reason": "record_malformed"
+  },
+  {
+   "id": "raw-nan",
+   "why": "NaN is not JSON.",
+   "raw": "{\"permit_id\":\"7d3f1b1e-3c1a-4f0e-9b58-2f6f0b6f7a10\",\"decision\":\"allow\",\"constraints\":{\"max_output_tokens\":NaN}}",
+   "caller": {
+    "applies": [
+     "max_output_tokens"
+    ]
+   },
+   "authorized": false,
+   "reason": "record_malformed"
+  }
+ ]
+}
