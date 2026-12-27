@@ -16706,11 +16706,11 @@ type AgentRegistrationReadiness struct {
 	CheckedAt                 time.Time              `json:"checked_at"`
 	Checklist                 map[string]interface{} `json:"checklist"`
 	ConfirmedActorsCount      int                    `json:"confirmed_actors_count"`
-	EnforcementCoverage       float32                `json:"enforcement_coverage"`
+	EnforcementCoverage       float64                `json:"enforcement_coverage"`
 	LegacyActorsCount         int                    `json:"legacy_actors_count"`
 	ProjectId                 openapi_types.UUID     `json:"project_id"`
 	RegisteredActorsCount     int                    `json:"registered_actors_count"`
-	RegistrationReadiness     float32                `json:"registration_readiness"`
+	RegistrationReadiness     float64                `json:"registration_readiness"`
 	ScoredAgainstSequence     *int                   `json:"scored_against_sequence,omitempty"`
 	ShimmedPendingActorsCount int                    `json:"shimmed_pending_actors_count"`
 	StaleActorsCount          int                    `json:"stale_actors_count"`
@@ -16879,8 +16879,8 @@ type AnthropicMessagesProxyRequest struct {
 	Model                string                   `json:"model"`
 	Routing              *RoutingPreferences      `json:"routing,omitempty"`
 	Stream               *bool                    `json:"stream,omitempty"`
-	Temperature          *float32                 `json:"temperature,omitempty"`
-	TopP                 *float32                 `json:"top_p,omitempty"`
+	Temperature          *float64                 `json:"temperature,omitempty"`
+	TopP                 *float64                 `json:"top_p,omitempty"`
 	AdditionalProperties map[string]interface{}   `json:"-"`
 }
 
@@ -17178,7 +17178,7 @@ type AuditExportUsageLedgerSource struct {
 	ActualInputTokens     *int                                  `json:"actual_input_tokens,omitempty"`
 	ActualOutputTokens    *int                                  `json:"actual_output_tokens,omitempty"`
 	BudgetEnvelopeId      *openapi_types.UUID                   `json:"budget_envelope_id,omitempty"`
-	CostUsd               *float32                              `json:"cost_usd,omitempty"`
+	CostUsd               *float64                              `json:"cost_usd,omitempty"`
 	CreatedAt             time.Time                             `json:"created_at"`
 	Currency              string                                `json:"currency"`
 	Decision              *AuditExportUsageLedgerSourceDecision `json:"decision,omitempty"`
@@ -18775,7 +18775,7 @@ type CostPermitEnvelope struct {
 	DecisionContext              *map[string]interface{}           `json:"decision_context,omitempty"`
 	DecisionImpact               *DecisionImpact                   `json:"decision_impact,omitempty"`
 	DisplayDecision              CostPermitEnvelopeDisplayDecision `json:"display_decision"`
-	EstimatedCostUsd             *float32                          `json:"estimated_cost_usd,omitempty"`
+	EstimatedCostUsd             *float64                          `json:"estimated_cost_usd,omitempty"`
 	ExpiresAt                    *time.Time                        `json:"expires_at,omitempty"`
 	GovernanceEventIds           *[]string                         `json:"governance_event_ids,omitempty"`
 	IssuedAt                     time.Time                         `json:"issued_at"`
@@ -19520,12 +19520,12 @@ type DashboardObservabilitySummaryTotals struct {
 	DeniedImpact        *DeniedImpactTotals  `json:"denied_impact,omitempty"`
 	ErrorCount          int                  `json:"error_count"`
 	EstimatedUsageCount *int                 `json:"estimated_usage_count,omitempty"`
-	EstimatedUsageRate  *float32             `json:"estimated_usage_rate,omitempty"`
+	EstimatedUsageRate  *float64             `json:"estimated_usage_rate,omitempty"`
 	FailureCount        int                  `json:"failure_count"`
 	PermitCount         int                  `json:"permit_count"`
 	PermitDecisions     PermitDecisionCounts `json:"permit_decisions"`
 	RequestCount        int                  `json:"request_count"`
-	SpendUsd            float32              `json:"spend_usd"`
+	SpendUsd            float64              `json:"spend_usd"`
 	SpendUsdMicros      int                  `json:"spend_usd_micros"`
 }
 
@@ -20298,7 +20298,7 @@ type DevtoolsWhoAmIResponseProvider string
 // DimensionScoreSummary defines model for DimensionScoreSummary.
 type DimensionScoreSummary struct {
 	Score  int     `json:"score"`
-	Weight float32 `json:"weight"`
+	Weight float64 `json:"weight"`
 }
 
 // DryRunCostEstimate defines model for DryRunCostEstimate.
@@ -20421,7 +20421,7 @@ type ExecutionDispatchSignedProviderReceiptPayloadType string
 
 // ExecutionMetricsResponse defines model for ExecutionMetricsResponse.
 type ExecutionMetricsResponse struct {
-	CostUsd              float32                        `json:"cost_usd"`
+	CostUsd              float64                        `json:"cost_usd"`
 	ModelDistribution    map[string]int                 `json:"model_distribution"`
 	ProviderDistribution map[string]int                 `json:"provider_distribution"`
 	RequestsFailed       int                            `json:"requests_failed"`
@@ -20502,7 +20502,7 @@ type ExecutionTimelineRouting struct {
 
 // ExecutionTimelineUsage defines model for ExecutionTimelineUsage.
 type ExecutionTimelineUsage struct {
-	CostUsd      *float32 `json:"cost_usd,omitempty"`
+	CostUsd      *float64 `json:"cost_usd,omitempty"`
 	InputTokens  *int     `json:"input_tokens,omitempty"`
 	OutputTokens *int     `json:"output_tokens,omitempty"`
 }
@@ -20991,7 +20991,7 @@ type JobStatusResponse struct {
 	Model         string                         `json:"model"`
 	Operation     string                         `json:"operation"`
 	PermitId      *openapi_types.UUID            `json:"permit_id,omitempty"`
-	Progress      *float32                       `json:"progress,omitempty"`
+	Progress      *float64                       `json:"progress,omitempty"`
 	Provider      string                         `json:"provider"`
 	RequestId     string                         `json:"request_id"`
 	ResultAssets  *[]map[string]interface{}      `json:"result_assets,omitempty"`
@@ -21415,7 +21415,7 @@ type MCPToolPermitEnvelope struct {
 	DecisionContext              *map[string]interface{}              `json:"decision_context,omitempty"`
 	DecisionImpact               *DecisionImpact                      `json:"decision_impact,omitempty"`
 	DisplayDecision              MCPToolPermitEnvelopeDisplayDecision `json:"display_decision"`
-	EstimatedCostUsd             *float32                             `json:"estimated_cost_usd,omitempty"`
+	EstimatedCostUsd             *float64                             `json:"estimated_cost_usd,omitempty"`
 	ExpiresAt                    *time.Time                           `json:"expires_at,omitempty"`
 	GovernanceEventIds           *[]string                            `json:"governance_event_ids,omitempty"`
 	IssuedAt                     time.Time                            `json:"issued_at"`
@@ -21939,7 +21939,7 @@ type ModelCallPermitEnvelope struct {
 	DecisionContext              *map[string]interface{}                `json:"decision_context,omitempty"`
 	DecisionImpact               *DecisionImpact                        `json:"decision_impact,omitempty"`
 	DisplayDecision              ModelCallPermitEnvelopeDisplayDecision `json:"display_decision"`
-	EstimatedCostUsd             *float32                               `json:"estimated_cost_usd,omitempty"`
+	EstimatedCostUsd             *float64                               `json:"estimated_cost_usd,omitempty"`
 	ExpiresAt                    *time.Time                             `json:"expires_at,omitempty"`
 	GovernanceEventIds           *[]string                              `json:"governance_event_ids,omitempty"`
 	IssuedAt                     time.Time                              `json:"issued_at"`
@@ -22009,7 +22009,7 @@ type ObservabilityActivityItem struct {
 	ConnectorId          *string                                  `json:"connector_id,omitempty"`
 	ConnectorType        *string                                  `json:"connector_type,omitempty"`
 	CostSource           *string                                  `json:"cost_source,omitempty"`
-	CostUsd              *float32                                 `json:"cost_usd,omitempty"`
+	CostUsd              *float64                                 `json:"cost_usd,omitempty"`
 	CostUsdMicros        *int                                     `json:"cost_usd_micros,omitempty"`
 	CustomMetadata       *map[string]interface{}                  `json:"custom_metadata,omitempty"`
 	Decision             *ObservabilityActivityItemDecision       `json:"decision,omitempty"`
@@ -22114,7 +22114,7 @@ type OfflineObservationEnvelope struct {
 	DecisionContext              *map[string]interface{}                     `json:"decision_context,omitempty"`
 	DecisionImpact               *DecisionImpact                             `json:"decision_impact,omitempty"`
 	DisplayDecision              OfflineObservationEnvelopeDisplayDecision   `json:"display_decision"`
-	EstimatedCostUsd             *float32                                    `json:"estimated_cost_usd,omitempty"`
+	EstimatedCostUsd             *float64                                    `json:"estimated_cost_usd,omitempty"`
 	ExpiresAt                    *time.Time                                  `json:"expires_at,omitempty"`
 	GovernanceEventIds           *[]string                                   `json:"governance_event_ids,omitempty"`
 	IssuedAt                     time.Time                                   `json:"issued_at"`
@@ -22204,7 +22204,7 @@ type OpenAcpCheckoutSessionEvidence struct {
 	CreatedAt                  *string                              `json:"created_at,omitempty"`
 	Currency                   string                               `json:"currency"`
 	Discounts                  *map[string]interface{}              `json:"discounts,omitempty"`
-	ExchangeRate               *float32                             `json:"exchange_rate,omitempty"`
+	ExchangeRate               *float64                             `json:"exchange_rate,omitempty"`
 	ExchangeRateTimestamp      *string                              `json:"exchange_rate_timestamp,omitempty"`
 	ExpiresAt                  *string                              `json:"expires_at,omitempty"`
 	FulfillmentDetails         *map[string]interface{}              `json:"fulfillment_details,omitempty"`
@@ -24063,7 +24063,7 @@ type PermitResponse struct {
 	DisplayDecision          PermitResponseDisplayDecision `json:"display_decision"`
 	DisplayReason            string                        `json:"display_reason"`
 	EffectVersion            *string                       `json:"effect_version,omitempty"`
-	EstimatedCostUsd         *float32                      `json:"estimated_cost_usd,omitempty"`
+	EstimatedCostUsd         *float64                      `json:"estimated_cost_usd,omitempty"`
 	ExactRequestReview       *PermitExactRequestReview     `json:"exact_request_review,omitempty"`
 	ExpiresAt                *time.Time                    `json:"expires_at,omitempty"`
 	GovernanceRecordId       *openapi_types.UUID           `json:"governance_record_id,omitempty"`
@@ -24242,7 +24242,7 @@ type PermitUsageReportRequest struct {
 type PermitUsageReportRequestCostUsd0 = string
 
 // PermitUsageReportRequestCostUsd1 defines model for .
-type PermitUsageReportRequestCostUsd1 = float32
+type PermitUsageReportRequestCostUsd1 = float64
 
 // PermitUsageReportRequest_CostUsd defines model for PermitUsageReportRequest.CostUsd.
 type PermitUsageReportRequest_CostUsd struct {
@@ -24253,7 +24253,7 @@ type PermitUsageReportRequest_CostUsd struct {
 type PermitUsageReportRequestNormalizedUsage0 = int
 
 // PermitUsageReportRequestNormalizedUsage1 defines model for .
-type PermitUsageReportRequestNormalizedUsage1 = float32
+type PermitUsageReportRequestNormalizedUsage1 = float64
 
 // PermitUsageReportRequest_NormalizedUsage_AdditionalProperties defines model for PermitUsageReportRequest.normalized_usage.AdditionalProperties.
 type PermitUsageReportRequest_NormalizedUsage_AdditionalProperties struct {
@@ -24539,7 +24539,7 @@ type PolicyAuthoringActionAccessConnectorCoverage struct {
 	AdminToolCount       int       `json:"admin_tool_count"`
 	ConnectorIdentity    string    `json:"connector_identity"`
 	CorrectnessAuditDate string    `json:"correctness_audit_date"`
-	CoverageRatio        float32   `json:"coverage_ratio"`
+	CoverageRatio        float64   `json:"coverage_ratio"`
 	KnownToolCount       int       `json:"known_tool_count"`
 	Label                string    `json:"label"`
 	MappedKnownToolCount int       `json:"mapped_known_tool_count"`
@@ -24555,7 +24555,7 @@ type PolicyAuthoringActionAccessCoverage struct {
 	ClassifiableProjectTools int                                             `json:"classifiable_project_tools"`
 	ClassifierSchemaVersion  int                                             `json:"classifier_schema_version"`
 	ConnectorCoverage        *[]PolicyAuthoringActionAccessConnectorCoverage `json:"connector_coverage,omitempty"`
-	CoverageRatio            float32                                         `json:"coverage_ratio"`
+	CoverageRatio            float64                                         `json:"coverage_ratio"`
 	ProjectTools             *[]PolicyAuthoringActionAccessToolCoverage      `json:"project_tools,omitempty"`
 	RegistryHash             string                                          `json:"registry_hash"`
 	RegistryVersion          string                                          `json:"registry_version"`
@@ -25108,7 +25108,7 @@ type PolicySuggestionThresholds struct {
 
 // PolicySuggestionTimeSavings defines model for PolicySuggestionTimeSavings.
 type PolicySuggestionTimeSavings struct {
-	HoursPerMonth    float32                                `json:"hours_per_month"`
+	HoursPerMonth    float64                                `json:"hours_per_month"`
 	IsEstimate       *PolicySuggestionTimeSavingsIsEstimate `json:"is_estimate,omitempty"`
 	MinutesPerReview int                                    `json:"minutes_per_review"`
 	ReviewsPerMonth  int                                    `json:"reviews_per_month"`
@@ -25191,14 +25191,14 @@ type ProjectApiKeyRecordScope string
 // ProjectCostForecastResponse defines model for ProjectCostForecastResponse.
 type ProjectCostForecastResponse struct {
 	Access                    FeatureAccessInfo                             `json:"access"`
-	ActualSpendUsd            float32                                       `json:"actual_spend_usd"`
+	ActualSpendUsd            float64                                       `json:"actual_spend_usd"`
 	Assumptions               []string                                      `json:"assumptions"`
-	AverageDailySpendUsd      *float32                                      `json:"average_daily_spend_usd,omitempty"`
+	AverageDailySpendUsd      *float64                                      `json:"average_daily_spend_usd,omitempty"`
 	ForecastConfidence        ProjectCostForecastResponseForecastConfidence `json:"forecast_confidence"`
 	ForecastStatus            ProjectCostForecastResponseForecastStatus     `json:"forecast_status"`
-	MonthlyCapUsd             *float32                                      `json:"monthly_cap_usd,omitempty"`
+	MonthlyCapUsd             *float64                                      `json:"monthly_cap_usd,omitempty"`
 	ProjectId                 openapi_types.UUID                            `json:"project_id"`
-	ProjectedMonthEndSpendUsd *float32                                      `json:"projected_month_end_spend_usd,omitempty"`
+	ProjectedMonthEndSpendUsd *float64                                      `json:"projected_month_end_spend_usd,omitempty"`
 	Window                    ProjectCostForecastWindow                     `json:"window"`
 }
 
@@ -25571,7 +25571,7 @@ type ProjectsListResponse struct {
 // PromptAnalyticsAverages defines model for PromptAnalyticsAverages.
 type PromptAnalyticsAverages struct {
 	CompletionTokens *int     `json:"completion_tokens,omitempty"`
-	CostUsd          *float32 `json:"cost_usd,omitempty"`
+	CostUsd          *float64 `json:"cost_usd,omitempty"`
 	PromptTokens     *int     `json:"prompt_tokens,omitempty"`
 }
 
@@ -25615,7 +25615,7 @@ type PromptAnalyticsProviderCount struct {
 
 // PromptAnalyticsTopRequest defines model for PromptAnalyticsTopRequest.
 type PromptAnalyticsTopRequest struct {
-	CostUsd      float32             `json:"cost_usd"`
+	CostUsd      float64             `json:"cost_usd"`
 	Model        string              `json:"model"`
 	PermitId     *openapi_types.UUID `json:"permit_id,omitempty"`
 	Provider     string              `json:"provider"`
@@ -25765,7 +25765,7 @@ type ProviderHealthSignalRecord struct {
 	ModelId            string     `json:"model_id"`
 	Operation          *string    `json:"operation,omitempty"`
 	Provider           string     `json:"provider"`
-	SuccessRate        float32    `json:"success_rate"`
+	SuccessRate        float64    `json:"success_rate"`
 	SuccessfulRequests int        `json:"successful_requests"`
 	TotalRequests      int        `json:"total_requests"`
 	UpdatedAt          time.Time  `json:"updated_at"`
@@ -25831,7 +25831,7 @@ type PublicStatusComponentKey string
 type PublicStatusComponentMetrics0 = int
 
 // PublicStatusComponentMetrics1 defines model for .
-type PublicStatusComponentMetrics1 = float32
+type PublicStatusComponentMetrics1 = float64
 
 // PublicStatusComponent_Metrics_AdditionalProperties defines model for PublicStatusComponent.metrics.AdditionalProperties.
 type PublicStatusComponent_Metrics_AdditionalProperties struct {
@@ -25844,7 +25844,7 @@ type PublicStatusComponentStatus string
 // PublicStatusHighlights defines model for PublicStatusHighlights.
 type PublicStatusHighlights struct {
 	ApiP95Ms                  *int     `json:"api_p95_ms,omitempty"`
-	ApiSuccessRate            *float32 `json:"api_success_rate,omitempty"`
+	ApiSuccessRate            *float64 `json:"api_success_rate,omitempty"`
 	GovernedRequestsProcessed *int     `json:"governed_requests_processed,omitempty"`
 }
 
@@ -25869,7 +25869,7 @@ type PublicStatusHistoryResponse struct {
 
 // PublicStatusHistoryRow defines model for PublicStatusHistoryRow.
 type PublicStatusHistoryRow struct {
-	CoveragePercentage float32                   `json:"coverage_percentage"`
+	CoveragePercentage float64                   `json:"coverage_percentage"`
 	Days               []PublicStatusHistoryDay  `json:"days"`
 	DegradedMinutes    int                       `json:"degraded_minutes"`
 	DownMinutes        int                       `json:"down_minutes"`
@@ -25878,7 +25878,7 @@ type PublicStatusHistoryRow struct {
 	Name               string                    `json:"name"`
 	UnknownMinutes     int                       `json:"unknown_minutes"`
 	UptimeLabel        string                    `json:"uptime_label"`
-	UptimePercentage   *float32                  `json:"uptime_percentage"`
+	UptimePercentage   *float64                  `json:"uptime_percentage"`
 	VerifiedMinutes    int                       `json:"verified_minutes"`
 }
 
@@ -25903,7 +25903,7 @@ type PublicStatusSampleHistoryWindowDays int
 
 // PublicStatusSampleRow defines model for PublicStatusSampleRow.
 type PublicStatusSampleRow struct {
-	CoveragePercentage float32                  `json:"coverage_percentage"`
+	CoveragePercentage float64                  `json:"coverage_percentage"`
 	Days               []PublicStatusHistoryDay `json:"days"`
 	ExpectedChecks     int                      `json:"expected_checks"`
 	Key                PublicStatusSampleRowKey `json:"key"`
@@ -26129,7 +26129,7 @@ type RequestInspectorUsageInfo struct {
 	ActualOutputTokens       *int     `json:"actual_output_tokens,omitempty"`
 	ActualTotalTokens        *int     `json:"actual_total_tokens,omitempty"`
 	CapabilityValidationMode *string  `json:"capability_validation_mode,omitempty"`
-	CostUsd                  *float32 `json:"cost_usd,omitempty"`
+	CostUsd                  *float64 `json:"cost_usd,omitempty"`
 	CostUsdMicros            *int     `json:"cost_usd_micros,omitempty"`
 	EstimatedInputTokens     *int     `json:"estimated_input_tokens,omitempty"`
 	EstimatedOutputTokens    *int     `json:"estimated_output_tokens,omitempty"`
@@ -26968,7 +26968,7 @@ type SessionTrailRequestItem struct {
 	ConnectorDisplayName     *string                         `json:"connector_display_name,omitempty"`
 	ConnectorId              *string                         `json:"connector_id,omitempty"`
 	ConnectorType            *string                         `json:"connector_type,omitempty"`
-	CostUsd                  *float32                        `json:"cost_usd,omitempty"`
+	CostUsd                  *float64                        `json:"cost_usd,omitempty"`
 	CostUsdMicros            *int                            `json:"cost_usd_micros,omitempty"`
 	CreatedAt                time.Time                       `json:"created_at"`
 	Decision                 SessionTrailRequestItemDecision `json:"decision"`
@@ -27022,7 +27022,7 @@ type SessionTrailTimelineEvent struct {
 type SpendByModelItem struct {
 	Model          string  `json:"model"`
 	Provider       string  `json:"provider"`
-	SpendUsd       float32 `json:"spend_usd"`
+	SpendUsd       float64 `json:"spend_usd"`
 	SpendUsdMicros int     `json:"spend_usd_micros"`
 }
 
@@ -27030,14 +27030,14 @@ type SpendByModelItem struct {
 type SpendByProjectItem struct {
 	ProjectId      openapi_types.UUID `json:"project_id"`
 	ProjectName    string             `json:"project_name"`
-	SpendUsd       float32            `json:"spend_usd"`
+	SpendUsd       float64            `json:"spend_usd"`
 	SpendUsdMicros int                `json:"spend_usd_micros"`
 }
 
 // SpendByProviderItem defines model for SpendByProviderItem.
 type SpendByProviderItem struct {
 	Provider       string  `json:"provider"`
-	SpendUsd       float32 `json:"spend_usd"`
+	SpendUsd       float64 `json:"spend_usd"`
 	SpendUsdMicros int     `json:"spend_usd_micros"`
 }
 
@@ -27586,7 +27586,7 @@ type UpdateIncidentRequestStatus string
 
 // UsageLimits defines model for UsageLimits.
 type UsageLimits struct {
-	EstimatedCostCeiling *float32 `json:"estimated_cost_ceiling,omitempty"`
+	EstimatedCostCeiling *float64 `json:"estimated_cost_ceiling,omitempty"`
 	MaxCalls             *int     `json:"max_calls,omitempty"`
 	MaxTokens            *int     `json:"max_tokens,omitempty"`
 }
@@ -27594,13 +27594,13 @@ type UsageLimits struct {
 // UsageSummaryBucket defines model for UsageSummaryBucket.
 type UsageSummaryBucket struct {
 	Day   openapi_types.Date `json:"day"`
-	Value float32            `json:"value"`
+	Value float64            `json:"value"`
 }
 
 // UsageSummaryProviderTotal defines model for UsageSummaryProviderTotal.
 type UsageSummaryProviderTotal struct {
 	Provider UsageSummaryProviderTotalProvider `json:"provider"`
-	Value    float32                           `json:"value"`
+	Value    float64                           `json:"value"`
 }
 
 // UsageSummaryProviderTotalProvider defines model for UsageSummaryProviderTotal.Provider.
@@ -27843,7 +27843,7 @@ type VoicePricingProfileInput struct {
 }
 
 // VoicePricingProfileInputBillingIncrement0 defines model for .
-type VoicePricingProfileInputBillingIncrement0 = float32
+type VoicePricingProfileInputBillingIncrement0 = float64
 
 // VoicePricingProfileInputBillingIncrement1 defines model for .
 type VoicePricingProfileInputBillingIncrement1 = string
@@ -27857,7 +27857,7 @@ type VoicePricingProfileInput_BillingIncrement struct {
 type VoicePricingProfileInputCompleteMeterCoverage bool
 
 // VoicePricingProfileInputMaximumUnits0 defines model for .
-type VoicePricingProfileInputMaximumUnits0 = float32
+type VoicePricingProfileInputMaximumUnits0 = float64
 
 // VoicePricingProfileInputMaximumUnits1 defines model for .
 type VoicePricingProfileInputMaximumUnits1 = string
@@ -27877,7 +27877,7 @@ type VoicePricingProfileInputOperation string
 type VoicePricingProfileInputProvider string
 
 // VoicePricingProfileInputUsdMicrosPerUnit0 defines model for .
-type VoicePricingProfileInputUsdMicrosPerUnit0 = float32
+type VoicePricingProfileInputUsdMicrosPerUnit0 = float64
 
 // VoicePricingProfileInputUsdMicrosPerUnit1 defines model for .
 type VoicePricingProfileInputUsdMicrosPerUnit1 = string
@@ -28736,7 +28736,7 @@ type WorkflowPermitEnvelope struct {
 	DecisionContext              *map[string]interface{}               `json:"decision_context,omitempty"`
 	DecisionImpact               *DecisionImpact                       `json:"decision_impact,omitempty"`
 	DisplayDecision              WorkflowPermitEnvelopeDisplayDecision `json:"display_decision"`
-	EstimatedCostUsd             *float32                              `json:"estimated_cost_usd,omitempty"`
+	EstimatedCostUsd             *float64                              `json:"estimated_cost_usd,omitempty"`
 	ExpiresAt                    *time.Time                            `json:"expires_at,omitempty"`
 	GovernanceEventIds           *[]string                             `json:"governance_event_ids,omitempty"`
 	IssuedAt                     time.Time                             `json:"issued_at"`
@@ -41333,7 +41333,7 @@ func (c *KeelHTTPClient) HealthcheckHealthGet(ctx context.Context, reqEditors ..
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) HealthzHealthzGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41345,7 +41345,7 @@ func (c *KeelHTTPClient) HealthzHealthzGet(ctx context.Context, reqEditors ...Re
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) MetricsMetricsGet(ctx context.Context, params *MetricsMetricsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41357,7 +41357,7 @@ func (c *KeelHTTPClient) MetricsMetricsGet(ctx context.Context, params *MetricsM
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) MetricsPrometheusMetricsPromGet(ctx context.Context, params *MetricsPrometheusMetricsPromGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41369,7 +41369,7 @@ func (c *KeelHTTPClient) MetricsPrometheusMetricsPromGet(ctx context.Context, pa
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReadyzReadyzGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41381,7 +41381,7 @@ func (c *KeelHTTPClient) ReadyzReadyzGet(ctx context.Context, reqEditors ...Requ
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateAccessRequestV1AccessRequestsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41393,7 +41393,7 @@ func (c *KeelHTTPClient) CreateAccessRequestV1AccessRequestsPostWithBody(ctx con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateAccessRequestV1AccessRequestsPost(ctx context.Context, body CreateAccessRequestV1AccessRequestsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41405,7 +41405,7 @@ func (c *KeelHTTPClient) CreateAccessRequestV1AccessRequestsPost(ctx context.Con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AuthorityRootCompleteV1AccountAuthorityRootCompletePostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41417,7 +41417,7 @@ func (c *KeelHTTPClient) AuthorityRootCompleteV1AccountAuthorityRootCompletePost
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AuthorityRootCompleteV1AccountAuthorityRootCompletePost(ctx context.Context, body AuthorityRootCompleteV1AccountAuthorityRootCompletePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41429,7 +41429,7 @@ func (c *KeelHTTPClient) AuthorityRootCompleteV1AccountAuthorityRootCompletePost
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AuthorityRootOptionsV1AccountAuthorityRootOptionsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41441,7 +41441,7 @@ func (c *KeelHTTPClient) AuthorityRootOptionsV1AccountAuthorityRootOptionsPostWi
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AuthorityRootOptionsV1AccountAuthorityRootOptionsPost(ctx context.Context, body AuthorityRootOptionsV1AccountAuthorityRootOptionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41453,7 +41453,7 @@ func (c *KeelHTTPClient) AuthorityRootOptionsV1AccountAuthorityRootOptionsPost(c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AuthorityRootStartV1AccountAuthorityRootStartPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41465,7 +41465,7 @@ func (c *KeelHTTPClient) AuthorityRootStartV1AccountAuthorityRootStartPostWithBo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AuthorityRootStartV1AccountAuthorityRootStartPost(ctx context.Context, body AuthorityRootStartV1AccountAuthorityRootStartPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41477,7 +41477,7 @@ func (c *KeelHTTPClient) AuthorityRootStartV1AccountAuthorityRootStartPost(ctx c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AuthorityRootStatusV1AccountAuthorityRootCeremonyIdGet(ctx context.Context, ceremonyId openapi_types.UUID, params *AuthorityRootStatusV1AccountAuthorityRootCeremonyIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41489,7 +41489,7 @@ func (c *KeelHTTPClient) AuthorityRootStatusV1AccountAuthorityRootCeremonyIdGet(
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CredentialsInventoryV1AccountCredentialsGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41501,7 +41501,7 @@ func (c *KeelHTTPClient) CredentialsInventoryV1AccountCredentialsGet(ctx context
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RegistrationCompleteV1AccountCredentialsRegistrationPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41513,7 +41513,7 @@ func (c *KeelHTTPClient) RegistrationCompleteV1AccountCredentialsRegistrationPos
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RegistrationCompleteV1AccountCredentialsRegistrationPost(ctx context.Context, body RegistrationCompleteV1AccountCredentialsRegistrationPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41525,7 +41525,7 @@ func (c *KeelHTTPClient) RegistrationCompleteV1AccountCredentialsRegistrationPos
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RegistrationOptionsV1AccountCredentialsRegistrationOptionsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41537,7 +41537,7 @@ func (c *KeelHTTPClient) RegistrationOptionsV1AccountCredentialsRegistrationOpti
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RegistrationOptionsV1AccountCredentialsRegistrationOptionsPost(ctx context.Context, body RegistrationOptionsV1AccountCredentialsRegistrationOptionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41549,7 +41549,7 @@ func (c *KeelHTTPClient) RegistrationOptionsV1AccountCredentialsRegistrationOpti
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RepudiateCredentialV1AccountCredentialsRepudiatePostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41561,7 +41561,7 @@ func (c *KeelHTTPClient) RepudiateCredentialV1AccountCredentialsRepudiatePostWit
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RepudiateCredentialV1AccountCredentialsRepudiatePost(ctx context.Context, body RepudiateCredentialV1AccountCredentialsRepudiatePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41573,7 +41573,7 @@ func (c *KeelHTTPClient) RepudiateCredentialV1AccountCredentialsRepudiatePost(ct
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RenameCredentialV1AccountCredentialsCredentialIdPatchWithBody(ctx context.Context, credentialId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41585,7 +41585,7 @@ func (c *KeelHTTPClient) RenameCredentialV1AccountCredentialsCredentialIdPatchWi
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RenameCredentialV1AccountCredentialsCredentialIdPatch(ctx context.Context, credentialId openapi_types.UUID, body RenameCredentialV1AccountCredentialsCredentialIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41597,7 +41597,7 @@ func (c *KeelHTTPClient) RenameCredentialV1AccountCredentialsCredentialIdPatch(c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CompromiseCredentialV1AccountCredentialsCredentialIdCompromisePost(ctx context.Context, credentialId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41609,7 +41609,7 @@ func (c *KeelHTTPClient) CompromiseCredentialV1AccountCredentialsCredentialIdCom
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RevokeCredentialV1AccountCredentialsCredentialIdRevokePost(ctx context.Context, credentialId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41621,7 +41621,7 @@ func (c *KeelHTTPClient) RevokeCredentialV1AccountCredentialsCredentialIdRevokeP
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SuspendCredentialV1AccountCredentialsCredentialIdSuspendPost(ctx context.Context, credentialId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41633,7 +41633,7 @@ func (c *KeelHTTPClient) SuspendCredentialV1AccountCredentialsCredentialIdSuspen
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RecoveryInitiateV1AccountRecoveryPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41645,7 +41645,7 @@ func (c *KeelHTTPClient) RecoveryInitiateV1AccountRecoveryPostWithBody(ctx conte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RecoveryInitiateV1AccountRecoveryPost(ctx context.Context, body RecoveryInitiateV1AccountRecoveryPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41657,7 +41657,7 @@ func (c *KeelHTTPClient) RecoveryInitiateV1AccountRecoveryPost(ctx context.Conte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RecoveryStatusV1AccountRecoveryRecoveryIdGet(ctx context.Context, recoveryId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41669,7 +41669,7 @@ func (c *KeelHTTPClient) RecoveryStatusV1AccountRecoveryRecoveryIdGet(ctx contex
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RecoveryCancelV1AccountRecoveryRecoveryIdCancelPost(ctx context.Context, recoveryId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41681,7 +41681,7 @@ func (c *KeelHTTPClient) RecoveryCancelV1AccountRecoveryRecoveryIdCancelPost(ctx
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SecurityPostureV1AccountSecurityGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41693,7 +41693,7 @@ func (c *KeelHTTPClient) SecurityPostureV1AccountSecurityGet(ctx context.Context
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPost(ctx context.Context, params *BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41705,7 +41705,7 @@ func (c *KeelHTTPClient) BackfillCheckpointScopeStatesEndpointV1AdminBackfillChe
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AdminDiagV1AdminDiagGet(ctx context.Context, params *AdminDiagV1AdminDiagGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41717,7 +41717,7 @@ func (c *KeelHTTPClient) AdminDiagV1AdminDiagGet(ctx context.Context, params *Ad
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) EmitCheckpointV1AdminEmitCheckpointPost(ctx context.Context, params *EmitCheckpointV1AdminEmitCheckpointPostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41729,7 +41729,7 @@ func (c *KeelHTTPClient) EmitCheckpointV1AdminEmitCheckpointPost(ctx context.Con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePostWithBody(ctx context.Context, params *RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41741,7 +41741,7 @@ func (c *KeelHTTPClient) RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePos
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePost(ctx context.Context, params *RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePostParams, body RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41753,7 +41753,7 @@ func (c *KeelHTTPClient) RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePos
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) MintProjectApiKeyWithAdminV1AdminProjectsProjectIdApiKeysPostWithBody(ctx context.Context, projectId openapi_types.UUID, params *MintProjectApiKeyWithAdminV1AdminProjectsProjectIdApiKeysPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41765,7 +41765,7 @@ func (c *KeelHTTPClient) MintProjectApiKeyWithAdminV1AdminProjectsProjectIdApiKe
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) MintProjectApiKeyWithAdminV1AdminProjectsProjectIdApiKeysPost(ctx context.Context, projectId openapi_types.UUID, params *MintProjectApiKeyWithAdminV1AdminProjectsProjectIdApiKeysPostParams, body MintProjectApiKeyWithAdminV1AdminProjectsProjectIdApiKeysPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41777,7 +41777,7 @@ func (c *KeelHTTPClient) MintProjectApiKeyWithAdminV1AdminProjectsProjectIdApiKe
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ProvisionMcpServerConnectorIdentityV1AdminProjectsProjectIdMcpServersServerRefConnectorIdentityPutWithBody(ctx context.Context, projectId string, serverRef string, params *ProvisionMcpServerConnectorIdentityV1AdminProjectsProjectIdMcpServersServerRefConnectorIdentityPutParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41789,7 +41789,7 @@ func (c *KeelHTTPClient) ProvisionMcpServerConnectorIdentityV1AdminProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ProvisionMcpServerConnectorIdentityV1AdminProjectsProjectIdMcpServersServerRefConnectorIdentityPut(ctx context.Context, projectId string, serverRef string, params *ProvisionMcpServerConnectorIdentityV1AdminProjectsProjectIdMcpServersServerRefConnectorIdentityPutParams, body ProvisionMcpServerConnectorIdentityV1AdminProjectsProjectIdMcpServersServerRefConnectorIdentityPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41801,7 +41801,7 @@ func (c *KeelHTTPClient) ProvisionMcpServerConnectorIdentityV1AdminProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatchWithBody(ctx context.Context, projectId string, params *SetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41813,7 +41813,7 @@ func (c *KeelHTTPClient) SetProjectPolicyOverrideWithAdminV1AdminProjectsProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatch(ctx context.Context, projectId string, params *SetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatchParams, body SetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41825,7 +41825,7 @@ func (c *KeelHTTPClient) SetProjectPolicyOverrideWithAdminV1AdminProjectsProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AdminRedactV1AdminRedactPostWithBody(ctx context.Context, params *AdminRedactV1AdminRedactPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41837,7 +41837,7 @@ func (c *KeelHTTPClient) AdminRedactV1AdminRedactPostWithBody(ctx context.Contex
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AdminRedactV1AdminRedactPost(ctx context.Context, params *AdminRedactV1AdminRedactPostParams, body AdminRedactV1AdminRedactPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41849,7 +41849,7 @@ func (c *KeelHTTPClient) AdminRedactV1AdminRedactPost(ctx context.Context, param
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReseedBootstrapProjectV1AdminReseedPostWithBody(ctx context.Context, params *ReseedBootstrapProjectV1AdminReseedPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41861,7 +41861,7 @@ func (c *KeelHTTPClient) ReseedBootstrapProjectV1AdminReseedPostWithBody(ctx con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReseedBootstrapProjectV1AdminReseedPost(ctx context.Context, params *ReseedBootstrapProjectV1AdminReseedPostParams, body ReseedBootstrapProjectV1AdminReseedPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41873,7 +41873,7 @@ func (c *KeelHTTPClient) ReseedBootstrapProjectV1AdminReseedPost(ctx context.Con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReseedAdminCredentialV1AdminReseedAdminCredentialPostWithBody(ctx context.Context, params *ReseedAdminCredentialV1AdminReseedAdminCredentialPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41885,7 +41885,7 @@ func (c *KeelHTTPClient) ReseedAdminCredentialV1AdminReseedAdminCredentialPostWi
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReseedAdminCredentialV1AdminReseedAdminCredentialPost(ctx context.Context, params *ReseedAdminCredentialV1AdminReseedAdminCredentialPostParams, body ReseedAdminCredentialV1AdminReseedAdminCredentialPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41897,7 +41897,7 @@ func (c *KeelHTTPClient) ReseedAdminCredentialV1AdminReseedAdminCredentialPost(c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AdminListDlqV1AdminWebhooksDlqGet(ctx context.Context, params *AdminListDlqV1AdminWebhooksDlqGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41909,7 +41909,7 @@ func (c *KeelHTTPClient) AdminListDlqV1AdminWebhooksDlqGet(ctx context.Context, 
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AdminReplayDlqV1AdminWebhooksDlqJobIdReplayPost(ctx context.Context, jobId openapi_types.UUID, params *AdminReplayDlqV1AdminWebhooksDlqJobIdReplayPostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41921,7 +41921,7 @@ func (c *KeelHTTPClient) AdminReplayDlqV1AdminWebhooksDlqJobIdReplayPost(ctx con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostAgentCredentialBindV1AgentCredentialsBindPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41933,7 +41933,7 @@ func (c *KeelHTTPClient) PostAgentCredentialBindV1AgentCredentialsBindPostWithBo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostAgentCredentialBindV1AgentCredentialsBindPost(ctx context.Context, body PostAgentCredentialBindV1AgentCredentialsBindPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41945,7 +41945,7 @@ func (c *KeelHTTPClient) PostAgentCredentialBindV1AgentCredentialsBindPost(ctx c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostAgentCredentialProveV1AgentCredentialsProvePostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41957,7 +41957,7 @@ func (c *KeelHTTPClient) PostAgentCredentialProveV1AgentCredentialsProvePostWith
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostAgentCredentialProveV1AgentCredentialsProvePost(ctx context.Context, body PostAgentCredentialProveV1AgentCredentialsProvePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41969,7 +41969,7 @@ func (c *KeelHTTPClient) PostAgentCredentialProveV1AgentCredentialsProvePost(ctx
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SpawnAgentV1AgentsSpawnPostWithBody(ctx context.Context, params *SpawnAgentV1AgentsSpawnPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41981,7 +41981,7 @@ func (c *KeelHTTPClient) SpawnAgentV1AgentsSpawnPostWithBody(ctx context.Context
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SpawnAgentV1AgentsSpawnPost(ctx context.Context, params *SpawnAgentV1AgentsSpawnPostParams, body SpawnAgentV1AgentsSpawnPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41993,7 +41993,7 @@ func (c *KeelHTTPClient) SpawnAgentV1AgentsSpawnPost(ctx context.Context, params
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListApiKeysV1ApiKeysGet(ctx context.Context, params *ListApiKeysV1ApiKeysGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42005,7 +42005,7 @@ func (c *KeelHTTPClient) ListApiKeysV1ApiKeysGet(ctx context.Context, params *Li
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateApiKeyV1ApiKeysPostWithBody(ctx context.Context, params *CreateApiKeyV1ApiKeysPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42017,7 +42017,7 @@ func (c *KeelHTTPClient) CreateApiKeyV1ApiKeysPostWithBody(ctx context.Context, 
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateApiKeyV1ApiKeysPost(ctx context.Context, params *CreateApiKeyV1ApiKeysPostParams, body CreateApiKeyV1ApiKeysPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42029,7 +42029,7 @@ func (c *KeelHTTPClient) CreateApiKeyV1ApiKeysPost(ctx context.Context, params *
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RevokeApiKeyV1ApiKeysKeyIdRevokePost(ctx context.Context, keyId string, params *RevokeApiKeyV1ApiKeysKeyIdRevokePostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42041,7 +42041,7 @@ func (c *KeelHTTPClient) RevokeApiKeyV1ApiKeysKeyIdRevokePost(ctx context.Contex
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateAssessmentV1AssessmentsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42053,7 +42053,7 @@ func (c *KeelHTTPClient) CreateAssessmentV1AssessmentsPostWithBody(ctx context.C
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateAssessmentV1AssessmentsPost(ctx context.Context, body CreateAssessmentV1AssessmentsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42065,7 +42065,7 @@ func (c *KeelHTTPClient) CreateAssessmentV1AssessmentsPost(ctx context.Context, 
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetSharedAssessmentV1AssessmentsSharedShareTokenGet(ctx context.Context, shareToken string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42077,7 +42077,7 @@ func (c *KeelHTTPClient) GetSharedAssessmentV1AssessmentsSharedShareTokenGet(ctx
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetAssessmentV1AssessmentsAssessmentIdGet(ctx context.Context, assessmentId openapi_types.UUID, params *GetAssessmentV1AssessmentsAssessmentIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42089,7 +42089,7 @@ func (c *KeelHTTPClient) GetAssessmentV1AssessmentsAssessmentIdGet(ctx context.C
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) VerifyCurrentStateV1AuditCheckpointsVerifyGet(ctx context.Context, params *VerifyCurrentStateV1AuditCheckpointsVerifyGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42101,7 +42101,7 @@ func (c *KeelHTTPClient) VerifyCurrentStateV1AuditCheckpointsVerifyGet(ctx conte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetAuditIntegrityV1AuditIntegrityGet(ctx context.Context, params *GetAuditIntegrityV1AuditIntegrityGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42113,7 +42113,7 @@ func (c *KeelHTTPClient) GetAuditIntegrityV1AuditIntegrityGet(ctx context.Contex
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RedactAuditRecordsV1AuditOrganizationsOrgIdRedactPostWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42125,7 +42125,7 @@ func (c *KeelHTTPClient) RedactAuditRecordsV1AuditOrganizationsOrgIdRedactPostWi
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RedactAuditRecordsV1AuditOrganizationsOrgIdRedactPost(ctx context.Context, orgId string, body RedactAuditRecordsV1AuditOrganizationsOrgIdRedactPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42137,7 +42137,7 @@ func (c *KeelHTTPClient) RedactAuditRecordsV1AuditOrganizationsOrgIdRedactPost(c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListAuditSubjectRecordsV1AuditOrganizationsOrgIdSubjectsSubjectIdRecordsGet(ctx context.Context, orgId string, subjectId string, params *ListAuditSubjectRecordsV1AuditOrganizationsOrgIdSubjectsSubjectIdRecordsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42149,7 +42149,7 @@ func (c *KeelHTTPClient) ListAuditSubjectRecordsV1AuditOrganizationsOrgIdSubject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ExchangeSupabaseTokenForKeelSessionV1AuthExchangePostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42161,7 +42161,7 @@ func (c *KeelHTTPClient) ExchangeSupabaseTokenForKeelSessionV1AuthExchangePostWi
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ExchangeSupabaseTokenForKeelSessionV1AuthExchangePost(ctx context.Context, body ExchangeSupabaseTokenForKeelSessionV1AuthExchangePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42173,7 +42173,7 @@ func (c *KeelHTTPClient) ExchangeSupabaseTokenForKeelSessionV1AuthExchangePost(c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PrepareLegalAcceptanceIntentV1AuthLegalAcceptanceIntentsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42185,7 +42185,7 @@ func (c *KeelHTTPClient) PrepareLegalAcceptanceIntentV1AuthLegalAcceptanceIntent
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PrepareLegalAcceptanceIntentV1AuthLegalAcceptanceIntentsPost(ctx context.Context, body PrepareLegalAcceptanceIntentV1AuthLegalAcceptanceIntentsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42197,7 +42197,7 @@ func (c *KeelHTTPClient) PrepareLegalAcceptanceIntentV1AuthLegalAcceptanceIntent
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) LogoutDashboardSessionV1AuthLogoutPost(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42209,7 +42209,7 @@ func (c *KeelHTTPClient) LogoutDashboardSessionV1AuthLogoutPost(ctx context.Cont
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardSessionV1AuthSessionGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42221,7 +42221,7 @@ func (c *KeelHTTPClient) GetDashboardSessionV1AuthSessionGet(ctx context.Context
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetAuthoringContextV1AuthoringContextGet(ctx context.Context, params *GetAuthoringContextV1AuthoringContextGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42233,7 +42233,7 @@ func (c *KeelHTTPClient) GetAuthoringContextV1AuthoringContextGet(ctx context.Co
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostAuthorityGrantV1AuthorityGrantsPostWithBody(ctx context.Context, params *PostAuthorityGrantV1AuthorityGrantsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42245,7 +42245,7 @@ func (c *KeelHTTPClient) PostAuthorityGrantV1AuthorityGrantsPostWithBody(ctx con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostAuthorityGrantV1AuthorityGrantsPost(ctx context.Context, params *PostAuthorityGrantV1AuthorityGrantsPostParams, body PostAuthorityGrantV1AuthorityGrantsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42257,7 +42257,7 @@ func (c *KeelHTTPClient) PostAuthorityGrantV1AuthorityGrantsPost(ctx context.Con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostAuthorityGrantRevokeV1AuthorityGrantsGrantIdRevokePostWithBody(ctx context.Context, grantId openapi_types.UUID, params *PostAuthorityGrantRevokeV1AuthorityGrantsGrantIdRevokePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42269,7 +42269,7 @@ func (c *KeelHTTPClient) PostAuthorityGrantRevokeV1AuthorityGrantsGrantIdRevokeP
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostAuthorityGrantRevokeV1AuthorityGrantsGrantIdRevokePost(ctx context.Context, grantId openapi_types.UUID, params *PostAuthorityGrantRevokeV1AuthorityGrantsGrantIdRevokePostParams, body PostAuthorityGrantRevokeV1AuthorityGrantsGrantIdRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42281,7 +42281,7 @@ func (c *KeelHTTPClient) PostAuthorityGrantRevokeV1AuthorityGrantsGrantIdRevokeP
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetAuthorityGraphV1AuthorityGraphGet(ctx context.Context, params *GetAuthorityGraphV1AuthorityGraphGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42293,7 +42293,7 @@ func (c *KeelHTTPClient) GetAuthorityGraphV1AuthorityGraphGet(ctx context.Contex
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostAuthorityReattestV1AuthorityReattestPostWithBody(ctx context.Context, params *PostAuthorityReattestV1AuthorityReattestPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42305,7 +42305,7 @@ func (c *KeelHTTPClient) PostAuthorityReattestV1AuthorityReattestPostWithBody(ct
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostAuthorityReattestV1AuthorityReattestPost(ctx context.Context, params *PostAuthorityReattestV1AuthorityReattestPostParams, body PostAuthorityReattestV1AuthorityReattestPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42317,7 +42317,7 @@ func (c *KeelHTTPClient) PostAuthorityReattestV1AuthorityReattestPost(ctx contex
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostAuthorityRevokeV1AuthorityRevokePostWithBody(ctx context.Context, params *PostAuthorityRevokeV1AuthorityRevokePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42329,7 +42329,7 @@ func (c *KeelHTTPClient) PostAuthorityRevokeV1AuthorityRevokePostWithBody(ctx co
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostAuthorityRevokeV1AuthorityRevokePost(ctx context.Context, params *PostAuthorityRevokeV1AuthorityRevokePostParams, body PostAuthorityRevokeV1AuthorityRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42341,7 +42341,7 @@ func (c *KeelHTTPClient) PostAuthorityRevokeV1AuthorityRevokePost(ctx context.Co
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RegisterAuthorityKeyV1AuthoritySigningKeysPostWithBody(ctx context.Context, params *RegisterAuthorityKeyV1AuthoritySigningKeysPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42353,7 +42353,7 @@ func (c *KeelHTTPClient) RegisterAuthorityKeyV1AuthoritySigningKeysPostWithBody(
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RegisterAuthorityKeyV1AuthoritySigningKeysPost(ctx context.Context, params *RegisterAuthorityKeyV1AuthoritySigningKeysPostParams, body RegisterAuthorityKeyV1AuthoritySigningKeysPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42365,7 +42365,7 @@ func (c *KeelHTTPClient) RegisterAuthorityKeyV1AuthoritySigningKeysPost(ctx cont
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostAuthoritySigningKeyRevokeV1AuthoritySigningKeysKeyIdRevokePostWithBody(ctx context.Context, keyId string, params *PostAuthoritySigningKeyRevokeV1AuthoritySigningKeysKeyIdRevokePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42377,7 +42377,7 @@ func (c *KeelHTTPClient) PostAuthoritySigningKeyRevokeV1AuthoritySigningKeysKeyI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostAuthoritySigningKeyRevokeV1AuthoritySigningKeysKeyIdRevokePost(ctx context.Context, keyId string, params *PostAuthoritySigningKeyRevokeV1AuthoritySigningKeysKeyIdRevokePostParams, body PostAuthoritySigningKeyRevokeV1AuthoritySigningKeysKeyIdRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42389,7 +42389,7 @@ func (c *KeelHTTPClient) PostAuthoritySigningKeyRevokeV1AuthoritySigningKeysKeyI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostAuthoritySimulateRevokeV1AuthoritySimulateRevokePostWithBody(ctx context.Context, params *PostAuthoritySimulateRevokeV1AuthoritySimulateRevokePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42401,7 +42401,7 @@ func (c *KeelHTTPClient) PostAuthoritySimulateRevokeV1AuthoritySimulateRevokePos
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostAuthoritySimulateRevokeV1AuthoritySimulateRevokePost(ctx context.Context, params *PostAuthoritySimulateRevokeV1AuthoritySimulateRevokePostParams, body PostAuthoritySimulateRevokeV1AuthoritySimulateRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42413,7 +42413,7 @@ func (c *KeelHTTPClient) PostAuthoritySimulateRevokeV1AuthoritySimulateRevokePos
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetAuthorityVerifierKeysV1AuthorityVerifierKeysGet(ctx context.Context, params *GetAuthorityVerifierKeysV1AuthorityVerifierKeysGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42425,7 +42425,7 @@ func (c *KeelHTTPClient) GetAuthorityVerifierKeysV1AuthorityVerifierKeysGet(ctx 
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateBillingCheckoutSessionV1BillingCheckoutPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42437,7 +42437,7 @@ func (c *KeelHTTPClient) CreateBillingCheckoutSessionV1BillingCheckoutPostWithBo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateBillingCheckoutSessionV1BillingCheckoutPost(ctx context.Context, body CreateBillingCheckoutSessionV1BillingCheckoutPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42449,7 +42449,7 @@ func (c *KeelHTTPClient) CreateBillingCheckoutSessionV1BillingCheckoutPost(ctx c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListBillingOrganizationsV1BillingOrganizationsGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42461,7 +42461,7 @@ func (c *KeelHTTPClient) ListBillingOrganizationsV1BillingOrganizationsGet(ctx c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateBillingPortalSessionV1BillingPortalPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42473,7 +42473,7 @@ func (c *KeelHTTPClient) CreateBillingPortalSessionV1BillingPortalPostWithBody(c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateBillingPortalSessionV1BillingPortalPost(ctx context.Context, body CreateBillingPortalSessionV1BillingPortalPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42485,7 +42485,7 @@ func (c *KeelHTTPClient) CreateBillingPortalSessionV1BillingPortalPost(ctx conte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetBillingStatusV1BillingStatusGet(ctx context.Context, params *GetBillingStatusV1BillingStatusGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42497,7 +42497,7 @@ func (c *KeelHTTPClient) GetBillingStatusV1BillingStatusGet(ctx context.Context,
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostCliAgentConnectV1CliAgentsConnectPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42509,7 +42509,7 @@ func (c *KeelHTTPClient) PostCliAgentConnectV1CliAgentsConnectPostWithBody(ctx c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostCliAgentConnectV1CliAgentsConnectPost(ctx context.Context, body PostCliAgentConnectV1CliAgentsConnectPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42521,7 +42521,7 @@ func (c *KeelHTTPClient) PostCliAgentConnectV1CliAgentsConnectPost(ctx context.C
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListComplianceExportsV1ComplianceExportsGet(ctx context.Context, params *ListComplianceExportsV1ComplianceExportsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42533,7 +42533,7 @@ func (c *KeelHTTPClient) ListComplianceExportsV1ComplianceExportsGet(ctx context
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateComplianceExportV1ComplianceExportsPostWithBody(ctx context.Context, params *CreateComplianceExportV1ComplianceExportsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42545,7 +42545,7 @@ func (c *KeelHTTPClient) CreateComplianceExportV1ComplianceExportsPostWithBody(c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateComplianceExportV1ComplianceExportsPost(ctx context.Context, params *CreateComplianceExportV1ComplianceExportsPostParams, body CreateComplianceExportV1ComplianceExportsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42557,7 +42557,7 @@ func (c *KeelHTTPClient) CreateComplianceExportV1ComplianceExportsPost(ctx conte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetComplianceExportV1ComplianceExportsExportIdGet(ctx context.Context, exportId openapi_types.UUID, params *GetComplianceExportV1ComplianceExportsExportIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42569,7 +42569,7 @@ func (c *KeelHTTPClient) GetComplianceExportV1ComplianceExportsExportIdGet(ctx c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DownloadComplianceExportV1ComplianceExportsExportIdDownloadGet(ctx context.Context, exportId openapi_types.UUID, params *DownloadComplianceExportV1ComplianceExportsExportIdDownloadGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42581,7 +42581,7 @@ func (c *KeelHTTPClient) DownloadComplianceExportV1ComplianceExportsExportIdDown
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DownloadComplianceExportProofPackV1ComplianceExportsExportIdProofPackGet(ctx context.Context, exportId openapi_types.UUID, params *DownloadComplianceExportProofPackV1ComplianceExportsExportIdProofPackGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42593,7 +42593,7 @@ func (c *KeelHTTPClient) DownloadComplianceExportProofPackV1ComplianceExportsExp
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetComplianceKeysV1ComplianceKeysGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42605,7 +42605,7 @@ func (c *KeelHTTPClient) GetComplianceKeysV1ComplianceKeysGet(ctx context.Contex
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListControlPlaneAgentWindowCapsV1ControlPlaneAgentWindowCapsGet(ctx context.Context, params *ListControlPlaneAgentWindowCapsV1ControlPlaneAgentWindowCapsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42617,7 +42617,7 @@ func (c *KeelHTTPClient) ListControlPlaneAgentWindowCapsV1ControlPlaneAgentWindo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateControlPlaneAgentWindowCapV1ControlPlaneAgentWindowCapsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42629,7 +42629,7 @@ func (c *KeelHTTPClient) CreateControlPlaneAgentWindowCapV1ControlPlaneAgentWind
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateControlPlaneAgentWindowCapV1ControlPlaneAgentWindowCapsPost(ctx context.Context, body CreateControlPlaneAgentWindowCapV1ControlPlaneAgentWindowCapsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42641,7 +42641,7 @@ func (c *KeelHTTPClient) CreateControlPlaneAgentWindowCapV1ControlPlaneAgentWind
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateControlPlaneAgentWindowCapV1ControlPlaneAgentWindowCapsCapIdPatchWithBody(ctx context.Context, capId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42653,7 +42653,7 @@ func (c *KeelHTTPClient) UpdateControlPlaneAgentWindowCapV1ControlPlaneAgentWind
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateControlPlaneAgentWindowCapV1ControlPlaneAgentWindowCapsCapIdPatch(ctx context.Context, capId openapi_types.UUID, body UpdateControlPlaneAgentWindowCapV1ControlPlaneAgentWindowCapsCapIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42665,7 +42665,7 @@ func (c *KeelHTTPClient) UpdateControlPlaneAgentWindowCapV1ControlPlaneAgentWind
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListControlPlaneAliasesV1ControlPlaneAliasesGet(ctx context.Context, params *ListControlPlaneAliasesV1ControlPlaneAliasesGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42677,7 +42677,7 @@ func (c *KeelHTTPClient) ListControlPlaneAliasesV1ControlPlaneAliasesGet(ctx con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateControlPlaneAliasV1ControlPlaneAliasesPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42689,7 +42689,7 @@ func (c *KeelHTTPClient) CreateControlPlaneAliasV1ControlPlaneAliasesPostWithBod
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateControlPlaneAliasV1ControlPlaneAliasesPost(ctx context.Context, body CreateControlPlaneAliasV1ControlPlaneAliasesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42701,7 +42701,7 @@ func (c *KeelHTTPClient) CreateControlPlaneAliasV1ControlPlaneAliasesPost(ctx co
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListControlPlaneBudgetEnvelopesV1ControlPlaneBudgetEnvelopesGet(ctx context.Context, params *ListControlPlaneBudgetEnvelopesV1ControlPlaneBudgetEnvelopesGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42713,7 +42713,7 @@ func (c *KeelHTTPClient) ListControlPlaneBudgetEnvelopesV1ControlPlaneBudgetEnve
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateControlPlaneBudgetEnvelopeV1ControlPlaneBudgetEnvelopesPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42725,7 +42725,7 @@ func (c *KeelHTTPClient) CreateControlPlaneBudgetEnvelopeV1ControlPlaneBudgetEnv
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateControlPlaneBudgetEnvelopeV1ControlPlaneBudgetEnvelopesPost(ctx context.Context, body CreateControlPlaneBudgetEnvelopeV1ControlPlaneBudgetEnvelopesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42737,7 +42737,7 @@ func (c *KeelHTTPClient) CreateControlPlaneBudgetEnvelopeV1ControlPlaneBudgetEnv
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateControlPlaneBudgetEnvelopeV1ControlPlaneBudgetEnvelopesBudgetEnvelopeIdPatchWithBody(ctx context.Context, budgetEnvelopeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42749,7 +42749,7 @@ func (c *KeelHTTPClient) UpdateControlPlaneBudgetEnvelopeV1ControlPlaneBudgetEnv
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateControlPlaneBudgetEnvelopeV1ControlPlaneBudgetEnvelopesBudgetEnvelopeIdPatch(ctx context.Context, budgetEnvelopeId openapi_types.UUID, body UpdateControlPlaneBudgetEnvelopeV1ControlPlaneBudgetEnvelopesBudgetEnvelopeIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42761,7 +42761,7 @@ func (c *KeelHTTPClient) UpdateControlPlaneBudgetEnvelopeV1ControlPlaneBudgetEnv
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListControlPlaneAgentBudgetAllocationsV1ControlPlaneBudgetEnvelopesBudgetEnvelopeIdAgentAllocationsGet(ctx context.Context, budgetEnvelopeId openapi_types.UUID, params *ListControlPlaneAgentBudgetAllocationsV1ControlPlaneBudgetEnvelopesBudgetEnvelopeIdAgentAllocationsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42773,7 +42773,7 @@ func (c *KeelHTTPClient) ListControlPlaneAgentBudgetAllocationsV1ControlPlaneBud
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpsertControlPlaneAgentBudgetAllocationV1ControlPlaneBudgetEnvelopesBudgetEnvelopeIdAgentAllocationsPostWithBody(ctx context.Context, budgetEnvelopeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42785,7 +42785,7 @@ func (c *KeelHTTPClient) UpsertControlPlaneAgentBudgetAllocationV1ControlPlaneBu
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpsertControlPlaneAgentBudgetAllocationV1ControlPlaneBudgetEnvelopesBudgetEnvelopeIdAgentAllocationsPost(ctx context.Context, budgetEnvelopeId openapi_types.UUID, body UpsertControlPlaneAgentBudgetAllocationV1ControlPlaneBudgetEnvelopesBudgetEnvelopeIdAgentAllocationsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42797,7 +42797,7 @@ func (c *KeelHTTPClient) UpsertControlPlaneAgentBudgetAllocationV1ControlPlaneBu
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateControlPlaneAgentBudgetAllocationV1ControlPlaneBudgetEnvelopesBudgetEnvelopeIdAgentAllocationsAllocationIdPatchWithBody(ctx context.Context, budgetEnvelopeId openapi_types.UUID, allocationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42809,7 +42809,7 @@ func (c *KeelHTTPClient) UpdateControlPlaneAgentBudgetAllocationV1ControlPlaneBu
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateControlPlaneAgentBudgetAllocationV1ControlPlaneBudgetEnvelopesBudgetEnvelopeIdAgentAllocationsAllocationIdPatch(ctx context.Context, budgetEnvelopeId openapi_types.UUID, allocationId openapi_types.UUID, body UpdateControlPlaneAgentBudgetAllocationV1ControlPlaneBudgetEnvelopesBudgetEnvelopeIdAgentAllocationsAllocationIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42821,7 +42821,7 @@ func (c *KeelHTTPClient) UpdateControlPlaneAgentBudgetAllocationV1ControlPlaneBu
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListControlPlaneBudgetsV1ControlPlaneBudgetsGet(ctx context.Context, params *ListControlPlaneBudgetsV1ControlPlaneBudgetsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42833,7 +42833,7 @@ func (c *KeelHTTPClient) ListControlPlaneBudgetsV1ControlPlaneBudgetsGet(ctx con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateControlPlaneBudgetV1ControlPlaneBudgetsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42845,7 +42845,7 @@ func (c *KeelHTTPClient) CreateControlPlaneBudgetV1ControlPlaneBudgetsPostWithBo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateControlPlaneBudgetV1ControlPlaneBudgetsPost(ctx context.Context, body CreateControlPlaneBudgetV1ControlPlaneBudgetsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42857,7 +42857,7 @@ func (c *KeelHTTPClient) CreateControlPlaneBudgetV1ControlPlaneBudgetsPost(ctx c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateControlPlaneBudgetV1ControlPlaneBudgetsBudgetIdPatchWithBody(ctx context.Context, budgetId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42869,7 +42869,7 @@ func (c *KeelHTTPClient) UpdateControlPlaneBudgetV1ControlPlaneBudgetsBudgetIdPa
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateControlPlaneBudgetV1ControlPlaneBudgetsBudgetIdPatch(ctx context.Context, budgetId openapi_types.UUID, body UpdateControlPlaneBudgetV1ControlPlaneBudgetsBudgetIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42881,7 +42881,7 @@ func (c *KeelHTTPClient) UpdateControlPlaneBudgetV1ControlPlaneBudgetsBudgetIdPa
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListControlPlaneHealthV1ControlPlaneHealthGet(ctx context.Context, params *ListControlPlaneHealthV1ControlPlaneHealthGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42893,7 +42893,7 @@ func (c *KeelHTTPClient) ListControlPlaneHealthV1ControlPlaneHealthGet(ctx conte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetControlPlaneHealthV1ControlPlaneHealthProviderModelIdGet(ctx context.Context, provider string, modelId string, params *GetControlPlaneHealthV1ControlPlaneHealthProviderModelIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42905,7 +42905,7 @@ func (c *KeelHTTPClient) GetControlPlaneHealthV1ControlPlaneHealthProviderModelI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementGet(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42917,7 +42917,7 @@ func (c *KeelHTTPClient) ListControlPlaneSurfaceEnforcementV1ControlPlaneProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42929,7 +42929,7 @@ func (c *KeelHTTPClient) UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPut(ctx context.Context, projectId openapi_types.UUID, body UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42941,7 +42941,7 @@ func (c *KeelHTTPClient) UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetControlPlaneRoutingCatalogV1ControlPlaneRoutingCatalogGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42953,7 +42953,7 @@ func (c *KeelHTTPClient) GetControlPlaneRoutingCatalogV1ControlPlaneRoutingCatal
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListControlPlaneRoutingPoliciesV1ControlPlaneRoutingPoliciesGet(ctx context.Context, params *ListControlPlaneRoutingPoliciesV1ControlPlaneRoutingPoliciesGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42965,7 +42965,7 @@ func (c *KeelHTTPClient) ListControlPlaneRoutingPoliciesV1ControlPlaneRoutingPol
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateControlPlaneRoutingPolicyV1ControlPlaneRoutingPoliciesPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42977,7 +42977,7 @@ func (c *KeelHTTPClient) CreateControlPlaneRoutingPolicyV1ControlPlaneRoutingPol
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateControlPlaneRoutingPolicyV1ControlPlaneRoutingPoliciesPost(ctx context.Context, body CreateControlPlaneRoutingPolicyV1ControlPlaneRoutingPoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42989,7 +42989,7 @@ func (c *KeelHTTPClient) CreateControlPlaneRoutingPolicyV1ControlPlaneRoutingPol
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ExplainControlPlaneRoutingResolutionV1ControlPlaneRoutingPoliciesResolveGet(ctx context.Context, params *ExplainControlPlaneRoutingResolutionV1ControlPlaneRoutingPoliciesResolveGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43001,7 +43001,7 @@ func (c *KeelHTTPClient) ExplainControlPlaneRoutingResolutionV1ControlPlaneRouti
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeleteControlPlaneRoutingPolicyV1ControlPlaneRoutingPoliciesPolicyIdDelete(ctx context.Context, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43013,7 +43013,7 @@ func (c *KeelHTTPClient) DeleteControlPlaneRoutingPolicyV1ControlPlaneRoutingPol
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateControlPlaneRoutingPolicyV1ControlPlaneRoutingPoliciesPolicyIdPatchWithBody(ctx context.Context, policyId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43025,7 +43025,7 @@ func (c *KeelHTTPClient) UpdateControlPlaneRoutingPolicyV1ControlPlaneRoutingPol
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateControlPlaneRoutingPolicyV1ControlPlaneRoutingPoliciesPolicyIdPatch(ctx context.Context, policyId openapi_types.UUID, body UpdateControlPlaneRoutingPolicyV1ControlPlaneRoutingPoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43037,7 +43037,7 @@ func (c *KeelHTTPClient) UpdateControlPlaneRoutingPolicyV1ControlPlaneRoutingPol
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ArchiveControlPlaneRoutingPolicyV1ControlPlaneRoutingPoliciesPolicyIdArchivePost(ctx context.Context, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43049,7 +43049,7 @@ func (c *KeelHTTPClient) ArchiveControlPlaneRoutingPolicyV1ControlPlaneRoutingPo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListCostPermitsV1CostPermitsGet(ctx context.Context, params *ListCostPermitsV1CostPermitsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43061,7 +43061,7 @@ func (c *KeelHTTPClient) ListCostPermitsV1CostPermitsGet(ctx context.Context, pa
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateCostPermitV1CostPermitsPostWithBody(ctx context.Context, params *CreateCostPermitV1CostPermitsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43073,7 +43073,7 @@ func (c *KeelHTTPClient) CreateCostPermitV1CostPermitsPostWithBody(ctx context.C
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateCostPermitV1CostPermitsPost(ctx context.Context, params *CreateCostPermitV1CostPermitsPostParams, body CreateCostPermitV1CostPermitsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43085,7 +43085,7 @@ func (c *KeelHTTPClient) CreateCostPermitV1CostPermitsPost(ctx context.Context, 
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetCostPermitV1CostPermitsCostPermitIdGet(ctx context.Context, costPermitId openapi_types.UUID, params *GetCostPermitV1CostPermitsCostPermitIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43097,7 +43097,7 @@ func (c *KeelHTTPClient) GetCostPermitV1CostPermitsCostPermitIdGet(ctx context.C
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ExtendCostPermitV1CostPermitsCostPermitIdExtendPostWithBody(ctx context.Context, costPermitId openapi_types.UUID, params *ExtendCostPermitV1CostPermitsCostPermitIdExtendPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43109,7 +43109,7 @@ func (c *KeelHTTPClient) ExtendCostPermitV1CostPermitsCostPermitIdExtendPostWith
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ExtendCostPermitV1CostPermitsCostPermitIdExtendPost(ctx context.Context, costPermitId openapi_types.UUID, params *ExtendCostPermitV1CostPermitsCostPermitIdExtendPostParams, body ExtendCostPermitV1CostPermitsCostPermitIdExtendPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43121,7 +43121,7 @@ func (c *KeelHTTPClient) ExtendCostPermitV1CostPermitsCostPermitIdExtendPost(ctx
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostWithBody(ctx context.Context, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43133,7 +43133,7 @@ func (c *KeelHTTPClient) ApproveGlobalPendingChangeV1DashboardAdminPendingChange
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePost(ctx context.Context, changeId openapi_types.UUID, body ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43145,7 +43145,7 @@ func (c *KeelHTTPClient) ApproveGlobalPendingChangeV1DashboardAdminPendingChange
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RejectGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdRejectPostWithBody(ctx context.Context, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43157,7 +43157,7 @@ func (c *KeelHTTPClient) RejectGlobalPendingChangeV1DashboardAdminPendingChanges
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RejectGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdRejectPost(ctx context.Context, changeId openapi_types.UUID, body RejectGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdRejectPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43169,7 +43169,7 @@ func (c *KeelHTTPClient) RejectGlobalPendingChangeV1DashboardAdminPendingChanges
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) IssueDashboardStreamTokenV1DashboardAuthStreamTokenPost(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43181,7 +43181,7 @@ func (c *KeelHTTPClient) IssueDashboardStreamTokenV1DashboardAuthStreamTokenPost
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardIdentityLinksV1DashboardIdentityLinksGet(ctx context.Context, params *ListDashboardIdentityLinksV1DashboardIdentityLinksGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43193,7 +43193,7 @@ func (c *KeelHTTPClient) ListDashboardIdentityLinksV1DashboardIdentityLinksGet(c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) StartDashboardIdentityLinkV1DashboardIdentityLinksAttemptsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43205,7 +43205,7 @@ func (c *KeelHTTPClient) StartDashboardIdentityLinkV1DashboardIdentityLinksAttem
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) StartDashboardIdentityLinkV1DashboardIdentityLinksAttemptsPost(ctx context.Context, body StartDashboardIdentityLinkV1DashboardIdentityLinksAttemptsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43217,7 +43217,7 @@ func (c *KeelHTTPClient) StartDashboardIdentityLinkV1DashboardIdentityLinksAttem
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UnlinkDashboardIdentityLinkV1DashboardIdentityLinksLinkIdUnlinkPost(ctx context.Context, linkId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43229,7 +43229,7 @@ func (c *KeelHTTPClient) UnlinkDashboardIdentityLinkV1DashboardIdentityLinksLink
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardM1CustodyNarrativeV1DashboardM1CustodyNarrativeGet(ctx context.Context, params *GetDashboardM1CustodyNarrativeV1DashboardM1CustodyNarrativeGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43241,7 +43241,7 @@ func (c *KeelHTTPClient) GetDashboardM1CustodyNarrativeV1DashboardM1CustodyNarra
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGet(ctx context.Context, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43253,7 +43253,7 @@ func (c *KeelHTTPClient) GetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardWaitingOnMeV1DashboardMeWaitingGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43265,7 +43265,7 @@ func (c *KeelHTTPClient) GetDashboardWaitingOnMeV1DashboardMeWaitingGet(ctx cont
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardObservabilityActivityV1DashboardObservabilityActivityGet(ctx context.Context, params *GetDashboardObservabilityActivityV1DashboardObservabilityActivityGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43277,7 +43277,7 @@ func (c *KeelHTTPClient) GetDashboardObservabilityActivityV1DashboardObservabili
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardObservabilityEvidenceExportV1DashboardObservabilityEvidenceExportGet(ctx context.Context, params *GetDashboardObservabilityEvidenceExportV1DashboardObservabilityEvidenceExportGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43289,7 +43289,7 @@ func (c *KeelHTTPClient) GetDashboardObservabilityEvidenceExportV1DashboardObser
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListIncidentsV1DashboardObservabilityIncidentsGet(ctx context.Context, params *ListIncidentsV1DashboardObservabilityIncidentsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43301,7 +43301,7 @@ func (c *KeelHTTPClient) ListIncidentsV1DashboardObservabilityIncidentsGet(ctx c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateIncidentV1DashboardObservabilityIncidentsPostWithBody(ctx context.Context, params *CreateIncidentV1DashboardObservabilityIncidentsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43313,7 +43313,7 @@ func (c *KeelHTTPClient) CreateIncidentV1DashboardObservabilityIncidentsPostWith
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateIncidentV1DashboardObservabilityIncidentsPost(ctx context.Context, params *CreateIncidentV1DashboardObservabilityIncidentsPostParams, body CreateIncidentV1DashboardObservabilityIncidentsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43325,7 +43325,7 @@ func (c *KeelHTTPClient) CreateIncidentV1DashboardObservabilityIncidentsPost(ctx
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetIncidentV1DashboardObservabilityIncidentsDetailGet(ctx context.Context, params *GetIncidentV1DashboardObservabilityIncidentsDetailGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43337,7 +43337,7 @@ func (c *KeelHTTPClient) GetIncidentV1DashboardObservabilityIncidentsDetailGet(c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateIncidentV1DashboardObservabilityIncidentsDetailPatchWithBody(ctx context.Context, params *UpdateIncidentV1DashboardObservabilityIncidentsDetailPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43349,7 +43349,7 @@ func (c *KeelHTTPClient) UpdateIncidentV1DashboardObservabilityIncidentsDetailPa
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateIncidentV1DashboardObservabilityIncidentsDetailPatch(ctx context.Context, params *UpdateIncidentV1DashboardObservabilityIncidentsDetailPatchParams, body UpdateIncidentV1DashboardObservabilityIncidentsDetailPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43361,7 +43361,7 @@ func (c *KeelHTTPClient) UpdateIncidentV1DashboardObservabilityIncidentsDetailPa
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RemoveIncidentLinkV1DashboardObservabilityIncidentsLinksDelete(ctx context.Context, params *RemoveIncidentLinkV1DashboardObservabilityIncidentsLinksDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43373,7 +43373,7 @@ func (c *KeelHTTPClient) RemoveIncidentLinkV1DashboardObservabilityIncidentsLink
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AddIncidentLinkV1DashboardObservabilityIncidentsLinksPostWithBody(ctx context.Context, params *AddIncidentLinkV1DashboardObservabilityIncidentsLinksPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43385,7 +43385,7 @@ func (c *KeelHTTPClient) AddIncidentLinkV1DashboardObservabilityIncidentsLinksPo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AddIncidentLinkV1DashboardObservabilityIncidentsLinksPost(ctx context.Context, params *AddIncidentLinkV1DashboardObservabilityIncidentsLinksPostParams, body AddIncidentLinkV1DashboardObservabilityIncidentsLinksPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43397,7 +43397,7 @@ func (c *KeelHTTPClient) AddIncidentLinkV1DashboardObservabilityIncidentsLinksPo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardObservabilityRequestDetailV1DashboardObservabilityRequestsDetailGet(ctx context.Context, params *GetDashboardObservabilityRequestDetailV1DashboardObservabilityRequestsDetailGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43409,7 +43409,7 @@ func (c *KeelHTTPClient) GetDashboardObservabilityRequestDetailV1DashboardObserv
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardObservabilityRequestTimelineV1DashboardObservabilityRequestsTimelineGet(ctx context.Context, params *GetDashboardObservabilityRequestTimelineV1DashboardObservabilityRequestsTimelineGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43421,7 +43421,7 @@ func (c *KeelHTTPClient) GetDashboardObservabilityRequestTimelineV1DashboardObse
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardObservabilitySessionTrailV1DashboardObservabilitySessionsTrailGet(ctx context.Context, params *GetDashboardObservabilitySessionTrailV1DashboardObservabilitySessionsTrailGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43433,7 +43433,7 @@ func (c *KeelHTTPClient) GetDashboardObservabilitySessionTrailV1DashboardObserva
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardObservabilitySummaryV1DashboardObservabilitySummaryGet(ctx context.Context, params *GetDashboardObservabilitySummaryV1DashboardObservabilitySummaryGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43445,7 +43445,7 @@ func (c *KeelHTTPClient) GetDashboardObservabilitySummaryV1DashboardObservabilit
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardOrganizationsV1DashboardOrganizationsGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43457,7 +43457,7 @@ func (c *KeelHTTPClient) ListDashboardOrganizationsV1DashboardOrganizationsGet(c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardOrganizationApproverGroupsV1DashboardOrganizationsOrgIdApproverGroupsGet(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43469,7 +43469,7 @@ func (c *KeelHTTPClient) ListDashboardOrganizationApproverGroupsV1DashboardOrgan
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardOrganizationApproverGroupV1DashboardOrganizationsOrgIdApproverGroupsPostWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43481,7 +43481,7 @@ func (c *KeelHTTPClient) CreateDashboardOrganizationApproverGroupV1DashboardOrga
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardOrganizationApproverGroupV1DashboardOrganizationsOrgIdApproverGroupsPost(ctx context.Context, orgId openapi_types.UUID, body CreateDashboardOrganizationApproverGroupV1DashboardOrganizationsOrgIdApproverGroupsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43493,7 +43493,7 @@ func (c *KeelHTTPClient) CreateDashboardOrganizationApproverGroupV1DashboardOrga
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardOrganizationApproverGroupMappingV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMappingsPostWithBody(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43505,7 +43505,7 @@ func (c *KeelHTTPClient) CreateDashboardOrganizationApproverGroupMappingV1Dashbo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardOrganizationApproverGroupMappingV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMappingsPost(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, body CreateDashboardOrganizationApproverGroupMappingV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMappingsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43517,7 +43517,7 @@ func (c *KeelHTTPClient) CreateDashboardOrganizationApproverGroupMappingV1Dashbo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostWithBody(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43529,7 +43529,7 @@ func (c *KeelHTTPClient) CreateDashboardOrganizationApproverGroupMemberV1Dashboa
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPost(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, body CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43541,7 +43541,7 @@ func (c *KeelHTTPClient) CreateDashboardOrganizationApproverGroupMemberV1Dashboa
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetApproverGroupPrivacyV1DashboardOrganizationsOrgIdApproverGroupsGroupIdPrivacyPatchWithBody(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43553,7 +43553,7 @@ func (c *KeelHTTPClient) SetApproverGroupPrivacyV1DashboardOrganizationsOrgIdApp
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetApproverGroupPrivacyV1DashboardOrganizationsOrgIdApproverGroupsGroupIdPrivacyPatch(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, body SetApproverGroupPrivacyV1DashboardOrganizationsOrgIdApproverGroupsGroupIdPrivacyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43565,7 +43565,7 @@ func (c *KeelHTTPClient) SetApproverGroupPrivacyV1DashboardOrganizationsOrgIdApp
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetOrgEvidencePrivacyV1DashboardOrganizationsOrgIdEvidencePrivacyGet(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43577,7 +43577,7 @@ func (c *KeelHTTPClient) GetOrgEvidencePrivacyV1DashboardOrganizationsOrgIdEvide
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetOrgEvidencePrivacyV1DashboardOrganizationsOrgIdEvidencePrivacyPatchWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43589,7 +43589,7 @@ func (c *KeelHTTPClient) SetOrgEvidencePrivacyV1DashboardOrganizationsOrgIdEvide
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetOrgEvidencePrivacyV1DashboardOrganizationsOrgIdEvidencePrivacyPatch(ctx context.Context, orgId openapi_types.UUID, body SetOrgEvidencePrivacyV1DashboardOrganizationsOrgIdEvidencePrivacyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43601,7 +43601,7 @@ func (c *KeelHTTPClient) SetOrgEvidencePrivacyV1DashboardOrganizationsOrgIdEvide
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) LeaveDashboardOrganizationV1DashboardOrganizationsOrgIdLeavePost(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43613,7 +43613,7 @@ func (c *KeelHTTPClient) LeaveDashboardOrganizationV1DashboardOrganizationsOrgId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardOrganizationMembersV1DashboardOrganizationsOrgIdMembersGet(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43625,7 +43625,7 @@ func (c *KeelHTTPClient) ListDashboardOrganizationMembersV1DashboardOrganization
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43637,7 +43637,7 @@ func (c *KeelHTTPClient) InviteDashboardOrganizationMemberV1DashboardOrganizatio
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPost(ctx context.Context, orgId openapi_types.UUID, body InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43649,7 +43649,7 @@ func (c *KeelHTTPClient) InviteDashboardOrganizationMemberV1DashboardOrganizatio
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDelete(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43661,7 +43661,7 @@ func (c *KeelHTTPClient) DeleteDashboardOrganizationMemberV1DashboardOrganizatio
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchWithBody(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43673,7 +43673,7 @@ func (c *KeelHTTPClient) PatchDashboardOrganizationMemberV1DashboardOrganization
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, body PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43685,7 +43685,7 @@ func (c *KeelHTTPClient) PatchDashboardOrganizationMemberV1DashboardOrganization
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardOrganizationMemberProjectCreationV1DashboardOrganizationsOrgIdMembersMemberIdProjectCreationPatchWithBody(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43697,7 +43697,7 @@ func (c *KeelHTTPClient) PatchDashboardOrganizationMemberProjectCreationV1Dashbo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardOrganizationMemberProjectCreationV1DashboardOrganizationsOrgIdMembersMemberIdProjectCreationPatch(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, body PatchDashboardOrganizationMemberProjectCreationV1DashboardOrganizationsOrgIdMembersMemberIdProjectCreationPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43709,7 +43709,7 @@ func (c *KeelHTTPClient) PatchDashboardOrganizationMemberProjectCreationV1Dashbo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetOrgObservabilityActivityV1DashboardOrganizationsOrgIdObservabilityActivityGet(ctx context.Context, orgId string, params *GetOrgObservabilityActivityV1DashboardOrganizationsOrgIdObservabilityActivityGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43721,7 +43721,7 @@ func (c *KeelHTTPClient) GetOrgObservabilityActivityV1DashboardOrganizationsOrgI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListOrgPendingChangesV1DashboardOrganizationsOrgIdPendingChangesGet(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43733,7 +43733,7 @@ func (c *KeelHTTPClient) ListOrgPendingChangesV1DashboardOrganizationsOrgIdPendi
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostWithBody(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43745,7 +43745,7 @@ func (c *KeelHTTPClient) ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPen
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePost(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, body ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43757,7 +43757,7 @@ func (c *KeelHTTPClient) ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPen
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RejectOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdRejectPostWithBody(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43769,7 +43769,7 @@ func (c *KeelHTTPClient) RejectOrgPendingChangeV1DashboardOrganizationsOrgIdPend
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RejectOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdRejectPost(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, body RejectOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdRejectPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43781,7 +43781,7 @@ func (c *KeelHTTPClient) RejectOrgPendingChangeV1DashboardOrganizationsOrgIdPend
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardOrganizationProjectCreationV1DashboardOrganizationsOrgIdProjectCreationPatchWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43793,7 +43793,7 @@ func (c *KeelHTTPClient) PatchDashboardOrganizationProjectCreationV1DashboardOrg
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardOrganizationProjectCreationV1DashboardOrganizationsOrgIdProjectCreationPatch(ctx context.Context, orgId openapi_types.UUID, body PatchDashboardOrganizationProjectCreationV1DashboardOrganizationsOrgIdProjectCreationPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43805,7 +43805,7 @@ func (c *KeelHTTPClient) PatchDashboardOrganizationProjectCreationV1DashboardOrg
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardOrganizationProjectsV1DashboardOrganizationsOrgIdProjectsGet(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43817,7 +43817,7 @@ func (c *KeelHTTPClient) ListDashboardOrganizationProjectsV1DashboardOrganizatio
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardReviewIdentitySourcesV1DashboardOrganizationsOrgIdReviewIdentitySourcesGet(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43829,7 +43829,7 @@ func (c *KeelHTTPClient) ListDashboardReviewIdentitySourcesV1DashboardOrganizati
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RequestDashboardReviewIdentitySourceCreateV1DashboardOrganizationsOrgIdReviewIdentitySourcesPostWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43841,7 +43841,7 @@ func (c *KeelHTTPClient) RequestDashboardReviewIdentitySourceCreateV1DashboardOr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RequestDashboardReviewIdentitySourceCreateV1DashboardOrganizationsOrgIdReviewIdentitySourcesPost(ctx context.Context, orgId openapi_types.UUID, body RequestDashboardReviewIdentitySourceCreateV1DashboardOrganizationsOrgIdReviewIdentitySourcesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43853,7 +43853,7 @@ func (c *KeelHTTPClient) RequestDashboardReviewIdentitySourceCreateV1DashboardOr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RequestDashboardReviewIdentitySourceUpdateV1DashboardOrganizationsOrgIdReviewIdentitySourcesSourceIdPatchWithBody(ctx context.Context, orgId openapi_types.UUID, sourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43865,7 +43865,7 @@ func (c *KeelHTTPClient) RequestDashboardReviewIdentitySourceUpdateV1DashboardOr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RequestDashboardReviewIdentitySourceUpdateV1DashboardOrganizationsOrgIdReviewIdentitySourcesSourceIdPatch(ctx context.Context, orgId openapi_types.UUID, sourceId openapi_types.UUID, body RequestDashboardReviewIdentitySourceUpdateV1DashboardOrganizationsOrgIdReviewIdentitySourcesSourceIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43877,7 +43877,7 @@ func (c *KeelHTTPClient) RequestDashboardReviewIdentitySourceUpdateV1DashboardOr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DisableDashboardReviewIdentitySourceV1DashboardOrganizationsOrgIdReviewIdentitySourcesSourceIdDisablePost(ctx context.Context, orgId openapi_types.UUID, sourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43889,7 +43889,7 @@ func (c *KeelHTTPClient) DisableDashboardReviewIdentitySourceV1DashboardOrganiza
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardOrganizationSummaryV1DashboardOrganizationsOrgIdSummaryGet(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43901,7 +43901,7 @@ func (c *KeelHTTPClient) GetDashboardOrganizationSummaryV1DashboardOrganizations
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardOrganizationUsageSummaryV1DashboardOrganizationsOrgIdUsageSummaryGet(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43913,7 +43913,7 @@ func (c *KeelHTTPClient) GetDashboardOrganizationUsageSummaryV1DashboardOrganiza
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardProjectsV1DashboardProjectsGet(ctx context.Context, params *ListDashboardProjectsV1DashboardProjectsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43925,7 +43925,7 @@ func (c *KeelHTTPClient) ListDashboardProjectsV1DashboardProjectsGet(ctx context
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardProjectV1DashboardProjectsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43937,7 +43937,7 @@ func (c *KeelHTTPClient) CreateDashboardProjectV1DashboardProjectsPostWithBody(c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardProjectV1DashboardProjectsPost(ctx context.Context, body CreateDashboardProjectV1DashboardProjectsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43949,7 +43949,7 @@ func (c *KeelHTTPClient) CreateDashboardProjectV1DashboardProjectsPost(ctx conte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectsCardsV1DashboardProjectsCardsGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43961,7 +43961,7 @@ func (c *KeelHTTPClient) GetDashboardProjectsCardsV1DashboardProjectsCardsGet(ct
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReorderDashboardProjectsV1DashboardProjectsReorderPutWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43973,7 +43973,7 @@ func (c *KeelHTTPClient) ReorderDashboardProjectsV1DashboardProjectsReorderPutWi
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReorderDashboardProjectsV1DashboardProjectsReorderPut(ctx context.Context, body ReorderDashboardProjectsV1DashboardProjectsReorderPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43985,7 +43985,7 @@ func (c *KeelHTTPClient) ReorderDashboardProjectsV1DashboardProjectsReorderPut(c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectsStatsV1DashboardProjectsStatsGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -43997,7 +43997,7 @@ func (c *KeelHTTPClient) GetDashboardProjectsStatsV1DashboardProjectsStatsGet(ct
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeleteDashboardProjectV1DashboardProjectsProjectIdDelete(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44009,7 +44009,7 @@ func (c *KeelHTTPClient) DeleteDashboardProjectV1DashboardProjectsProjectIdDelet
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateDashboardProjectV1DashboardProjectsProjectIdPatchWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44021,7 +44021,7 @@ func (c *KeelHTTPClient) UpdateDashboardProjectV1DashboardProjectsProjectIdPatch
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateDashboardProjectV1DashboardProjectsProjectIdPatch(ctx context.Context, projectId string, body UpdateDashboardProjectV1DashboardProjectsProjectIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44033,7 +44033,7 @@ func (c *KeelHTTPClient) UpdateDashboardProjectV1DashboardProjectsProjectIdPatch
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardActionAccessCoverageV1DashboardProjectsProjectIdActionAccessCoverageGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44045,7 +44045,7 @@ func (c *KeelHTTPClient) GetDashboardActionAccessCoverageV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardProjectActorsV1DashboardProjectsProjectIdActorsGet(ctx context.Context, projectId string, params *ListDashboardProjectActorsV1DashboardProjectsProjectIdActorsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44057,7 +44057,7 @@ func (c *KeelHTTPClient) ListDashboardProjectActorsV1DashboardProjectsProjectIdA
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RefreshDashboardProjectActorReadinessV1DashboardProjectsProjectIdActorsReadinessRefreshPost(ctx context.Context, projectId string, params *RefreshDashboardProjectActorReadinessV1DashboardProjectsProjectIdActorsReadinessRefreshPostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44069,7 +44069,7 @@ func (c *KeelHTTPClient) RefreshDashboardProjectActorReadinessV1DashboardProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DashboardListProjectApiKeys(ctx context.Context, projectId string, params *DashboardListProjectApiKeysParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44081,7 +44081,7 @@ func (c *KeelHTTPClient) DashboardListProjectApiKeys(ctx context.Context, projec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DashboardCreateProjectApiKeyWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44093,7 +44093,7 @@ func (c *KeelHTTPClient) DashboardCreateProjectApiKeyWithBody(ctx context.Contex
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DashboardCreateProjectApiKey(ctx context.Context, projectId string, body DashboardCreateProjectApiKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44105,7 +44105,7 @@ func (c *KeelHTTPClient) DashboardCreateProjectApiKey(ctx context.Context, proje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DashboardRevokeProjectApiKey(ctx context.Context, projectId string, keyId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44117,7 +44117,7 @@ func (c *KeelHTTPClient) DashboardRevokeProjectApiKey(ctx context.Context, proje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ArchiveDashboardProjectV1DashboardProjectsProjectIdArchivePost(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44129,7 +44129,7 @@ func (c *KeelHTTPClient) ArchiveDashboardProjectV1DashboardProjectsProjectIdArch
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectAuthorityV1DashboardProjectsProjectIdAuthorityGet(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44141,7 +44141,7 @@ func (c *KeelHTTPClient) GetDashboardProjectAuthorityV1DashboardProjectsProjectI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectAgentComputeRelationshipsV1DashboardProjectsProjectIdAuthorityAgentRelationshipsGet(ctx context.Context, projectId openapi_types.UUID, params *GetDashboardProjectAgentComputeRelationshipsV1DashboardProjectsProjectIdAuthorityAgentRelationshipsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44153,7 +44153,7 @@ func (c *KeelHTTPClient) GetDashboardProjectAgentComputeRelationshipsV1Dashboard
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAgentComputeRelationshipV1DashboardProjectsProjectIdAuthorityAgentRelationshipsPostWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44165,7 +44165,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAgentComputeRelationshipV1Dashboard
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAgentComputeRelationshipV1DashboardProjectsProjectIdAuthorityAgentRelationshipsPost(ctx context.Context, projectId openapi_types.UUID, body PostDashboardProjectAgentComputeRelationshipV1DashboardProjectsProjectIdAuthorityAgentRelationshipsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44177,7 +44177,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAgentComputeRelationshipV1Dashboard
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectEndAgentComputeRelationshipV1DashboardProjectsProjectIdAuthorityAgentRelationshipsRelationshipIdEndPostWithBody(ctx context.Context, projectId openapi_types.UUID, relationshipId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44189,7 +44189,7 @@ func (c *KeelHTTPClient) PostDashboardProjectEndAgentComputeRelationshipV1Dashbo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectEndAgentComputeRelationshipV1DashboardProjectsProjectIdAuthorityAgentRelationshipsRelationshipIdEndPost(ctx context.Context, projectId openapi_types.UUID, relationshipId openapi_types.UUID, body PostDashboardProjectEndAgentComputeRelationshipV1DashboardProjectsProjectIdAuthorityAgentRelationshipsRelationshipIdEndPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44201,7 +44201,7 @@ func (c *KeelHTTPClient) PostDashboardProjectEndAgentComputeRelationshipV1Dashbo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGet(ctx context.Context, projectId openapi_types.UUID, params *ListPendingAgentRegistrationsV1DashboardProjectsProjectIdAuthorityAgentsAwaitingConfirmationGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44213,7 +44213,7 @@ func (c *KeelHTTPClient) ListPendingAgentRegistrationsV1DashboardProjectsProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44225,7 +44225,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentV1DashboardProjectsP
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatch(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PatchDashboardProjectAuthorityAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44237,7 +44237,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentV1DashboardProjectsP
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityArchiveAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdArchivePostWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44249,7 +44249,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityArchiveAgentV1DashboardPro
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityArchiveAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdArchivePost(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PostDashboardProjectAuthorityArchiveAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdArchivePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44261,7 +44261,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityArchiveAgentV1DashboardPro
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectAgentBranchImpactV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdBranchImpactGet(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, params *GetDashboardProjectAgentBranchImpactV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdBranchImpactGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44273,7 +44273,7 @@ func (c *KeelHTTPClient) GetDashboardProjectAgentBranchImpactV1DashboardProjects
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAgentBranchOperationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdBranchOperationPostWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, operation string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44285,7 +44285,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAgentBranchOperationV1DashboardProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAgentBranchOperationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdBranchOperationPost(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, operation string, body PostDashboardProjectAgentBranchOperationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdBranchOperationPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44297,7 +44297,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAgentBranchOperationV1DashboardProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdClassifyNonAgentPostWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44309,7 +44309,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityClassifyNonAgentV1Dashboar
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdClassifyNonAgentPost(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PostDashboardProjectAuthorityClassifyNonAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdClassifyNonAgentPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44321,7 +44321,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityClassifyNonAgentV1Dashboar
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ConfirmPendingAgentRegistrationV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdConfirmPost(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44333,7 +44333,7 @@ func (c *KeelHTTPClient) ConfirmPendingAgentRegistrationV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityDecommissionAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdDecommissionPostWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44345,7 +44345,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityDecommissionAgentV1Dashboa
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityDecommissionAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdDecommissionPost(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PostDashboardProjectAuthorityDecommissionAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdDecommissionPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44357,7 +44357,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityDecommissionAgentV1Dashboa
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentDeploymentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdDeploymentPatchWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44369,7 +44369,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentDeploymentV1Dashboar
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentDeploymentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdDeploymentPatch(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PatchDashboardProjectAuthorityAgentDeploymentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdDeploymentPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44381,7 +44381,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentDeploymentV1Dashboar
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentDuplicateV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdDuplicatePatchWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44393,7 +44393,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentDuplicateV1Dashboard
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentDuplicateV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdDuplicatePatch(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PatchDashboardProjectAuthorityAgentDuplicateV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdDuplicatePatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44405,7 +44405,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentDuplicateV1Dashboard
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPostWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44417,7 +44417,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityGrantAgentV1DashboardProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44429,7 +44429,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityGrantAgentV1DashboardProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44441,7 +44441,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentProtectionV1Dashboar
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatch(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44453,7 +44453,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentProtectionV1Dashboar
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityQuarantineAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdQuarantinePostWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44465,7 +44465,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityQuarantineAgentV1Dashboard
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityQuarantineAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdQuarantinePost(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PostDashboardProjectAuthorityQuarantineAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdQuarantinePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44477,7 +44477,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityQuarantineAgentV1Dashboard
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityRecommissionAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdRecommissionPostWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44489,7 +44489,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityRecommissionAgentV1Dashboa
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityRecommissionAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdRecommissionPost(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PostDashboardProjectAuthorityRecommissionAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdRecommissionPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44501,7 +44501,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityRecommissionAgentV1Dashboa
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityVerifyAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdVerifyPostWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44513,7 +44513,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityVerifyAgentV1DashboardProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityVerifyAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdVerifyPost(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PostDashboardProjectAuthorityVerifyAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdVerifyPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44525,7 +44525,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityVerifyAgentV1DashboardProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardCliSetupTokenV1DashboardProjectsProjectIdAuthorityCliSetupTokensPostWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44537,7 +44537,7 @@ func (c *KeelHTTPClient) PostDashboardCliSetupTokenV1DashboardProjectsProjectIdA
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardCliSetupTokenV1DashboardProjectsProjectIdAuthorityCliSetupTokensPost(ctx context.Context, projectId openapi_types.UUID, body PostDashboardCliSetupTokenV1DashboardProjectsProjectIdAuthorityCliSetupTokensPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44549,7 +44549,7 @@ func (c *KeelHTTPClient) PostDashboardCliSetupTokenV1DashboardProjectsProjectIdA
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGet(ctx context.Context, projectId openapi_types.UUID, params *ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44561,7 +44561,7 @@ func (c *KeelHTTPClient) ListDashboardProjectEnrollmentRequestsV1DashboardProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostWithBody(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44573,7 +44573,7 @@ func (c *KeelHTTPClient) ApproveDashboardProjectEnrollmentRequestV1DashboardProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePost(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, body ApproveDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44585,7 +44585,7 @@ func (c *KeelHTTPClient) ApproveDashboardProjectEnrollmentRequestV1DashboardProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostWithBody(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44597,7 +44597,7 @@ func (c *KeelHTTPClient) RejectDashboardProjectEnrollmentRequestV1DashboardProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPost(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, body RejectDashboardProjectEnrollmentRequestV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsChangeIdRejectPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44609,7 +44609,7 @@ func (c *KeelHTTPClient) RejectDashboardProjectEnrollmentRequestV1DashboardProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGet(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44621,7 +44621,7 @@ func (c *KeelHTTPClient) GetDashboardProjectEnrollmentSettingsV1DashboardProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44633,7 +44633,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectEnrollmentSettingsV1DashboardProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatch(ctx context.Context, projectId openapi_types.UUID, body PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44645,7 +44645,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectEnrollmentSettingsV1DashboardProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostWithBody(ctx context.Context, projectId openapi_types.UUID, grantId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44657,7 +44657,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityReauthorizeGrantV1Dashboar
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePost(ctx context.Context, projectId openapi_types.UUID, grantId openapi_types.UUID, body PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44669,7 +44669,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityReauthorizeGrantV1Dashboar
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectAuthorityNodeContextV1DashboardProjectsProjectIdAuthorityNodesNodeIdContextGet(ctx context.Context, projectId openapi_types.UUID, nodeId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44681,7 +44681,7 @@ func (c *KeelHTTPClient) GetDashboardProjectAuthorityNodeContextV1DashboardProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityRevokeV1DashboardProjectsProjectIdAuthorityRevokePostWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44693,7 +44693,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityRevokeV1DashboardProjectsP
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDashboardProjectAuthorityRevokeV1DashboardProjectsProjectIdAuthorityRevokePost(ctx context.Context, projectId openapi_types.UUID, body PostDashboardProjectAuthorityRevokeV1DashboardProjectsProjectIdAuthorityRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44705,7 +44705,7 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityRevokeV1DashboardProjectsP
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAuthoritySupervisorPatchWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44717,7 +44717,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectAuthoritySupervisorV1DashboardProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAuthoritySupervisorPatch(ctx context.Context, projectId openapi_types.UUID, body PatchDashboardProjectAuthoritySupervisorV1DashboardProjectsProjectIdAuthoritySupervisorPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44729,7 +44729,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectAuthoritySupervisorV1DashboardProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectChangesLatestV1DashboardProjectsProjectIdChangesLatestGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44741,7 +44741,7 @@ func (c *KeelHTTPClient) GetDashboardProjectChangesLatestV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardComplianceControlsV1DashboardProjectsProjectIdComplianceControlsGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44753,7 +44753,7 @@ func (c *KeelHTTPClient) GetDashboardComplianceControlsV1DashboardProjectsProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardComplianceExportsV1DashboardProjectsProjectIdComplianceExportsGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44765,7 +44765,7 @@ func (c *KeelHTTPClient) ListDashboardComplianceExportsV1DashboardProjectsProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardComplianceExportV1DashboardProjectsProjectIdComplianceExportsPostWithBody(ctx context.Context, projectId string, params *CreateDashboardComplianceExportV1DashboardProjectsProjectIdComplianceExportsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44777,7 +44777,7 @@ func (c *KeelHTTPClient) CreateDashboardComplianceExportV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardComplianceExportV1DashboardProjectsProjectIdComplianceExportsPost(ctx context.Context, projectId string, params *CreateDashboardComplianceExportV1DashboardProjectsProjectIdComplianceExportsPostParams, body CreateDashboardComplianceExportV1DashboardProjectsProjectIdComplianceExportsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44789,7 +44789,7 @@ func (c *KeelHTTPClient) CreateDashboardComplianceExportV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardComplianceExportV1DashboardProjectsProjectIdComplianceExportsExportIdGet(ctx context.Context, projectId string, exportId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44801,7 +44801,7 @@ func (c *KeelHTTPClient) GetDashboardComplianceExportV1DashboardProjectsProjectI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DownloadDashboardComplianceExportV1DashboardProjectsProjectIdComplianceExportsExportIdDownloadGet(ctx context.Context, projectId string, exportId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44813,7 +44813,7 @@ func (c *KeelHTTPClient) DownloadDashboardComplianceExportV1DashboardProjectsPro
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DownloadDashboardComplianceExportProofPackV1DashboardProjectsProjectIdComplianceExportsExportIdProofPackGet(ctx context.Context, projectId string, exportId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44825,7 +44825,7 @@ func (c *KeelHTTPClient) DownloadDashboardComplianceExportProofPackV1DashboardPr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) VerifyDashboardComplianceExportV1DashboardProjectsProjectIdComplianceExportsExportIdVerifyPostWithBody(ctx context.Context, projectId string, exportId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44837,7 +44837,7 @@ func (c *KeelHTTPClient) VerifyDashboardComplianceExportV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) VerifyDashboardComplianceExportV1DashboardProjectsProjectIdComplianceExportsExportIdVerifyPost(ctx context.Context, projectId string, exportId openapi_types.UUID, body VerifyDashboardComplianceExportV1DashboardProjectsProjectIdComplianceExportsExportIdVerifyPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44849,7 +44849,7 @@ func (c *KeelHTTPClient) VerifyDashboardComplianceExportV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardProjectConnectorsV1DashboardProjectsProjectIdConnectorsGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44861,7 +44861,7 @@ func (c *KeelHTTPClient) ListDashboardProjectConnectorsV1DashboardProjectsProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardProjectConnectorV1DashboardProjectsProjectIdConnectorsPostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44873,7 +44873,7 @@ func (c *KeelHTTPClient) CreateDashboardProjectConnectorV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardProjectConnectorV1DashboardProjectsProjectIdConnectorsPost(ctx context.Context, projectId string, body CreateDashboardProjectConnectorV1DashboardProjectsProjectIdConnectorsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44885,7 +44885,7 @@ func (c *KeelHTTPClient) CreateDashboardProjectConnectorV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeleteDashboardProjectConnectorV1DashboardProjectsProjectIdConnectorsConnectorIdDelete(ctx context.Context, projectId string, connectorId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44897,7 +44897,7 @@ func (c *KeelHTTPClient) DeleteDashboardProjectConnectorV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectConnectorV1DashboardProjectsProjectIdConnectorsConnectorIdGet(ctx context.Context, projectId string, connectorId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44909,7 +44909,7 @@ func (c *KeelHTTPClient) GetDashboardProjectConnectorV1DashboardProjectsProjectI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectConnectorV1DashboardProjectsProjectIdConnectorsConnectorIdPatchWithBody(ctx context.Context, projectId string, connectorId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44921,7 +44921,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectConnectorV1DashboardProjectsProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectConnectorV1DashboardProjectsProjectIdConnectorsConnectorIdPatch(ctx context.Context, projectId string, connectorId openapi_types.UUID, body PatchDashboardProjectConnectorV1DashboardProjectsProjectIdConnectorsConnectorIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44933,7 +44933,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectConnectorV1DashboardProjectsProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectConnectorActivityV1DashboardProjectsProjectIdConnectorsConnectorIdActivityGet(ctx context.Context, projectId string, connectorId openapi_types.UUID, params *GetDashboardProjectConnectorActivityV1DashboardProjectsProjectIdConnectorsConnectorIdActivityGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44945,7 +44945,7 @@ func (c *KeelHTTPClient) GetDashboardProjectConnectorActivityV1DashboardProjects
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DisableDashboardProjectConnectorV1DashboardProjectsProjectIdConnectorsConnectorIdDisablePost(ctx context.Context, projectId string, connectorId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44957,7 +44957,7 @@ func (c *KeelHTTPClient) DisableDashboardProjectConnectorV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) EnableDashboardProjectConnectorV1DashboardProjectsProjectIdConnectorsConnectorIdEnablePost(ctx context.Context, projectId string, connectorId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44969,7 +44969,7 @@ func (c *KeelHTTPClient) EnableDashboardProjectConnectorV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RotateDashboardProjectConnectorV1DashboardProjectsProjectIdConnectorsConnectorIdRotatePostWithBody(ctx context.Context, projectId string, connectorId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44981,7 +44981,7 @@ func (c *KeelHTTPClient) RotateDashboardProjectConnectorV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RotateDashboardProjectConnectorV1DashboardProjectsProjectIdConnectorsConnectorIdRotatePost(ctx context.Context, projectId string, connectorId openapi_types.UUID, body RotateDashboardProjectConnectorV1DashboardProjectsProjectIdConnectorsConnectorIdRotatePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44993,7 +44993,7 @@ func (c *KeelHTTPClient) RotateDashboardProjectConnectorV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetDefaultDashboardProjectConnectorV1DashboardProjectsProjectIdConnectorsConnectorIdSetDefaultPost(ctx context.Context, projectId string, connectorId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45005,7 +45005,7 @@ func (c *KeelHTTPClient) SetDefaultDashboardProjectConnectorV1DashboardProjectsP
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) TestDashboardProjectConnectorV1DashboardProjectsProjectIdConnectorsConnectorIdTestPost(ctx context.Context, projectId string, connectorId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45017,7 +45017,7 @@ func (c *KeelHTTPClient) TestDashboardProjectConnectorV1DashboardProjectsProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectConnectorUsageV1DashboardProjectsProjectIdConnectorsConnectorIdUsageGet(ctx context.Context, projectId string, connectorId openapi_types.UUID, params *GetDashboardProjectConnectorUsageV1DashboardProjectsProjectIdConnectorsConnectorIdUsageGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45029,7 +45029,7 @@ func (c *KeelHTTPClient) GetDashboardProjectConnectorUsageV1DashboardProjectsPro
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectCostForecastV1DashboardProjectsProjectIdCostForecastGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45041,7 +45041,7 @@ func (c *KeelHTTPClient) GetDashboardProjectCostForecastV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectCostPermitsV1DashboardProjectsProjectIdCostPermitsGet(ctx context.Context, projectId string, params *GetDashboardProjectCostPermitsV1DashboardProjectsProjectIdCostPermitsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45053,7 +45053,7 @@ func (c *KeelHTTPClient) GetDashboardProjectCostPermitsV1DashboardProjectsProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardProjectCostPermitV1DashboardProjectsProjectIdCostPermitsPostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45065,7 +45065,7 @@ func (c *KeelHTTPClient) CreateDashboardProjectCostPermitV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardProjectCostPermitV1DashboardProjectsProjectIdCostPermitsPost(ctx context.Context, projectId string, body CreateDashboardProjectCostPermitV1DashboardProjectsProjectIdCostPermitsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45077,7 +45077,7 @@ func (c *KeelHTTPClient) CreateDashboardProjectCostPermitV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectCostPermitV1DashboardProjectsProjectIdCostPermitsCostPermitIdGet(ctx context.Context, projectId string, costPermitId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45089,7 +45089,7 @@ func (c *KeelHTTPClient) GetDashboardProjectCostPermitV1DashboardProjectsProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ExtendDashboardProjectCostPermitV1DashboardProjectsProjectIdCostPermitsCostPermitIdExtendPostWithBody(ctx context.Context, projectId string, costPermitId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45101,7 +45101,7 @@ func (c *KeelHTTPClient) ExtendDashboardProjectCostPermitV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ExtendDashboardProjectCostPermitV1DashboardProjectsProjectIdCostPermitsCostPermitIdExtendPost(ctx context.Context, projectId string, costPermitId openapi_types.UUID, body ExtendDashboardProjectCostPermitV1DashboardProjectsProjectIdCostPermitsCostPermitIdExtendPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45113,7 +45113,7 @@ func (c *KeelHTTPClient) ExtendDashboardProjectCostPermitV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45125,7 +45125,7 @@ func (c *KeelHTTPClient) PatchProjectDualControlStateV1DashboardProjectsProjectI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatch(ctx context.Context, projectId openapi_types.UUID, body PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45137,7 +45137,7 @@ func (c *KeelHTTPClient) PatchProjectDualControlStateV1DashboardProjectsProjectI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetProjectEvidencePrivacyV1DashboardProjectsProjectIdEvidencePrivacyGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45149,7 +45149,7 @@ func (c *KeelHTTPClient) GetProjectEvidencePrivacyV1DashboardProjectsProjectIdEv
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetProjectEvidencePrivacyV1DashboardProjectsProjectIdEvidencePrivacyPatchWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45161,7 +45161,7 @@ func (c *KeelHTTPClient) SetProjectEvidencePrivacyV1DashboardProjectsProjectIdEv
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetProjectEvidencePrivacyV1DashboardProjectsProjectIdEvidencePrivacyPatch(ctx context.Context, projectId string, body SetProjectEvidencePrivacyV1DashboardProjectsProjectIdEvidencePrivacyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45173,7 +45173,7 @@ func (c *KeelHTTPClient) SetProjectEvidencePrivacyV1DashboardProjectsProjectIdEv
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectExecutionV1DashboardProjectsProjectIdExecutionGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45185,7 +45185,7 @@ func (c *KeelHTTPClient) GetDashboardProjectExecutionV1DashboardProjectsProjectI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateDashboardProjectExecutionV1DashboardProjectsProjectIdExecutionPatchWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45197,7 +45197,7 @@ func (c *KeelHTTPClient) UpdateDashboardProjectExecutionV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateDashboardProjectExecutionV1DashboardProjectsProjectIdExecutionPatch(ctx context.Context, projectId string, body UpdateDashboardProjectExecutionV1DashboardProjectsProjectIdExecutionPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45209,7 +45209,7 @@ func (c *KeelHTTPClient) UpdateDashboardProjectExecutionV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DashboardGatewayPermitCheckV1DashboardProjectsProjectIdGatewayPermitCheckPostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45221,7 +45221,7 @@ func (c *KeelHTTPClient) DashboardGatewayPermitCheckV1DashboardProjectsProjectId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DashboardGatewayPermitCheckV1DashboardProjectsProjectIdGatewayPermitCheckPost(ctx context.Context, projectId string, body DashboardGatewayPermitCheckV1DashboardProjectsProjectIdGatewayPermitCheckPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45233,7 +45233,7 @@ func (c *KeelHTTPClient) DashboardGatewayPermitCheckV1DashboardProjectsProjectId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DashboardGatewayTestExecutionV1DashboardProjectsProjectIdGatewayTestExecutionPostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45245,7 +45245,7 @@ func (c *KeelHTTPClient) DashboardGatewayTestExecutionV1DashboardProjectsProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DashboardGatewayTestExecutionV1DashboardProjectsProjectIdGatewayTestExecutionPost(ctx context.Context, projectId string, body DashboardGatewayTestExecutionV1DashboardProjectsProjectIdGatewayTestExecutionPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45257,7 +45257,7 @@ func (c *KeelHTTPClient) DashboardGatewayTestExecutionV1DashboardProjectsProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetGovernanceEventImpactV1DashboardProjectsProjectIdGovernanceEventsEventIdImpactGet(ctx context.Context, projectId string, eventId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45269,7 +45269,7 @@ func (c *KeelHTTPClient) GetGovernanceEventImpactV1DashboardProjectsProjectIdGov
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardGovernanceEventsV1DashboardProjectsProjectIdGovernanceEventsGet(ctx context.Context, projectId string, params *ListDashboardGovernanceEventsV1DashboardProjectsProjectIdGovernanceEventsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45281,7 +45281,7 @@ func (c *KeelHTTPClient) ListDashboardGovernanceEventsV1DashboardProjectsProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) StreamDashboardProjectGovernanceEventsV1DashboardProjectsProjectIdGovernanceEventsStreamGet(ctx context.Context, projectId string, params *StreamDashboardProjectGovernanceEventsV1DashboardProjectsProjectIdGovernanceEventsStreamGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45293,7 +45293,7 @@ func (c *KeelHTTPClient) StreamDashboardProjectGovernanceEventsV1DashboardProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardGovernanceEventV1DashboardProjectsProjectIdGovernanceEventsEventIdGet(ctx context.Context, projectId string, eventId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45305,7 +45305,7 @@ func (c *KeelHTTPClient) GetDashboardGovernanceEventV1DashboardProjectsProjectId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardAuditIntegrityV1DashboardProjectsProjectIdGovernanceIntegrityGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45317,7 +45317,7 @@ func (c *KeelHTTPClient) GetDashboardAuditIntegrityV1DashboardProjectsProjectIdG
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetProjectProviderHealthV1DashboardProjectsProjectIdHealthProvidersGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45329,7 +45329,7 @@ func (c *KeelHTTPClient) GetProjectProviderHealthV1DashboardProjectsProjectIdHea
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) TriggerProviderHealthCheckV1DashboardProjectsProjectIdHealthProvidersProviderCheckPost(ctx context.Context, projectId string, provider string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45341,7 +45341,7 @@ func (c *KeelHTTPClient) TriggerProviderHealthCheckV1DashboardProjectsProjectIdH
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeleteDashboardProjectLangfuseIntegrationV1DashboardProjectsProjectIdIntegrationsLangfuseDelete(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45353,7 +45353,7 @@ func (c *KeelHTTPClient) DeleteDashboardProjectLangfuseIntegrationV1DashboardPro
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectLangfuseIntegrationV1DashboardProjectsProjectIdIntegrationsLangfuseGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45365,7 +45365,7 @@ func (c *KeelHTTPClient) GetDashboardProjectLangfuseIntegrationV1DashboardProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ConnectDashboardProjectLangfuseIntegrationV1DashboardProjectsProjectIdIntegrationsLangfusePostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45377,7 +45377,7 @@ func (c *KeelHTTPClient) ConnectDashboardProjectLangfuseIntegrationV1DashboardPr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ConnectDashboardProjectLangfuseIntegrationV1DashboardProjectsProjectIdIntegrationsLangfusePost(ctx context.Context, projectId string, body ConnectDashboardProjectLangfuseIntegrationV1DashboardProjectsProjectIdIntegrationsLangfusePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45389,7 +45389,7 @@ func (c *KeelHTTPClient) ConnectDashboardProjectLangfuseIntegrationV1DashboardPr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) TestDashboardProjectLangfuseIntegrationV1DashboardProjectsProjectIdIntegrationsLangfuseTestPost(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45401,7 +45401,7 @@ func (c *KeelHTTPClient) TestDashboardProjectLangfuseIntegrationV1DashboardProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectOpentelemetryIntegrationV1DashboardProjectsProjectIdIntegrationsOpentelemetryGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45413,7 +45413,7 @@ func (c *KeelHTTPClient) GetDashboardProjectOpentelemetryIntegrationV1DashboardP
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateDashboardProjectOpentelemetryIntegrationV1DashboardProjectsProjectIdIntegrationsOpentelemetryPutWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45425,7 +45425,7 @@ func (c *KeelHTTPClient) UpdateDashboardProjectOpentelemetryIntegrationV1Dashboa
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateDashboardProjectOpentelemetryIntegrationV1DashboardProjectsProjectIdIntegrationsOpentelemetryPut(ctx context.Context, projectId string, body UpdateDashboardProjectOpentelemetryIntegrationV1DashboardProjectsProjectIdIntegrationsOpentelemetryPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45437,7 +45437,7 @@ func (c *KeelHTTPClient) UpdateDashboardProjectOpentelemetryIntegrationV1Dashboa
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) TestDashboardProjectOpentelemetryIntegrationV1DashboardProjectsProjectIdIntegrationsOpentelemetryTestPost(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45449,7 +45449,7 @@ func (c *KeelHTTPClient) TestDashboardProjectOpentelemetryIntegrationV1Dashboard
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeleteDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkDelete(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45461,7 +45461,7 @@ func (c *KeelHTTPClient) DeleteDashboardProjectSplunkIntegrationV1DashboardProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45473,7 +45473,7 @@ func (c *KeelHTTPClient) GetDashboardProjectSplunkIntegrationV1DashboardProjects
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45485,7 +45485,7 @@ func (c *KeelHTTPClient) UpsertDashboardProjectSplunkIntegrationV1DashboardProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPost(ctx context.Context, projectId string, body UpsertDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45497,7 +45497,7 @@ func (c *KeelHTTPClient) UpsertDashboardProjectSplunkIntegrationV1DashboardProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateDashboardProjectSplunkEventTypesV1DashboardProjectsProjectIdIntegrationsSplunkEventTypesPatchWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45509,7 +45509,7 @@ func (c *KeelHTTPClient) UpdateDashboardProjectSplunkEventTypesV1DashboardProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateDashboardProjectSplunkEventTypesV1DashboardProjectsProjectIdIntegrationsSplunkEventTypesPatch(ctx context.Context, projectId string, body UpdateDashboardProjectSplunkEventTypesV1DashboardProjectsProjectIdIntegrationsSplunkEventTypesPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45521,7 +45521,7 @@ func (c *KeelHTTPClient) UpdateDashboardProjectSplunkEventTypesV1DashboardProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) TestDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkTestPostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45533,7 +45533,7 @@ func (c *KeelHTTPClient) TestDashboardProjectSplunkIntegrationV1DashboardProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) TestDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkTestPost(ctx context.Context, projectId string, body TestDashboardProjectSplunkIntegrationV1DashboardProjectsProjectIdIntegrationsSplunkTestPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45545,7 +45545,7 @@ func (c *KeelHTTPClient) TestDashboardProjectSplunkIntegrationV1DashboardProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardLatestIntegrityCheckpointV1DashboardProjectsProjectIdIntegrityLatestCheckpointGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45557,7 +45557,7 @@ func (c *KeelHTTPClient) GetDashboardLatestIntegrityCheckpointV1DashboardProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostInvestigationReportV1DashboardProjectsProjectIdInvestigationsReportPostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45569,7 +45569,7 @@ func (c *KeelHTTPClient) PostInvestigationReportV1DashboardProjectsProjectIdInve
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostInvestigationReportV1DashboardProjectsProjectIdInvestigationsReportPost(ctx context.Context, projectId string, body PostInvestigationReportV1DashboardProjectsProjectIdInvestigationsReportPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45581,7 +45581,7 @@ func (c *KeelHTTPClient) PostInvestigationReportV1DashboardProjectsProjectIdInve
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRulesGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45593,7 +45593,7 @@ func (c *KeelHTTPClient) GetDashboardKeelRulesV1DashboardProjectsProjectIdKeelRu
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardM1EnforcementGapV1DashboardProjectsProjectIdM1EnforcementGapGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45605,7 +45605,7 @@ func (c *KeelHTTPClient) GetDashboardM1EnforcementGapV1DashboardProjectsProjectI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardM1RevokePreviewV1DashboardProjectsProjectIdM1RevokePreviewGet(ctx context.Context, projectId string, params *GetDashboardM1RevokePreviewV1DashboardProjectsProjectIdM1RevokePreviewGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45617,7 +45617,7 @@ func (c *KeelHTTPClient) GetDashboardM1RevokePreviewV1DashboardProjectsProjectId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardProjectMcpServersV1DashboardProjectsProjectIdMcpServersGet(ctx context.Context, projectId string, params *ListDashboardProjectMcpServersV1DashboardProjectsProjectIdMcpServersGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45629,7 +45629,7 @@ func (c *KeelHTTPClient) ListDashboardProjectMcpServersV1DashboardProjectsProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45641,7 +45641,7 @@ func (c *KeelHTTPClient) CreateDashboardProjectMcpServerV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPost(ctx context.Context, projectId string, body CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45653,7 +45653,7 @@ func (c *KeelHTTPClient) CreateDashboardProjectMcpServerV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGet(ctx context.Context, projectId string, serverId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45665,7 +45665,7 @@ func (c *KeelHTTPClient) GetDashboardUnknownToolSettingV1DashboardProjectsProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBody(ctx context.Context, projectId string, serverId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45677,7 +45677,7 @@ func (c *KeelHTTPClient) PutDashboardUnknownToolSettingV1DashboardProjectsProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPut(ctx context.Context, projectId string, serverId string, body PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45689,7 +45689,7 @@ func (c *KeelHTTPClient) PutDashboardUnknownToolSettingV1DashboardProjectsProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeleteDashboardProjectMcpServerCompatV1DashboardProjectsProjectIdMcpServersServerRefDelete(ctx context.Context, projectId string, serverRef string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45701,7 +45701,7 @@ func (c *KeelHTTPClient) DeleteDashboardProjectMcpServerCompatV1DashboardProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchWithBody(ctx context.Context, projectId string, serverRef string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45713,7 +45713,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectMcpServerV1DashboardProjectsProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatch(ctx context.Context, projectId string, serverRef string, body PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45725,7 +45725,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectMcpServerV1DashboardProjectsProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePost(ctx context.Context, projectId string, serverRef string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45737,7 +45737,7 @@ func (c *KeelHTTPClient) ArchiveDashboardProjectMcpServerV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardProjectMcpServerDecisionsV1DashboardProjectsProjectIdMcpServersServerRefDecisionsGet(ctx context.Context, projectId string, serverRef string, params *ListDashboardProjectMcpServerDecisionsV1DashboardProjectsProjectIdMcpServersServerRefDecisionsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45749,7 +45749,7 @@ func (c *KeelHTTPClient) ListDashboardProjectMcpServerDecisionsV1DashboardProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DisableDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefDisablePost(ctx context.Context, projectId string, serverRef string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45761,7 +45761,7 @@ func (c *KeelHTTPClient) DisableDashboardProjectMcpServerV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) EnableDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefEnablePost(ctx context.Context, projectId string, serverRef string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45773,7 +45773,7 @@ func (c *KeelHTTPClient) EnableDashboardProjectMcpServerV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardProjectMcpServerExecutionsV1DashboardProjectsProjectIdMcpServersServerRefExecutionsGet(ctx context.Context, projectId string, serverRef string, params *ListDashboardProjectMcpServerExecutionsV1DashboardProjectsProjectIdMcpServersServerRefExecutionsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45785,7 +45785,7 @@ func (c *KeelHTTPClient) ListDashboardProjectMcpServerExecutionsV1DashboardProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeleteDashboardProjectMcpServerSecretEndpointV1DashboardProjectsProjectIdMcpServersServerRefSecretDelete(ctx context.Context, projectId string, serverRef string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45797,7 +45797,7 @@ func (c *KeelHTTPClient) DeleteDashboardProjectMcpServerSecretEndpointV1Dashboar
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectMcpServerSecretEndpointV1DashboardProjectsProjectIdMcpServersServerRefSecretGet(ctx context.Context, projectId string, serverRef string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45809,7 +45809,7 @@ func (c *KeelHTTPClient) GetDashboardProjectMcpServerSecretEndpointV1DashboardPr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetDashboardProjectMcpServerSecretEndpointV1DashboardProjectsProjectIdMcpServersServerRefSecretPutWithBody(ctx context.Context, projectId string, serverRef string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45821,7 +45821,7 @@ func (c *KeelHTTPClient) SetDashboardProjectMcpServerSecretEndpointV1DashboardPr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetDashboardProjectMcpServerSecretEndpointV1DashboardProjectsProjectIdMcpServersServerRefSecretPut(ctx context.Context, projectId string, serverRef string, body SetDashboardProjectMcpServerSecretEndpointV1DashboardProjectsProjectIdMcpServersServerRefSecretPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45833,7 +45833,7 @@ func (c *KeelHTTPClient) SetDashboardProjectMcpServerSecretEndpointV1DashboardPr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpServersServerRefToolContractsGet(ctx context.Context, projectId string, serverRef string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45845,7 +45845,7 @@ func (c *KeelHTTPClient) ListDashboardProjectMcpToolContractsV1DashboardProjects
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpServersServerRefToolContractsDiscoverPostWithBody(ctx context.Context, projectId string, serverRef string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45857,7 +45857,7 @@ func (c *KeelHTTPClient) DiscoverDashboardProjectMcpToolContractsV1DashboardProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpServersServerRefToolContractsDiscoverPost(ctx context.Context, projectId string, serverRef string, body DiscoverDashboardProjectMcpToolContractsV1DashboardProjectsProjectIdMcpServersServerRefToolContractsDiscoverPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45869,7 +45869,7 @@ func (c *KeelHTTPClient) DiscoverDashboardProjectMcpToolContractsV1DashboardProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardUnknownToolSettingsV1DashboardProjectsProjectIdMcpUnknownToolsGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45881,7 +45881,7 @@ func (c *KeelHTTPClient) ListDashboardUnknownToolSettingsV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardObservabilityAnomaliesV1DashboardProjectsProjectIdObservabilityAnomaliesGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45893,7 +45893,7 @@ func (c *KeelHTTPClient) GetDashboardObservabilityAnomaliesV1DashboardProjectsPr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardAnomalyStatsV1DashboardProjectsProjectIdObservabilityAnomalyStatsGet(ctx context.Context, projectId string, params *GetDashboardAnomalyStatsV1DashboardProjectsProjectIdObservabilityAnomalyStatsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45905,7 +45905,7 @@ func (c *KeelHTTPClient) GetDashboardAnomalyStatsV1DashboardProjectsProjectIdObs
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListProjectPendingChangesV1DashboardProjectsProjectIdPendingChangesGet(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45917,7 +45917,7 @@ func (c *KeelHTTPClient) ListProjectPendingChangesV1DashboardProjectsProjectIdPe
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostWithBody(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45929,7 +45929,7 @@ func (c *KeelHTTPClient) ApproveProjectPendingChangeV1DashboardProjectsProjectId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePost(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, body ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45941,7 +45941,7 @@ func (c *KeelHTTPClient) ApproveProjectPendingChangeV1DashboardProjectsProjectId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdRejectPostWithBody(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45953,7 +45953,7 @@ func (c *KeelHTTPClient) RejectProjectPendingChangeV1DashboardProjectsProjectIdP
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdRejectPost(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, body RejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdRejectPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45965,7 +45965,7 @@ func (c *KeelHTTPClient) RejectProjectPendingChangeV1DashboardProjectsProjectIdP
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGet(ctx context.Context, projectId string, params *ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45977,7 +45977,7 @@ func (c *KeelHTTPClient) ExportDashboardDecisionRecordsV1DashboardProjectsProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGet(ctx context.Context, projectId string, params *ListDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45989,7 +45989,7 @@ func (c *KeelHTTPClient) ListDashboardPermitAgentGroupsV1DashboardProjectsProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SearchDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsSearchGet(ctx context.Context, projectId string, params *SearchDashboardPermitAgentGroupsV1DashboardProjectsProjectIdPermitGroupsAgentsSearchGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46001,7 +46001,7 @@ func (c *KeelHTTPClient) SearchDashboardPermitAgentGroupsV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardPermitAgentActionsV1DashboardProjectsProjectIdPermitGroupsAgentsPrincipalIdActionsGet(ctx context.Context, projectId string, principalId string, params *ListDashboardPermitAgentActionsV1DashboardProjectsProjectIdPermitGroupsAgentsPrincipalIdActionsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46013,7 +46013,7 @@ func (c *KeelHTTPClient) ListDashboardPermitAgentActionsV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardPermitAgentChildrenV1DashboardProjectsProjectIdPermitGroupsAgentsPrincipalIdChildrenGet(ctx context.Context, projectId string, principalId string, params *ListDashboardPermitAgentChildrenV1DashboardProjectsProjectIdPermitGroupsAgentsPrincipalIdChildrenGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46025,7 +46025,7 @@ func (c *KeelHTTPClient) ListDashboardPermitAgentChildrenV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGet(ctx context.Context, projectId string, params *ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46037,7 +46037,7 @@ func (c *KeelHTTPClient) ListDashboardProjectPermitsV1DashboardProjectsProjectId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardProjectPermitDryRunV1DashboardProjectsProjectIdPermitsDryRunPostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46049,7 +46049,7 @@ func (c *KeelHTTPClient) CreateDashboardProjectPermitDryRunV1DashboardProjectsPr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardProjectPermitDryRunV1DashboardProjectsProjectIdPermitsDryRunPost(ctx context.Context, projectId string, body CreateDashboardProjectPermitDryRunV1DashboardProjectsProjectIdPermitsDryRunPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46061,7 +46061,7 @@ func (c *KeelHTTPClient) CreateDashboardProjectPermitDryRunV1DashboardProjectsPr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectPermitByIdV1DashboardProjectsProjectIdPermitsPermitIdGet(ctx context.Context, projectId string, permitId string, params *GetDashboardProjectPermitByIdV1DashboardProjectsProjectIdPermitsPermitIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46073,7 +46073,7 @@ func (c *KeelHTTPClient) GetDashboardProjectPermitByIdV1DashboardProjectsProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectPermitHumanArtifactV1DashboardProjectsProjectIdPermitsPermitIdArtifactGet(ctx context.Context, projectId string, permitId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46085,7 +46085,7 @@ func (c *KeelHTTPClient) GetDashboardProjectPermitHumanArtifactV1DashboardProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DownloadDashboardProjectPermitArtifactV1DashboardProjectsProjectIdPermitsPermitIdArtifactDownloadGet(ctx context.Context, projectId string, permitId string, params *DownloadDashboardProjectPermitArtifactV1DashboardProjectsProjectIdPermitsPermitIdArtifactDownloadGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46097,7 +46097,7 @@ func (c *KeelHTTPClient) DownloadDashboardProjectPermitArtifactV1DashboardProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardProjectPermitAttestationV1DashboardProjectsProjectIdPermitsPermitIdAttestPostWithBody(ctx context.Context, projectId string, permitId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46109,7 +46109,7 @@ func (c *KeelHTTPClient) CreateDashboardProjectPermitAttestationV1DashboardProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardProjectPermitAttestationV1DashboardProjectsProjectIdPermitsPermitIdAttestPost(ctx context.Context, projectId string, permitId string, body CreateDashboardProjectPermitAttestationV1DashboardProjectsProjectIdPermitsPermitIdAttestPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46121,7 +46121,7 @@ func (c *KeelHTTPClient) CreateDashboardProjectPermitAttestationV1DashboardProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectPermitAuditBundleV1DashboardProjectsProjectIdPermitsPermitIdBundleGet(ctx context.Context, projectId string, permitId string, params *GetDashboardProjectPermitAuditBundleV1DashboardProjectsProjectIdPermitsPermitIdBundleGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46133,7 +46133,7 @@ func (c *KeelHTTPClient) GetDashboardProjectPermitAuditBundleV1DashboardProjects
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CloseDashboardProjectWorkPermitV1DashboardProjectsProjectIdPermitsPermitIdClosePostWithBody(ctx context.Context, projectId string, permitId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46145,7 +46145,7 @@ func (c *KeelHTTPClient) CloseDashboardProjectWorkPermitV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CloseDashboardProjectWorkPermitV1DashboardProjectsProjectIdPermitsPermitIdClosePost(ctx context.Context, projectId string, permitId string, body CloseDashboardProjectWorkPermitV1DashboardProjectsProjectIdPermitsPermitIdClosePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46157,7 +46157,7 @@ func (c *KeelHTTPClient) CloseDashboardProjectWorkPermitV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetPermitCoSignatureContextV1DashboardProjectsProjectIdPermitsPermitIdCoSignatureContextGet(ctx context.Context, projectId string, permitId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46169,7 +46169,7 @@ func (c *KeelHTTPClient) GetPermitCoSignatureContextV1DashboardProjectsProjectId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeletePermitDisclosureV1DashboardProjectsProjectIdPermitsPermitIdDisclosureMaterialDelete(ctx context.Context, projectId string, permitId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46181,7 +46181,7 @@ func (c *KeelHTTPClient) DeletePermitDisclosureV1DashboardProjectsProjectIdPermi
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardProjectPermitEvidenceV1DashboardProjectsProjectIdPermitsPermitIdEvidenceGet(ctx context.Context, projectId string, permitId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46193,7 +46193,7 @@ func (c *KeelHTTPClient) ListDashboardProjectPermitEvidenceV1DashboardProjectsPr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardProjectPermitEvidenceV1DashboardProjectsProjectIdPermitsPermitIdEvidencePostWithBody(ctx context.Context, projectId string, permitId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46205,7 +46205,7 @@ func (c *KeelHTTPClient) CreateDashboardProjectPermitEvidenceV1DashboardProjects
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardProjectPermitEvidenceV1DashboardProjectsProjectIdPermitsPermitIdEvidencePost(ctx context.Context, projectId string, permitId string, body CreateDashboardProjectPermitEvidenceV1DashboardProjectsProjectIdPermitsPermitIdEvidencePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46217,7 +46217,7 @@ func (c *KeelHTTPClient) CreateDashboardProjectPermitEvidenceV1DashboardProjects
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectPermitLineageV1DashboardProjectsProjectIdPermitsPermitIdLineageGet(ctx context.Context, projectId string, permitId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46229,7 +46229,7 @@ func (c *KeelHTTPClient) GetDashboardProjectPermitLineageV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectPermitReceiptV1DashboardProjectsProjectIdPermitsPermitIdReceiptGet(ctx context.Context, projectId string, permitId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46241,7 +46241,7 @@ func (c *KeelHTTPClient) GetDashboardProjectPermitReceiptV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectPermitReplayV1DashboardProjectsProjectIdPermitsPermitIdReplayGet(ctx context.Context, projectId string, permitId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46253,7 +46253,7 @@ func (c *KeelHTTPClient) GetDashboardProjectPermitReplayV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectPermitReviewV1DashboardProjectsProjectIdPermitsPermitIdReviewGet(ctx context.Context, projectId string, permitId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46265,7 +46265,7 @@ func (c *KeelHTTPClient) GetDashboardProjectPermitReviewV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListPermitReviewerIdentitiesV1DashboardProjectsProjectIdPermitsPermitIdReviewerIdentitiesGet(ctx context.Context, projectId string, permitId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46277,7 +46277,7 @@ func (c *KeelHTTPClient) ListPermitReviewerIdentitiesV1DashboardProjectsProjectI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RevokeDashboardProjectPermitV1DashboardProjectsProjectIdPermitsPermitIdRevokePostWithBody(ctx context.Context, projectId string, permitId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46289,7 +46289,7 @@ func (c *KeelHTTPClient) RevokeDashboardProjectPermitV1DashboardProjectsProjectI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RevokeDashboardProjectPermitV1DashboardProjectsProjectIdPermitsPermitIdRevokePost(ctx context.Context, projectId string, permitId string, body RevokeDashboardProjectPermitV1DashboardProjectsProjectIdPermitsPermitIdRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46301,7 +46301,7 @@ func (c *KeelHTTPClient) RevokeDashboardProjectPermitV1DashboardProjectsProjectI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectPermitLifecycleV1DashboardProjectsProjectIdPermitsPermitIdTimelineGet(ctx context.Context, projectId string, permitId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46313,7 +46313,7 @@ func (c *KeelHTTPClient) GetDashboardProjectPermitLifecycleV1DashboardProjectsPr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselineGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46325,7 +46325,7 @@ func (c *KeelHTTPClient) GetDashboardProjectPlatformBaselineV1DashboardProjectsP
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46337,7 +46337,7 @@ func (c *KeelHTTPClient) UpdateDashboardProjectPlatformBaselineV1DashboardProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatch(ctx context.Context, projectId string, body UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46349,7 +46349,7 @@ func (c *KeelHTTPClient) UpdateDashboardProjectPlatformBaselineV1DashboardProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardProjectPoliciesV1DashboardProjectsProjectIdPoliciesGet(ctx context.Context, projectId openapi_types.UUID, params *ListDashboardProjectPoliciesV1DashboardProjectsProjectIdPoliciesGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46361,7 +46361,7 @@ func (c *KeelHTTPClient) ListDashboardProjectPoliciesV1DashboardProjectsProjectI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46373,7 +46373,7 @@ func (c *KeelHTTPClient) CreateDashboardProjectPolicyV1DashboardProjectsProjectI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPost(ctx context.Context, projectId openapi_types.UUID, body CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46385,7 +46385,7 @@ func (c *KeelHTTPClient) CreateDashboardProjectPolicyV1DashboardProjectsProjectI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithBody(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46397,7 +46397,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectPolicyV1DashboardProjectsProjectId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatch(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, body PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46409,7 +46409,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectPolicyV1DashboardProjectsProjectId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDelete(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46421,7 +46421,7 @@ func (c *KeelHTTPClient) DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPut(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46433,7 +46433,7 @@ func (c *KeelHTTPClient) PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolic
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePost(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46445,7 +46445,7 @@ func (c *KeelHTTPClient) ArchiveDashboardProjectPolicyV1DashboardProjectsProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDelete(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46457,7 +46457,7 @@ func (c *KeelHTTPClient) ClearDashboardProjectPolicyV1DashboardProjectsProjectId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46469,7 +46469,7 @@ func (c *KeelHTTPClient) GetDashboardProjectPolicyV1DashboardProjectsProjectIdPo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46481,7 +46481,7 @@ func (c *KeelHTTPClient) UpdateDashboardProjectPolicyV1DashboardProjectsProjectI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatch(ctx context.Context, projectId string, body UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46493,7 +46493,7 @@ func (c *KeelHTTPClient) UpdateDashboardProjectPolicyV1DashboardProjectsProjectI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardPolicyAuthoringCatalogV1DashboardProjectsProjectIdPolicyAuthoringCatalogGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46505,7 +46505,7 @@ func (c *KeelHTTPClient) GetDashboardPolicyAuthoringCatalogV1DashboardProjectsPr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SimulateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringSimulatePostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46517,7 +46517,7 @@ func (c *KeelHTTPClient) SimulateDashboardPolicyAuthoringDocumentV1DashboardProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SimulateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringSimulatePost(ctx context.Context, projectId string, body SimulateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringSimulatePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46529,7 +46529,7 @@ func (c *KeelHTTPClient) SimulateDashboardPolicyAuthoringDocumentV1DashboardProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46541,7 +46541,7 @@ func (c *KeelHTTPClient) ValidateDashboardPolicyAuthoringDocumentV1DashboardProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePost(ctx context.Context, projectId string, body ValidateDashboardPolicyAuthoringDocumentV1DashboardProjectsProjectIdPolicyAuthoringValidatePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46553,7 +46553,7 @@ func (c *KeelHTTPClient) ValidateDashboardPolicyAuthoringDocumentV1DashboardProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGet(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46565,7 +46565,7 @@ func (c *KeelHTTPClient) ListPolicySuggestionsV1DashboardProjectsProjectIdPolicy
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost(ctx context.Context, projectId openapi_types.UUID, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46577,7 +46577,7 @@ func (c *KeelHTTPClient) UndoPolicySuggestionV1DashboardProjectsProjectIdPolicyS
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBody(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46589,7 +46589,7 @@ func (c *KeelHTTPClient) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolic
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46601,7 +46601,7 @@ func (c *KeelHTTPClient) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolic
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBody(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46613,7 +46613,7 @@ func (c *KeelHTTPClient) DismissPolicySuggestionV1DashboardProjectsProjectIdPoli
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPost(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46625,7 +46625,7 @@ func (c *KeelHTTPClient) DismissPolicySuggestionV1DashboardProjectsProjectIdPoli
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGet(ctx context.Context, projectId string, params *GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46637,7 +46637,7 @@ func (c *KeelHTTPClient) GetDashboardProjectPromptAnalyticsV1DashboardProjectsPr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardProjectProviderKeysV1DashboardProjectsProjectIdProvidersGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46649,7 +46649,7 @@ func (c *KeelHTTPClient) ListDashboardProjectProviderKeysV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeleteDashboardProjectProviderKeyV1DashboardProjectsProjectIdProvidersProviderKeyDelete(ctx context.Context, projectId string, provider DeleteDashboardProjectProviderKeyV1DashboardProjectsProjectIdProvidersProviderKeyDeleteParamsProvider, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46661,7 +46661,7 @@ func (c *KeelHTTPClient) DeleteDashboardProjectProviderKeyV1DashboardProjectsPro
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetDashboardProjectProviderKeyV1DashboardProjectsProjectIdProvidersProviderKeyPutWithBody(ctx context.Context, projectId string, provider SetDashboardProjectProviderKeyV1DashboardProjectsProjectIdProvidersProviderKeyPutParamsProvider, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46673,7 +46673,7 @@ func (c *KeelHTTPClient) SetDashboardProjectProviderKeyV1DashboardProjectsProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetDashboardProjectProviderKeyV1DashboardProjectsProjectIdProvidersProviderKeyPut(ctx context.Context, projectId string, provider SetDashboardProjectProviderKeyV1DashboardProjectsProjectIdProvidersProviderKeyPutParamsProvider, body SetDashboardProjectProviderKeyV1DashboardProjectsProjectIdProvidersProviderKeyPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46685,7 +46685,7 @@ func (c *KeelHTTPClient) SetDashboardProjectProviderKeyV1DashboardProjectsProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) TestDashboardProjectProviderKeyV1DashboardProjectsProjectIdProvidersProviderTestPost(ctx context.Context, projectId string, provider TestDashboardProjectProviderKeyV1DashboardProjectsProjectIdProvidersProviderTestPostParamsProvider, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46697,7 +46697,7 @@ func (c *KeelHTTPClient) TestDashboardProjectProviderKeyV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectReviewSheetV1DashboardProjectsProjectIdReviewSheetGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46709,7 +46709,7 @@ func (c *KeelHTTPClient) GetDashboardProjectReviewSheetV1DashboardProjectsProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectReviewSheetV1DashboardProjectsProjectIdReviewSheetPatchWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46721,7 +46721,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectReviewSheetV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectReviewSheetV1DashboardProjectsProjectIdReviewSheetPatch(ctx context.Context, projectId string, body PatchDashboardProjectReviewSheetV1DashboardProjectsProjectIdReviewSheetPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46733,7 +46733,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectReviewSheetV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardProjectTestReviewV1DashboardProjectsProjectIdReviewSheetTestReviewsPostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46745,7 +46745,7 @@ func (c *KeelHTTPClient) CreateDashboardProjectTestReviewV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateDashboardProjectTestReviewV1DashboardProjectsProjectIdReviewSheetTestReviewsPost(ctx context.Context, projectId string, body CreateDashboardProjectTestReviewV1DashboardProjectsProjectIdReviewSheetTestReviewsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46757,7 +46757,7 @@ func (c *KeelHTTPClient) CreateDashboardProjectTestReviewV1DashboardProjectsProj
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectReviewWindowV1DashboardProjectsProjectIdReviewWindowGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46769,7 +46769,7 @@ func (c *KeelHTTPClient) GetDashboardProjectReviewWindowV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectReviewWindowV1DashboardProjectsProjectIdReviewWindowPatchWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46781,7 +46781,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectReviewWindowV1DashboardProjectsPro
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchDashboardProjectReviewWindowV1DashboardProjectsProjectIdReviewWindowPatch(ctx context.Context, projectId string, body PatchDashboardProjectReviewWindowV1DashboardProjectsProjectIdReviewWindowPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46793,7 +46793,7 @@ func (c *KeelHTTPClient) PatchDashboardProjectReviewWindowV1DashboardProjectsPro
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDecisionReviewerIdentityV1DashboardProjectsProjectIdReviewsReviewIdDecisionsDecisionIdReviewerIdentityGet(ctx context.Context, projectId string, reviewId string, decisionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46805,7 +46805,7 @@ func (c *KeelHTTPClient) GetDecisionReviewerIdentityV1DashboardProjectsProjectId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardSandboxScenariosV1DashboardProjectsProjectIdSandboxScenariosGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46817,7 +46817,7 @@ func (c *KeelHTTPClient) ListDashboardSandboxScenariosV1DashboardProjectsProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RunDashboardSandboxScenarioV1DashboardProjectsProjectIdSandboxScenariosRunPostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46829,7 +46829,7 @@ func (c *KeelHTTPClient) RunDashboardSandboxScenarioV1DashboardProjectsProjectId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RunDashboardSandboxScenarioV1DashboardProjectsProjectIdSandboxScenariosRunPost(ctx context.Context, projectId string, body RunDashboardSandboxScenarioV1DashboardProjectsProjectIdSandboxScenariosRunPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46841,7 +46841,7 @@ func (c *KeelHTTPClient) RunDashboardSandboxScenarioV1DashboardProjectsProjectId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardSessionActionLedgerV1DashboardProjectsProjectIdSessionsSessionIdActionLedgerGet(ctx context.Context, projectId string, sessionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46853,7 +46853,7 @@ func (c *KeelHTTPClient) GetDashboardSessionActionLedgerV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) StreamDashboardSessionEventsV1DashboardProjectsProjectIdSessionsSessionIdEventsGet(ctx context.Context, projectId string, sessionId string, params *StreamDashboardSessionEventsV1DashboardProjectsProjectIdSessionsSessionIdEventsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46865,7 +46865,7 @@ func (c *KeelHTTPClient) StreamDashboardSessionEventsV1DashboardProjectsProjectI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UnarchiveDashboardProjectV1DashboardProjectsProjectIdUnarchivePost(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46877,7 +46877,7 @@ func (c *KeelHTTPClient) UnarchiveDashboardProjectV1DashboardProjectsProjectIdUn
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectUsageSummaryV1DashboardProjectsProjectIdUsageGet(ctx context.Context, projectId string, params *GetDashboardProjectUsageSummaryV1DashboardProjectsProjectIdUsageGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46889,7 +46889,7 @@ func (c *KeelHTTPClient) GetDashboardProjectUsageSummaryV1DashboardProjectsProje
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectUsageSummaryRollupV1DashboardProjectsProjectIdUsageSummaryGet(ctx context.Context, projectId string, params *GetDashboardProjectUsageSummaryRollupV1DashboardProjectsProjectIdUsageSummaryGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46901,7 +46901,7 @@ func (c *KeelHTTPClient) GetDashboardProjectUsageSummaryRollupV1DashboardProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) LookupDashboardWorkbenchEventV1DashboardProjectsProjectIdWorkbenchLookupGet(ctx context.Context, projectId string, params *LookupDashboardWorkbenchEventV1DashboardProjectsProjectIdWorkbenchLookupGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46913,7 +46913,7 @@ func (c *KeelHTTPClient) LookupDashboardWorkbenchEventV1DashboardProjectsProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListDashboardProjectWorkflowsV1DashboardProjectsProjectIdWorkflowsGet(ctx context.Context, projectId string, params *ListDashboardProjectWorkflowsV1DashboardProjectsProjectIdWorkflowsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46925,7 +46925,7 @@ func (c *KeelHTTPClient) ListDashboardProjectWorkflowsV1DashboardProjectsProject
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProjectWorkflowV1DashboardProjectsProjectIdWorkflowsWorkflowIdGet(ctx context.Context, projectId string, workflowId string, params *GetDashboardProjectWorkflowV1DashboardProjectsProjectIdWorkflowsWorkflowIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46937,7 +46937,7 @@ func (c *KeelHTTPClient) GetDashboardProjectWorkflowV1DashboardProjectsProjectId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetDashboardProviderTelemetryV1DashboardProviderTelemetryGet(ctx context.Context, params *GetDashboardProviderTelemetryV1DashboardProviderTelemetryGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46949,7 +46949,7 @@ func (c *KeelHTTPClient) GetDashboardProviderTelemetryV1DashboardProviderTelemet
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PairDeviceV1DevicesPairPostWithBody(ctx context.Context, params *PairDeviceV1DevicesPairPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46961,7 +46961,7 @@ func (c *KeelHTTPClient) PairDeviceV1DevicesPairPostWithBody(ctx context.Context
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PairDeviceV1DevicesPairPost(ctx context.Context, params *PairDeviceV1DevicesPairPostParams, body PairDeviceV1DevicesPairPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46973,7 +46973,7 @@ func (c *KeelHTTPClient) PairDeviceV1DevicesPairPost(ctx context.Context, params
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDryRunV1DryRunPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46985,7 +46985,7 @@ func (c *KeelHTTPClient) PostDryRunV1DryRunPostWithBody(ctx context.Context, con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostDryRunV1DryRunPost(ctx context.Context, body PostDryRunV1DryRunPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46997,7 +46997,7 @@ func (c *KeelHTTPClient) PostDryRunV1DryRunPost(ctx context.Context, body PostDr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ExecuteV1ExecutePostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47009,7 +47009,7 @@ func (c *KeelHTTPClient) ExecuteV1ExecutePostWithBody(ctx context.Context, conte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ExecuteV1ExecutePost(ctx context.Context, body ExecuteV1ExecutePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47021,7 +47021,7 @@ func (c *KeelHTTPClient) ExecuteV1ExecutePost(ctx context.Context, body ExecuteV
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ResumeExecuteV1ExecuteExecutionIdResumePost(ctx context.Context, executionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47033,7 +47033,7 @@ func (c *KeelHTTPClient) ResumeExecuteV1ExecuteExecutionIdResumePost(ctx context
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateExecutionV1ExecutionsPost(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47045,7 +47045,7 @@ func (c *KeelHTTPClient) CreateExecutionV1ExecutionsPost(ctx context.Context, re
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateExecutionProviderAttestationV1ExecutionsExecutionIdProviderAttestationPostWithBody(ctx context.Context, executionId openapi_types.UUID, params *CreateExecutionProviderAttestationV1ExecutionsExecutionIdProviderAttestationPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47057,7 +47057,7 @@ func (c *KeelHTTPClient) CreateExecutionProviderAttestationV1ExecutionsExecution
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateExecutionProviderAttestationV1ExecutionsExecutionIdProviderAttestationPost(ctx context.Context, executionId openapi_types.UUID, params *CreateExecutionProviderAttestationV1ExecutionsExecutionIdProviderAttestationPostParams, body CreateExecutionProviderAttestationV1ExecutionsExecutionIdProviderAttestationPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47069,7 +47069,7 @@ func (c *KeelHTTPClient) CreateExecutionProviderAttestationV1ExecutionsExecution
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReconcileExecutionDispatchV1ExecutionsExecutionIdReconcilePostWithBody(ctx context.Context, executionId string, params *ReconcileExecutionDispatchV1ExecutionsExecutionIdReconcilePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47081,7 +47081,7 @@ func (c *KeelHTTPClient) ReconcileExecutionDispatchV1ExecutionsExecutionIdReconc
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReconcileExecutionDispatchV1ExecutionsExecutionIdReconcilePost(ctx context.Context, executionId string, params *ReconcileExecutionDispatchV1ExecutionsExecutionIdReconcilePostParams, body ReconcileExecutionDispatchV1ExecutionsExecutionIdReconcilePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47093,7 +47093,7 @@ func (c *KeelHTTPClient) ReconcileExecutionDispatchV1ExecutionsExecutionIdReconc
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetExecutionTimelineRouteV1ExecutionsRequestIdGet(ctx context.Context, requestId string, params *GetExecutionTimelineRouteV1ExecutionsRequestIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47105,7 +47105,7 @@ func (c *KeelHTTPClient) GetExecutionTimelineRouteV1ExecutionsRequestIdGet(ctx c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListGovernanceEventsV1GovernanceEventsGet(ctx context.Context, params *ListGovernanceEventsV1GovernanceEventsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47117,7 +47117,7 @@ func (c *KeelHTTPClient) ListGovernanceEventsV1GovernanceEventsGet(ctx context.C
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) StreamProjectGovernanceEventsV1GovernanceEventsStreamGet(ctx context.Context, params *StreamProjectGovernanceEventsV1GovernanceEventsStreamGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47129,7 +47129,7 @@ func (c *KeelHTTPClient) StreamProjectGovernanceEventsV1GovernanceEventsStreamGe
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetGovernanceEventV1GovernanceEventsEventIdGet(ctx context.Context, eventId string, params *GetGovernanceEventV1GovernanceEventsEventIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47141,7 +47141,7 @@ func (c *KeelHTTPClient) GetGovernanceEventV1GovernanceEventsEventIdGet(ctx cont
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) V1HealthcheckV1HealthGet(ctx context.Context, params *V1HealthcheckV1HealthGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47153,7 +47153,7 @@ func (c *KeelHTTPClient) V1HealthcheckV1HealthGet(ctx context.Context, params *V
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) IdentityWhoamiV1IdentityWhoamiGet(ctx context.Context, params *IdentityWhoamiV1IdentityWhoamiGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47165,7 +47165,7 @@ func (c *KeelHTTPClient) IdentityWhoamiV1IdentityWhoamiGet(ctx context.Context, 
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetCheckpointPublicKeyV1IntegrityCheckpointPublicKeyGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47177,7 +47177,7 @@ func (c *KeelHTTPClient) GetCheckpointPublicKeyV1IntegrityCheckpointPublicKeyGet
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetCheckpointConsistencyV1IntegrityCheckpointsConsistencyGet(ctx context.Context, params *GetCheckpointConsistencyV1IntegrityCheckpointsConsistencyGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47189,7 +47189,7 @@ func (c *KeelHTTPClient) GetCheckpointConsistencyV1IntegrityCheckpointsConsisten
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetIntegrityCheckpointV1IntegrityCheckpointsCheckpointIdGet(ctx context.Context, checkpointId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47201,7 +47201,7 @@ func (c *KeelHTTPClient) GetIntegrityCheckpointV1IntegrityCheckpointsCheckpointI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetPermitBindingPublicKeysV1IntegrityPermitBindingPublicKeysGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47213,7 +47213,7 @@ func (c *KeelHTTPClient) GetPermitBindingPublicKeysV1IntegrityPermitBindingPubli
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateJobV1JobsPostWithBody(ctx context.Context, params *CreateJobV1JobsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47225,7 +47225,7 @@ func (c *KeelHTTPClient) CreateJobV1JobsPostWithBody(ctx context.Context, params
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateJobV1JobsPost(ctx context.Context, params *CreateJobV1JobsPostParams, body CreateJobV1JobsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47237,7 +47237,7 @@ func (c *KeelHTTPClient) CreateJobV1JobsPost(ctx context.Context, params *Create
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetJobStatusV1JobsJobIdGet(ctx context.Context, jobId string, params *GetJobStatusV1JobsJobIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47249,7 +47249,7 @@ func (c *KeelHTTPClient) GetJobStatusV1JobsJobIdGet(ctx context.Context, jobId s
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetMcpConnectorContractRegistryV1McpConnectorContractsGet(ctx context.Context, params *GetMcpConnectorContractRegistryV1McpConnectorContractsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47261,7 +47261,7 @@ func (c *KeelHTTPClient) GetMcpConnectorContractRegistryV1McpConnectorContractsG
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostMcpDecisionV1McpDecidePostWithBody(ctx context.Context, params *PostMcpDecisionV1McpDecidePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47273,7 +47273,7 @@ func (c *KeelHTTPClient) PostMcpDecisionV1McpDecidePostWithBody(ctx context.Cont
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostMcpDecisionV1McpDecidePost(ctx context.Context, params *PostMcpDecisionV1McpDecidePostParams, body PostMcpDecisionV1McpDecidePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47285,7 +47285,7 @@ func (c *KeelHTTPClient) PostMcpDecisionV1McpDecidePost(ctx context.Context, par
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetMcpDecisionRecordRouteV1McpDecisionRecordsDecisionIdGet(ctx context.Context, decisionId openapi_types.UUID, params *GetMcpDecisionRecordRouteV1McpDecisionRecordsDecisionIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47297,7 +47297,7 @@ func (c *KeelHTTPClient) GetMcpDecisionRecordRouteV1McpDecisionRecordsDecisionId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetMcpRuntimeToolsV1McpRuntimeToolsGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47309,7 +47309,7 @@ func (c *KeelHTTPClient) GetMcpRuntimeToolsV1McpRuntimeToolsGet(ctx context.Cont
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetMcpServersV1McpServersGet(ctx context.Context, params *GetMcpServersV1McpServersGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47321,7 +47321,7 @@ func (c *KeelHTTPClient) GetMcpServersV1McpServersGet(ctx context.Context, param
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostMcpServerV1McpServersPostWithBody(ctx context.Context, params *PostMcpServerV1McpServersPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47333,7 +47333,7 @@ func (c *KeelHTTPClient) PostMcpServerV1McpServersPostWithBody(ctx context.Conte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostMcpServerV1McpServersPost(ctx context.Context, params *PostMcpServerV1McpServersPostParams, body PostMcpServerV1McpServersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47345,7 +47345,7 @@ func (c *KeelHTTPClient) PostMcpServerV1McpServersPost(ctx context.Context, para
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeleteMcpServerRouteV1McpServersServerRefDelete(ctx context.Context, serverRef string, params *DeleteMcpServerRouteV1McpServersServerRefDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47357,7 +47357,7 @@ func (c *KeelHTTPClient) DeleteMcpServerRouteV1McpServersServerRefDelete(ctx con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetMcpServerRouteV1McpServersServerRefGet(ctx context.Context, serverRef string, params *GetMcpServerRouteV1McpServersServerRefGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47369,7 +47369,7 @@ func (c *KeelHTTPClient) GetMcpServerRouteV1McpServersServerRefGet(ctx context.C
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchMcpServerV1McpServersServerRefPatchWithBody(ctx context.Context, serverRef string, params *PatchMcpServerV1McpServersServerRefPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47381,7 +47381,7 @@ func (c *KeelHTTPClient) PatchMcpServerV1McpServersServerRefPatchWithBody(ctx co
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchMcpServerV1McpServersServerRefPatch(ctx context.Context, serverRef string, params *PatchMcpServerV1McpServersServerRefPatchParams, body PatchMcpServerV1McpServersServerRefPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47393,7 +47393,7 @@ func (c *KeelHTTPClient) PatchMcpServerV1McpServersServerRefPatch(ctx context.Co
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ArchiveMcpServerRouteV1McpServersServerRefArchivePost(ctx context.Context, serverRef string, params *ArchiveMcpServerRouteV1McpServersServerRefArchivePostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47405,7 +47405,7 @@ func (c *KeelHTTPClient) ArchiveMcpServerRouteV1McpServersServerRefArchivePost(c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetMcpServerToolContractsV1McpServersServerRefToolContractsGet(ctx context.Context, serverRef string, params *GetMcpServerToolContractsV1McpServersServerRefToolContractsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47417,7 +47417,7 @@ func (c *KeelHTTPClient) GetMcpServerToolContractsV1McpServersServerRefToolContr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostMcpServerToolContractDiscoveryV1McpServersServerRefToolContractsDiscoverPostWithBody(ctx context.Context, serverRef string, params *PostMcpServerToolContractDiscoveryV1McpServersServerRefToolContractsDiscoverPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47429,7 +47429,7 @@ func (c *KeelHTTPClient) PostMcpServerToolContractDiscoveryV1McpServersServerRef
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostMcpServerToolContractDiscoveryV1McpServersServerRefToolContractsDiscoverPost(ctx context.Context, serverRef string, params *PostMcpServerToolContractDiscoveryV1McpServersServerRefToolContractsDiscoverPostParams, body PostMcpServerToolContractDiscoveryV1McpServersServerRefToolContractsDiscoverPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47441,7 +47441,7 @@ func (c *KeelHTTPClient) PostMcpServerToolContractDiscoveryV1McpServersServerRef
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostMcpToolCallV1McpServersServerRefToolsToolNameCallPostWithBody(ctx context.Context, serverRef string, toolName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47453,7 +47453,7 @@ func (c *KeelHTTPClient) PostMcpToolCallV1McpServersServerRefToolsToolNameCallPo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostMcpToolCallV1McpServersServerRefToolsToolNameCallPost(ctx context.Context, serverRef string, toolName string, body PostMcpToolCallV1McpServersServerRefToolsToolNameCallPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47465,7 +47465,7 @@ func (c *KeelHTTPClient) PostMcpToolCallV1McpServersServerRefToolsToolNameCallPo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostMcpToolPrepareV1McpServersServerRefToolsToolNamePreparePostWithBody(ctx context.Context, serverRef string, toolName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47477,7 +47477,7 @@ func (c *KeelHTTPClient) PostMcpToolPrepareV1McpServersServerRefToolsToolNamePre
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostMcpToolPrepareV1McpServersServerRefToolsToolNamePreparePost(ctx context.Context, serverRef string, toolName string, body PostMcpToolPrepareV1McpServersServerRefToolsToolNamePreparePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47489,7 +47489,7 @@ func (c *KeelHTTPClient) PostMcpToolPrepareV1McpServersServerRefToolsToolNamePre
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PutVoiceAdapterEnrollmentV1McpServersServerRefVoiceAdapterPutWithBody(ctx context.Context, serverRef string, params *PutVoiceAdapterEnrollmentV1McpServersServerRefVoiceAdapterPutParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47501,7 +47501,7 @@ func (c *KeelHTTPClient) PutVoiceAdapterEnrollmentV1McpServersServerRefVoiceAdap
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PutVoiceAdapterEnrollmentV1McpServersServerRefVoiceAdapterPut(ctx context.Context, serverRef string, params *PutVoiceAdapterEnrollmentV1McpServersServerRefVoiceAdapterPutParams, body PutVoiceAdapterEnrollmentV1McpServersServerRefVoiceAdapterPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47513,7 +47513,7 @@ func (c *KeelHTTPClient) PutVoiceAdapterEnrollmentV1McpServersServerRefVoiceAdap
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetMetricsExecutionsV1MetricsExecutionsGet(ctx context.Context, params *GetMetricsExecutionsV1MetricsExecutionsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47525,7 +47525,7 @@ func (c *KeelHTTPClient) GetMetricsExecutionsV1MetricsExecutionsGet(ctx context.
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListPolicyOnboardingPresetsV1OnboardingPresetsGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47537,7 +47537,7 @@ func (c *KeelHTTPClient) ListPolicyOnboardingPresetsV1OnboardingPresetsGet(ctx c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetPolicyOnboardingPresetV1OnboardingPresetsPresetIdGet(ctx context.Context, presetId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47549,7 +47549,7 @@ func (c *KeelHTTPClient) GetPolicyOnboardingPresetV1OnboardingPresetsPresetIdGet
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateOrganizationEndpointV1OrganizationsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47561,7 +47561,7 @@ func (c *KeelHTTPClient) CreateOrganizationEndpointV1OrganizationsPostWithBody(c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateOrganizationEndpointV1OrganizationsPost(ctx context.Context, body CreateOrganizationEndpointV1OrganizationsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47573,7 +47573,7 @@ func (c *KeelHTTPClient) CreateOrganizationEndpointV1OrganizationsPost(ctx conte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetOrganizationEndpointV1OrganizationsOrgIdGet(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47585,7 +47585,7 @@ func (c *KeelHTTPClient) GetOrganizationEndpointV1OrganizationsOrgIdGet(ctx cont
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchOrganizationEndpointV1OrganizationsOrgIdPatchWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47597,7 +47597,7 @@ func (c *KeelHTTPClient) PatchOrganizationEndpointV1OrganizationsOrgIdPatchWithB
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchOrganizationEndpointV1OrganizationsOrgIdPatch(ctx context.Context, orgId string, body PatchOrganizationEndpointV1OrganizationsOrgIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47609,7 +47609,7 @@ func (c *KeelHTTPClient) PatchOrganizationEndpointV1OrganizationsOrgIdPatch(ctx 
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGet(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47621,7 +47621,7 @@ func (c *KeelHTTPClient) ListOrganizationMembersEndpointV1OrganizationsOrgIdMemb
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47633,7 +47633,7 @@ func (c *KeelHTTPClient) CreateOrganizationMemberEndpointV1OrganizationsOrgIdMem
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost(ctx context.Context, orgId string, body CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47645,7 +47645,7 @@ func (c *KeelHTTPClient) CreateOrganizationMemberEndpointV1OrganizationsOrgIdMem
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDelete(ctx context.Context, orgId string, userId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47657,7 +47657,7 @@ func (c *KeelHTTPClient) DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMem
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchWithBody(ctx context.Context, orgId string, userId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47669,7 +47669,7 @@ func (c *KeelHTTPClient) PatchOrganizationMemberEndpointV1OrganizationsOrgIdMemb
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch(ctx context.Context, orgId string, userId openapi_types.UUID, body PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47681,7 +47681,7 @@ func (c *KeelHTTPClient) PatchOrganizationMemberEndpointV1OrganizationsOrgIdMemb
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RevokeOrganizationMemberSessionsEndpointV1OrganizationsOrgIdMembersUserIdSessionsRevokePost(ctx context.Context, orgId string, userId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47693,7 +47693,7 @@ func (c *KeelHTTPClient) RevokeOrganizationMemberSessionsEndpointV1Organizations
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListOrganizationProjectsEndpointV1OrganizationsOrgIdProjectsGet(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47705,7 +47705,7 @@ func (c *KeelHTTPClient) ListOrganizationProjectsEndpointV1OrganizationsOrgIdPro
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostWithBody(ctx context.Context, orgId string, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47717,7 +47717,7 @@ func (c *KeelHTTPClient) TransferOrganizationProjectEndpointV1OrganizationsOrgId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPost(ctx context.Context, orgId string, projectId openapi_types.UUID, body TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47729,7 +47729,7 @@ func (c *KeelHTTPClient) TransferOrganizationProjectEndpointV1OrganizationsOrgId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListOrganizationTeamsEndpointV1OrganizationsOrgIdTeamsGet(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47741,7 +47741,7 @@ func (c *KeelHTTPClient) ListOrganizationTeamsEndpointV1OrganizationsOrgIdTeamsG
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateOrganizationTeamEndpointV1OrganizationsOrgIdTeamsPostWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47753,7 +47753,7 @@ func (c *KeelHTTPClient) CreateOrganizationTeamEndpointV1OrganizationsOrgIdTeams
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateOrganizationTeamEndpointV1OrganizationsOrgIdTeamsPost(ctx context.Context, orgId string, body CreateOrganizationTeamEndpointV1OrganizationsOrgIdTeamsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47765,7 +47765,7 @@ func (c *KeelHTTPClient) CreateOrganizationTeamEndpointV1OrganizationsOrgIdTeams
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListOrgWebhooksV1OrganizationsOrgIdWebhooksGet(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47777,7 +47777,7 @@ func (c *KeelHTTPClient) ListOrgWebhooksV1OrganizationsOrgIdWebhooksGet(ctx cont
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateOrgWebhookV1OrganizationsOrgIdWebhooksPostWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47789,7 +47789,7 @@ func (c *KeelHTTPClient) CreateOrgWebhookV1OrganizationsOrgIdWebhooksPostWithBod
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateOrgWebhookV1OrganizationsOrgIdWebhooksPost(ctx context.Context, orgId string, body CreateOrgWebhookV1OrganizationsOrgIdWebhooksPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47801,7 +47801,7 @@ func (c *KeelHTTPClient) CreateOrgWebhookV1OrganizationsOrgIdWebhooksPost(ctx co
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeleteOrgWebhookV1OrganizationsOrgIdWebhooksWebhookIdDelete(ctx context.Context, orgId string, webhookId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47813,7 +47813,7 @@ func (c *KeelHTTPClient) DeleteOrgWebhookV1OrganizationsOrgIdWebhooksWebhookIdDe
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchOrgWebhookV1OrganizationsOrgIdWebhooksWebhookIdPatchWithBody(ctx context.Context, orgId string, webhookId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47825,7 +47825,7 @@ func (c *KeelHTTPClient) PatchOrgWebhookV1OrganizationsOrgIdWebhooksWebhookIdPat
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchOrgWebhookV1OrganizationsOrgIdWebhooksWebhookIdPatch(ctx context.Context, orgId string, webhookId openapi_types.UUID, body PatchOrgWebhookV1OrganizationsOrgIdWebhooksWebhookIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47837,7 +47837,7 @@ func (c *KeelHTTPClient) PatchOrgWebhookV1OrganizationsOrgIdWebhooksWebhookIdPat
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListOrgWebhookDeliveriesV1OrganizationsOrgIdWebhooksWebhookIdDeliveriesGet(ctx context.Context, orgId string, webhookId openapi_types.UUID, params *ListOrgWebhookDeliveriesV1OrganizationsOrgIdWebhooksWebhookIdDeliveriesGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47849,7 +47849,7 @@ func (c *KeelHTTPClient) ListOrgWebhookDeliveriesV1OrganizationsOrgIdWebhooksWeb
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetReviewVerificationFloorV1OrganizationsOrganizationIdReviewVerificationFloorGet(ctx context.Context, organizationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47861,7 +47861,7 @@ func (c *KeelHTTPClient) GetReviewVerificationFloorV1OrganizationsOrganizationId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ChangeReviewVerificationFloorV1OrganizationsOrganizationIdReviewVerificationFloorPutWithBody(ctx context.Context, organizationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47873,7 +47873,7 @@ func (c *KeelHTTPClient) ChangeReviewVerificationFloorV1OrganizationsOrganizatio
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ChangeReviewVerificationFloorV1OrganizationsOrganizationIdReviewVerificationFloorPut(ctx context.Context, organizationId openapi_types.UUID, body ChangeReviewVerificationFloorV1OrganizationsOrganizationIdReviewVerificationFloorPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47885,7 +47885,7 @@ func (c *KeelHTTPClient) ChangeReviewVerificationFloorV1OrganizationsOrganizatio
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CancelReviewVerificationFloorLooseningV1OrganizationsOrganizationIdReviewVerificationFloorPendingVersionIdCancelPost(ctx context.Context, organizationId openapi_types.UUID, versionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47897,7 +47897,7 @@ func (c *KeelHTTPClient) CancelReviewVerificationFloorLooseningV1OrganizationsOr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PreviewReviewVerificationFloorV1OrganizationsOrganizationIdReviewVerificationFloorPreviewPostWithBody(ctx context.Context, organizationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47909,7 +47909,7 @@ func (c *KeelHTTPClient) PreviewReviewVerificationFloorV1OrganizationsOrganizati
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PreviewReviewVerificationFloorV1OrganizationsOrganizationIdReviewVerificationFloorPreviewPost(ctx context.Context, organizationId openapi_types.UUID, body PreviewReviewVerificationFloorV1OrganizationsOrganizationIdReviewVerificationFloorPreviewPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47921,7 +47921,7 @@ func (c *KeelHTTPClient) PreviewReviewVerificationFloorV1OrganizationsOrganizati
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReviewVerificationFloorChallengeV1OrganizationsOrganizationIdReviewVerificationFloorStepUpChallengePostWithBody(ctx context.Context, organizationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47933,7 +47933,7 @@ func (c *KeelHTTPClient) ReviewVerificationFloorChallengeV1OrganizationsOrganiza
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReviewVerificationFloorChallengeV1OrganizationsOrganizationIdReviewVerificationFloorStepUpChallengePost(ctx context.Context, organizationId openapi_types.UUID, body ReviewVerificationFloorChallengeV1OrganizationsOrganizationIdReviewVerificationFloorStepUpChallengePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47945,7 +47945,7 @@ func (c *KeelHTTPClient) ReviewVerificationFloorChallengeV1OrganizationsOrganiza
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RegisterPermitV2BuyerPrincipalKeyV1PermitV2BuyerPrincipalKeysPostWithBody(ctx context.Context, params *RegisterPermitV2BuyerPrincipalKeyV1PermitV2BuyerPrincipalKeysPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47957,7 +47957,7 @@ func (c *KeelHTTPClient) RegisterPermitV2BuyerPrincipalKeyV1PermitV2BuyerPrincip
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RegisterPermitV2BuyerPrincipalKeyV1PermitV2BuyerPrincipalKeysPost(ctx context.Context, params *RegisterPermitV2BuyerPrincipalKeyV1PermitV2BuyerPrincipalKeysPostParams, body RegisterPermitV2BuyerPrincipalKeyV1PermitV2BuyerPrincipalKeysPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47969,7 +47969,7 @@ func (c *KeelHTTPClient) RegisterPermitV2BuyerPrincipalKeyV1PermitV2BuyerPrincip
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RegisterPermitV2McpServerKeyV1PermitV2McpServerKeysPostWithBody(ctx context.Context, params *RegisterPermitV2McpServerKeyV1PermitV2McpServerKeysPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47981,7 +47981,7 @@ func (c *KeelHTTPClient) RegisterPermitV2McpServerKeyV1PermitV2McpServerKeysPost
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RegisterPermitV2McpServerKeyV1PermitV2McpServerKeysPost(ctx context.Context, params *RegisterPermitV2McpServerKeyV1PermitV2McpServerKeysPostParams, body RegisterPermitV2McpServerKeyV1PermitV2McpServerKeysPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47993,7 +47993,7 @@ func (c *KeelHTTPClient) RegisterPermitV2McpServerKeyV1PermitV2McpServerKeysPost
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RegisterPermitV2OperatorKeyV1PermitV2OperatorKeysPostWithBody(ctx context.Context, params *RegisterPermitV2OperatorKeyV1PermitV2OperatorKeysPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48005,7 +48005,7 @@ func (c *KeelHTTPClient) RegisterPermitV2OperatorKeyV1PermitV2OperatorKeysPostWi
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RegisterPermitV2OperatorKeyV1PermitV2OperatorKeysPost(ctx context.Context, params *RegisterPermitV2OperatorKeyV1PermitV2OperatorKeysPostParams, body RegisterPermitV2OperatorKeyV1PermitV2OperatorKeysPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48017,7 +48017,7 @@ func (c *KeelHTTPClient) RegisterPermitV2OperatorKeyV1PermitV2OperatorKeysPost(c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RegisterPermitV2ProviderPrincipalKeyV1PermitV2ProviderPrincipalKeysPostWithBody(ctx context.Context, params *RegisterPermitV2ProviderPrincipalKeyV1PermitV2ProviderPrincipalKeysPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48029,7 +48029,7 @@ func (c *KeelHTTPClient) RegisterPermitV2ProviderPrincipalKeyV1PermitV2ProviderP
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RegisterPermitV2ProviderPrincipalKeyV1PermitV2ProviderPrincipalKeysPost(ctx context.Context, params *RegisterPermitV2ProviderPrincipalKeyV1PermitV2ProviderPrincipalKeysPostParams, body RegisterPermitV2ProviderPrincipalKeyV1PermitV2ProviderPrincipalKeysPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48041,7 +48041,7 @@ func (c *KeelHTTPClient) RegisterPermitV2ProviderPrincipalKeyV1PermitV2ProviderP
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListPermitsV1PermitsGet(ctx context.Context, params *ListPermitsV1PermitsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48053,7 +48053,7 @@ func (c *KeelHTTPClient) ListPermitsV1PermitsGet(ctx context.Context, params *Li
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreatePermitV1PermitsPostWithBody(ctx context.Context, params *CreatePermitV1PermitsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48065,7 +48065,7 @@ func (c *KeelHTTPClient) CreatePermitV1PermitsPostWithBody(ctx context.Context, 
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreatePermitV1PermitsPost(ctx context.Context, params *CreatePermitV1PermitsPostParams, body CreatePermitV1PermitsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48077,7 +48077,7 @@ func (c *KeelHTTPClient) CreatePermitV1PermitsPost(ctx context.Context, params *
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ExportDecisionRecordsV1PermitsDecisionRecordsGet(ctx context.Context, params *ExportDecisionRecordsV1PermitsDecisionRecordsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48089,7 +48089,7 @@ func (c *KeelHTTPClient) ExportDecisionRecordsV1PermitsDecisionRecordsGet(ctx co
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreatePermitDryRunV1PermitsDryRunPostWithBody(ctx context.Context, params *CreatePermitDryRunV1PermitsDryRunPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48101,7 +48101,7 @@ func (c *KeelHTTPClient) CreatePermitDryRunV1PermitsDryRunPostWithBody(ctx conte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreatePermitDryRunV1PermitsDryRunPost(ctx context.Context, params *CreatePermitDryRunV1PermitsDryRunPostParams, body CreatePermitDryRunV1PermitsDryRunPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48113,7 +48113,7 @@ func (c *KeelHTTPClient) CreatePermitDryRunV1PermitsDryRunPost(ctx context.Conte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ExportPermitsV1PermitsExportGet(ctx context.Context, params *ExportPermitsV1PermitsExportGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48125,7 +48125,7 @@ func (c *KeelHTTPClient) ExportPermitsV1PermitsExportGet(ctx context.Context, pa
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetPermitByIdV1PermitsPermitIdGet(ctx context.Context, permitId string, params *GetPermitByIdV1PermitsPermitIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48137,7 +48137,7 @@ func (c *KeelHTTPClient) GetPermitByIdV1PermitsPermitIdGet(ctx context.Context, 
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetPermitHumanArtifactV1PermitsPermitIdArtifactGet(ctx context.Context, permitId string, params *GetPermitHumanArtifactV1PermitsPermitIdArtifactGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48149,7 +48149,7 @@ func (c *KeelHTTPClient) GetPermitHumanArtifactV1PermitsPermitIdArtifactGet(ctx 
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DownloadPermitArtifactV1PermitsPermitIdArtifactDownloadGet(ctx context.Context, permitId string, params *DownloadPermitArtifactV1PermitsPermitIdArtifactDownloadGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48161,7 +48161,7 @@ func (c *KeelHTTPClient) DownloadPermitArtifactV1PermitsPermitIdArtifactDownload
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreatePermitAttestationV1PermitsPermitIdAttestPostWithBody(ctx context.Context, permitId string, params *CreatePermitAttestationV1PermitsPermitIdAttestPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48173,7 +48173,7 @@ func (c *KeelHTTPClient) CreatePermitAttestationV1PermitsPermitIdAttestPostWithB
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreatePermitAttestationV1PermitsPermitIdAttestPost(ctx context.Context, permitId string, params *CreatePermitAttestationV1PermitsPermitIdAttestPostParams, body CreatePermitAttestationV1PermitsPermitIdAttestPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48185,7 +48185,7 @@ func (c *KeelHTTPClient) CreatePermitAttestationV1PermitsPermitIdAttestPost(ctx 
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreatePermitAuditAttestationV1PermitsPermitIdAuditAttestationPostWithBody(ctx context.Context, permitId string, params *CreatePermitAuditAttestationV1PermitsPermitIdAuditAttestationPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48197,7 +48197,7 @@ func (c *KeelHTTPClient) CreatePermitAuditAttestationV1PermitsPermitIdAuditAttes
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreatePermitAuditAttestationV1PermitsPermitIdAuditAttestationPost(ctx context.Context, permitId string, params *CreatePermitAuditAttestationV1PermitsPermitIdAuditAttestationPostParams, body CreatePermitAuditAttestationV1PermitsPermitIdAuditAttestationPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48209,7 +48209,7 @@ func (c *KeelHTTPClient) CreatePermitAuditAttestationV1PermitsPermitIdAuditAttes
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetPermitAuditBundleV1PermitsPermitIdBundleGet(ctx context.Context, permitId string, params *GetPermitAuditBundleV1PermitsPermitIdBundleGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48221,7 +48221,7 @@ func (c *KeelHTTPClient) GetPermitAuditBundleV1PermitsPermitIdBundleGet(ctx cont
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CloseWorkPermitByIdV1PermitsPermitIdClosePostWithBody(ctx context.Context, permitId string, params *CloseWorkPermitByIdV1PermitsPermitIdClosePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48233,7 +48233,7 @@ func (c *KeelHTTPClient) CloseWorkPermitByIdV1PermitsPermitIdClosePostWithBody(c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CloseWorkPermitByIdV1PermitsPermitIdClosePost(ctx context.Context, permitId string, params *CloseWorkPermitByIdV1PermitsPermitIdClosePostParams, body CloseWorkPermitByIdV1PermitsPermitIdClosePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48245,7 +48245,7 @@ func (c *KeelHTTPClient) CloseWorkPermitByIdV1PermitsPermitIdClosePost(ctx conte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostWithBody(ctx context.Context, permitId string, params *CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48257,7 +48257,7 @@ func (c *KeelHTTPClient) CreatePermitCounterSignatureV1PermitsPermitIdCounterSig
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePost(ctx context.Context, permitId string, params *CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostParams, body CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48269,7 +48269,7 @@ func (c *KeelHTTPClient) CreatePermitCounterSignatureV1PermitsPermitIdCounterSig
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListPermitEvidenceAttachmentsV1PermitsPermitIdEvidenceGet(ctx context.Context, permitId string, params *ListPermitEvidenceAttachmentsV1PermitsPermitIdEvidenceGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48281,7 +48281,7 @@ func (c *KeelHTTPClient) ListPermitEvidenceAttachmentsV1PermitsPermitIdEvidenceG
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreatePermitEvidenceAttachmentV1PermitsPermitIdEvidencePostWithBody(ctx context.Context, permitId string, params *CreatePermitEvidenceAttachmentV1PermitsPermitIdEvidencePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48293,7 +48293,7 @@ func (c *KeelHTTPClient) CreatePermitEvidenceAttachmentV1PermitsPermitIdEvidence
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreatePermitEvidenceAttachmentV1PermitsPermitIdEvidencePost(ctx context.Context, permitId string, params *CreatePermitEvidenceAttachmentV1PermitsPermitIdEvidencePostParams, body CreatePermitEvidenceAttachmentV1PermitsPermitIdEvidencePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48305,7 +48305,7 @@ func (c *KeelHTTPClient) CreatePermitEvidenceAttachmentV1PermitsPermitIdEvidence
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetPermitLineageV1PermitsPermitIdLineageGet(ctx context.Context, permitId string, params *GetPermitLineageV1PermitsPermitIdLineageGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48317,7 +48317,7 @@ func (c *KeelHTTPClient) GetPermitLineageV1PermitsPermitIdLineageGet(ctx context
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListPermitMcpToolCallsV1PermitsPermitIdMcpToolCallsGet(ctx context.Context, permitId string, params *ListPermitMcpToolCallsV1PermitsPermitIdMcpToolCallsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48329,7 +48329,7 @@ func (c *KeelHTTPClient) ListPermitMcpToolCallsV1PermitsPermitIdMcpToolCallsGet(
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreatePermitOperatorApprovalV1PermitsPermitIdOperatorApprovalPostWithBody(ctx context.Context, permitId string, params *CreatePermitOperatorApprovalV1PermitsPermitIdOperatorApprovalPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48341,7 +48341,7 @@ func (c *KeelHTTPClient) CreatePermitOperatorApprovalV1PermitsPermitIdOperatorAp
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreatePermitOperatorApprovalV1PermitsPermitIdOperatorApprovalPost(ctx context.Context, permitId string, params *CreatePermitOperatorApprovalV1PermitsPermitIdOperatorApprovalPostParams, body CreatePermitOperatorApprovalV1PermitsPermitIdOperatorApprovalPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48353,7 +48353,7 @@ func (c *KeelHTTPClient) CreatePermitOperatorApprovalV1PermitsPermitIdOperatorAp
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DownloadPermitProofPackV1PermitsPermitIdProofPackGet(ctx context.Context, permitId string, params *DownloadPermitProofPackV1PermitsPermitIdProofPackGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48365,7 +48365,7 @@ func (c *KeelHTTPClient) DownloadPermitProofPackV1PermitsPermitIdProofPackGet(ct
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetPermitReceiptV1PermitsPermitIdReceiptGet(ctx context.Context, permitId string, params *GetPermitReceiptV1PermitsPermitIdReceiptGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48377,7 +48377,7 @@ func (c *KeelHTTPClient) GetPermitReceiptV1PermitsPermitIdReceiptGet(ctx context
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RevokePermitByIdV1PermitsPermitIdRevokePostWithBody(ctx context.Context, permitId string, params *RevokePermitByIdV1PermitsPermitIdRevokePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48389,7 +48389,7 @@ func (c *KeelHTTPClient) RevokePermitByIdV1PermitsPermitIdRevokePostWithBody(ctx
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RevokePermitByIdV1PermitsPermitIdRevokePost(ctx context.Context, permitId string, params *RevokePermitByIdV1PermitsPermitIdRevokePostParams, body RevokePermitByIdV1PermitsPermitIdRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48401,7 +48401,7 @@ func (c *KeelHTTPClient) RevokePermitByIdV1PermitsPermitIdRevokePost(ctx context
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateSuccessorPermitV1PermitsPermitIdSuccessorPostWithBody(ctx context.Context, permitId string, params *CreateSuccessorPermitV1PermitsPermitIdSuccessorPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48413,7 +48413,7 @@ func (c *KeelHTTPClient) CreateSuccessorPermitV1PermitsPermitIdSuccessorPostWith
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateSuccessorPermitV1PermitsPermitIdSuccessorPost(ctx context.Context, permitId string, params *CreateSuccessorPermitV1PermitsPermitIdSuccessorPostParams, body CreateSuccessorPermitV1PermitsPermitIdSuccessorPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48425,7 +48425,7 @@ func (c *KeelHTTPClient) CreateSuccessorPermitV1PermitsPermitIdSuccessorPost(ctx
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetPermitLifecycleV1PermitsPermitIdTimelineGet(ctx context.Context, permitId string, params *GetPermitLifecycleV1PermitsPermitIdTimelineGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48437,7 +48437,7 @@ func (c *KeelHTTPClient) GetPermitLifecycleV1PermitsPermitIdTimelineGet(ctx cont
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReportPermitUsageByIdV1PermitsPermitIdUsagePostWithBody(ctx context.Context, permitId string, params *ReportPermitUsageByIdV1PermitsPermitIdUsagePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48449,7 +48449,7 @@ func (c *KeelHTTPClient) ReportPermitUsageByIdV1PermitsPermitIdUsagePostWithBody
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReportPermitUsageByIdV1PermitsPermitIdUsagePost(ctx context.Context, permitId string, params *ReportPermitUsageByIdV1PermitsPermitIdUsagePostParams, body ReportPermitUsageByIdV1PermitsPermitIdUsagePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48461,7 +48461,7 @@ func (c *KeelHTTPClient) ReportPermitUsageByIdV1PermitsPermitIdUsagePost(ctx con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) VerifyPermitUsageByIdV1PermitsPermitIdUsageVerifyPostWithBody(ctx context.Context, permitId string, params *VerifyPermitUsageByIdV1PermitsPermitIdUsageVerifyPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48473,7 +48473,7 @@ func (c *KeelHTTPClient) VerifyPermitUsageByIdV1PermitsPermitIdUsageVerifyPostWi
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) VerifyPermitUsageByIdV1PermitsPermitIdUsageVerifyPost(ctx context.Context, permitId string, params *VerifyPermitUsageByIdV1PermitsPermitIdUsageVerifyPostParams, body VerifyPermitUsageByIdV1PermitsPermitIdUsageVerifyPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48485,7 +48485,7 @@ func (c *KeelHTTPClient) VerifyPermitUsageByIdV1PermitsPermitIdUsageVerifyPost(c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListPoliciesV1PoliciesGet(ctx context.Context, params *ListPoliciesV1PoliciesGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48497,7 +48497,7 @@ func (c *KeelHTTPClient) ListPoliciesV1PoliciesGet(ctx context.Context, params *
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreatePolicyV1PoliciesPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48509,7 +48509,7 @@ func (c *KeelHTTPClient) CreatePolicyV1PoliciesPostWithBody(ctx context.Context,
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreatePolicyV1PoliciesPost(ctx context.Context, body CreatePolicyV1PoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48521,7 +48521,7 @@ func (c *KeelHTTPClient) CreatePolicyV1PoliciesPost(ctx context.Context, body Cr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostWithBody(ctx context.Context, params *ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48533,7 +48533,7 @@ func (c *KeelHTTPClient) ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAu
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePost(ctx context.Context, params *ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostParams, body ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48545,7 +48545,7 @@ func (c *KeelHTTPClient) ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAu
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeletePolicyV1PoliciesPolicyIdDelete(ctx context.Context, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48557,7 +48557,7 @@ func (c *KeelHTTPClient) DeletePolicyV1PoliciesPolicyIdDelete(ctx context.Contex
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchPolicyV1PoliciesPolicyIdPatchWithBody(ctx context.Context, policyId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48569,7 +48569,7 @@ func (c *KeelHTTPClient) PatchPolicyV1PoliciesPolicyIdPatchWithBody(ctx context.
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchPolicyV1PoliciesPolicyIdPatch(ctx context.Context, policyId openapi_types.UUID, body PatchPolicyV1PoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48581,7 +48581,7 @@ func (c *KeelHTTPClient) PatchPolicyV1PoliciesPolicyIdPatch(ctx context.Context,
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ArchivePolicyV1PoliciesPolicyIdArchivePost(ctx context.Context, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48593,7 +48593,7 @@ func (c *KeelHTTPClient) ArchivePolicyV1PoliciesPolicyIdArchivePost(ctx context.
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetPolicyChangeImpactV1PoliciesPolicyIdChangeImpactGet(ctx context.Context, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48605,7 +48605,7 @@ func (c *KeelHTTPClient) GetPolicyChangeImpactV1PoliciesPolicyIdChangeImpactGet(
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AttachCustomerPolicySignatureV1PoliciesPolicyIdCustomerSignaturePostWithBody(ctx context.Context, policyId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48617,7 +48617,7 @@ func (c *KeelHTTPClient) AttachCustomerPolicySignatureV1PoliciesPolicyIdCustomer
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AttachCustomerPolicySignatureV1PoliciesPolicyIdCustomerSignaturePost(ctx context.Context, policyId openapi_types.UUID, body AttachCustomerPolicySignatureV1PoliciesPolicyIdCustomerSignaturePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48629,7 +48629,7 @@ func (c *KeelHTTPClient) AttachCustomerPolicySignatureV1PoliciesPolicyIdCustomer
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListPolicyTemplatesV1PolicyStartersGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48641,7 +48641,7 @@ func (c *KeelHTTPClient) ListPolicyTemplatesV1PolicyStartersGet(ctx context.Cont
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetPolicyTemplateV1PolicyStartersTemplateIdGet(ctx context.Context, templateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48653,7 +48653,7 @@ func (c *KeelHTTPClient) GetPolicyTemplateV1PolicyStartersTemplateIdGet(ctx cont
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListPolicyTemplatesV1PolicyTemplatesGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48665,7 +48665,7 @@ func (c *KeelHTTPClient) ListPolicyTemplatesV1PolicyTemplatesGet(ctx context.Con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetPolicyTemplateV1PolicyTemplatesTemplateIdGet(ctx context.Context, templateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48677,7 +48677,7 @@ func (c *KeelHTTPClient) GetPolicyTemplateV1PolicyTemplatesTemplateIdGet(ctx con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostPrincipalV1PrincipalsPostWithBody(ctx context.Context, params *PostPrincipalV1PrincipalsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48689,7 +48689,7 @@ func (c *KeelHTTPClient) PostPrincipalV1PrincipalsPostWithBody(ctx context.Conte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostPrincipalV1PrincipalsPost(ctx context.Context, params *PostPrincipalV1PrincipalsPostParams, body PostPrincipalV1PrincipalsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48701,7 +48701,7 @@ func (c *KeelHTTPClient) PostPrincipalV1PrincipalsPost(ctx context.Context, para
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchPrincipalRoleLabelV1PrincipalsPrincipalIdPatchWithBody(ctx context.Context, principalId openapi_types.UUID, params *PatchPrincipalRoleLabelV1PrincipalsPrincipalIdPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48713,7 +48713,7 @@ func (c *KeelHTTPClient) PatchPrincipalRoleLabelV1PrincipalsPrincipalIdPatchWith
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchPrincipalRoleLabelV1PrincipalsPrincipalIdPatch(ctx context.Context, principalId openapi_types.UUID, params *PatchPrincipalRoleLabelV1PrincipalsPrincipalIdPatchParams, body PatchPrincipalRoleLabelV1PrincipalsPrincipalIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48725,7 +48725,7 @@ func (c *KeelHTTPClient) PatchPrincipalRoleLabelV1PrincipalsPrincipalIdPatch(ctx
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostPrincipalConfirmV1PrincipalsPrincipalIdConfirmPost(ctx context.Context, principalId openapi_types.UUID, params *PostPrincipalConfirmV1PrincipalsPrincipalIdConfirmPostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48737,7 +48737,7 @@ func (c *KeelHTTPClient) PostPrincipalConfirmV1PrincipalsPrincipalIdConfirmPost(
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostPrincipalCredentialV1PrincipalsPrincipalIdCredentialsPostWithBody(ctx context.Context, principalId openapi_types.UUID, params *PostPrincipalCredentialV1PrincipalsPrincipalIdCredentialsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48749,7 +48749,7 @@ func (c *KeelHTTPClient) PostPrincipalCredentialV1PrincipalsPrincipalIdCredentia
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostPrincipalCredentialV1PrincipalsPrincipalIdCredentialsPost(ctx context.Context, principalId openapi_types.UUID, params *PostPrincipalCredentialV1PrincipalsPrincipalIdCredentialsPostParams, body PostPrincipalCredentialV1PrincipalsPrincipalIdCredentialsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48761,7 +48761,7 @@ func (c *KeelHTTPClient) PostPrincipalCredentialV1PrincipalsPrincipalIdCredentia
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostPrincipalRevokeV1PrincipalsPrincipalIdRevokePost(ctx context.Context, principalId openapi_types.UUID, params *PostPrincipalRevokeV1PrincipalsPrincipalIdRevokePostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48773,7 +48773,7 @@ func (c *KeelHTTPClient) PostPrincipalRevokeV1PrincipalsPrincipalIdRevokePost(ct
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostPrincipalSuspendV1PrincipalsPrincipalIdSuspendPost(ctx context.Context, principalId openapi_types.UUID, params *PostPrincipalSuspendV1PrincipalsPrincipalIdSuspendPostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48785,7 +48785,7 @@ func (c *KeelHTTPClient) PostPrincipalSuspendV1PrincipalsPrincipalIdSuspendPost(
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListProjectsV1ProjectsGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48797,7 +48797,7 @@ func (c *KeelHTTPClient) ListProjectsV1ProjectsGet(ctx context.Context, reqEdito
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateProjectV1ProjectsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48809,7 +48809,7 @@ func (c *KeelHTTPClient) CreateProjectV1ProjectsPostWithBody(ctx context.Context
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateProjectV1ProjectsPost(ctx context.Context, body CreateProjectV1ProjectsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48821,7 +48821,7 @@ func (c *KeelHTTPClient) CreateProjectV1ProjectsPost(ctx context.Context, body C
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListProjectApiKeysV1ProjectsProjectIdApiKeysGet(ctx context.Context, projectId string, params *ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48833,7 +48833,7 @@ func (c *KeelHTTPClient) ListProjectApiKeysV1ProjectsProjectIdApiKeysGet(ctx con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateProjectApiKeyV1ProjectsProjectIdApiKeysPostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48845,7 +48845,7 @@ func (c *KeelHTTPClient) CreateProjectApiKeyV1ProjectsProjectIdApiKeysPostWithBo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateProjectApiKeyV1ProjectsProjectIdApiKeysPost(ctx context.Context, projectId string, body CreateProjectApiKeyV1ProjectsProjectIdApiKeysPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48857,7 +48857,7 @@ func (c *KeelHTTPClient) CreateProjectApiKeyV1ProjectsProjectIdApiKeysPost(ctx c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePost(ctx context.Context, projectId string, keyId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48869,7 +48869,7 @@ func (c *KeelHTTPClient) RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevok
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostWithBody(ctx context.Context, projectId openapi_types.UUID, presetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48881,7 +48881,7 @@ func (c *KeelHTTPClient) ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboarding
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPost(ctx context.Context, projectId openapi_types.UUID, presetId string, body ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48893,7 +48893,7 @@ func (c *KeelHTTPClient) ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboarding
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostWithBody(ctx context.Context, projectId openapi_types.UUID, templateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48905,7 +48905,7 @@ func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPost(ctx context.Context, projectId openapi_types.UUID, templateId string, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48917,7 +48917,7 @@ func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostWithBody(ctx context.Context, projectId openapi_types.UUID, templateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48929,7 +48929,7 @@ func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTempla
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPost(ctx context.Context, projectId openapi_types.UUID, templateId string, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48941,7 +48941,7 @@ func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTempla
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetProjectCostForecastV1ProjectsProjectIdCostForecastGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48953,7 +48953,7 @@ func (c *KeelHTTPClient) GetProjectCostForecastV1ProjectsProjectIdCostForecastGe
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListProjectMcpServersV1ProjectsProjectIdMcpServersGet(ctx context.Context, projectId string, params *ListProjectMcpServersV1ProjectsProjectIdMcpServersGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48965,7 +48965,7 @@ func (c *KeelHTTPClient) ListProjectMcpServersV1ProjectsProjectIdMcpServersGet(c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsGet(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48977,7 +48977,7 @@ func (c *KeelHTTPClient) ListToolDescriptionsV1ProjectsProjectIdMcpServersServer
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostWithBody(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48989,7 +48989,7 @@ func (c *KeelHTTPClient) ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersSer
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPost(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, body ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49001,7 +49001,7 @@ func (c *KeelHTTPClient) ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersSer
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostWithBody(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49013,7 +49013,7 @@ func (c *KeelHTTPClient) PreviewToolDescriptionsV1ProjectsProjectIdMcpServersSer
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPost(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, body PreviewToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescriptionsPreviewPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49025,7 +49025,7 @@ func (c *KeelHTTPClient) PreviewToolDescriptionsV1ProjectsProjectIdMcpServersSer
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostWithBody(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49037,7 +49037,7 @@ func (c *KeelHTTPClient) ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersS
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePost(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, body ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsStepUpChallengePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49049,7 +49049,7 @@ func (c *KeelHTTPClient) ToolDescriptionsChallengeV1ProjectsProjectIdMcpServersS
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostWithBody(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49061,7 +49061,7 @@ func (c *KeelHTTPClient) RevokeToolDescriptionV1ProjectsProjectIdMcpServersServe
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePost(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, body RevokeToolDescriptionV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49073,7 +49073,7 @@ func (c *KeelHTTPClient) RevokeToolDescriptionV1ProjectsProjectIdMcpServersServe
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostWithBody(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49085,7 +49085,7 @@ func (c *KeelHTTPClient) ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpSer
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePost(ctx context.Context, projectId openapi_types.UUID, serverId openapi_types.UUID, toolName string, body ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpServersServerIdToolDescriptionsToolNameRevokeStepUpChallengePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49097,7 +49097,7 @@ func (c *KeelHTTPClient) ToolDescriptionRevokeChallengeV1ProjectsProjectIdMcpSer
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListProjectMcpServerDecisionsV1ProjectsProjectIdMcpServersServerRefDecisionsGet(ctx context.Context, projectId string, serverRef string, params *ListProjectMcpServerDecisionsV1ProjectsProjectIdMcpServersServerRefDecisionsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49109,7 +49109,7 @@ func (c *KeelHTTPClient) ListProjectMcpServerDecisionsV1ProjectsProjectIdMcpServ
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListProjectMcpServerExecutionsV1ProjectsProjectIdMcpServersServerRefExecutionsGet(ctx context.Context, projectId string, serverRef string, params *ListProjectMcpServerExecutionsV1ProjectsProjectIdMcpServersServerRefExecutionsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49121,7 +49121,7 @@ func (c *KeelHTTPClient) ListProjectMcpServerExecutionsV1ProjectsProjectIdMcpSer
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeleteProjectMcpServerSecretEndpointV1ProjectsProjectIdMcpServersServerRefSecretDelete(ctx context.Context, projectId string, serverRef string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49133,7 +49133,7 @@ func (c *KeelHTTPClient) DeleteProjectMcpServerSecretEndpointV1ProjectsProjectId
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetProjectMcpServerSecretEndpointV1ProjectsProjectIdMcpServersServerRefSecretGet(ctx context.Context, projectId string, serverRef string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49145,7 +49145,7 @@ func (c *KeelHTTPClient) GetProjectMcpServerSecretEndpointV1ProjectsProjectIdMcp
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetProjectMcpServerSecretEndpointV1ProjectsProjectIdMcpServersServerRefSecretPutWithBody(ctx context.Context, projectId string, serverRef string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49157,7 +49157,7 @@ func (c *KeelHTTPClient) SetProjectMcpServerSecretEndpointV1ProjectsProjectIdMcp
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetProjectMcpServerSecretEndpointV1ProjectsProjectIdMcpServersServerRefSecretPut(ctx context.Context, projectId string, serverRef string, body SetProjectMcpServerSecretEndpointV1ProjectsProjectIdMcpServersServerRefSecretPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49169,7 +49169,7 @@ func (c *KeelHTTPClient) SetProjectMcpServerSecretEndpointV1ProjectsProjectIdMcp
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetProjectMppConfigEndpointV1ProjectsProjectIdMppConfigGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49181,7 +49181,7 @@ func (c *KeelHTTPClient) GetProjectMppConfigEndpointV1ProjectsProjectIdMppConfig
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetProjectMppConfigEndpointV1ProjectsProjectIdMppConfigPostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49193,7 +49193,7 @@ func (c *KeelHTTPClient) SetProjectMppConfigEndpointV1ProjectsProjectIdMppConfig
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetProjectMppConfigEndpointV1ProjectsProjectIdMppConfigPost(ctx context.Context, projectId string, body SetProjectMppConfigEndpointV1ProjectsProjectIdMppConfigPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49205,7 +49205,7 @@ func (c *KeelHTTPClient) SetProjectMppConfigEndpointV1ProjectsProjectIdMppConfig
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) TestProjectMppConfigEndpointV1ProjectsProjectIdMppConfigTestPostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49217,7 +49217,7 @@ func (c *KeelHTTPClient) TestProjectMppConfigEndpointV1ProjectsProjectIdMppConfi
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) TestProjectMppConfigEndpointV1ProjectsProjectIdMppConfigTestPost(ctx context.Context, projectId string, body TestProjectMppConfigEndpointV1ProjectsProjectIdMppConfigTestPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49229,7 +49229,7 @@ func (c *KeelHTTPClient) TestProjectMppConfigEndpointV1ProjectsProjectIdMppConfi
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListProjectPermitsV1ProjectsProjectIdPermitsGet(ctx context.Context, projectId string, params *ListProjectPermitsV1ProjectsProjectIdPermitsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49241,7 +49241,7 @@ func (c *KeelHTTPClient) ListProjectPermitsV1ProjectsProjectIdPermitsGet(ctx con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReviewApproveStepUpOptionsV1ProjectsProjectIdPermitsPermitIdApproveStepUpOptionsPostWithBody(ctx context.Context, projectId openapi_types.UUID, permitId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49253,7 +49253,7 @@ func (c *KeelHTTPClient) ReviewApproveStepUpOptionsV1ProjectsProjectIdPermitsPer
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReviewApproveStepUpOptionsV1ProjectsProjectIdPermitsPermitIdApproveStepUpOptionsPost(ctx context.Context, projectId openapi_types.UUID, permitId openapi_types.UUID, body ReviewApproveStepUpOptionsV1ProjectsProjectIdPermitsPermitIdApproveStepUpOptionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49265,7 +49265,7 @@ func (c *KeelHTTPClient) ReviewApproveStepUpOptionsV1ProjectsProjectIdPermitsPer
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReviewApproveStepUpVerifyV1ProjectsProjectIdPermitsPermitIdApproveStepUpVerifyPostWithBody(ctx context.Context, projectId openapi_types.UUID, permitId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49277,7 +49277,7 @@ func (c *KeelHTTPClient) ReviewApproveStepUpVerifyV1ProjectsProjectIdPermitsPerm
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReviewApproveStepUpVerifyV1ProjectsProjectIdPermitsPermitIdApproveStepUpVerifyPost(ctx context.Context, projectId openapi_types.UUID, permitId openapi_types.UUID, body ReviewApproveStepUpVerifyV1ProjectsProjectIdPermitsPermitIdApproveStepUpVerifyPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49289,7 +49289,7 @@ func (c *KeelHTTPClient) ReviewApproveStepUpVerifyV1ProjectsProjectIdPermitsPerm
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetProjectPolicyChangeImpactV1ProjectsProjectIdPoliciesChangeImpactGet(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49301,7 +49301,7 @@ func (c *KeelHTTPClient) GetProjectPolicyChangeImpactV1ProjectsProjectIdPolicies
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetProjectPolicyStatsV1ProjectsProjectIdPoliciesStatsGet(ctx context.Context, projectId openapi_types.UUID, params *GetProjectPolicyStatsV1ProjectsProjectIdPoliciesStatsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49313,7 +49313,7 @@ func (c *KeelHTTPClient) GetProjectPolicyStatsV1ProjectsProjectIdPoliciesStatsGe
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetProjectPolicyV1ProjectsProjectIdPolicyGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49325,7 +49325,7 @@ func (c *KeelHTTPClient) GetProjectPolicyV1ProjectsProjectIdPolicyGet(ctx contex
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49337,7 +49337,7 @@ func (c *KeelHTTPClient) UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithBo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) UpdateProjectPolicyV1ProjectsProjectIdPolicyPatch(ctx context.Context, projectId string, body UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49349,7 +49349,7 @@ func (c *KeelHTTPClient) UpdateProjectPolicyV1ProjectsProjectIdPolicyPatch(ctx c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetProjectPromptAnalyticsV1ProjectsProjectIdPromptAnalyticsGet(ctx context.Context, projectId string, params *GetProjectPromptAnalyticsV1ProjectsProjectIdPromptAnalyticsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49361,7 +49361,7 @@ func (c *KeelHTTPClient) GetProjectPromptAnalyticsV1ProjectsProjectIdPromptAnaly
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListProjectProviderKeysV1ProjectsProjectIdProvidersGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49373,7 +49373,7 @@ func (c *KeelHTTPClient) ListProjectProviderKeysV1ProjectsProjectIdProvidersGet(
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeleteProjectProviderKeyEndpointV1ProjectsProjectIdProvidersProviderKeyDelete(ctx context.Context, projectId string, provider DeleteProjectProviderKeyEndpointV1ProjectsProjectIdProvidersProviderKeyDeleteParamsProvider, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49385,7 +49385,7 @@ func (c *KeelHTTPClient) DeleteProjectProviderKeyEndpointV1ProjectsProjectIdProv
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetProjectProviderKeyEndpointV1ProjectsProjectIdProvidersProviderKeyPutWithBody(ctx context.Context, projectId string, provider SetProjectProviderKeyEndpointV1ProjectsProjectIdProvidersProviderKeyPutParamsProvider, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49397,7 +49397,7 @@ func (c *KeelHTTPClient) SetProjectProviderKeyEndpointV1ProjectsProjectIdProvide
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SetProjectProviderKeyEndpointV1ProjectsProjectIdProvidersProviderKeyPut(ctx context.Context, projectId string, provider SetProjectProviderKeyEndpointV1ProjectsProjectIdProvidersProviderKeyPutParamsProvider, body SetProjectProviderKeyEndpointV1ProjectsProjectIdProvidersProviderKeyPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49409,7 +49409,7 @@ func (c *KeelHTTPClient) SetProjectProviderKeyEndpointV1ProjectsProjectIdProvide
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) TestProjectProviderKeyEndpointV1ProjectsProjectIdProvidersProviderTestPost(ctx context.Context, projectId string, provider TestProjectProviderKeyEndpointV1ProjectsProjectIdProvidersProviderTestPostParamsProvider, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49421,7 +49421,7 @@ func (c *KeelHTTPClient) TestProjectProviderKeyEndpointV1ProjectsProjectIdProvid
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetProjectReviewSettingsContextV1ProjectsProjectIdReviewSettingsGet(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49433,7 +49433,7 @@ func (c *KeelHTTPClient) GetProjectReviewSettingsContextV1ProjectsProjectIdRevie
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListStandingApprovalsV1ProjectsProjectIdStandingApprovalsGet(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49445,7 +49445,7 @@ func (c *KeelHTTPClient) ListStandingApprovalsV1ProjectsProjectIdStandingApprova
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateStandingApprovalV1ProjectsProjectIdStandingApprovalsPostWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49457,7 +49457,7 @@ func (c *KeelHTTPClient) CreateStandingApprovalV1ProjectsProjectIdStandingApprov
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateStandingApprovalV1ProjectsProjectIdStandingApprovalsPost(ctx context.Context, projectId openapi_types.UUID, body CreateStandingApprovalV1ProjectsProjectIdStandingApprovalsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49469,7 +49469,7 @@ func (c *KeelHTTPClient) CreateStandingApprovalV1ProjectsProjectIdStandingApprov
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GroupChoicesV1ProjectsProjectIdStandingApprovalsGroupChoicesGet(ctx context.Context, projectId openapi_types.UUID, params *GroupChoicesV1ProjectsProjectIdStandingApprovalsGroupChoicesGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49481,7 +49481,7 @@ func (c *KeelHTTPClient) GroupChoicesV1ProjectsProjectIdStandingApprovalsGroupCh
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreationChallengeV1ProjectsProjectIdStandingApprovalsStepUpChallengePostWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49493,7 +49493,7 @@ func (c *KeelHTTPClient) CreationChallengeV1ProjectsProjectIdStandingApprovalsSt
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreationChallengeV1ProjectsProjectIdStandingApprovalsStepUpChallengePost(ctx context.Context, projectId openapi_types.UUID, body CreationChallengeV1ProjectsProjectIdStandingApprovalsStepUpChallengePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49505,7 +49505,7 @@ func (c *KeelHTTPClient) CreationChallengeV1ProjectsProjectIdStandingApprovalsSt
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetStandingApprovalV1ProjectsProjectIdStandingApprovalsApprovalIdGet(ctx context.Context, projectId openapi_types.UUID, approvalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49517,7 +49517,7 @@ func (c *KeelHTTPClient) GetStandingApprovalV1ProjectsProjectIdStandingApprovals
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) LifecycleChallengeV1ProjectsProjectIdStandingApprovalsApprovalIdStepUpChallengePostWithBody(ctx context.Context, projectId openapi_types.UUID, approvalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49529,7 +49529,7 @@ func (c *KeelHTTPClient) LifecycleChallengeV1ProjectsProjectIdStandingApprovalsA
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) LifecycleChallengeV1ProjectsProjectIdStandingApprovalsApprovalIdStepUpChallengePost(ctx context.Context, projectId openapi_types.UUID, approvalId openapi_types.UUID, body LifecycleChallengeV1ProjectsProjectIdStandingApprovalsApprovalIdStepUpChallengePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49541,7 +49541,7 @@ func (c *KeelHTTPClient) LifecycleChallengeV1ProjectsProjectIdStandingApprovalsA
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ActivateStandingApprovalV1ProjectsProjectIdStandingApprovalsApprovalIdActivatePostWithBody(ctx context.Context, projectId openapi_types.UUID, approvalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49553,7 +49553,7 @@ func (c *KeelHTTPClient) ActivateStandingApprovalV1ProjectsProjectIdStandingAppr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ActivateStandingApprovalV1ProjectsProjectIdStandingApprovalsApprovalIdActivatePost(ctx context.Context, projectId openapi_types.UUID, approvalId openapi_types.UUID, body ActivateStandingApprovalV1ProjectsProjectIdStandingApprovalsApprovalIdActivatePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49565,7 +49565,7 @@ func (c *KeelHTTPClient) ActivateStandingApprovalV1ProjectsProjectIdStandingAppr
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReconfirmStandingApprovalV1ProjectsProjectIdStandingApprovalsApprovalIdReconfirmPostWithBody(ctx context.Context, projectId openapi_types.UUID, approvalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49577,7 +49577,7 @@ func (c *KeelHTTPClient) ReconfirmStandingApprovalV1ProjectsProjectIdStandingApp
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ReconfirmStandingApprovalV1ProjectsProjectIdStandingApprovalsApprovalIdReconfirmPost(ctx context.Context, projectId openapi_types.UUID, approvalId openapi_types.UUID, body ReconfirmStandingApprovalV1ProjectsProjectIdStandingApprovalsApprovalIdReconfirmPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49589,7 +49589,7 @@ func (c *KeelHTTPClient) ReconfirmStandingApprovalV1ProjectsProjectIdStandingApp
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ResumeStandingApprovalV1ProjectsProjectIdStandingApprovalsApprovalIdResumePostWithBody(ctx context.Context, projectId openapi_types.UUID, approvalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49601,7 +49601,7 @@ func (c *KeelHTTPClient) ResumeStandingApprovalV1ProjectsProjectIdStandingApprov
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ResumeStandingApprovalV1ProjectsProjectIdStandingApprovalsApprovalIdResumePost(ctx context.Context, projectId openapi_types.UUID, approvalId openapi_types.UUID, body ResumeStandingApprovalV1ProjectsProjectIdStandingApprovalsApprovalIdResumePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49613,7 +49613,7 @@ func (c *KeelHTTPClient) ResumeStandingApprovalV1ProjectsProjectIdStandingApprov
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) RevokeStandingApprovalV1ProjectsProjectIdStandingApprovalsApprovalIdRevokePost(ctx context.Context, projectId openapi_types.UUID, approvalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49625,7 +49625,7 @@ func (c *KeelHTTPClient) RevokeStandingApprovalV1ProjectsProjectIdStandingApprov
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SuspendStandingApprovalV1ProjectsProjectIdStandingApprovalsApprovalIdSuspendPost(ctx context.Context, projectId openapi_types.UUID, approvalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49637,7 +49637,7 @@ func (c *KeelHTTPClient) SuspendStandingApprovalV1ProjectsProjectIdStandingAppro
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetProjectUsageSummaryV1ProjectsProjectIdUsageGet(ctx context.Context, projectId string, params *GetProjectUsageSummaryV1ProjectsProjectIdUsageGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49649,7 +49649,7 @@ func (c *KeelHTTPClient) GetProjectUsageSummaryV1ProjectsProjectIdUsageGet(ctx c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetProjectVoiceComplianceConfigEndpointV1ProjectsProjectIdVoiceComplianceGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49661,7 +49661,7 @@ func (c *KeelHTTPClient) GetProjectVoiceComplianceConfigEndpointV1ProjectsProjec
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49673,7 +49673,7 @@ func (c *KeelHTTPClient) PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoice
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePut(ctx context.Context, projectId string, body PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49685,7 +49685,7 @@ func (c *KeelHTTPClient) PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoice
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) V1ProviderCapabilitiesV1ProvidersCapabilitiesGet(ctx context.Context, params *V1ProviderCapabilitiesV1ProvidersCapabilitiesGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49697,7 +49697,7 @@ func (c *KeelHTTPClient) V1ProviderCapabilitiesV1ProvidersCapabilitiesGet(ctx co
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) V1ProvidersDiagnosticsPublicV1ProvidersDiagnosticsPublicGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49709,7 +49709,7 @@ func (c *KeelHTTPClient) V1ProvidersDiagnosticsPublicV1ProvidersDiagnosticsPubli
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) V1ProvidersHealthV1ProvidersHealthGet(ctx context.Context, params *V1ProvidersHealthV1ProvidersHealthGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49721,7 +49721,7 @@ func (c *KeelHTTPClient) V1ProvidersHealthV1ProvidersHealthGet(ctx context.Conte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) V1ProvidersHealthPublicV1ProvidersHealthPublicGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49733,7 +49733,7 @@ func (c *KeelHTTPClient) V1ProvidersHealthPublicV1ProvidersHealthPublicGet(ctx c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ProxyAnthropicV1ProxyAnthropicPostWithBody(ctx context.Context, params *ProxyAnthropicV1ProxyAnthropicPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49745,7 +49745,7 @@ func (c *KeelHTTPClient) ProxyAnthropicV1ProxyAnthropicPostWithBody(ctx context.
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ProxyAnthropicV1ProxyAnthropicPost(ctx context.Context, params *ProxyAnthropicV1ProxyAnthropicPostParams, body ProxyAnthropicV1ProxyAnthropicPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49757,7 +49757,7 @@ func (c *KeelHTTPClient) ProxyAnthropicV1ProxyAnthropicPost(ctx context.Context,
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ProxyAnthropicSdkMessagesV1ProxyAnthropicV1MessagesPostWithBody(ctx context.Context, params *ProxyAnthropicSdkMessagesV1ProxyAnthropicV1MessagesPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49769,7 +49769,7 @@ func (c *KeelHTTPClient) ProxyAnthropicSdkMessagesV1ProxyAnthropicV1MessagesPost
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ProxyAnthropicSdkMessagesV1ProxyAnthropicV1MessagesPost(ctx context.Context, params *ProxyAnthropicSdkMessagesV1ProxyAnthropicV1MessagesPostParams, body ProxyAnthropicSdkMessagesV1ProxyAnthropicV1MessagesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49781,7 +49781,7 @@ func (c *KeelHTTPClient) ProxyAnthropicSdkMessagesV1ProxyAnthropicV1MessagesPost
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ProxyGoogleV1ProxyGooglePostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49793,7 +49793,7 @@ func (c *KeelHTTPClient) ProxyGoogleV1ProxyGooglePostWithBody(ctx context.Contex
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ProxyGoogleV1ProxyGooglePost(ctx context.Context, body ProxyGoogleV1ProxyGooglePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49805,7 +49805,7 @@ func (c *KeelHTTPClient) ProxyGoogleV1ProxyGooglePost(ctx context.Context, body 
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ProxyMetaV1ProxyMetaPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49817,7 +49817,7 @@ func (c *KeelHTTPClient) ProxyMetaV1ProxyMetaPostWithBody(ctx context.Context, c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ProxyMetaV1ProxyMetaPost(ctx context.Context, body ProxyMetaV1ProxyMetaPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49829,7 +49829,7 @@ func (c *KeelHTTPClient) ProxyMetaV1ProxyMetaPost(ctx context.Context, body Prox
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ProxyOpenaiV1ProxyOpenaiPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49841,7 +49841,7 @@ func (c *KeelHTTPClient) ProxyOpenaiV1ProxyOpenaiPostWithBody(ctx context.Contex
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ProxyOpenaiV1ProxyOpenaiPost(ctx context.Context, body ProxyOpenaiV1ProxyOpenaiPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49853,7 +49853,7 @@ func (c *KeelHTTPClient) ProxyOpenaiV1ProxyOpenaiPost(ctx context.Context, body 
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ProxyXaiV1ProxyXaiPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49865,7 +49865,7 @@ func (c *KeelHTTPClient) ProxyXaiV1ProxyXaiPostWithBody(ctx context.Context, con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ProxyXaiV1ProxyXaiPost(ctx context.Context, body ProxyXaiV1ProxyXaiPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49877,7 +49877,7 @@ func (c *KeelHTTPClient) ProxyXaiV1ProxyXaiPost(ctx context.Context, body ProxyX
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetPublicStatusArtifactV1PublicStatusArtifactGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49889,7 +49889,7 @@ func (c *KeelHTTPClient) GetPublicStatusArtifactV1PublicStatusArtifactGet(ctx co
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetPublicStatusHistoryV1PublicStatusHistoryGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49901,7 +49901,7 @@ func (c *KeelHTTPClient) GetPublicStatusHistoryV1PublicStatusHistoryGet(ctx cont
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetPublicStatusSummaryV1PublicStatusSummaryGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49913,7 +49913,7 @@ func (c *KeelHTTPClient) GetPublicStatusSummaryV1PublicStatusSummaryGet(ctx cont
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) V1ReadyV1ReadyGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49925,7 +49925,7 @@ func (c *KeelHTTPClient) V1ReadyV1ReadyGet(ctx context.Context, reqEditors ...Re
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetRequestTimelineV1RequestsRequestIdTimelineGet(ctx context.Context, requestId string, params *GetRequestTimelineV1RequestsRequestIdTimelineGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49937,7 +49937,7 @@ func (c *KeelHTTPClient) GetRequestTimelineV1RequestsRequestIdTimelineGet(ctx co
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListProjectReviewsV1ReviewsGet(ctx context.Context, params *ListProjectReviewsV1ReviewsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49949,7 +49949,7 @@ func (c *KeelHTTPClient) ListProjectReviewsV1ReviewsGet(ctx context.Context, par
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetProjectReviewV1ReviewsReviewIdGet(ctx context.Context, reviewId string, params *GetProjectReviewV1ReviewsReviewIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49961,7 +49961,7 @@ func (c *KeelHTTPClient) GetProjectReviewV1ReviewsReviewIdGet(ctx context.Contex
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) StartSessionV1SessionsPostWithBody(ctx context.Context, params *StartSessionV1SessionsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49973,7 +49973,7 @@ func (c *KeelHTTPClient) StartSessionV1SessionsPostWithBody(ctx context.Context,
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) StartSessionV1SessionsPost(ctx context.Context, params *StartSessionV1SessionsPostParams, body StartSessionV1SessionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49985,7 +49985,7 @@ func (c *KeelHTTPClient) StartSessionV1SessionsPost(ctx context.Context, params 
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetSessionV1SessionsSessionIdGet(ctx context.Context, sessionId string, params *GetSessionV1SessionsSessionIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49997,7 +49997,7 @@ func (c *KeelHTTPClient) GetSessionV1SessionsSessionIdGet(ctx context.Context, s
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetActionLedgerV1SessionsSessionIdActionLedgerGet(ctx context.Context, sessionId string, params *GetActionLedgerV1SessionsSessionIdActionLedgerGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50009,7 +50009,7 @@ func (c *KeelHTTPClient) GetActionLedgerV1SessionsSessionIdActionLedgerGet(ctx c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateActionPermitV1SessionsSessionIdActionPermitsPostWithBody(ctx context.Context, sessionId string, params *CreateActionPermitV1SessionsSessionIdActionPermitsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50021,7 +50021,7 @@ func (c *KeelHTTPClient) CreateActionPermitV1SessionsSessionIdActionPermitsPostW
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateActionPermitV1SessionsSessionIdActionPermitsPost(ctx context.Context, sessionId string, params *CreateActionPermitV1SessionsSessionIdActionPermitsPostParams, body CreateActionPermitV1SessionsSessionIdActionPermitsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50033,7 +50033,7 @@ func (c *KeelHTTPClient) CreateActionPermitV1SessionsSessionIdActionPermitsPost(
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateBrowserActionV1SessionsSessionIdBrowserActionsPostWithBody(ctx context.Context, sessionId string, params *CreateBrowserActionV1SessionsSessionIdBrowserActionsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50045,7 +50045,7 @@ func (c *KeelHTTPClient) CreateBrowserActionV1SessionsSessionIdBrowserActionsPos
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateBrowserActionV1SessionsSessionIdBrowserActionsPost(ctx context.Context, sessionId string, params *CreateBrowserActionV1SessionsSessionIdBrowserActionsPostParams, body CreateBrowserActionV1SessionsSessionIdBrowserActionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50057,7 +50057,7 @@ func (c *KeelHTTPClient) CreateBrowserActionV1SessionsSessionIdBrowserActionsPos
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetBrowserActionV1SessionsSessionIdBrowserActionsActionIdGet(ctx context.Context, sessionId string, actionId string, params *GetBrowserActionV1SessionsSessionIdBrowserActionsActionIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50069,7 +50069,7 @@ func (c *KeelHTTPClient) GetBrowserActionV1SessionsSessionIdBrowserActionsAction
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateCodeExecutionV1SessionsSessionIdCodeExecutionsPostWithBody(ctx context.Context, sessionId string, params *CreateCodeExecutionV1SessionsSessionIdCodeExecutionsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50081,7 +50081,7 @@ func (c *KeelHTTPClient) CreateCodeExecutionV1SessionsSessionIdCodeExecutionsPos
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateCodeExecutionV1SessionsSessionIdCodeExecutionsPost(ctx context.Context, sessionId string, params *CreateCodeExecutionV1SessionsSessionIdCodeExecutionsPostParams, body CreateCodeExecutionV1SessionsSessionIdCodeExecutionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50093,7 +50093,7 @@ func (c *KeelHTTPClient) CreateCodeExecutionV1SessionsSessionIdCodeExecutionsPos
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetCodeExecutionV1SessionsSessionIdCodeExecutionsExecutionIdGet(ctx context.Context, sessionId string, executionId string, params *GetCodeExecutionV1SessionsSessionIdCodeExecutionsExecutionIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50105,7 +50105,7 @@ func (c *KeelHTTPClient) GetCodeExecutionV1SessionsSessionIdCodeExecutionsExecut
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) EndSessionV1SessionsSessionIdEndPostWithBody(ctx context.Context, sessionId string, params *EndSessionV1SessionsSessionIdEndPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50117,7 +50117,7 @@ func (c *KeelHTTPClient) EndSessionV1SessionsSessionIdEndPostWithBody(ctx contex
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) EndSessionV1SessionsSessionIdEndPost(ctx context.Context, sessionId string, params *EndSessionV1SessionsSessionIdEndPostParams, body EndSessionV1SessionsSessionIdEndPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50129,7 +50129,7 @@ func (c *KeelHTTPClient) EndSessionV1SessionsSessionIdEndPost(ctx context.Contex
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SessionEventsStreamV1SessionsSessionIdEventsGet(ctx context.Context, sessionId string, params *SessionEventsStreamV1SessionsSessionIdEventsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50141,7 +50141,7 @@ func (c *KeelHTTPClient) SessionEventsStreamV1SessionsSessionIdEventsGet(ctx con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateInterruptionEventV1SessionsSessionIdInterruptionEventsPostWithBody(ctx context.Context, sessionId string, params *CreateInterruptionEventV1SessionsSessionIdInterruptionEventsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50153,7 +50153,7 @@ func (c *KeelHTTPClient) CreateInterruptionEventV1SessionsSessionIdInterruptionE
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateInterruptionEventV1SessionsSessionIdInterruptionEventsPost(ctx context.Context, sessionId string, params *CreateInterruptionEventV1SessionsSessionIdInterruptionEventsPostParams, body CreateInterruptionEventV1SessionsSessionIdInterruptionEventsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50165,7 +50165,7 @@ func (c *KeelHTTPClient) CreateInterruptionEventV1SessionsSessionIdInterruptionE
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListSessionMcpToolCallsV1SessionsSessionIdMcpToolCallsGet(ctx context.Context, sessionId string, params *ListSessionMcpToolCallsV1SessionsSessionIdMcpToolCallsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50177,7 +50177,7 @@ func (c *KeelHTTPClient) ListSessionMcpToolCallsV1SessionsSessionIdMcpToolCallsG
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateSearchEvidenceV1SessionsSessionIdSearchEvidencePostWithBody(ctx context.Context, sessionId string, params *CreateSearchEvidenceV1SessionsSessionIdSearchEvidencePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50189,7 +50189,7 @@ func (c *KeelHTTPClient) CreateSearchEvidenceV1SessionsSessionIdSearchEvidencePo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateSearchEvidenceV1SessionsSessionIdSearchEvidencePost(ctx context.Context, sessionId string, params *CreateSearchEvidenceV1SessionsSessionIdSearchEvidencePostParams, body CreateSearchEvidenceV1SessionsSessionIdSearchEvidencePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50201,7 +50201,7 @@ func (c *KeelHTTPClient) CreateSearchEvidenceV1SessionsSessionIdSearchEvidencePo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetSearchEvidenceV1SessionsSessionIdSearchEvidenceSearchIdGet(ctx context.Context, sessionId string, searchId string, params *GetSearchEvidenceV1SessionsSessionIdSearchEvidenceSearchIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50213,7 +50213,7 @@ func (c *KeelHTTPClient) GetSearchEvidenceV1SessionsSessionIdSearchEvidenceSearc
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SubmitTurnV1SessionsSessionIdTurnsPostWithBody(ctx context.Context, sessionId string, params *SubmitTurnV1SessionsSessionIdTurnsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50225,7 +50225,7 @@ func (c *KeelHTTPClient) SubmitTurnV1SessionsSessionIdTurnsPostWithBody(ctx cont
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) SubmitTurnV1SessionsSessionIdTurnsPost(ctx context.Context, sessionId string, params *SubmitTurnV1SessionsSessionIdTurnsPostParams, body SubmitTurnV1SessionsSessionIdTurnsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50237,7 +50237,7 @@ func (c *KeelHTTPClient) SubmitTurnV1SessionsSessionIdTurnsPost(ctx context.Cont
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostVoiceAdmissionV1SessionsSessionIdVoiceAdmissionPostWithBody(ctx context.Context, sessionId string, params *PostVoiceAdmissionV1SessionsSessionIdVoiceAdmissionPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50249,7 +50249,7 @@ func (c *KeelHTTPClient) PostVoiceAdmissionV1SessionsSessionIdVoiceAdmissionPost
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostVoiceAdmissionV1SessionsSessionIdVoiceAdmissionPost(ctx context.Context, sessionId string, params *PostVoiceAdmissionV1SessionsSessionIdVoiceAdmissionPostParams, body PostVoiceAdmissionV1SessionsSessionIdVoiceAdmissionPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50261,7 +50261,7 @@ func (c *KeelHTTPClient) PostVoiceAdmissionV1SessionsSessionIdVoiceAdmissionPost
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostVoiceReconciliationV1SessionsSessionIdVoiceReconciliationPost(ctx context.Context, sessionId string, params *PostVoiceReconciliationV1SessionsSessionIdVoiceReconciliationPostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50273,7 +50273,7 @@ func (c *KeelHTTPClient) PostVoiceReconciliationV1SessionsSessionIdVoiceReconcil
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) V1SystemStatusV1SystemStatusGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50285,7 +50285,7 @@ func (c *KeelHTTPClient) V1SystemStatusV1SystemStatusGet(ctx context.Context, re
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetVerificationProfileV1VerificationProfileGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50297,7 +50297,7 @@ func (c *KeelHTTPClient) GetVerificationProfileV1VerificationProfileGet(ctx cont
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetVersionV1VersionGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50309,7 +50309,7 @@ func (c *KeelHTTPClient) GetVersionV1VersionGet(ctx context.Context, reqEditors 
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PutVoiceGatewayProfileV1VoiceGatewayProfilesApiKeyIdPutWithBody(ctx context.Context, apiKeyId openapi_types.UUID, params *PutVoiceGatewayProfileV1VoiceGatewayProfilesApiKeyIdPutParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50321,7 +50321,7 @@ func (c *KeelHTTPClient) PutVoiceGatewayProfileV1VoiceGatewayProfilesApiKeyIdPut
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PutVoiceGatewayProfileV1VoiceGatewayProfilesApiKeyIdPut(ctx context.Context, apiKeyId openapi_types.UUID, params *PutVoiceGatewayProfileV1VoiceGatewayProfilesApiKeyIdPutParams, body PutVoiceGatewayProfileV1VoiceGatewayProfilesApiKeyIdPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50333,7 +50333,7 @@ func (c *KeelHTTPClient) PutVoiceGatewayProfileV1VoiceGatewayProfilesApiKeyIdPut
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostVoicePricingProfileV1VoicePricingProfilesPostWithBody(ctx context.Context, params *PostVoicePricingProfileV1VoicePricingProfilesPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50345,7 +50345,7 @@ func (c *KeelHTTPClient) PostVoicePricingProfileV1VoicePricingProfilesPostWithBo
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PostVoicePricingProfileV1VoicePricingProfilesPost(ctx context.Context, params *PostVoicePricingProfileV1VoicePricingProfilesPostParams, body PostVoicePricingProfileV1VoicePricingProfilesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50357,7 +50357,7 @@ func (c *KeelHTTPClient) PostVoicePricingProfileV1VoicePricingProfilesPost(ctx c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeleteVoicePricingProfileV1VoicePricingProfilesProfileIdDelete(ctx context.Context, profileId openapi_types.UUID, params *DeleteVoicePricingProfileV1VoicePricingProfilesProfileIdDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50369,7 +50369,7 @@ func (c *KeelHTTPClient) DeleteVoicePricingProfileV1VoicePricingProfilesProfileI
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetVoicePricingProfileV1VoicePricingProfilesProfileIdGet(ctx context.Context, profileId openapi_types.UUID, params *GetVoicePricingProfileV1VoicePricingProfilesProfileIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50381,7 +50381,7 @@ func (c *KeelHTTPClient) GetVoicePricingProfileV1VoicePricingProfilesProfileIdGe
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) IngestVoiceSessionEventsV1VoiceSessionsSessionIdEventsPostWithBody(ctx context.Context, sessionId string, params *IngestVoiceSessionEventsV1VoiceSessionsSessionIdEventsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50393,7 +50393,7 @@ func (c *KeelHTTPClient) IngestVoiceSessionEventsV1VoiceSessionsSessionIdEventsP
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) IngestVoiceSessionEventsV1VoiceSessionsSessionIdEventsPost(ctx context.Context, sessionId string, params *IngestVoiceSessionEventsV1VoiceSessionsSessionIdEventsPostParams, body IngestVoiceSessionEventsV1VoiceSessionsSessionIdEventsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50405,7 +50405,7 @@ func (c *KeelHTTPClient) IngestVoiceSessionEventsV1VoiceSessionsSessionIdEventsP
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetVoiceSidecarKeysV1VoiceSidecarKeysGet(ctx context.Context, params *GetVoiceSidecarKeysV1VoiceSidecarKeysGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50417,7 +50417,7 @@ func (c *KeelHTTPClient) GetVoiceSidecarKeysV1VoiceSidecarKeysGet(ctx context.Co
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateVoiceSidecarKeyV1VoiceSidecarKeysPostWithBody(ctx context.Context, params *CreateVoiceSidecarKeyV1VoiceSidecarKeysPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50429,7 +50429,7 @@ func (c *KeelHTTPClient) CreateVoiceSidecarKeyV1VoiceSidecarKeysPostWithBody(ctx
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateVoiceSidecarKeyV1VoiceSidecarKeysPost(ctx context.Context, params *CreateVoiceSidecarKeyV1VoiceSidecarKeysPostParams, body CreateVoiceSidecarKeyV1VoiceSidecarKeysPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50441,7 +50441,7 @@ func (c *KeelHTTPClient) CreateVoiceSidecarKeyV1VoiceSidecarKeysPost(ctx context
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeleteVoiceSidecarKeyV1VoiceSidecarKeysKeyIdDelete(ctx context.Context, keyId string, params *DeleteVoiceSidecarKeyV1VoiceSidecarKeysKeyIdDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50453,7 +50453,7 @@ func (c *KeelHTTPClient) DeleteVoiceSidecarKeyV1VoiceSidecarKeysKeyIdDelete(ctx 
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListWebhooksV1WebhooksGet(ctx context.Context, params *ListWebhooksV1WebhooksGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50465,7 +50465,7 @@ func (c *KeelHTTPClient) ListWebhooksV1WebhooksGet(ctx context.Context, params *
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateWebhookV1WebhooksPostWithBody(ctx context.Context, params *CreateWebhookV1WebhooksPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50477,7 +50477,7 @@ func (c *KeelHTTPClient) CreateWebhookV1WebhooksPostWithBody(ctx context.Context
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateWebhookV1WebhooksPost(ctx context.Context, params *CreateWebhookV1WebhooksPostParams, body CreateWebhookV1WebhooksPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50489,7 +50489,7 @@ func (c *KeelHTTPClient) CreateWebhookV1WebhooksPost(ctx context.Context, params
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) DeleteWebhookV1WebhooksSubscriptionIdDelete(ctx context.Context, subscriptionId openapi_types.UUID, params *DeleteWebhookV1WebhooksSubscriptionIdDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50501,7 +50501,7 @@ func (c *KeelHTTPClient) DeleteWebhookV1WebhooksSubscriptionIdDelete(ctx context
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetWebhookV1WebhooksSubscriptionIdGet(ctx context.Context, subscriptionId openapi_types.UUID, params *GetWebhookV1WebhooksSubscriptionIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50513,7 +50513,7 @@ func (c *KeelHTTPClient) GetWebhookV1WebhooksSubscriptionIdGet(ctx context.Conte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchWebhookV1WebhooksSubscriptionIdPatchWithBody(ctx context.Context, subscriptionId openapi_types.UUID, params *PatchWebhookV1WebhooksSubscriptionIdPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50525,7 +50525,7 @@ func (c *KeelHTTPClient) PatchWebhookV1WebhooksSubscriptionIdPatchWithBody(ctx c
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) PatchWebhookV1WebhooksSubscriptionIdPatch(ctx context.Context, subscriptionId openapi_types.UUID, params *PatchWebhookV1WebhooksSubscriptionIdPatchParams, body PatchWebhookV1WebhooksSubscriptionIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50537,7 +50537,7 @@ func (c *KeelHTTPClient) PatchWebhookV1WebhooksSubscriptionIdPatch(ctx context.C
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListWebhookDeliveriesV1WebhooksSubscriptionIdDeliveriesGet(ctx context.Context, subscriptionId openapi_types.UUID, params *ListWebhookDeliveriesV1WebhooksSubscriptionIdDeliveriesGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50549,7 +50549,7 @@ func (c *KeelHTTPClient) ListWebhookDeliveriesV1WebhooksSubscriptionIdDeliveries
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) TestWebhookV1WebhooksSubscriptionIdTestPostWithBody(ctx context.Context, subscriptionId openapi_types.UUID, params *TestWebhookV1WebhooksSubscriptionIdTestPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50561,7 +50561,7 @@ func (c *KeelHTTPClient) TestWebhookV1WebhooksSubscriptionIdTestPostWithBody(ctx
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) TestWebhookV1WebhooksSubscriptionIdTestPost(ctx context.Context, subscriptionId openapi_types.UUID, params *TestWebhookV1WebhooksSubscriptionIdTestPostParams, body TestWebhookV1WebhooksSubscriptionIdTestPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50573,7 +50573,7 @@ func (c *KeelHTTPClient) TestWebhookV1WebhooksSubscriptionIdTestPost(ctx context
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetWhoamiV1WhoamiGet(ctx context.Context, params *GetWhoamiV1WhoamiGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50585,7 +50585,7 @@ func (c *KeelHTTPClient) GetWhoamiV1WhoamiGet(ctx context.Context, params *GetWh
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ExecuteWorkActionV1WorkActionsPostWithBody(ctx context.Context, params *ExecuteWorkActionV1WorkActionsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50597,7 +50597,7 @@ func (c *KeelHTTPClient) ExecuteWorkActionV1WorkActionsPostWithBody(ctx context.
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ExecuteWorkActionV1WorkActionsPost(ctx context.Context, params *ExecuteWorkActionV1WorkActionsPostParams, body ExecuteWorkActionV1WorkActionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50609,7 +50609,7 @@ func (c *KeelHTTPClient) ExecuteWorkActionV1WorkActionsPost(ctx context.Context,
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ResumeWorkActionV1WorkActionsPermitIdResumePost(ctx context.Context, permitId string, params *ResumeWorkActionV1WorkActionsPermitIdResumePostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50621,7 +50621,7 @@ func (c *KeelHTTPClient) ResumeWorkActionV1WorkActionsPermitIdResumePost(ctx con
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) ListWorkflowsRouteV1WorkflowsGet(ctx context.Context, params *ListWorkflowsRouteV1WorkflowsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50633,7 +50633,7 @@ func (c *KeelHTTPClient) ListWorkflowsRouteV1WorkflowsGet(ctx context.Context, p
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateWorkflowV1WorkflowsPostWithBody(ctx context.Context, params *CreateWorkflowV1WorkflowsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50645,7 +50645,7 @@ func (c *KeelHTTPClient) CreateWorkflowV1WorkflowsPostWithBody(ctx context.Conte
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CreateWorkflowV1WorkflowsPost(ctx context.Context, params *CreateWorkflowV1WorkflowsPostParams, body CreateWorkflowV1WorkflowsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50657,7 +50657,7 @@ func (c *KeelHTTPClient) CreateWorkflowV1WorkflowsPost(ctx context.Context, para
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) GetWorkflowRouteV1WorkflowsWorkflowIdGet(ctx context.Context, workflowId string, params *GetWorkflowRouteV1WorkflowsWorkflowIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50669,7 +50669,7 @@ func (c *KeelHTTPClient) GetWorkflowRouteV1WorkflowsWorkflowIdGet(ctx context.Co
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AmendWorkflowRouteV1WorkflowsWorkflowIdAmendPostWithBody(ctx context.Context, workflowId string, params *AmendWorkflowRouteV1WorkflowsWorkflowIdAmendPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50681,7 +50681,7 @@ func (c *KeelHTTPClient) AmendWorkflowRouteV1WorkflowsWorkflowIdAmendPostWithBod
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) AmendWorkflowRouteV1WorkflowsWorkflowIdAmendPost(ctx context.Context, workflowId string, params *AmendWorkflowRouteV1WorkflowsWorkflowIdAmendPostParams, body AmendWorkflowRouteV1WorkflowsWorkflowIdAmendPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50693,7 +50693,7 @@ func (c *KeelHTTPClient) AmendWorkflowRouteV1WorkflowsWorkflowIdAmendPost(ctx co
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 func (c *KeelHTTPClient) CompleteWorkflowRouteV1WorkflowsWorkflowIdCompletePost(ctx context.Context, workflowId string, params *CompleteWorkflowRouteV1WorkflowsWorkflowIdCompletePostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50705,7 +50705,7 @@ func (c *KeelHTTPClient) CompleteWorkflowRouteV1WorkflowsWorkflowIdCompletePost(
 	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
 		return nil, err
 	}
-	return c.Client.Do(req)
+	return c.send(req)
 }
 
 // NewHealthcheckHealthGetRequest generates requests for HealthcheckHealthGet

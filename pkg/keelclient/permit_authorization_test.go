@@ -10,6 +10,7 @@ import (
 	"os"
 	"strings"
 	"testing"
+	"time"
 
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
@@ -78,7 +79,11 @@ func asIssueResponse(t *testing.T, version, keyID, hash, signature string, paylo
 	return buf.Bytes()
 }
 
+// fixtureTime is while the signed fixtures, issued on 2026-12-17, were valid.
+var fixtureTime = time.Date(2026, 12, 17, 14, 5, 0, 0, time.UTC)
+
 func TestBindingV10FixturesVerifyAndKeepDecisionContext(t *testing.T) {
+	setClock(t, fixtureTime)
 	var fx v10Fixtures
 	readJSON(t, "testdata/binding_v10_keel_api_7b86aadf3.json", &fx)
 	key := publicKey(t, fx.BindingPublicKey)
@@ -160,10 +165,13 @@ func TestBindingV10GeneratedModelLosesSignedBytes(t *testing.T) {
 }
 
 func TestLegacyBindingsV9AndV4StillVerify(t *testing.T) {
+	setClock(t, fixtureTime)
 	var lv localVectors
 	readJSON(t, "testdata/legacy_and_offline_vectors.json", &lv)
 	key := publicKey(t, lv.BindingPublicKey)
-	cases := map[string]error{"v9-allow": nil, "v9-deny": ErrDecisionNotAllowed, "v4-allow": nil}
+	// This v4 Permit's signed constraints hold a free-text note, a constraint
+	// nobody applies. It verifies, and does not authorize.
+	cases := map[string]error{"v9-allow": nil, "v9-deny": ErrDecisionNotAllowed, "v4-allow": ErrConstraintNotApplied}
 	for id, want := range cases {
 		t.Run(id, func(t *testing.T) {
 			binding, err := ParseSignedBinding(lv.Bindings[id])
@@ -176,7 +184,18 @@ func TestLegacyBindingsV9AndV4StillVerify(t *testing.T) {
 			if _, ok := binding.Payload.DecisionContext(); ok {
 				t.Fatal("pre-v10 binding has no decision_context")
 			}
-			err = AuthorizesOnline(lv.Bindings[id])
+			// The envelope says nothing about the decision itself, and a nested
+			// record never authorizes. The signed payload is a record.
+			if err := AuthorizesOnline(lv.Bindings[id]); !errors.Is(err, ErrDecisionNotAllowed) {
+				t.Fatalf("AuthorizesOnline(envelope) = %v, want ErrDecisionNotAllowed", err)
+			}
+			var envelope struct {
+				Payload json.RawMessage `json:"canonical_binding_payload"`
+			}
+			if err := json.Unmarshal(lv.Bindings[id], &envelope); err != nil {
+				t.Fatal(err)
+			}
+			err = AuthorizesOnline(envelope.Payload)
 			if (want == nil) != (err == nil) || (want != nil && !errors.Is(err, want)) {
 				t.Fatalf("AuthorizesOnline = %v, want %v", err, want)
 			}
@@ -254,7 +273,7 @@ func TestAuthorizesOnlineFailsClosed(t *testing.T) {
 		"unknown context version":    {`{"decision":"allow","decision_context":{"context_version":"keel.permit_decision_context.v3","mode":"online"}}`, ErrUnsupportedDecisionContext},
 		"context without mode":       {`{"decision":"allow","decision_context":{"approval":"within_policy"}}`, ErrUnsupportedDecisionContext},
 		"context not object":         {`{"decision":"allow","decision_context":"online"}`, ErrUnsupportedDecisionContext},
-		"v2 pending review":          {`{"decision":"allow","decision_context":{"context_version":"keel.permit_decision_context.v2","mode":"online","record_purpose":"authorization","status":{"effective_result":"pending_review"}}}`, ErrDecisionNotAllowed},
+		"v2 pending review":          {`{"permit_id":"p","decision":"allow","decision_context":{"context_version":"keel.permit_decision_context.v2","mode":"online","record_purpose":"authorization","status":{"effective_result":"pending_review"}}}`, ErrDecisionNotAllowed},
 	}
 	for name, c := range cases {
 		t.Run(name, func(t *testing.T) {
@@ -268,7 +287,7 @@ func TestAuthorizesOnlineFailsClosed(t *testing.T) {
 		})
 	}
 	// An older unversioned online context still passes, as before v10.
-	if err := AuthorizesOnline([]byte(`{"decision":"allow","binding_version":"v7","constraints":{"decision_context":{"mode":"online","approval":"within_policy"}}}`)); err != nil {
+	if err := AuthorizesOnline([]byte(`{"permit_id":"p","decision":"allow","binding_version":"v7","constraints":{"decision_context":{"mode":"online","approval":"within_policy"}}}`)); err != nil {
 		t.Fatalf("legacy online context refused: %v", err)
 	}
 }
@@ -276,7 +295,7 @@ func TestAuthorizesOnlineFailsClosed(t *testing.T) {
 func TestResponseAuthorizes(t *testing.T) {
 	var lv localVectors
 	readJSON(t, "testdata/legacy_and_offline_vectors.json", &lv)
-	ok := &CreatePermitV1PermitsPostResponse{Body: []byte(`{"decision":"allow","status":"active"}`), HTTPResponse: &http.Response{StatusCode: http.StatusOK}}
+	ok := &CreatePermitV1PermitsPostResponse{Body: []byte(`{"permit_id":"p","decision":"allow","status":"evaluated"}`), HTTPResponse: &http.Response{StatusCode: http.StatusOK}}
 	if err := ok.Authorizes(); err != nil {
 		t.Fatalf("online allow refused: %v", err)
 	}

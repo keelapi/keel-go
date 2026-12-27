@@ -104,6 +104,12 @@ func normalizeSchemaObject(schema map[string]any) {
 
 	normalizeExclusiveBound(schema, "exclusiveMinimum", "minimum")
 	normalizeExclusiveBound(schema, "exclusiveMaximum", "maximum")
+
+	// oapi-codegen turns a number without a format into float32, which cannot
+	// hold a dollar amount to the cent. A JSON number is a float64.
+	if _, exists := schema["format"]; !exists && schema["type"] == "number" {
+		schema["format"] = "double"
+	}
 }
 
 func normalizeExclusiveBound(schema map[string]any, exclusiveKey, boundKey string) {

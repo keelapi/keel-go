@@ -1,0 +1,1092 @@
+{
+ "note": "Shared by keel-python, keel-sdk-js and keel-go; keep the three copies identical. mismatch is the first field that differs, or null when the allow stands.",
+ "cases": [
+  {
+   "name": "same target, every statement present",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "cart_123",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    },
+    "authorization_evidence": {
+     "artifact_type": "permit_decision_binding",
+     "canonical_payload": {
+      "decision": "allow",
+      "binding_version": "v8",
+      "action_name": "order.create"
+     },
+     "resource_attributes_json": {
+      "provider": "store",
+      "model": "order",
+      "resource_type": "order",
+      "resource_id": "cart_123"
+     }
+    },
+    "exact_request_review": {
+     "status": "approved",
+     "canonical_request": {
+      "action": {
+       "name": "order.create",
+       "attributes": {}
+      },
+      "resource": {
+       "type": "order",
+       "id": "cart_123",
+       "attributes": {}
+      }
+     }
+    }
+   },
+   "mismatch": null
+  },
+  {
+   "name": "same target, no human review",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "cart_123",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    },
+    "authorization_evidence": {
+     "artifact_type": "permit_decision_binding",
+     "canonical_payload": {
+      "decision": "allow",
+      "binding_version": "v8",
+      "action_name": "order.create"
+     },
+     "resource_attributes_json": {
+      "provider": "store",
+      "model": "order",
+      "resource_type": "order",
+      "resource_id": "cart_123"
+     }
+    }
+   },
+   "mismatch": null
+  },
+  {
+   "name": "same target, metadata only",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "cart_123",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    }
+   },
+   "mismatch": null
+  },
+  {
+   "name": "no statement of the target: decision stands",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "cart_123",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001"
+   },
+   "mismatch": null
+  },
+  {
+   "name": "null blocks state nothing",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "cart_123",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": null,
+    "authorization_evidence": null,
+    "exact_request_review": null
+   },
+   "mismatch": null
+  },
+  {
+   "name": "older review projection: null id, placeholder type",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "cart_123",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    },
+    "exact_request_review": {
+     "status": "approved",
+     "canonical_request": {
+      "action": {
+       "name": "order.create",
+       "attributes": {}
+      },
+      "resource": {
+       "type": "request",
+       "id": null,
+       "attributes": {}
+      }
+     }
+    }
+   },
+   "mismatch": null
+  },
+  {
+   "name": "another resource id",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "cart_456",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    },
+    "authorization_evidence": {
+     "artifact_type": "permit_decision_binding",
+     "canonical_payload": {
+      "decision": "allow",
+      "binding_version": "v8",
+      "action_name": "order.create"
+     },
+     "resource_attributes_json": {
+      "provider": "store",
+      "model": "order",
+      "resource_type": "order",
+      "resource_id": "cart_123"
+     }
+    },
+    "exact_request_review": {
+     "status": "approved",
+     "canonical_request": {
+      "action": {
+       "name": "order.create",
+       "attributes": {}
+      },
+      "resource": {
+       "type": "order",
+       "id": "cart_123",
+       "attributes": {}
+      }
+     }
+    }
+   },
+   "mismatch": "resource.id"
+  },
+  {
+   "name": "another resource id, no human review",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "cart_456",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    },
+    "authorization_evidence": {
+     "artifact_type": "permit_decision_binding",
+     "canonical_payload": {
+      "decision": "allow",
+      "binding_version": "v8",
+      "action_name": "order.create"
+     },
+     "resource_attributes_json": {
+      "provider": "store",
+      "model": "order",
+      "resource_type": "order",
+      "resource_id": "cart_123"
+     }
+    }
+   },
+   "mismatch": "resource.id"
+  },
+  {
+   "name": "another resource id, review only",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "cart_456",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    },
+    "exact_request_review": {
+     "status": "approved",
+     "canonical_request": {
+      "action": {
+       "name": "order.create",
+       "attributes": {}
+      },
+      "resource": {
+       "type": "order",
+       "id": "cart_123",
+       "attributes": {}
+      }
+     }
+    }
+   },
+   "mismatch": "resource.id"
+  },
+  {
+   "name": "another resource type",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "refund",
+     "id": "cart_123",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    },
+    "authorization_evidence": {
+     "artifact_type": "permit_decision_binding",
+     "canonical_payload": {
+      "decision": "allow",
+      "binding_version": "v8",
+      "action_name": "order.create"
+     },
+     "resource_attributes_json": {
+      "provider": "store",
+      "model": "order",
+      "resource_type": "order",
+      "resource_id": "cart_123"
+     }
+    },
+    "exact_request_review": {
+     "status": "approved",
+     "canonical_request": {
+      "action": {
+       "name": "order.create",
+       "attributes": {}
+      },
+      "resource": {
+       "type": "order",
+       "id": "cart_123",
+       "attributes": {}
+      }
+     }
+    }
+   },
+   "mismatch": "resource.type"
+  },
+  {
+   "name": "another action",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.cancel",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "cart_123",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    },
+    "authorization_evidence": {
+     "artifact_type": "permit_decision_binding",
+     "canonical_payload": {
+      "decision": "allow",
+      "binding_version": "v8",
+      "action_name": "order.create"
+     },
+     "resource_attributes_json": {
+      "provider": "store",
+      "model": "order",
+      "resource_type": "order",
+      "resource_id": "cart_123"
+     }
+    },
+    "exact_request_review": {
+     "status": "approved",
+     "canonical_request": {
+      "action": {
+       "name": "order.create",
+       "attributes": {}
+      },
+      "resource": {
+       "type": "order",
+       "id": "cart_123",
+       "attributes": {}
+      }
+     }
+    }
+   },
+   "mismatch": "action.name"
+  },
+  {
+   "name": "another action, metadata only",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.cancel",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "cart_123",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    }
+   },
+   "mismatch": "action.name"
+  },
+  {
+   "name": "statements disagree: signed action differs",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "cart_123",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    },
+    "authorization_evidence": {
+     "artifact_type": "permit_decision_binding",
+     "canonical_payload": {
+      "decision": "allow",
+      "binding_version": "v8",
+      "action_name": "order.cancel"
+     },
+     "resource_attributes_json": {
+      "provider": "store",
+      "model": "order",
+      "resource_type": "order",
+      "resource_id": "cart_123"
+     }
+    },
+    "exact_request_review": {
+     "status": "approved",
+     "canonical_request": {
+      "action": {
+       "name": "order.create",
+       "attributes": {}
+      },
+      "resource": {
+       "type": "order",
+       "id": "cart_123",
+       "attributes": {}
+      }
+     }
+    }
+   },
+   "mismatch": "action.name"
+  },
+  {
+   "name": "statements disagree: review id differs",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "cart_123",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    },
+    "authorization_evidence": {
+     "artifact_type": "permit_decision_binding",
+     "canonical_payload": {
+      "decision": "allow",
+      "binding_version": "v8",
+      "action_name": "order.create"
+     },
+     "resource_attributes_json": {
+      "provider": "store",
+      "model": "order",
+      "resource_type": "order",
+      "resource_id": "cart_123"
+     }
+    },
+    "exact_request_review": {
+     "status": "approved",
+     "canonical_request": {
+      "action": {
+       "name": "order.create",
+       "attributes": {}
+      },
+      "resource": {
+       "type": "order",
+       "id": "cart_456",
+       "attributes": {}
+      }
+     }
+    }
+   },
+   "mismatch": "resource.id"
+  },
+  {
+   "name": "top-level resource attributes",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "cart_123",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    },
+    "resource_attributes_json": {
+     "resource_type": "order",
+     "resource_id": "cart_456"
+    }
+   },
+   "mismatch": "resource.id"
+  },
+  {
+   "name": "case differs",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "CART_123",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    },
+    "authorization_evidence": {
+     "artifact_type": "permit_decision_binding",
+     "canonical_payload": {
+      "decision": "allow",
+      "binding_version": "v8",
+      "action_name": "order.create"
+     },
+     "resource_attributes_json": {
+      "provider": "store",
+      "model": "order",
+      "resource_type": "order",
+      "resource_id": "cart_123"
+     }
+    },
+    "exact_request_review": {
+     "status": "approved",
+     "canonical_request": {
+      "action": {
+       "name": "order.create",
+       "attributes": {}
+      },
+      "resource": {
+       "type": "order",
+       "id": "cart_123",
+       "attributes": {}
+      }
+     }
+    }
+   },
+   "mismatch": "resource.id"
+  },
+  {
+   "name": "trailing space differs",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "cart_123 ",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    },
+    "authorization_evidence": {
+     "artifact_type": "permit_decision_binding",
+     "canonical_payload": {
+      "decision": "allow",
+      "binding_version": "v8",
+      "action_name": "order.create"
+     },
+     "resource_attributes_json": {
+      "provider": "store",
+      "model": "order",
+      "resource_type": "order",
+      "resource_id": "cart_123"
+     }
+    },
+    "exact_request_review": {
+     "status": "approved",
+     "canonical_request": {
+      "action": {
+       "name": "order.create",
+       "attributes": {}
+      },
+      "resource": {
+       "type": "order",
+       "id": "cart_123",
+       "attributes": {}
+      }
+     }
+    }
+   },
+   "mismatch": "resource.id"
+  },
+  {
+   "name": "stated id is not a string",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "cart_123",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    },
+    "authorization_evidence": {
+     "artifact_type": "permit_decision_binding",
+     "canonical_payload": {
+      "decision": "allow",
+      "binding_version": "v8",
+      "action_name": "order.create"
+     },
+     "resource_attributes_json": {
+      "provider": "store",
+      "model": "order",
+      "resource_type": "order",
+      "resource_id": 123
+     }
+    }
+   },
+   "mismatch": "resource.id"
+  },
+  {
+   "name": "stated id is empty",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "cart_123",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    },
+    "authorization_evidence": {
+     "artifact_type": "permit_decision_binding",
+     "canonical_payload": {
+      "decision": "allow",
+      "binding_version": "v8",
+      "action_name": "order.create"
+     },
+     "resource_attributes_json": {
+      "provider": "store",
+      "model": "order",
+      "resource_type": "order",
+      "resource_id": ""
+     }
+    }
+   },
+   "mismatch": "resource.id"
+  },
+  {
+   "name": "request without an id",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    },
+    "authorization_evidence": {
+     "artifact_type": "permit_decision_binding",
+     "canonical_payload": {
+      "decision": "allow",
+      "binding_version": "v8",
+      "action_name": "order.create"
+     },
+     "resource_attributes_json": {
+      "provider": "store",
+      "model": "order",
+      "resource_type": "order",
+      "resource_id": "cart_123"
+     }
+    },
+    "exact_request_review": {
+     "status": "approved",
+     "canonical_request": {
+      "action": {
+       "name": "order.create",
+       "attributes": {}
+      },
+      "resource": {
+       "type": "order",
+       "id": "cart_123",
+       "attributes": {}
+      }
+     }
+    }
+   },
+   "mismatch": "resource.id"
+  },
+  {
+   "name": "evidence is not an object",
+   "request": {
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "idempotency_key": "order-1",
+    "subject": {
+     "type": "user",
+     "id": "buyer-1"
+    },
+    "action": {
+     "name": "order.create",
+     "attributes": {}
+    },
+    "resource": {
+     "type": "order",
+     "id": "cart_123",
+     "attributes": {
+      "provider": "store",
+      "model": "order"
+     }
+    }
+   },
+   "response": {
+    "decision": "allow",
+    "permit_id": "00000000-0000-4000-8000-0000000000aa",
+    "status": "evaluated",
+    "project_id": "00000000-0000-4000-8000-000000000001",
+    "metadata": {
+     "policy_id": "p",
+     "action": {
+      "name": "order.create"
+     }
+    },
+    "authorization_evidence": "yes"
+   },
+   "mismatch": "action.name"
+  }
+ ]
+}

@@ -2,6 +2,36 @@
 
 keel-go follows Go module versioning. While the major version is 0, a minor release (v0.x.0) can contain breaking changes.
 
+## Unreleased
+
+### Security
+
+- **An `allow` must be usable for the call you make.** `AuthorizesOnline` and the `Authorizes()` methods refuse an allow that:
+  - is not the answer's own top-level decision, names no Permit, disagrees with a nested record or cannot be read (`ErrDecisionNotAllowed`, `ErrMalformedRecord`);
+  - has another status than `evaluated` or `attested`, for example a completed or revoked Permit returned for a reused idempotency key (`ErrNotExecutable`);
+  - has expired, with 30 seconds allowed for a local clock ahead of Keel's (`ErrPermitExpired`). A Permit without `expires_at` has no expiry;
+  - still needs a signed approval, until Keel says in `approvals_satisfied` that it verified every required signature (`ErrApprovalOutstanding`). A signature shown in the answer or an approved review status does not count, so a Permit that requires a signature needs a Keel version that sends this field;
+  - carries a constraint that neither Keel nor the caller applies (`ErrConstraintNotApplied`);
+  - is for another project than the one asked for (`ErrProjectMismatch`). `Authorizes()` and `AuthorizesFor` read the project from the request they answer; for `AuthorizesOnlineFor`, set `PermitCaller.ProjectID`. With a project to compare, an answer that names none is refused too (`ErrMalformedRecord`).
+
+  The Python, JavaScript and Go SDKs share the sample answers and decide each the same way.
+- `Authorizes()` and `AuthorizesFor` on the Permit create and successor responses refuse an allow that states another action, resource type or resource id than the request, with the new `ErrPermitMismatch`. Keel answers a repeated idempotency key with the first Permit, so code that reuses a key for a different target now gets this error. If you pass a custom `io.Reader` as the request body, they cannot read it again and refuse: set `PermitCaller.Request`, or call the new `AuthorizesRequest(responseBody, requestBody)`.
+- The client never follows an HTTP redirect. It returns the new `ErrRedirectRefused`, also with your own `*http.Client`, which is copied and whose redirect policy is not used for Keel requests. If your server URL relied on a redirect (for example `http` to `https`), set the final URL.
+
+### Added
+
+- `AuthorizesOnlineFor`, `AuthorizesFor` and `PermitCaller`, for callers that apply `max_output_tokens`, `allowed_models` or `usage_limits` themselves, and `MaxOutputTokens`.
+- `AuthorizationError.Reason`, with the same reason codes as the other SDKs.
+
+### Changed (breaking)
+
+- Every generated `float32` field, including all money amounts, is now `float64`. Code that assigns these fields to `float32` variables, or `float32` values to them, no longer compiles.
+- `AuthorizesOnline` refuses a signed binding envelope, whose decision is only in the nested payload. After `Verify`, pass `binding.Payload.Raw()`.
+
+### Tooling
+
+- CI workflows pin every action to a full commit; a test checks this.
+
 ## v0.10.0 (2026-12-22)
 
 Backports five schemas from keel-api `62c39b6b50851dd48ed00174ad4e32a845b12262`, recorded in `SPEC_SOURCE`, for grants that carry calls and no money and for the terms a reviewer sees. No operation is added or removed.
