@@ -211,6 +211,56 @@
         }
       }
     },
+    "/v1/ready/controls": {
+      "get": {
+        "operationId": "v1_ready_controls_v1_ready_controls_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response V1 Ready Controls V1 Ready Controls Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/readyz": {
       "get": {
         "operationId": "readyz_readyz_get",
@@ -1243,6 +1293,26 @@
               ],
               "title": "Agent Bucket"
             }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "online",
+                    "offline"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mode"
+            }
           }
         ],
         "responses": {
@@ -2064,6 +2134,63 @@
                     "$ref": "#/components/schemas/MCPToolCallEvidenceResponse"
                   },
                   "title": "Response List Permit Mcp Tool Calls V1 Permits  Permit Id  Mcp Tool Calls Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/permits/{permit_id}/confirm": {
+      "post": {
+        "operationId": "confirm_permit_by_id_v1_permits__permit_id__confirm_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "permit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Permit Id"
+            }
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermitConfirmation"
                 }
               }
             }
@@ -3576,6 +3703,239 @@
         }
       }
     },
+    "/v1/account/security-keys/status": {
+      "get": {
+        "operationId": "security_key_status_v1_account_security_keys_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountKeyStatusResponse"
+                }
+              }
+            }
+          },
+          "401": {},
+          "403": {}
+        }
+      }
+    },
+    "/v1/account/security-keys/touch": {
+      "post": {
+        "operationId": "security_key_touch_v1_account_security_keys_touch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountKeyTouchOptionsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountKeyTouchOptionsResponse"
+                }
+              }
+            }
+          },
+          "401": {},
+          "403": {},
+          "409": {},
+          "429": {},
+          "503": {},
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/account/security-keys/rule-change/options": {
+      "post": {
+        "operationId": "security_key_rule_change_options_v1_account_security_keys_rule_change_options_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PolicyChangeTouchOptionsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountKeyTouchOptionsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/account/security-keys/rule-change/verify": {
+      "post": {
+        "operationId": "security_key_rule_change_verify_v1_account_security_keys_rule_change_verify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PolicyChangeTouchVerifyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyChangeTouchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/account/security-keys/options": {
+      "post": {
+        "operationId": "security_key_options_v1_account_security_keys_options_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountKeyRegistrationOptionsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountRegistrationOptionsResponse"
+                }
+              }
+            }
+          },
+          "401": {},
+          "403": {},
+          "409": {},
+          "429": {},
+          "503": {},
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/account/security-keys/complete": {
+      "post": {
+        "operationId": "security_key_complete_v1_account_security_keys_complete_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountRegistrationCompleteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountRegistrationCompleteResponse"
+                }
+              }
+            }
+          },
+          "401": {},
+          "403": {},
+          "409": {},
+          "429": {},
+          "503": {},
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/v1/projects/{project_id}/standing-approvals/group-choices": {
       "get": {
         "operationId": "group_choices_v1_projects__project_id__standing_approvals_group_choices_get",
@@ -4929,6 +5289,25 @@
             "HTTPBearer": []
           }
         ],
+        "parameters": [
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -5039,6 +5418,23 @@
               "format": "uuid",
               "title": "Policy Id"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
         "requestBody": {
@@ -5096,6 +5492,23 @@
               "type": "string",
               "format": "uuid",
               "title": "Policy Id"
+            }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
             }
           }
         ],
@@ -5159,6 +5572,23 @@
               "type": "string",
               "format": "uuid",
               "title": "Principal Id"
+            }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
             }
           }
         ],
@@ -5229,6 +5659,23 @@
               "format": "uuid",
               "title": "Principal Id"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
         "responses": {
@@ -5279,6 +5726,23 @@
               "type": "string",
               "format": "uuid",
               "title": "Project Id"
+            }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
             }
           }
         ],
@@ -5349,6 +5813,23 @@
               "type": "string",
               "format": "uuid",
               "title": "Change Id"
+            }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
             }
           }
         ],
@@ -5516,6 +5997,23 @@
               "format": "uuid",
               "title": "Change Id"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
         "requestBody": {
@@ -5672,8 +6170,42 @@
               "format": "uuid",
               "title": "Policy Id"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/OfflineWithdrawalRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
         "responses": {
           "204": {},
           "202": {
@@ -5755,6 +6287,23 @@
               "format": "uuid",
               "title": "Project Id"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
         "requestBody": {
@@ -5819,6 +6368,23 @@
               "type": "string",
               "format": "uuid",
               "title": "Policy Id"
+            }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
             }
           }
         ],
@@ -5885,8 +6451,42 @@
               "format": "uuid",
               "title": "Policy Id"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/OfflineWithdrawalRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
         "responses": {
           "204": {},
           "202": {
@@ -6093,6 +6693,23 @@
               "type": "string",
               "title": "Template Id"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
         "requestBody": {
@@ -6164,6 +6781,23 @@
               "type": "string",
               "title": "Template Id"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
         "requestBody": {
@@ -6234,6 +6868,23 @@
             "schema": {
               "type": "string",
               "title": "Preset Id"
+            }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
             }
           }
         ],
@@ -6396,6 +7047,23 @@
               "type": "string",
               "title": "Suggestion Key"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
         "requestBody": {
@@ -6517,6 +7185,23 @@
               "type": "string",
               "format": "uuid",
               "title": "Decision Id"
+            }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
             }
           }
         ],
@@ -8476,6 +9161,23 @@
               "format": "uuid",
               "title": "Principal Id"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
         "requestBody": {
@@ -8794,6 +9496,23 @@
               "type": "string",
               "format": "uuid",
               "title": "Project Id"
+            }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
             }
           }
         ],
@@ -9205,12 +9924,29 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ApiKeyRevokeRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiKeyRecord"
+                  "$ref": "#/components/schemas/ApiKeyRevokeResponse"
                 }
               }
             }
@@ -10445,6 +11181,142 @@
         }
       }
     },
+    "/v1/admin/projects/{project_id}/suspend": {
+      "post": {
+        "operationId": "suspend_project_calls_v1_admin_projects__project_id__suspend_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OperatorSuspensionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperatorSuspensionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/projects/{project_id}/suspend/lift": {
+      "post": {
+        "operationId": "lift_project_suspension_v1_admin_projects__project_id__suspend_lift_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OperatorSuspensionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperatorSuspensionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/projects": {
       "get": {
         "operationId": "list_projects_v1_projects_get",
@@ -10906,6 +11778,23 @@
               "type": "string",
               "title": "Project Id"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
         "requestBody": {
@@ -11238,6 +12127,23 @@
               "type": "string",
               "title": "Project Id"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
         "requestBody": {
@@ -11404,6 +12310,23 @@
             "schema": {
               "type": "string",
               "title": "Server Ref"
+            }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
             }
           }
         ],
@@ -11712,6 +12635,23 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/OfflineWithdrawalRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "content": {
@@ -12849,6 +13789,23 @@
               "type": "string",
               "title": "Project Id"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
         "requestBody": {
@@ -12919,12 +13876,29 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ApiKeyRevokeRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ProjectApiKeyRecord"
+                  "$ref": "#/components/schemas/ProjectApiKeyRevokeResponse"
                 }
               }
             }
@@ -13264,12 +14238,38 @@
     "/v1/dashboard/auth/stream-token": {
       "post": {
         "operationId": "issue_dashboard_stream_token_v1_dashboard_auth_stream_token_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/DashboardStreamTokenRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DashboardStreamTokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -14158,6 +15158,26 @@
               ],
               "title": "Agent Bucket"
             }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "online",
+                    "offline"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mode"
+            }
           }
         ],
         "responses": {
@@ -14419,6 +15439,23 @@
               "type": "string",
               "title": "Project Id"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
         "requestBody": {
@@ -14470,6 +15507,23 @@
             "schema": {
               "type": "string",
               "title": "Project Id"
+            }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
             }
           }
         ],
@@ -14800,6 +15854,23 @@
             "schema": {
               "type": "string",
               "title": "Project Id"
+            }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
             }
           }
         ],
@@ -16689,6 +17760,23 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ApiKeyRevokeRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "content": {
@@ -18697,6 +19785,100 @@
             }
           }
         }
+      },
+      "get": {
+        "operationId": "list_dashboard_organization_approver_group_members_v1_dashboard_organizations__org_id__approver_groups__group_id__members_get",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Org Id"
+            }
+          },
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Group Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardApproverGroupMemberListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/organizations/{org_id}/approver-groups/{group_id}/members/{member_id}": {
+      "delete": {
+        "operationId": "delete_dashboard_organization_approver_group_member_v1_dashboard_organizations__org_id__approver_groups__group_id__members__member_id__delete",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Org Id"
+            }
+          },
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Group Id"
+            }
+          },
+          {
+            "name": "member_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Member Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/v1/dashboard/organizations/{org_id}/approver-groups/{group_id}/mappings": {
@@ -18777,6 +19959,23 @@
               "format": "uuid",
               "title": "Org Id"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
         "requestBody": {
@@ -18834,6 +20033,23 @@
               "format": "uuid",
               "title": "Member Id"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
         "requestBody": {
@@ -18853,7 +20069,7 @@
                 "schema": {
                   "anyOf": [
                     {
-                      "$ref": "#/components/schemas/DashboardOrganizationMemberResponse"
+                      "$ref": "#/components/schemas/DashboardOrganizationMemberRoleResponse"
                     },
                     {
                       "$ref": "#/components/schemas/DashboardPendingChangeResponse"
@@ -18897,10 +20113,29 @@
               "format": "uuid",
               "title": "Member Id"
             }
+          },
+          {
+            "name": "include_key_review",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Key Review"
+            }
           }
         ],
         "responses": {
           "204": {},
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberKeyReviewResponse"
+                }
+              }
+            }
+          },
           "422": {
             "content": {
               "application/json": {
@@ -20131,6 +21366,15 @@
               }
             }
           },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationalPendingChangeResponse"
+                }
+              }
+            }
+          },
           "422": {
             "content": {
               "application/json": {
@@ -20243,6 +21487,23 @@
               "type": "string",
               "title": "Server Id"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
         "requestBody": {
@@ -20261,6 +21522,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/UnknownToolSettingResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationalPendingChangeResponse"
                 }
               }
             }
@@ -20444,6 +21714,15 @@
             "content": {
               "application/json": {
                 "schema": {}
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationalPendingChangeResponse"
+                }
               }
             }
           },
@@ -21850,6 +23129,116 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/WaitingOnMeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/me/notifications": {
+      "get": {
+        "operationId": "get_notification_settings_v1_dashboard_me_notifications_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationSettingsResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "put_notification_choice_v1_dashboard_me_notifications_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationChoiceUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationSettingsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/me/notifications/recent": {
+      "get": {
+        "operationId": "get_recent_notifications_v1_dashboard_me_notifications_recent_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecentNotificationsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/me/notifications/test": {
+      "post": {
+        "operationId": "post_notification_test_v1_dashboard_me_notifications_test_post",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationTestResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/notifications/unsubscribe": {
+      "post": {
+        "operationId": "post_unsubscribe_v1_notifications_unsubscribe_post",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -23874,6 +25263,23 @@
               "format": "uuid",
               "title": "Project Id"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
         "requestBody": {
@@ -24318,6 +25724,23 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/OfflineWithdrawalRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "content": {
@@ -26700,24 +28123,43 @@
       },
       "post": {
         "operationId": "create_organization_member_endpoint_v1_organizations__org_id__members_post",
+        "parameters": [
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/OrganizationMemberCreateRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
-          "201": {
+          "202": {
             "content": {
               "application/json": {
                 "schema": {
                   "anyOf": [
                     {
-                      "$ref": "#/components/schemas/OrganizationMemberResponse"
+                      "$ref": "#/components/schemas/OrganizationInvitationResponse"
                     },
                     {
                       "$ref": "#/components/schemas/OrganizationPendingChangeResponse"
@@ -26728,6 +28170,133 @@
               }
             }
           },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org_id}/invitations": {
+      "get": {
+        "operationId": "list_organization_invitations_endpoint_v1_organizations__org_id__invitations_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationInvitationListResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org_id}/invitations/{invitation_id}": {
+      "delete": {
+        "operationId": "withdraw_organization_invitation_endpoint_v1_organizations__org_id__invitations__invitation_id__delete",
+        "parameters": [
+          {
+            "name": "invitation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Invitation Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/me/organization-invitations": {
+      "get": {
+        "operationId": "list_my_organization_invitations_endpoint_v1_dashboard_me_organization_invitations_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyOrganizationInvitationListResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/me/organization-invitations/{invitation_id}/accept": {
+      "post": {
+        "operationId": "accept_my_organization_invitation_endpoint_v1_dashboard_me_organization_invitations__invitation_id__accept_post",
+        "parameters": [
+          {
+            "name": "invitation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Invitation Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationMemberResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboard/me/organization-invitations/{invitation_id}/decline": {
+      "post": {
+        "operationId": "decline_my_organization_invitation_endpoint_v1_dashboard_me_organization_invitations__invitation_id__decline_post",
+        "parameters": [
+          {
+            "name": "invitation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Invitation Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
           "422": {
             "content": {
               "application/json": {
@@ -26753,10 +28322,29 @@
               "format": "uuid",
               "title": "User Id"
             }
+          },
+          {
+            "name": "include_key_review",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Key Review"
+            }
           }
         ],
         "responses": {
           "204": {},
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberKeyReviewResponse"
+                }
+              }
+            }
+          },
           "422": {
             "content": {
               "application/json": {
@@ -26780,6 +28368,23 @@
               "format": "uuid",
               "title": "User Id"
             }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
+            }
           }
         ],
         "requestBody": {
@@ -26799,7 +28404,7 @@
                 "schema": {
                   "anyOf": [
                     {
-                      "$ref": "#/components/schemas/OrganizationMemberResponse"
+                      "$ref": "#/components/schemas/OrganizationMemberRoleResponse"
                     },
                     {
                       "$ref": "#/components/schemas/OrganizationPendingChangeResponse"
@@ -26936,6 +28541,23 @@
               "type": "string",
               "format": "uuid",
               "title": "Project Id"
+            }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
             }
           }
         ],
@@ -30010,6 +31632,174 @@
         }
       }
     },
+    "/v1/admin/restore/status": {
+      "get": {
+        "operationId": "get_restore_status_v1_admin_restore_status_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Restore Status V1 Admin Restore Status Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/restore/reconcile": {
+      "post": {
+        "operationId": "reconcile_restored_database_v1_admin_restore_reconcile_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreReconcileRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Reconcile Restored Database V1 Admin Restore Reconcile Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/keys/compromise": {
+      "post": {
+        "operationId": "mark_signing_key_compromised_v1_admin_keys_compromise_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SigningKeyCompromiseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PendingSigningKeyCompromiseResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/admin/keys/permit-binding/rotate": {
       "post": {
         "operationId": "rotate_permit_binding_key_v1_admin_keys_permit_binding_rotate_post",
@@ -30106,6 +31896,23 @@
               "type": "string",
               "format": "uuid",
               "title": "Change Id"
+            }
+          },
+          {
+            "name": "X-Keel-Security-Key-Touch",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Keel-Security-Key-Touch"
             }
           }
         ],
@@ -30869,6 +32676,29 @@
               }
             ],
             "title": "Step Up Unavailable Reason"
+          },
+          "first_use_not_before": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Use Not Before"
+          },
+          "wait_hours": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wait Hours"
           }
         },
         "type": "object",
@@ -30892,6 +32722,146 @@
           "step_up_unavailable_reason"
         ],
         "title": "AccountCredentialResponse"
+      },
+      "AccountKeyRegistrationOptionsRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "touch": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AccountKeyTouch"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "AccountKeyRegistrationOptionsRequest"
+      },
+      "AccountKeyStatusResponse": {
+        "properties": {
+          "registration_available": {
+            "type": "boolean",
+            "title": "Registration Available"
+          },
+          "touch_required": {
+            "type": "boolean",
+            "title": "Touch Required"
+          },
+          "key_waiting": {
+            "type": "boolean",
+            "title": "Key Waiting"
+          },
+          "rule_changes_need_key": {
+            "type": "boolean",
+            "title": "Rule Changes Need Key"
+          },
+          "rule_changes_held_until": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Changes Held Until"
+          }
+        },
+        "type": "object",
+        "required": [
+          "registration_available",
+          "touch_required",
+          "key_waiting",
+          "rule_changes_need_key",
+          "rule_changes_held_until"
+        ],
+        "title": "AccountKeyStatusResponse"
+      },
+      "AccountKeyTouch": {
+        "properties": {
+          "challenge_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Challenge Id"
+          },
+          "assertion": {
+            "$ref": "#/components/schemas/StepUpAssertionBody"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "challenge_id",
+          "assertion"
+        ],
+        "title": "AccountKeyTouch"
+      },
+      "AccountKeyTouchOptionsRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "account_credential_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Credential Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "AccountKeyTouchOptionsRequest"
+      },
+      "AccountKeyTouchOptionsResponse": {
+        "properties": {
+          "challenge_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Challenge Id"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          },
+          "public_key": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Public Key"
+          }
+        },
+        "type": "object",
+        "required": [
+          "challenge_id",
+          "expires_at",
+          "public_key"
+        ],
+        "title": "AccountKeyTouchOptionsResponse"
       },
       "AccountRecoveryInitiateRequest": {
         "properties": {
@@ -31942,6 +33912,18 @@
       },
       "AgentBudgetAllocationRecord": {
         "properties": {
+          "parent_allocation_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Allocation Id"
+          },
           "id": {
             "type": "string",
             "format": "uuid",
@@ -32042,6 +34024,10 @@
             "type": "boolean",
             "title": "Not Enforced"
           },
+          "can_be_left_out": {
+            "type": "boolean",
+            "title": "Can Be Left Out"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -32069,6 +34055,7 @@
           "enforcement_state",
           "non_enforcement_reason",
           "not_enforced",
+          "can_be_left_out",
           "created_at",
           "updated_at"
         ],
@@ -33961,6 +35948,153 @@
           "created_at"
         ],
         "title": "ApiKeyRecord"
+      },
+      "ApiKeyRevokeRequest": {
+        "properties": {
+          "revoke_open_permits": {
+            "type": "boolean",
+            "title": "Revoke Open Permits",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ApiKeyRevokeRequest"
+      },
+      "ApiKeyRevokeResponse": {
+        "properties": {
+          "revoked_open_permit_count": {
+            "type": "integer",
+            "title": "Revoked Open Permit Count",
+            "default": 0
+          },
+          "skipped_open_permit_count": {
+            "type": "integer",
+            "title": "Skipped Open Permit Count",
+            "default": 0
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "prefix": {
+            "type": "string",
+            "title": "Prefix"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "client",
+              "approval",
+              "governance_read"
+            ],
+            "title": "Scope",
+            "default": "admin"
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By"
+          },
+          "agent_principal_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Principal Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "revoked_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revoked At"
+          },
+          "last_used_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Used At"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "project_id",
+          "prefix",
+          "created_at"
+        ],
+        "title": "ApiKeyRevokeResponse"
       },
       "ApplyTemplateRequest": {
         "properties": {
@@ -37426,6 +39560,36 @@
         ],
         "title": "AuthorityEnrollmentAuthorizer"
       },
+      "AuthorityEnrollmentCreationPolicy": {
+        "properties": {
+          "may_delegate": {
+            "type": "boolean",
+            "title": "May Delegate"
+          },
+          "max_children": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Children"
+          },
+          "remaining_depth": {
+            "type": "integer",
+            "title": "Remaining Depth"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "may_delegate",
+          "remaining_depth"
+        ],
+        "title": "AuthorityEnrollmentCreationPolicy"
+      },
       "AuthorityEnrollmentDecisionRequest": {
         "properties": {
           "reason": {
@@ -38134,6 +40298,16 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/AuthorityGrantDelegationPolicyInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "budget": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DashboardGrantBudget"
               },
               {
                 "type": "null"
@@ -41042,7 +43216,8 @@
             "type": "string",
             "enum": [
               "admin",
-              "system"
+              "system",
+              "suspend"
             ],
             "title": "Scope"
           },
@@ -41103,7 +43278,8 @@
             "type": "string",
             "enum": [
               "admin",
-              "system"
+              "system",
+              "suspend"
             ],
             "title": "Scope",
             "default": "admin"
@@ -42285,16 +44461,6 @@
           },
           "filters": {
             "$ref": "#/components/schemas/ComplianceExportFilters"
-          },
-          "vanta_webhook": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ComplianceExportVantaWebhook"
-              },
-              {
-                "type": "null"
-              }
-            ]
           }
         },
         "additionalProperties": false,
@@ -42712,25 +44878,6 @@
           "error_message"
         ],
         "title": "ComplianceExportResponse"
-      },
-      "ComplianceExportVantaWebhook": {
-        "properties": {
-          "callback_url": {
-            "type": "string",
-            "title": "Callback Url"
-          },
-          "include_manifest": {
-            "type": "boolean",
-            "title": "Include Manifest",
-            "default": true
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "callback_url"
-        ],
-        "title": "ComplianceExportVantaWebhook"
       },
       "ComplianceExportVerifyRequest": {
         "properties": {
@@ -43375,13 +45522,19 @@
             "title": "Binding Version"
           },
           "mode": {
-            "type": "string",
-            "enum": [
-              "online",
-              "offline"
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "online",
+                  "offline"
+                ]
+              },
+              {
+                "type": "null"
+              }
             ],
-            "title": "Mode",
-            "default": "online"
+            "title": "Mode"
           },
           "decision_context": {
             "anyOf": [
@@ -44271,6 +46424,16 @@
       },
       "DashboardApiKeyRevokeResponse": {
         "properties": {
+          "revoked_open_permit_count": {
+            "type": "integer",
+            "title": "Revoked Open Permit Count",
+            "default": 0
+          },
+          "skipped_open_permit_count": {
+            "type": "integer",
+            "title": "Skipped Open Permit Count",
+            "default": 0
+          },
           "status": {
             "type": "string",
             "const": "ok",
@@ -44575,6 +46738,112 @@
           "principal_type"
         ],
         "title": "DashboardApproverGroupMemberCreateRequest"
+      },
+      "DashboardApproverGroupMemberListItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "group_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Group Id"
+          },
+          "principal_type": {
+            "type": "string",
+            "title": "Principal Type"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id"
+          },
+          "api_key_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Api Key Id"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "can_approve": {
+            "type": "boolean",
+            "title": "Can Approve"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "group_id",
+          "principal_type",
+          "created_at",
+          "can_approve"
+        ],
+        "title": "DashboardApproverGroupMemberListItem"
+      },
+      "DashboardApproverGroupMemberListResponse": {
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "title": "Group Id"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DashboardApproverGroupMemberListItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "group_id",
+          "items"
+        ],
+        "title": "DashboardApproverGroupMemberListResponse"
       },
       "DashboardApproverGroupMemberResponse": {
         "properties": {
@@ -46076,6 +48345,35 @@
         ],
         "title": "DashboardGatewayPermitCheckResponse"
       },
+      "DashboardGrantBudget": {
+        "properties": {
+          "budget_envelope_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Budget Envelope Id"
+          },
+          "allocated_usd_micros": {
+            "type": "integer",
+            "maximum": 9007199254740991.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Allocated Usd Micros"
+          },
+          "allocated_calls": {
+            "type": "integer",
+            "maximum": 9007199254740991.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Allocated Calls"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "budget_envelope_id",
+          "allocated_usd_micros",
+          "allocated_calls"
+        ],
+        "title": "DashboardGrantBudget"
+      },
       "DashboardLangfuseConnectRequest": {
         "properties": {
           "host_url": {
@@ -46622,6 +48920,16 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/RequestInspectorProvenance"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reviewed_request": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RequestInspectorReviewedRequest"
               },
               {
                 "type": "null"
@@ -47519,6 +49827,95 @@
         ],
         "title": "DashboardOrganizationMemberResponse"
       },
+      "DashboardOrganizationMemberRoleResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "user_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "User Id"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "joined_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Joined At"
+          },
+          "invitation_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invitation Status"
+          },
+          "project_creation_granted": {
+            "type": "boolean",
+            "title": "Project Creation Granted"
+          },
+          "can_create_projects": {
+            "type": "boolean",
+            "title": "Can Create Projects"
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/DashboardOrganizationMemberCapabilitiesResponse"
+          },
+          "key_review": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MemberKeyReviewResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "user_id",
+          "role",
+          "joined_at",
+          "project_creation_granted",
+          "can_create_projects",
+          "capabilities"
+        ],
+        "title": "DashboardOrganizationMemberRoleResponse"
+      },
       "DashboardOrganizationMembersResponse": {
         "properties": {
           "org_id": {
@@ -48011,6 +50408,18 @@
               }
             ],
             "title": "Step Up Assertion Id"
+          },
+          "document_digest": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Digest"
           }
         },
         "additionalProperties": false,
@@ -48390,6 +50799,45 @@
           "execution_enabled": {
             "type": "boolean",
             "title": "Execution Enabled"
+          },
+          "offline_leases_stopped": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Offline Leases Stopped"
+          },
+          "operator_suspended": {
+            "type": "boolean",
+            "title": "Operator Suspended",
+            "default": false
+          },
+          "operator_suspended_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator Suspended At"
+          },
+          "operator_suspension_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator Suspension Reason"
           }
         },
         "additionalProperties": false,
@@ -48440,6 +50888,48 @@
             "title": "Archived",
             "default": false
           },
+          "role": {
+            "type": "string",
+            "enum": [
+              "owner",
+              "admin",
+              "member",
+              "viewer",
+              "auditor"
+            ],
+            "title": "Role"
+          },
+          "can_write": {
+            "type": "boolean",
+            "title": "Can Write"
+          },
+          "can_administer": {
+            "type": "boolean",
+            "title": "Can Administer"
+          },
+          "org_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Org Id"
+          },
+          "organization_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organization Name"
+          },
           "can_delete": {
             "type": "boolean",
             "title": "Can Delete"
@@ -48451,6 +50941,9 @@
           "id",
           "name",
           "plan",
+          "role",
+          "can_write",
+          "can_administer",
           "can_delete"
         ],
         "title": "DashboardProjectListItem"
@@ -49837,6 +52330,23 @@
           "status"
         ],
         "title": "DashboardStatusResponse"
+      },
+      "DashboardStreamTokenRequest": {
+        "properties": {
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Id"
+          }
+        },
+        "type": "object",
+        "title": "DashboardStreamTokenRequest"
       },
       "DashboardStreamTokenResponse": {
         "properties": {
@@ -56922,13 +59432,19 @@
             "title": "Binding Version"
           },
           "mode": {
-            "type": "string",
-            "enum": [
-              "online",
-              "offline"
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "online",
+                  "offline"
+                ]
+              },
+              {
+                "type": "null"
+              }
             ],
-            "title": "Mode",
-            "default": "online"
+            "title": "Mode"
           },
           "decision_context": {
             "anyOf": [
@@ -58936,6 +61452,114 @@
         ],
         "title": "McpToolContractResponse"
       },
+      "MemberApiKey": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "project_name": {
+            "type": "string",
+            "title": "Project Name"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "prefix": {
+            "type": "string",
+            "title": "Prefix"
+          },
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "last_used_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Used At"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "project_id",
+          "project_name",
+          "prefix",
+          "scope"
+        ],
+        "title": "MemberApiKey"
+      },
+      "MemberKeyReviewResponse": {
+        "properties": {
+          "revoked_admin_keys": {
+            "items": {
+              "$ref": "#/components/schemas/MemberApiKey"
+            },
+            "type": "array",
+            "title": "Revoked Admin Keys"
+          },
+          "keys_to_review": {
+            "items": {
+              "$ref": "#/components/schemas/MemberApiKey"
+            },
+            "type": "array",
+            "title": "Keys To Review"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "revoked_admin_keys",
+          "keys_to_review"
+        ],
+        "title": "MemberKeyReviewResponse"
+      },
       "MetaChatCompletionsProxyRequest": {
         "properties": {
           "model": {
@@ -59293,6 +61917,17 @@
             ],
             "title": "Served From Cache"
           },
+          "surface": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Surface"
+          },
           "review_outcome": {
             "anyOf": [
               {
@@ -59646,13 +62281,19 @@
             "title": "Binding Version"
           },
           "mode": {
-            "type": "string",
-            "enum": [
-              "online",
-              "offline"
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "online",
+                  "offline"
+                ]
+              },
+              {
+                "type": "null"
+              }
             ],
-            "title": "Mode",
-            "default": "online"
+            "title": "Mode"
           },
           "decision_context": {
             "anyOf": [
@@ -59787,6 +62428,174 @@
         "additionalProperties": false,
         "type": "object",
         "title": "MppChallengePolicyOverrides"
+      },
+      "MyOrganizationInvitationListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MyOrganizationInvitationResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "MyOrganizationInvitationListResponse"
+      },
+      "MyOrganizationInvitationResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "org_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Org Id"
+          },
+          "organization_name": {
+            "type": "string",
+            "title": "Organization Name"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "invited_by_email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invited By Email"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "org_id",
+          "organization_name",
+          "role",
+          "created_at",
+          "expires_at"
+        ],
+        "title": "MyOrganizationInvitationResponse"
+      },
+      "NotificationChoiceItem": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "approval_needed",
+              "recording_refused",
+              "budget_low"
+            ],
+            "title": "Kind"
+          },
+          "email": {
+            "type": "boolean",
+            "title": "Email"
+          },
+          "answered": {
+            "type": "boolean",
+            "title": "Answered"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "email",
+          "answered"
+        ],
+        "title": "NotificationChoiceItem"
+      },
+      "NotificationChoiceUpdate": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "approval_needed",
+              "recording_refused",
+              "budget_low"
+            ],
+            "title": "Kind"
+          },
+          "email": {
+            "type": "boolean",
+            "title": "Email"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "email"
+        ],
+        "title": "NotificationChoiceUpdate"
+      },
+      "NotificationSettingsResponse": {
+        "properties": {
+          "email_address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email Address"
+          },
+          "email_ready": {
+            "type": "boolean",
+            "title": "Email Ready"
+          },
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/NotificationChoiceItem"
+            },
+            "type": "array",
+            "title": "Choices"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email_address",
+          "email_ready",
+          "choices"
+        ],
+        "title": "NotificationSettingsResponse"
+      },
+      "NotificationTestResponse": {
+        "properties": {
+          "queued": {
+            "type": "boolean",
+            "const": true,
+            "title": "Queued",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "NotificationTestResponse"
       },
       "ObservabilityActivityItem": {
         "properties": {
@@ -60750,6 +63559,17 @@
             "title": "Authorizes Online",
             "default": false
           },
+          "recorded_action": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recorded Action"
+          },
           "payload": {
             "additionalProperties": true,
             "type": "object",
@@ -60779,6 +63599,18 @@
           "canonical_record"
         ],
         "title": "OfflineObservationEnvelope"
+      },
+      "OfflineWithdrawalRequest": {
+        "properties": {
+          "revoke_open_leases": {
+            "type": "boolean",
+            "title": "Revoke Open Leases",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "OfflineWithdrawalRequest"
       },
       "OpenAIChatCompletionsProxyRequest": {
         "properties": {
@@ -61983,6 +64815,59 @@
         ],
         "title": "OperationalPendingChangeResponse"
       },
+      "OperatorSuspensionRequest": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "title": "OperatorSuspensionRequest"
+      },
+      "OperatorSuspensionResponse": {
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "operator_suspended": {
+            "type": "boolean",
+            "title": "Operator Suspended"
+          },
+          "operator_suspended_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator Suspended At"
+          },
+          "changed": {
+            "type": "boolean",
+            "title": "Changed"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "project_id",
+          "operator_suspended",
+          "changed"
+        ],
+        "title": "OperatorSuspensionResponse"
+      },
       "OrgProjectsResponse": {
         "properties": {
           "items": {
@@ -62460,6 +65345,73 @@
         ],
         "title": "OrganizationCreateRequest"
       },
+      "OrganizationInvitationListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/OrganizationInvitationResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "OrganizationInvitationListResponse"
+      },
+      "OrganizationInvitationResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "const": "invited",
+            "title": "Status",
+            "default": "invited"
+          },
+          "org_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Org Id"
+          },
+          "user_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "User Id"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "org_id",
+          "user_id",
+          "role",
+          "created_at",
+          "expires_at"
+        ],
+        "title": "OrganizationInvitationResponse"
+      },
       "OrganizationMemberCreateRequest": {
         "properties": {
           "user_id": {
@@ -62553,6 +65505,59 @@
           "created_at"
         ],
         "title": "OrganizationMemberResponse"
+      },
+      "OrganizationMemberRoleResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "org_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Org Id"
+          },
+          "user_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "User Id"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "can_create_projects": {
+            "type": "boolean",
+            "title": "Can Create Projects"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "key_review": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MemberKeyReviewResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "org_id",
+          "user_id",
+          "role",
+          "can_create_projects",
+          "created_at"
+        ],
+        "title": "OrganizationMemberRoleResponse"
       },
       "OrganizationMemberSessionsRevokeResponse": {
         "properties": {
@@ -63530,6 +66535,94 @@
         ],
         "title": "PendingRedactionResponse"
       },
+      "PendingReviewWindow": {
+        "properties": {
+          "before_seconds": {
+            "type": "integer",
+            "title": "Before Seconds"
+          },
+          "after_seconds": {
+            "type": "integer",
+            "title": "After Seconds"
+          },
+          "after_is_keel_default": {
+            "type": "boolean",
+            "title": "After Is Keel Default"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "before_seconds",
+          "after_seconds",
+          "after_is_keel_default"
+        ],
+        "title": "PendingReviewWindow"
+      },
+      "PendingSigningKeyCompromiseResponse": {
+        "properties": {
+          "pending_change_id": {
+            "type": "string",
+            "title": "Pending Change Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "target_type": {
+            "type": "string",
+            "title": "Target Type"
+          },
+          "target_ref": {
+            "type": "string",
+            "title": "Target Ref"
+          },
+          "key_id": {
+            "type": "string",
+            "title": "Key Id"
+          },
+          "affected_purposes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Affected Purposes"
+          },
+          "compromised_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Compromised At"
+          },
+          "key_is_still_active": {
+            "type": "boolean",
+            "title": "Key Is Still Active"
+          },
+          "proposed_change_hash": {
+            "type": "string",
+            "title": "Proposed Change Hash"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pending_change_id",
+          "status",
+          "target_type",
+          "target_ref",
+          "key_id",
+          "affected_purposes",
+          "compromised_at",
+          "key_is_still_active",
+          "proposed_change_hash",
+          "expires_at"
+        ],
+        "title": "PendingSigningKeyCompromiseResponse"
+      },
       "PendingSigningKeyRotateResponse": {
         "properties": {
           "pending_change_id": {
@@ -63584,6 +66677,122 @@
           "expires_at"
         ],
         "title": "PendingSigningKeyRotateResponse"
+      },
+      "PendingToolDescription": {
+        "properties": {
+          "tool_name": {
+            "type": "string",
+            "title": "Tool Name"
+          },
+          "does": {
+            "type": "string",
+            "title": "Does"
+          },
+          "touches_personal_data": {
+            "type": "boolean",
+            "title": "Touches Personal Data"
+          },
+          "change": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tool_name",
+          "does",
+          "touches_personal_data"
+        ],
+        "title": "PendingToolDescription"
+      },
+      "PendingUnknownTools": {
+        "properties": {
+          "before": {
+            "$ref": "#/components/schemas/PendingUnknownToolsSetting"
+          },
+          "after": {
+            "$ref": "#/components/schemas/PendingUnknownToolsSetting"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "before",
+          "after"
+        ],
+        "title": "PendingUnknownTools"
+      },
+      "PendingUnknownToolsAgent": {
+        "properties": {
+          "agent_principal_id": {
+            "type": "string",
+            "title": "Agent Principal Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "agent_principal_id"
+        ],
+        "title": "PendingUnknownToolsAgent"
+      },
+      "PendingUnknownToolsSetting": {
+        "properties": {
+          "handling": {
+            "type": "string",
+            "enum": [
+              "deny",
+              "review"
+            ],
+            "title": "Handling"
+          },
+          "agents": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PendingUnknownToolsAgent"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agents"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "handling"
+        ],
+        "title": "PendingUnknownToolsSetting"
       },
       "PermitAction": {
         "properties": {
@@ -64866,6 +68075,27 @@
               }
             ]
           },
+          "approvals_satisfied": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "boolean"
+                },
+                "propertyNames": {
+                  "enum": [
+                    "operator_approval",
+                    "distinct_approver",
+                    "counter_signature"
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approvals Satisfied"
+          },
           "would_refuse_while_testing": {
             "anyOf": [
               {
@@ -64879,6 +68109,37 @@
               }
             ],
             "title": "Would Refuse While Testing"
+          },
+          "surface": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Surface"
+          },
+          "current_authority": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PermitCurrentAuthority"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reported_cost_check": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PermitReportedCostCheck"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "viewer_decision": {
             "anyOf": [
@@ -65829,6 +69090,50 @@
         ],
         "title": "PermitConditions"
       },
+      "PermitConfirmation": {
+        "properties": {
+          "permit_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Permit Id"
+          },
+          "confirmed": {
+            "type": "boolean",
+            "const": true,
+            "title": "Confirmed"
+          },
+          "checked_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Checked At"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "request_fingerprint": {
+            "type": "string",
+            "title": "Request Fingerprint"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "permit_id",
+          "confirmed",
+          "checked_at",
+          "request_fingerprint"
+        ],
+        "title": "PermitConfirmation"
+      },
       "PermitCounterSignatureEnvelopeOut": {
         "properties": {
           "payload_type": {
@@ -65970,6 +69275,48 @@
           "exact_request_review"
         ],
         "title": "PermitCounterSignatureResponse"
+      },
+      "PermitCurrentAuthority": {
+        "properties": {
+          "usable": {
+            "type": "boolean",
+            "title": "Usable"
+          },
+          "reason_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason Code"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "checked_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Checked At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "usable",
+          "checked_at"
+        ],
+        "title": "PermitCurrentAuthority"
       },
       "PermitDecisionByProjectItem": {
         "properties": {
@@ -67707,6 +71054,27 @@
               }
             ]
           },
+          "approvals_satisfied": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "boolean"
+                },
+                "propertyNames": {
+                  "enum": [
+                    "operator_approval",
+                    "distinct_approver",
+                    "counter_signature"
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approvals Satisfied"
+          },
           "would_refuse_while_testing": {
             "anyOf": [
               {
@@ -67720,6 +71088,30 @@
               }
             ],
             "title": "Would Refuse While Testing"
+          },
+          "surface": {
+            "type": "string",
+            "title": "Surface"
+          },
+          "current_authority": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PermitCurrentAuthority"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reported_cost_check": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PermitReportedCostCheck"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "viewer_decision": {
             "anyOf": [
@@ -67740,10 +71132,6 @@
                 "type": "null"
               }
             ]
-          },
-          "surface": {
-            "type": "string",
-            "title": "Surface"
           },
           "actor_identity_verified": {
             "anyOf": [
@@ -70055,6 +73443,39 @@
         ],
         "title": "PermitRelationshipWarning"
       },
+      "PermitReportedCostCheck": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "enum": [
+              "below_price_of_reported_tokens",
+              "below_estimate_without_tokens"
+            ],
+            "title": "Reason"
+          },
+          "reported_cost_usd_micros": {
+            "type": "integer",
+            "title": "Reported Cost Usd Micros"
+          },
+          "expected_cost_usd_micros": {
+            "type": "integer",
+            "title": "Expected Cost Usd Micros"
+          },
+          "difference_usd_micros": {
+            "type": "integer",
+            "title": "Difference Usd Micros"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reason",
+          "reported_cost_usd_micros",
+          "expected_cost_usd_micros",
+          "difference_usd_micros"
+        ],
+        "title": "PermitReportedCostCheck"
+      },
       "PermitRequest": {
         "properties": {
           "project_id": {
@@ -70493,6 +73914,27 @@
             "type": "boolean",
             "title": "Requires Counter Signature",
             "default": false
+          },
+          "approvals_satisfied": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "boolean"
+                },
+                "propertyNames": {
+                  "enum": [
+                    "operator_approval",
+                    "distinct_approver",
+                    "counter_signature"
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approvals Satisfied"
           },
           "session": {
             "anyOf": [
@@ -71431,6 +74873,16 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/PermitUsageVerificationSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reported_cost_check": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PermitReportedCostCheck"
               },
               {
                 "type": "null"
@@ -74494,6 +77946,72 @@
         ],
         "title": "PolicyChangeImpactResponse"
       },
+      "PolicyChangeTouchOptionsRequest": {
+        "properties": {
+          "terms_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "title": "Terms Digest"
+          },
+          "account_credential_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Credential Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "terms_digest"
+        ],
+        "title": "PolicyChangeTouchOptionsRequest"
+      },
+      "PolicyChangeTouchResponse": {
+        "properties": {
+          "touch_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Touch Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "touch_id"
+        ],
+        "title": "PolicyChangeTouchResponse"
+      },
+      "PolicyChangeTouchVerifyRequest": {
+        "properties": {
+          "challenge_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Challenge Id"
+          },
+          "assertion": {
+            "$ref": "#/components/schemas/StepUpAssertionBody"
+          },
+          "terms_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "title": "Terms Digest"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "challenge_id",
+          "assertion",
+          "terms_digest"
+        ],
+        "title": "PolicyChangeTouchVerifyRequest"
+      },
       "PolicyCreateRequest": {
         "properties": {
           "org_id": {
@@ -75860,6 +79378,129 @@
           "created_at"
         ],
         "title": "ProjectApiKeyRecord"
+      },
+      "ProjectApiKeyRevokeResponse": {
+        "properties": {
+          "revoked_open_permit_count": {
+            "type": "integer",
+            "title": "Revoked Open Permit Count",
+            "default": 0
+          },
+          "skipped_open_permit_count": {
+            "type": "integer",
+            "title": "Skipped Open Permit Count",
+            "default": 0
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "prefix": {
+            "type": "string",
+            "title": "Prefix"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "client",
+              "approval",
+              "governance_read"
+            ],
+            "title": "Scope",
+            "default": "admin"
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "revoked_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revoked At"
+          },
+          "last_used_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Used At"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "project_id",
+          "prefix",
+          "created_at"
+        ],
+        "title": "ProjectApiKeyRevokeResponse"
       },
       "ProjectCostForecastResponse": {
         "properties": {
@@ -79007,6 +82648,78 @@
         ],
         "title": "RateLimitsSummary"
       },
+      "RecentNotification": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "approval_needed",
+              "recording_refused",
+              "budget_low"
+            ],
+            "title": "Kind"
+          },
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "project_name": {
+            "type": "string",
+            "title": "Project Name"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "budget": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "used_up"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "project_id",
+          "project_name",
+          "at"
+        ],
+        "title": "RecentNotification"
+      },
+      "RecentNotificationsResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RecentNotification"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "RecentNotificationsResponse"
+      },
       "ReplayEvidenceSummary": {
         "properties": {
           "original_decision": {
@@ -79116,6 +82829,75 @@
               }
             ],
             "title": "Replay Impossible Reason"
+          },
+          "evaluator_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evaluator Version"
+          },
+          "inputs_digest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inputs Digest"
+          },
+          "impossible_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "predates_recording",
+                  "inputs_not_recorded",
+                  "inputs_incomplete",
+                  "inputs_integrity_failed",
+                  "evaluator_version_unsupported",
+                  "stage_not_replayable"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Impossible Code"
+          },
+          "impossible_stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Impossible Stage"
+          },
+          "missing_inputs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Inputs"
+          },
+          "replay_receipt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReplayReceiptEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -79125,6 +82907,82 @@
           "explanation"
         ],
         "title": "ReplayEvidenceSummary"
+      },
+      "ReplayReceiptEvidence": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "failed",
+              "key_unknown",
+              "missing"
+            ],
+            "title": "Status"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "receipt_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Receipt Hash"
+          },
+          "signing_key_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signing Key Id"
+          },
+          "previous_receipt_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Receipt Hash"
+          },
+          "receipt": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Receipt"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "ReplayReceiptEvidence"
       },
       "ReplayResult": {
         "properties": {
@@ -79254,6 +83112,75 @@
             "additionalProperties": true,
             "type": "object",
             "title": "Diff Summary"
+          },
+          "evaluator_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evaluator Version"
+          },
+          "inputs_digest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inputs Digest"
+          },
+          "impossible_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "predates_recording",
+                  "inputs_not_recorded",
+                  "inputs_incomplete",
+                  "inputs_integrity_failed",
+                  "evaluator_version_unsupported",
+                  "stage_not_replayable"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Impossible Code"
+          },
+          "impossible_stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Impossible Stage"
+          },
+          "missing_inputs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Inputs"
+          },
+          "replay_receipt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReplayReceiptEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -79265,6 +83192,66 @@
           "explanation"
         ],
         "title": "ReplayResult"
+      },
+      "RequestCostShape": {
+        "properties": {
+          "answer_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000000.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer Count"
+          },
+          "input_rate_percent": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000.0,
+                "minimum": 100.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input Rate Percent"
+          },
+          "output_limit_unstated": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "const": true
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output Limit Unstated"
+          },
+          "unpriced_fields": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 16
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unpriced Fields"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RequestCostShape"
       },
       "RequestInspectorAttestation": {
         "properties": {
@@ -79684,6 +83671,121 @@
         "additionalProperties": false,
         "type": "object",
         "title": "RequestInspectorProvenance"
+      },
+      "RequestInspectorReviewedArgument": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "shown",
+              "withheld"
+            ],
+            "title": "Status"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "path",
+          "status"
+        ],
+        "title": "RequestInspectorReviewedArgument"
+      },
+      "RequestInspectorReviewedRequest": {
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "unavailable_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "not_recorded",
+                  "changed",
+                  "tool_not_recorded",
+                  "arguments_not_recorded"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unavailable Code"
+          },
+          "document_digest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Digest"
+          },
+          "tool": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tool"
+          },
+          "server": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Server"
+          },
+          "arguments": {
+            "items": {
+              "$ref": "#/components/schemas/RequestInspectorReviewedArgument"
+            },
+            "type": "array",
+            "title": "Arguments"
+          },
+          "values_restricted": {
+            "type": "boolean",
+            "title": "Values Restricted",
+            "default": false
+          },
+          "withheld_count": {
+            "type": "integer",
+            "title": "Withheld Count",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "available"
+        ],
+        "title": "RequestInspectorReviewedRequest"
       },
       "RequestInspectorRoutingInfo": {
         "properties": {
@@ -80286,6 +84388,16 @@
             ],
             "title": "Max Output Tokens Requested"
           },
+          "request_cost_shape": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RequestCostShape"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "inputs": {
             "items": {
               "$ref": "#/components/schemas/PermitInput"
@@ -80566,6 +84678,47 @@
         ],
         "title": "ResourceAttributes"
       },
+      "RestoreReconcileRequest": {
+        "properties": {
+          "anchor_checkpoint_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Anchor Checkpoint Id"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason"
+          },
+          "revoked_access_reviewed": {
+            "type": "boolean",
+            "const": true,
+            "title": "Revoked Access Reviewed"
+          },
+          "spent_budgets_reviewed": {
+            "type": "boolean",
+            "const": true,
+            "title": "Spent Budgets Reviewed"
+          },
+          "completed_actions_reviewed": {
+            "type": "boolean",
+            "const": true,
+            "title": "Completed Actions Reviewed"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "anchor_checkpoint_id",
+          "reason",
+          "revoked_access_reviewed",
+          "spent_budgets_reviewed",
+          "completed_actions_reviewed"
+        ],
+        "title": "RestoreReconcileRequest"
+      },
       "ReviewApproveStepUpOptionsRequest": {
         "properties": {
           "account_credential_id": {
@@ -80579,6 +84732,18 @@
               }
             ],
             "title": "Account Credential Id"
+          },
+          "document_digest": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Digest"
           }
         },
         "additionalProperties": false,
@@ -80637,6 +84802,18 @@
           },
           "assertion": {
             "$ref": "#/components/schemas/StepUpAssertionBody"
+          },
+          "document_digest": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Digest"
           }
         },
         "additionalProperties": false,
@@ -81009,6 +85186,20 @@
             ],
             "title": "Replaced By Review Id"
           },
+          "request_arguments": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ReviewRequestArgument"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Arguments"
+          },
           "test": {
             "anyOf": [
               {
@@ -81092,6 +85283,40 @@
           "state"
         ],
         "title": "ReviewObligationState"
+      },
+      "ReviewRequestArgument": {
+        "properties": {
+          "field_id": {
+            "type": "string",
+            "title": "Field Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "shown",
+              "withheld"
+            ],
+            "title": "Status"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "field_id",
+          "status"
+        ],
+        "title": "ReviewRequestArgument"
       },
       "ReviewSettingExplanationItem": {
         "properties": {
@@ -81306,6 +85531,16 @@
           "owner_has_usable_key": {
             "type": "boolean",
             "title": "Owner Has Usable Key"
+          },
+          "account_keys_available": {
+            "type": "boolean",
+            "title": "Account Keys Available",
+            "default": false
+          },
+          "owner_has_usable_account_key": {
+            "type": "boolean",
+            "title": "Owner Has Usable Account Key",
+            "default": false
           }
         },
         "type": "object",
@@ -83721,6 +87956,48 @@
             "type": "boolean",
             "title": "Archived",
             "default": false
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "owner",
+              "admin",
+              "member",
+              "viewer",
+              "auditor"
+            ],
+            "title": "Role"
+          },
+          "can_write": {
+            "type": "boolean",
+            "title": "Can Write"
+          },
+          "can_administer": {
+            "type": "boolean",
+            "title": "Can Administer"
+          },
+          "org_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Org Id"
+          },
+          "organization_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organization Name"
           }
         },
         "additionalProperties": false,
@@ -83728,7 +88005,10 @@
         "required": [
           "id",
           "name",
-          "plan"
+          "plan",
+          "role",
+          "can_write",
+          "can_administer"
         ],
         "title": "SessionProject"
       },
@@ -84432,6 +88712,45 @@
           "source"
         ],
         "title": "SessionTrailTimelineEvent"
+      },
+      "SigningKeyCompromiseRequest": {
+        "properties": {
+          "key_id": {
+            "type": "string",
+            "title": "Key Id"
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "export_signing",
+              "permit_binding_signing"
+            ],
+            "title": "Purpose"
+          },
+          "compromised_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Compromised At"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "key_material_exposed",
+              "unauthorized_use",
+              "suspected_exposure"
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "key_id",
+          "purpose",
+          "compromised_at",
+          "reason"
+        ],
+        "title": "SigningKeyCompromiseRequest"
       },
       "SpendByModelItem": {
         "properties": {
@@ -92292,13 +96611,19 @@
             "title": "Binding Version"
           },
           "mode": {
-            "type": "string",
-            "enum": [
-              "online",
-              "offline"
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "online",
+                  "offline"
+                ]
+              },
+              {
+                "type": "null"
+              }
             ],
-            "title": "Mode",
-            "default": "online"
+            "title": "Mode"
           },
           "decision_context": {
             "anyOf": [
@@ -93220,6 +97545,98 @@
             ],
             "title": "Expired At"
           },
+          "site_destination": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Site Destination"
+          },
+          "revokes_open_leases": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revokes Open Leases"
+          },
+          "site_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Site Label"
+          },
+          "site_tools": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Site Tools"
+          },
+          "mcp_server_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mcp Server Slug"
+          },
+          "tool_descriptions": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PendingToolDescription"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tool Descriptions"
+          },
+          "unknown_tools": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PendingUnknownTools"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "review_window": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PendingReviewWindow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "policy_name": {
             "anyOf": [
               {
@@ -93415,36 +97832,6 @@
           "phase"
         ],
         "title": "RequestTimelineEvent"
-      },
-      "AuthorityEnrollmentCreationPolicy": {
-        "properties": {
-          "may_delegate": {
-            "type": "boolean",
-            "title": "May Delegate"
-          },
-          "max_children": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Max Children"
-          },
-          "remaining_depth": {
-            "type": "integer",
-            "title": "Remaining Depth"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "may_delegate",
-          "remaining_depth"
-        ],
-        "title": "AuthorityEnrollmentCreationPolicy"
       }
     },
     "securitySchemes": {

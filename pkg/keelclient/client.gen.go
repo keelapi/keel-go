@@ -923,6 +923,30 @@ func (e ApiKeyRecordScope) Valid() bool {
 	}
 }
 
+// Defines values for ApiKeyRevokeResponseScope.
+const (
+	ApiKeyRevokeResponseScopeAdmin          ApiKeyRevokeResponseScope = "admin"
+	ApiKeyRevokeResponseScopeApproval       ApiKeyRevokeResponseScope = "approval"
+	ApiKeyRevokeResponseScopeClient         ApiKeyRevokeResponseScope = "client"
+	ApiKeyRevokeResponseScopeGovernanceRead ApiKeyRevokeResponseScope = "governance_read"
+)
+
+// Valid indicates whether the value is a known member of the ApiKeyRevokeResponseScope enum.
+func (e ApiKeyRevokeResponseScope) Valid() bool {
+	switch e {
+	case ApiKeyRevokeResponseScopeAdmin:
+		return true
+	case ApiKeyRevokeResponseScopeApproval:
+		return true
+	case ApiKeyRevokeResponseScopeClient:
+		return true
+	case ApiKeyRevokeResponseScopeGovernanceRead:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ArtifactRefSchemaVersion.
 const (
 	ArtifactRefSchemaVersionArtifactRefV1 ArtifactRefSchemaVersion = "artifact_ref.v1"
@@ -2746,14 +2770,17 @@ func (e BillingStatusResponseStatus) Valid() bool {
 
 // Defines values for BootstrapAdminCredentialOutScope.
 const (
-	BootstrapAdminCredentialOutScopeAdmin  BootstrapAdminCredentialOutScope = "admin"
-	BootstrapAdminCredentialOutScopeSystem BootstrapAdminCredentialOutScope = "system"
+	BootstrapAdminCredentialOutScopeAdmin   BootstrapAdminCredentialOutScope = "admin"
+	BootstrapAdminCredentialOutScopeSuspend BootstrapAdminCredentialOutScope = "suspend"
+	BootstrapAdminCredentialOutScopeSystem  BootstrapAdminCredentialOutScope = "system"
 )
 
 // Valid indicates whether the value is a known member of the BootstrapAdminCredentialOutScope enum.
 func (e BootstrapAdminCredentialOutScope) Valid() bool {
 	switch e {
 	case BootstrapAdminCredentialOutScopeAdmin:
+		return true
+	case BootstrapAdminCredentialOutScopeSuspend:
 		return true
 	case BootstrapAdminCredentialOutScopeSystem:
 		return true
@@ -2764,14 +2791,17 @@ func (e BootstrapAdminCredentialOutScope) Valid() bool {
 
 // Defines values for BootstrapAdminCredentialReseedRequestScope.
 const (
-	BootstrapAdminCredentialReseedRequestScopeAdmin  BootstrapAdminCredentialReseedRequestScope = "admin"
-	BootstrapAdminCredentialReseedRequestScopeSystem BootstrapAdminCredentialReseedRequestScope = "system"
+	BootstrapAdminCredentialReseedRequestScopeAdmin   BootstrapAdminCredentialReseedRequestScope = "admin"
+	BootstrapAdminCredentialReseedRequestScopeSuspend BootstrapAdminCredentialReseedRequestScope = "suspend"
+	BootstrapAdminCredentialReseedRequestScopeSystem  BootstrapAdminCredentialReseedRequestScope = "system"
 )
 
 // Valid indicates whether the value is a known member of the BootstrapAdminCredentialReseedRequestScope enum.
 func (e BootstrapAdminCredentialReseedRequestScope) Valid() bool {
 	switch e {
 	case BootstrapAdminCredentialReseedRequestScopeAdmin:
+		return true
+	case BootstrapAdminCredentialReseedRequestScopeSuspend:
 		return true
 	case BootstrapAdminCredentialReseedRequestScopeSystem:
 		return true
@@ -3971,6 +4001,33 @@ func (e DashboardProjectListItemEnvironmentType) Valid() bool {
 	case DashboardProjectListItemEnvironmentTypeProduction:
 		return true
 	case DashboardProjectListItemEnvironmentTypeSandbox:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DashboardProjectListItemRole.
+const (
+	DashboardProjectListItemRoleAdmin   DashboardProjectListItemRole = "admin"
+	DashboardProjectListItemRoleAuditor DashboardProjectListItemRole = "auditor"
+	DashboardProjectListItemRoleMember  DashboardProjectListItemRole = "member"
+	DashboardProjectListItemRoleOwner   DashboardProjectListItemRole = "owner"
+	DashboardProjectListItemRoleViewer  DashboardProjectListItemRole = "viewer"
+)
+
+// Valid indicates whether the value is a known member of the DashboardProjectListItemRole enum.
+func (e DashboardProjectListItemRole) Valid() bool {
+	switch e {
+	case DashboardProjectListItemRoleAdmin:
+		return true
+	case DashboardProjectListItemRoleAuditor:
+		return true
+	case DashboardProjectListItemRoleMember:
+		return true
+	case DashboardProjectListItemRoleOwner:
+		return true
+	case DashboardProjectListItemRoleViewer:
 		return true
 	default:
 		return false
@@ -6518,6 +6575,63 @@ func (e ModelCallPermitEnvelopePermitType) Valid() bool {
 	}
 }
 
+// Defines values for NotificationChoiceItemKind.
+const (
+	NotificationChoiceItemKindApprovalNeeded   NotificationChoiceItemKind = "approval_needed"
+	NotificationChoiceItemKindBudgetLow        NotificationChoiceItemKind = "budget_low"
+	NotificationChoiceItemKindRecordingRefused NotificationChoiceItemKind = "recording_refused"
+)
+
+// Valid indicates whether the value is a known member of the NotificationChoiceItemKind enum.
+func (e NotificationChoiceItemKind) Valid() bool {
+	switch e {
+	case NotificationChoiceItemKindApprovalNeeded:
+		return true
+	case NotificationChoiceItemKindBudgetLow:
+		return true
+	case NotificationChoiceItemKindRecordingRefused:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NotificationChoiceUpdateKind.
+const (
+	NotificationChoiceUpdateKindApprovalNeeded   NotificationChoiceUpdateKind = "approval_needed"
+	NotificationChoiceUpdateKindBudgetLow        NotificationChoiceUpdateKind = "budget_low"
+	NotificationChoiceUpdateKindRecordingRefused NotificationChoiceUpdateKind = "recording_refused"
+)
+
+// Valid indicates whether the value is a known member of the NotificationChoiceUpdateKind enum.
+func (e NotificationChoiceUpdateKind) Valid() bool {
+	switch e {
+	case NotificationChoiceUpdateKindApprovalNeeded:
+		return true
+	case NotificationChoiceUpdateKindBudgetLow:
+		return true
+	case NotificationChoiceUpdateKindRecordingRefused:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NotificationTestResponseQueued.
+const (
+	NotificationTestResponseQueuedTrue NotificationTestResponseQueued = true
+)
+
+// Valid indicates whether the value is a known member of the NotificationTestResponseQueued enum.
+func (e NotificationTestResponseQueued) Valid() bool {
+	switch e {
+	case NotificationTestResponseQueuedTrue:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ObservabilityActivityItemDecision.
 const (
 	ObservabilityActivityItemDecisionAllow    ObservabilityActivityItemDecision = "allow"
@@ -6941,6 +7055,21 @@ func (e OpenAcpStripeSharedPaymentTokenAttestationObject) Valid() bool {
 	}
 }
 
+// Defines values for OrganizationInvitationResponseStatus.
+const (
+	OrganizationInvitationResponseStatusInvited OrganizationInvitationResponseStatus = "invited"
+)
+
+// Valid indicates whether the value is a known member of the OrganizationInvitationResponseStatus enum.
+func (e OrganizationInvitationResponseStatus) Valid() bool {
+	switch e {
+	case OrganizationInvitationResponseStatusInvited:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for OrganizationPatchRequestProjectCreation.
 const (
 	OrganizationPatchRequestProjectCreationAllMembers      OrganizationPatchRequestProjectCreation = "all_members"
@@ -7052,6 +7181,24 @@ func (e PendingChangePolicyUpdateResponseScope) Valid() bool {
 	case PendingChangePolicyUpdateResponseScopeOrg:
 		return true
 	case PendingChangePolicyUpdateResponseScopeProject:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PendingUnknownToolsSettingHandling.
+const (
+	PendingUnknownToolsSettingHandlingDeny   PendingUnknownToolsSettingHandling = "deny"
+	PendingUnknownToolsSettingHandlingReview PendingUnknownToolsSettingHandling = "review"
+)
+
+// Valid indicates whether the value is a known member of the PendingUnknownToolsSettingHandling enum.
+func (e PendingUnknownToolsSettingHandling) Valid() bool {
+	switch e {
+	case PendingUnknownToolsSettingHandlingDeny:
+		return true
+	case PendingUnknownToolsSettingHandlingReview:
 		return true
 	default:
 		return false
@@ -7721,6 +7868,21 @@ func (e PermitConditionsMatch) Valid() bool {
 	case PermitConditionsMatchAll:
 		return true
 	case PermitConditionsMatchAny:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PermitConfirmationConfirmed.
+const (
+	PermitConfirmationConfirmedTrue PermitConfirmationConfirmed = true
+)
+
+// Valid indicates whether the value is a known member of the PermitConfirmationConfirmed enum.
+func (e PermitConfirmationConfirmed) Valid() bool {
+	switch e {
+	case PermitConfirmationConfirmedTrue:
 		return true
 	default:
 		return false
@@ -8768,6 +8930,24 @@ const (
 func (e PermitRelationshipWarningVersion) Valid() bool {
 	switch e {
 	case PermitRelationshipWarningVersionKeelRelatedWorkWarningV1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PermitReportedCostCheckReason.
+const (
+	PermitReportedCostCheckReasonBelowEstimateWithoutTokens PermitReportedCostCheckReason = "below_estimate_without_tokens"
+	PermitReportedCostCheckReasonBelowPriceOfReportedTokens PermitReportedCostCheckReason = "below_price_of_reported_tokens"
+)
+
+// Valid indicates whether the value is a known member of the PermitReportedCostCheckReason enum.
+func (e PermitReportedCostCheckReason) Valid() bool {
+	switch e {
+	case PermitReportedCostCheckReasonBelowEstimateWithoutTokens:
+		return true
+	case PermitReportedCostCheckReasonBelowPriceOfReportedTokens:
 		return true
 	default:
 		return false
@@ -9896,6 +10076,30 @@ func (e ProjectApiKeyRecordScope) Valid() bool {
 	case ProjectApiKeyRecordScopeClient:
 		return true
 	case ProjectApiKeyRecordScopeGovernanceRead:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProjectApiKeyRevokeResponseScope.
+const (
+	ProjectApiKeyRevokeResponseScopeAdmin          ProjectApiKeyRevokeResponseScope = "admin"
+	ProjectApiKeyRevokeResponseScopeApproval       ProjectApiKeyRevokeResponseScope = "approval"
+	ProjectApiKeyRevokeResponseScopeClient         ProjectApiKeyRevokeResponseScope = "client"
+	ProjectApiKeyRevokeResponseScopeGovernanceRead ProjectApiKeyRevokeResponseScope = "governance_read"
+)
+
+// Valid indicates whether the value is a known member of the ProjectApiKeyRevokeResponseScope enum.
+func (e ProjectApiKeyRevokeResponseScope) Valid() bool {
+	switch e {
+	case ProjectApiKeyRevokeResponseScopeAdmin:
+		return true
+	case ProjectApiKeyRevokeResponseScopeApproval:
+		return true
+	case ProjectApiKeyRevokeResponseScopeClient:
+		return true
+	case ProjectApiKeyRevokeResponseScopeGovernanceRead:
 		return true
 	default:
 		return false
@@ -11060,6 +11264,45 @@ func (e R5ActionClassEnforcementInfoEnforcementState) Valid() bool {
 	}
 }
 
+// Defines values for RecentNotificationBudget.
+const (
+	RecentNotificationBudgetLow    RecentNotificationBudget = "low"
+	RecentNotificationBudgetUsedUp RecentNotificationBudget = "used_up"
+)
+
+// Valid indicates whether the value is a known member of the RecentNotificationBudget enum.
+func (e RecentNotificationBudget) Valid() bool {
+	switch e {
+	case RecentNotificationBudgetLow:
+		return true
+	case RecentNotificationBudgetUsedUp:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RecentNotificationKind.
+const (
+	RecentNotificationKindApprovalNeeded   RecentNotificationKind = "approval_needed"
+	RecentNotificationKindBudgetLow        RecentNotificationKind = "budget_low"
+	RecentNotificationKindRecordingRefused RecentNotificationKind = "recording_refused"
+)
+
+// Valid indicates whether the value is a known member of the RecentNotificationKind enum.
+func (e RecentNotificationKind) Valid() bool {
+	switch e {
+	case RecentNotificationKindApprovalNeeded:
+		return true
+	case RecentNotificationKindBudgetLow:
+		return true
+	case RecentNotificationKindRecordingRefused:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ReplayEvidenceSummaryDriftType.
 const (
 	ReplayEvidenceSummaryDriftTypeAttestationDrift ReplayEvidenceSummaryDriftType = "attestation_drift"
@@ -11093,6 +11336,36 @@ func (e ReplayEvidenceSummaryDriftType) Valid() bool {
 	case ReplayEvidenceSummaryDriftTypeRoutingDrift:
 		return true
 	case ReplayEvidenceSummaryDriftTypeUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReplayEvidenceSummaryImpossibleCode.
+const (
+	ReplayEvidenceSummaryImpossibleCodeEvaluatorVersionUnsupported ReplayEvidenceSummaryImpossibleCode = "evaluator_version_unsupported"
+	ReplayEvidenceSummaryImpossibleCodeInputsIncomplete            ReplayEvidenceSummaryImpossibleCode = "inputs_incomplete"
+	ReplayEvidenceSummaryImpossibleCodeInputsIntegrityFailed       ReplayEvidenceSummaryImpossibleCode = "inputs_integrity_failed"
+	ReplayEvidenceSummaryImpossibleCodeInputsNotRecorded           ReplayEvidenceSummaryImpossibleCode = "inputs_not_recorded"
+	ReplayEvidenceSummaryImpossibleCodePredatesRecording           ReplayEvidenceSummaryImpossibleCode = "predates_recording"
+	ReplayEvidenceSummaryImpossibleCodeStageNotReplayable          ReplayEvidenceSummaryImpossibleCode = "stage_not_replayable"
+)
+
+// Valid indicates whether the value is a known member of the ReplayEvidenceSummaryImpossibleCode enum.
+func (e ReplayEvidenceSummaryImpossibleCode) Valid() bool {
+	switch e {
+	case ReplayEvidenceSummaryImpossibleCodeEvaluatorVersionUnsupported:
+		return true
+	case ReplayEvidenceSummaryImpossibleCodeInputsIncomplete:
+		return true
+	case ReplayEvidenceSummaryImpossibleCodeInputsIntegrityFailed:
+		return true
+	case ReplayEvidenceSummaryImpossibleCodeInputsNotRecorded:
+		return true
+	case ReplayEvidenceSummaryImpossibleCodePredatesRecording:
+		return true
+	case ReplayEvidenceSummaryImpossibleCodeStageNotReplayable:
 		return true
 	default:
 		return false
@@ -11171,6 +11444,30 @@ func (e ReplayEvidenceSummaryReplayedDecision) Valid() bool {
 	}
 }
 
+// Defines values for ReplayReceiptEvidenceStatus.
+const (
+	ReplayReceiptEvidenceStatusFailed     ReplayReceiptEvidenceStatus = "failed"
+	ReplayReceiptEvidenceStatusKeyUnknown ReplayReceiptEvidenceStatus = "key_unknown"
+	ReplayReceiptEvidenceStatusMissing    ReplayReceiptEvidenceStatus = "missing"
+	ReplayReceiptEvidenceStatusVerified   ReplayReceiptEvidenceStatus = "verified"
+)
+
+// Valid indicates whether the value is a known member of the ReplayReceiptEvidenceStatus enum.
+func (e ReplayReceiptEvidenceStatus) Valid() bool {
+	switch e {
+	case ReplayReceiptEvidenceStatusFailed:
+		return true
+	case ReplayReceiptEvidenceStatusKeyUnknown:
+		return true
+	case ReplayReceiptEvidenceStatusMissing:
+		return true
+	case ReplayReceiptEvidenceStatusVerified:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ReplayResultDriftType.
 const (
 	ReplayResultDriftTypeAttestationDrift ReplayResultDriftType = "attestation_drift"
@@ -11204,6 +11501,36 @@ func (e ReplayResultDriftType) Valid() bool {
 	case ReplayResultDriftTypeRoutingDrift:
 		return true
 	case ReplayResultDriftTypeUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReplayResultImpossibleCode.
+const (
+	ReplayResultImpossibleCodeEvaluatorVersionUnsupported ReplayResultImpossibleCode = "evaluator_version_unsupported"
+	ReplayResultImpossibleCodeInputsIncomplete            ReplayResultImpossibleCode = "inputs_incomplete"
+	ReplayResultImpossibleCodeInputsIntegrityFailed       ReplayResultImpossibleCode = "inputs_integrity_failed"
+	ReplayResultImpossibleCodeInputsNotRecorded           ReplayResultImpossibleCode = "inputs_not_recorded"
+	ReplayResultImpossibleCodePredatesRecording           ReplayResultImpossibleCode = "predates_recording"
+	ReplayResultImpossibleCodeStageNotReplayable          ReplayResultImpossibleCode = "stage_not_replayable"
+)
+
+// Valid indicates whether the value is a known member of the ReplayResultImpossibleCode enum.
+func (e ReplayResultImpossibleCode) Valid() bool {
+	switch e {
+	case ReplayResultImpossibleCodeEvaluatorVersionUnsupported:
+		return true
+	case ReplayResultImpossibleCodeInputsIncomplete:
+		return true
+	case ReplayResultImpossibleCodeInputsIntegrityFailed:
+		return true
+	case ReplayResultImpossibleCodeInputsNotRecorded:
+		return true
+	case ReplayResultImpossibleCodePredatesRecording:
+		return true
+	case ReplayResultImpossibleCodeStageNotReplayable:
 		return true
 	default:
 		return false
@@ -11282,6 +11609,21 @@ func (e ReplayResultReplayedDecision) Valid() bool {
 	}
 }
 
+// Defines values for RequestCostShapeOutputLimitUnstated.
+const (
+	RequestCostShapeOutputLimitUnstatedTrue RequestCostShapeOutputLimitUnstated = true
+)
+
+// Valid indicates whether the value is a known member of the RequestCostShapeOutputLimitUnstated enum.
+func (e RequestCostShapeOutputLimitUnstated) Valid() bool {
+	switch e {
+	case RequestCostShapeOutputLimitUnstatedTrue:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RequestInspectorDecisionInfoDecision.
 const (
 	RequestInspectorDecisionInfoDecisionAllow    RequestInspectorDecisionInfoDecision = "allow"
@@ -11318,6 +11660,48 @@ func (e RequestInspectorLookupInfoType) Valid() bool {
 	case RequestInspectorLookupInfoTypePermitId:
 		return true
 	case RequestInspectorLookupInfoTypeRequestId:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RequestInspectorReviewedArgumentStatus.
+const (
+	RequestInspectorReviewedArgumentStatusShown    RequestInspectorReviewedArgumentStatus = "shown"
+	RequestInspectorReviewedArgumentStatusWithheld RequestInspectorReviewedArgumentStatus = "withheld"
+)
+
+// Valid indicates whether the value is a known member of the RequestInspectorReviewedArgumentStatus enum.
+func (e RequestInspectorReviewedArgumentStatus) Valid() bool {
+	switch e {
+	case RequestInspectorReviewedArgumentStatusShown:
+		return true
+	case RequestInspectorReviewedArgumentStatusWithheld:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RequestInspectorReviewedRequestUnavailableCode.
+const (
+	RequestInspectorReviewedRequestUnavailableCodeArgumentsNotRecorded RequestInspectorReviewedRequestUnavailableCode = "arguments_not_recorded"
+	RequestInspectorReviewedRequestUnavailableCodeChanged              RequestInspectorReviewedRequestUnavailableCode = "changed"
+	RequestInspectorReviewedRequestUnavailableCodeNotRecorded          RequestInspectorReviewedRequestUnavailableCode = "not_recorded"
+	RequestInspectorReviewedRequestUnavailableCodeToolNotRecorded      RequestInspectorReviewedRequestUnavailableCode = "tool_not_recorded"
+)
+
+// Valid indicates whether the value is a known member of the RequestInspectorReviewedRequestUnavailableCode enum.
+func (e RequestInspectorReviewedRequestUnavailableCode) Valid() bool {
+	switch e {
+	case RequestInspectorReviewedRequestUnavailableCodeArgumentsNotRecorded:
+		return true
+	case RequestInspectorReviewedRequestUnavailableCodeChanged:
+		return true
+	case RequestInspectorReviewedRequestUnavailableCodeNotRecorded:
+		return true
+	case RequestInspectorReviewedRequestUnavailableCodeToolNotRecorded:
 		return true
 	default:
 		return false
@@ -11531,6 +11915,51 @@ func (e ResourceAttributesOperation1) Valid() bool {
 	}
 }
 
+// Defines values for RestoreReconcileRequestCompletedActionsReviewed.
+const (
+	RestoreReconcileRequestCompletedActionsReviewedTrue RestoreReconcileRequestCompletedActionsReviewed = true
+)
+
+// Valid indicates whether the value is a known member of the RestoreReconcileRequestCompletedActionsReviewed enum.
+func (e RestoreReconcileRequestCompletedActionsReviewed) Valid() bool {
+	switch e {
+	case RestoreReconcileRequestCompletedActionsReviewedTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RestoreReconcileRequestRevokedAccessReviewed.
+const (
+	RestoreReconcileRequestRevokedAccessReviewedTrue RestoreReconcileRequestRevokedAccessReviewed = true
+)
+
+// Valid indicates whether the value is a known member of the RestoreReconcileRequestRevokedAccessReviewed enum.
+func (e RestoreReconcileRequestRevokedAccessReviewed) Valid() bool {
+	switch e {
+	case RestoreReconcileRequestRevokedAccessReviewedTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RestoreReconcileRequestSpentBudgetsReviewed.
+const (
+	RestoreReconcileRequestSpentBudgetsReviewedTrue RestoreReconcileRequestSpentBudgetsReviewed = true
+)
+
+// Valid indicates whether the value is a known member of the RestoreReconcileRequestSpentBudgetsReviewed enum.
+func (e RestoreReconcileRequestSpentBudgetsReviewed) Valid() bool {
+	switch e {
+	case RestoreReconcileRequestSpentBudgetsReviewedTrue:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ReviewApproveStepUpOptionsResponsePurpose.
 const (
 	ReviewApproveStepUpOptionsResponsePurposeStepUpReviewApprove ReviewApproveStepUpOptionsResponsePurpose = "step_up.review.approve"
@@ -11639,6 +12068,24 @@ func (e ReviewObligationStateType) Valid() bool {
 	case ReviewObligationStateTypeHumanReview:
 		return true
 	case ReviewObligationStateTypeOperatorApproval:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReviewRequestArgumentStatus.
+const (
+	ReviewRequestArgumentStatusShown    ReviewRequestArgumentStatus = "shown"
+	ReviewRequestArgumentStatusWithheld ReviewRequestArgumentStatus = "withheld"
+)
+
+// Valid indicates whether the value is a known member of the ReviewRequestArgumentStatus enum.
+func (e ReviewRequestArgumentStatus) Valid() bool {
+	switch e {
+	case ReviewRequestArgumentStatusShown:
+		return true
+	case ReviewRequestArgumentStatusWithheld:
 		return true
 	default:
 		return false
@@ -12347,6 +12794,33 @@ func (e SessionProjectEnvironmentType) Valid() bool {
 	}
 }
 
+// Defines values for SessionProjectRole.
+const (
+	SessionProjectRoleAdmin   SessionProjectRole = "admin"
+	SessionProjectRoleAuditor SessionProjectRole = "auditor"
+	SessionProjectRoleMember  SessionProjectRole = "member"
+	SessionProjectRoleOwner   SessionProjectRole = "owner"
+	SessionProjectRoleViewer  SessionProjectRole = "viewer"
+)
+
+// Valid indicates whether the value is a known member of the SessionProjectRole enum.
+func (e SessionProjectRole) Valid() bool {
+	switch e {
+	case SessionProjectRoleAdmin:
+		return true
+	case SessionProjectRoleAuditor:
+		return true
+	case SessionProjectRoleMember:
+		return true
+	case SessionProjectRoleOwner:
+		return true
+	case SessionProjectRoleViewer:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SessionResponseCoverageStatus.
 const (
 	SessionResponseCoverageStatusGoverned   SessionResponseCoverageStatus = "governed"
@@ -12446,6 +12920,45 @@ func (e SessionTrailRequestItemDecision) Valid() bool {
 	case SessionTrailRequestItemDecisionReview:
 		return true
 	case SessionTrailRequestItemDecisionThrottle:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SigningKeyCompromiseRequestPurpose.
+const (
+	SigningKeyCompromiseRequestPurposeExportSigning        SigningKeyCompromiseRequestPurpose = "export_signing"
+	SigningKeyCompromiseRequestPurposePermitBindingSigning SigningKeyCompromiseRequestPurpose = "permit_binding_signing"
+)
+
+// Valid indicates whether the value is a known member of the SigningKeyCompromiseRequestPurpose enum.
+func (e SigningKeyCompromiseRequestPurpose) Valid() bool {
+	switch e {
+	case SigningKeyCompromiseRequestPurposeExportSigning:
+		return true
+	case SigningKeyCompromiseRequestPurposePermitBindingSigning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SigningKeyCompromiseRequestReason.
+const (
+	SigningKeyCompromiseRequestReasonKeyMaterialExposed SigningKeyCompromiseRequestReason = "key_material_exposed"
+	SigningKeyCompromiseRequestReasonSuspectedExposure  SigningKeyCompromiseRequestReason = "suspected_exposure"
+	SigningKeyCompromiseRequestReasonUnauthorizedUse    SigningKeyCompromiseRequestReason = "unauthorized_use"
+)
+
+// Valid indicates whether the value is a known member of the SigningKeyCompromiseRequestReason enum.
+func (e SigningKeyCompromiseRequestReason) Valid() bool {
+	switch e {
+	case SigningKeyCompromiseRequestReasonKeyMaterialExposed:
+		return true
+	case SigningKeyCompromiseRequestReasonSuspectedExposure:
+		return true
+	case SigningKeyCompromiseRequestReasonUnauthorizedUse:
 		return true
 	default:
 		return false
@@ -15416,6 +15929,24 @@ func (e ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGetParamsV
 	}
 }
 
+// Defines values for ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGetParamsMode.
+const (
+	ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGetParamsModeOffline ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGetParamsMode = "offline"
+	ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGetParamsModeOnline  ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGetParamsMode = "online"
+)
+
+// Valid indicates whether the value is a known member of the ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGetParamsMode enum.
+func (e ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGetParamsMode) Valid() bool {
+	switch e {
+	case ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGetParamsModeOffline:
+		return true
+	case ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGetParamsModeOnline:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetDashboardProjectPermitByIdV1DashboardProjectsProjectIdPermitsPermitIdGetParamsView.
 const (
 	GetDashboardProjectPermitByIdV1DashboardProjectsProjectIdPermitsPermitIdGetParamsViewEnvelope GetDashboardProjectPermitByIdV1DashboardProjectsProjectIdPermitsPermitIdGetParamsView = "envelope"
@@ -15995,6 +16526,24 @@ func (e ListProjectPermitsV1ProjectsProjectIdPermitsGetParamsDecision) Valid() b
 	}
 }
 
+// Defines values for ListProjectPermitsV1ProjectsProjectIdPermitsGetParamsMode.
+const (
+	ListProjectPermitsV1ProjectsProjectIdPermitsGetParamsModeOffline ListProjectPermitsV1ProjectsProjectIdPermitsGetParamsMode = "offline"
+	ListProjectPermitsV1ProjectsProjectIdPermitsGetParamsModeOnline  ListProjectPermitsV1ProjectsProjectIdPermitsGetParamsMode = "online"
+)
+
+// Valid indicates whether the value is a known member of the ListProjectPermitsV1ProjectsProjectIdPermitsGetParamsMode enum.
+func (e ListProjectPermitsV1ProjectsProjectIdPermitsGetParamsMode) Valid() bool {
+	switch e {
+	case ListProjectPermitsV1ProjectsProjectIdPermitsGetParamsModeOffline:
+		return true
+	case ListProjectPermitsV1ProjectsProjectIdPermitsGetParamsModeOnline:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetProjectPolicyStatsV1ProjectsProjectIdPoliciesStatsGetParamsWindow.
 const (
 	GetProjectPolicyStatsV1ProjectsProjectIdPoliciesStatsGetParamsWindowN24h GetProjectPolicyStatsV1ProjectsProjectIdPoliciesStatsGetParamsWindow = "24h"
@@ -16324,6 +16873,7 @@ type AccountCredentialResponse struct {
 	CustodyAdjudication     string                                  `json:"custody_adjudication"`
 	EnrollmentPath          string                                  `json:"enrollment_path"`
 	EnrolmentAdjudication   string                                  `json:"enrolment_adjudication"`
+	FirstUseNotBefore       *time.Time                              `json:"first_use_not_before,omitempty"`
 	Id                      openapi_types.UUID                      `json:"id"`
 	LastUsedAt              *time.Time                              `json:"last_used_at"`
 	Name                    string                                  `json:"name"`
@@ -16331,10 +16881,45 @@ type AccountCredentialResponse struct {
 	Status                  string                                  `json:"status"`
 	StepUpUnavailableReason *string                                 `json:"step_up_unavailable_reason"`
 	StepUpUsable            bool                                    `json:"step_up_usable"`
+	WaitHours               *int                                    `json:"wait_hours,omitempty"`
 }
 
 // AccountCredentialResponseAuthorityClass defines model for AccountCredentialResponse.AuthorityClass.
 type AccountCredentialResponseAuthorityClass string
+
+// AccountKeyRegistrationOptionsRequest defines model for AccountKeyRegistrationOptionsRequest.
+type AccountKeyRegistrationOptionsRequest struct {
+	Name  string           `json:"name"`
+	Touch *AccountKeyTouch `json:"touch,omitempty"`
+}
+
+// AccountKeyStatusResponse defines model for AccountKeyStatusResponse.
+type AccountKeyStatusResponse struct {
+	KeyWaiting            bool       `json:"key_waiting"`
+	RegistrationAvailable bool       `json:"registration_available"`
+	RuleChangesHeldUntil  *time.Time `json:"rule_changes_held_until"`
+	RuleChangesNeedKey    bool       `json:"rule_changes_need_key"`
+	TouchRequired         bool       `json:"touch_required"`
+}
+
+// AccountKeyTouch defines model for AccountKeyTouch.
+type AccountKeyTouch struct {
+	Assertion   StepUpAssertionBody `json:"assertion"`
+	ChallengeId openapi_types.UUID  `json:"challenge_id"`
+}
+
+// AccountKeyTouchOptionsRequest defines model for AccountKeyTouchOptionsRequest.
+type AccountKeyTouchOptionsRequest struct {
+	AccountCredentialId *openapi_types.UUID `json:"account_credential_id,omitempty"`
+	Name                string              `json:"name"`
+}
+
+// AccountKeyTouchOptionsResponse defines model for AccountKeyTouchOptionsResponse.
+type AccountKeyTouchOptionsResponse struct {
+	ChallengeId openapi_types.UUID     `json:"challenge_id"`
+	ExpiresAt   time.Time              `json:"expires_at"`
+	PublicKey   map[string]interface{} `json:"public_key"`
+}
 
 // AccountRecoveryInitiateRequest defines model for AccountRecoveryInitiateRequest.
 type AccountRecoveryInitiateRequest struct {
@@ -16575,6 +17160,7 @@ type AgentBudgetAllocationListResponse struct {
 type AgentBudgetAllocationRecord struct {
 	AgentPrincipalId         openapi_types.UUID                                  `json:"agent_principal_id"`
 	BudgetEnvelopeId         openapi_types.UUID                                  `json:"budget_envelope_id"`
+	CanBeLeftOut             bool                                                `json:"can_be_left_out"`
 	CapCalls                 *int                                                `json:"cap_calls,omitempty"`
 	CapUsdMicros             int                                                 `json:"cap_usd_micros"`
 	CreatedAt                time.Time                                           `json:"created_at"`
@@ -16584,6 +17170,7 @@ type AgentBudgetAllocationRecord struct {
 	IsActive                 bool                                                `json:"is_active"`
 	NonEnforcementReason     *string                                             `json:"non_enforcement_reason"`
 	NotEnforced              bool                                                `json:"not_enforced"`
+	ParentAllocationId       *openapi_types.UUID                                 `json:"parent_allocation_id,omitempty"`
 	ProjectId                openapi_types.UUID                                  `json:"project_id"`
 	RemainingBudgetUsdMicros int                                                 `json:"remaining_budget_usd_micros"`
 	RemainingCalls           *int                                                `json:"remaining_calls,omitempty"`
@@ -16974,6 +17561,32 @@ type ApiKeyRecord struct {
 
 // ApiKeyRecordScope defines model for ApiKeyRecord.Scope.
 type ApiKeyRecordScope string
+
+// ApiKeyRevokeRequest defines model for ApiKeyRevokeRequest.
+type ApiKeyRevokeRequest struct {
+	RevokeOpenPermits *bool `json:"revoke_open_permits,omitempty"`
+}
+
+// ApiKeyRevokeResponse defines model for ApiKeyRevokeResponse.
+type ApiKeyRevokeResponse struct {
+	AgentPrincipalId       *openapi_types.UUID        `json:"agent_principal_id,omitempty"`
+	CreatedAt              time.Time                  `json:"created_at"`
+	CreatedBy              *openapi_types.UUID        `json:"created_by,omitempty"`
+	Description            *string                    `json:"description,omitempty"`
+	ExpiresAt              *time.Time                 `json:"expires_at,omitempty"`
+	Id                     openapi_types.UUID         `json:"id"`
+	LastUsedAt             *time.Time                 `json:"last_used_at,omitempty"`
+	Name                   *string                    `json:"name,omitempty"`
+	Prefix                 string                     `json:"prefix"`
+	ProjectId              openapi_types.UUID         `json:"project_id"`
+	RevokedAt              *time.Time                 `json:"revoked_at,omitempty"`
+	RevokedOpenPermitCount *int                       `json:"revoked_open_permit_count,omitempty"`
+	Scope                  *ApiKeyRevokeResponseScope `json:"scope,omitempty"`
+	SkippedOpenPermitCount *int                       `json:"skipped_open_permit_count,omitempty"`
+}
+
+// ApiKeyRevokeResponseScope defines model for ApiKeyRevokeResponse.Scope.
+type ApiKeyRevokeResponseScope string
 
 // ApplyTemplateRequest defines model for ApplyTemplateRequest.
 type ApplyTemplateRequest struct {
@@ -17773,6 +18386,7 @@ type AuthorityEnvelopeFilesystemAccessMode string
 
 // AuthorityGrantAuthorityRequest defines model for AuthorityGrantAuthorityRequest.
 type AuthorityGrantAuthorityRequest struct {
+	Budget           *DashboardGrantBudget                `json:"budget,omitempty"`
 	DelegationPolicy *AuthorityGrantDelegationPolicyInput `json:"delegation_policy,omitempty"`
 	ExpiresAt        time.Time                            `json:"expires_at"`
 	NotBefore        *time.Time                           `json:"not_before,omitempty"`
@@ -18632,7 +19246,6 @@ type ComplianceExportCreateRequest struct {
 	Filters                  *ComplianceExportFilters                `json:"filters,omitempty"`
 	Format                   *ComplianceExportCreateRequestFormat    `json:"format,omitempty"`
 	LedgerFreshnessChallenge *string                                 `json:"ledger_freshness_challenge,omitempty"`
-	VantaWebhook             *ComplianceExportVantaWebhook           `json:"vanta_webhook,omitempty"`
 }
 
 // ComplianceExportCreateRequestExportType defines model for ComplianceExportCreateRequest.ExportType.
@@ -18691,12 +19304,6 @@ type ComplianceExportResponse struct {
 	ProjectId    openapi_types.UUID      `json:"project_id"`
 	StartedAt    *time.Time              `json:"started_at"`
 	Status       string                  `json:"status"`
-}
-
-// ComplianceExportVantaWebhook defines model for ComplianceExportVantaWebhook.
-type ComplianceExportVantaWebhook struct {
-	CallbackUrl     string `json:"callback_url"`
-	IncludeManifest *bool  `json:"include_manifest,omitempty"`
 }
 
 // ComplianceExportVerifyRequest defines model for ComplianceExportVerifyRequest.
@@ -18985,7 +19592,9 @@ type DashboardApiKeyRecordScope string
 
 // DashboardApiKeyRevokeResponse defines model for DashboardApiKeyRevokeResponse.
 type DashboardApiKeyRevokeResponse struct {
-	Status DashboardApiKeyRevokeResponseStatus `json:"status"`
+	RevokedOpenPermitCount *int                                `json:"revoked_open_permit_count,omitempty"`
+	SkippedOpenPermitCount *int                                `json:"skipped_open_permit_count,omitempty"`
+	Status                 DashboardApiKeyRevokeResponseStatus `json:"status"`
 }
 
 // DashboardApiKeyRevokeResponseStatus defines model for DashboardApiKeyRevokeResponse.Status.
@@ -19041,6 +19650,25 @@ type DashboardApproverGroupMemberCreateRequest struct {
 
 // DashboardApproverGroupMemberCreateRequestPrincipalType defines model for DashboardApproverGroupMemberCreateRequest.PrincipalType.
 type DashboardApproverGroupMemberCreateRequestPrincipalType string
+
+// DashboardApproverGroupMemberListItem defines model for DashboardApproverGroupMemberListItem.
+type DashboardApproverGroupMemberListItem struct {
+	ApiKeyId      *openapi_types.UUID `json:"api_key_id,omitempty"`
+	CanApprove    bool                `json:"can_approve"`
+	CreatedAt     time.Time           `json:"created_at"`
+	CreatedBy     *openapi_types.UUID `json:"created_by,omitempty"`
+	GroupId       openapi_types.UUID  `json:"group_id"`
+	Id            openapi_types.UUID  `json:"id"`
+	PrincipalType string              `json:"principal_type"`
+	Role          *string             `json:"role,omitempty"`
+	UserId        *openapi_types.UUID `json:"user_id,omitempty"`
+}
+
+// DashboardApproverGroupMemberListResponse defines model for DashboardApproverGroupMemberListResponse.
+type DashboardApproverGroupMemberListResponse struct {
+	GroupId string                                 `json:"group_id"`
+	Items   []DashboardApproverGroupMemberListItem `json:"items"`
+}
 
 // DashboardApproverGroupMemberResponse defines model for DashboardApproverGroupMemberResponse.
 type DashboardApproverGroupMemberResponse struct {
@@ -19371,6 +19999,13 @@ type DashboardGatewayPermitCheckResponseDecision string
 // DashboardGatewayPermitCheckResponseProvider defines model for DashboardGatewayPermitCheckResponse.Provider.
 type DashboardGatewayPermitCheckResponseProvider string
 
+// DashboardGrantBudget defines model for DashboardGrantBudget.
+type DashboardGrantBudget struct {
+	AllocatedCalls     int                `json:"allocated_calls"`
+	AllocatedUsdMicros int                `json:"allocated_usd_micros"`
+	BudgetEnvelopeId   openapi_types.UUID `json:"budget_envelope_id"`
+}
+
 // DashboardLangfuseConnectRequest defines model for DashboardLangfuseConnectRequest.
 type DashboardLangfuseConnectRequest struct {
 	HostUrl          *string `json:"host_url,omitempty"`
@@ -19457,27 +20092,28 @@ type DashboardObservabilityAnomaliesResponse struct {
 
 // DashboardObservabilityRequestInspectorResponse defines model for DashboardObservabilityRequestInspectorResponse.
 type DashboardObservabilityRequestInspectorResponse struct {
-	ActionName        *string                         `json:"action_name,omitempty"`
-	BudgetEnvelope    *BudgetEnvelopeSummary          `json:"budget_envelope,omitempty"`
-	Decision          RequestInspectorDecisionInfo    `json:"decision"`
-	DecisionImpact    *DecisionImpact                 `json:"decision_impact,omitempty"`
-	Delegation        *RequestInspectorDelegationInfo `json:"delegation,omitempty"`
-	Execution         RequestInspectorExecutionInfo   `json:"execution"`
-	Firewall          RequestInspectorFirewallInfo    `json:"firewall"`
-	Identifiers       RequestInspectorIdentifiers     `json:"identifiers"`
-	Identity          *Identity                       `json:"identity,omitempty"`
-	Lookup            RequestInspectorLookupInfo      `json:"lookup"`
-	OperationMetadata *map[string]interface{}         `json:"operation_metadata,omitempty"`
-	PermitId          openapi_types.UUID              `json:"permit_id"`
-	Project           RequestInspectorProjectInfo     `json:"project"`
-	Provenance        *RequestInspectorProvenance     `json:"provenance,omitempty"`
-	ResourceModel     *string                         `json:"resource_model,omitempty"`
-	ResourceOperation *string                         `json:"resource_operation,omitempty"`
-	ResourceProvider  *string                         `json:"resource_provider,omitempty"`
-	Routing           RequestInspectorRoutingInfo     `json:"routing"`
-	Sources           RequestInspectorSources         `json:"sources"`
-	Timestamps        RequestInspectorTimestamps      `json:"timestamps"`
-	Usage             RequestInspectorUsageInfo       `json:"usage"`
+	ActionName        *string                          `json:"action_name,omitempty"`
+	BudgetEnvelope    *BudgetEnvelopeSummary           `json:"budget_envelope,omitempty"`
+	Decision          RequestInspectorDecisionInfo     `json:"decision"`
+	DecisionImpact    *DecisionImpact                  `json:"decision_impact,omitempty"`
+	Delegation        *RequestInspectorDelegationInfo  `json:"delegation,omitempty"`
+	Execution         RequestInspectorExecutionInfo    `json:"execution"`
+	Firewall          RequestInspectorFirewallInfo     `json:"firewall"`
+	Identifiers       RequestInspectorIdentifiers      `json:"identifiers"`
+	Identity          *Identity                        `json:"identity,omitempty"`
+	Lookup            RequestInspectorLookupInfo       `json:"lookup"`
+	OperationMetadata *map[string]interface{}          `json:"operation_metadata,omitempty"`
+	PermitId          openapi_types.UUID               `json:"permit_id"`
+	Project           RequestInspectorProjectInfo      `json:"project"`
+	Provenance        *RequestInspectorProvenance      `json:"provenance,omitempty"`
+	ResourceModel     *string                          `json:"resource_model,omitempty"`
+	ResourceOperation *string                          `json:"resource_operation,omitempty"`
+	ResourceProvider  *string                          `json:"resource_provider,omitempty"`
+	ReviewedRequest   *RequestInspectorReviewedRequest `json:"reviewed_request,omitempty"`
+	Routing           RequestInspectorRoutingInfo      `json:"routing"`
+	Sources           RequestInspectorSources          `json:"sources"`
+	Timestamps        RequestInspectorTimestamps       `json:"timestamps"`
+	Usage             RequestInspectorUsageInfo        `json:"usage"`
 }
 
 // DashboardObservabilityRequestTimelineResponse defines model for DashboardObservabilityRequestTimelineResponse.
@@ -19666,6 +20302,21 @@ type DashboardOrganizationMemberResponse struct {
 	UserId                 openapi_types.UUID                              `json:"user_id"`
 }
 
+// DashboardOrganizationMemberRoleResponse defines model for DashboardOrganizationMemberRoleResponse.
+type DashboardOrganizationMemberRoleResponse struct {
+	CanCreateProjects      bool                                            `json:"can_create_projects"`
+	Capabilities           DashboardOrganizationMemberCapabilitiesResponse `json:"capabilities"`
+	Email                  *string                                         `json:"email,omitempty"`
+	Id                     openapi_types.UUID                              `json:"id"`
+	InvitationStatus       *string                                         `json:"invitation_status,omitempty"`
+	JoinedAt               time.Time                                       `json:"joined_at"`
+	KeyReview              *MemberKeyReviewResponse                        `json:"key_review,omitempty"`
+	Name                   *string                                         `json:"name,omitempty"`
+	ProjectCreationGranted bool                                            `json:"project_creation_granted"`
+	Role                   string                                          `json:"role"`
+	UserId                 openapi_types.UUID                              `json:"user_id"`
+}
+
 // DashboardOrganizationMembersResponse defines model for DashboardOrganizationMembersResponse.
 type DashboardOrganizationMembersResponse struct {
 	Capabilities    DashboardOrganizationCapabilitiesResponse `json:"capabilities"`
@@ -19765,6 +20416,7 @@ type DashboardPendingChangeResponse struct {
 // DashboardPermitAttestationRequest defines model for DashboardPermitAttestationRequest.
 type DashboardPermitAttestationRequest struct {
 	AttestationType   DashboardPermitAttestationRequestAttestationType `json:"attestation_type"`
+	DocumentDigest    *string                                          `json:"document_digest,omitempty"`
 	EvidenceUrl       *string                                          `json:"evidence_url,omitempty"`
 	Rationale         *string                                          `json:"rationale,omitempty"`
 	StepUpAssertionId *openapi_types.UUID                              `json:"step_up_assertion_id,omitempty"`
@@ -19853,23 +20505,35 @@ type DashboardProjectExecutionPatchRequest struct {
 
 // DashboardProjectExecutionResponse defines model for DashboardProjectExecutionResponse.
 type DashboardProjectExecutionResponse struct {
-	ExecutionEnabled bool               `json:"execution_enabled"`
-	ProjectId        openapi_types.UUID `json:"project_id"`
+	ExecutionEnabled         bool               `json:"execution_enabled"`
+	OfflineLeasesStopped     *bool              `json:"offline_leases_stopped,omitempty"`
+	OperatorSuspended        *bool              `json:"operator_suspended,omitempty"`
+	OperatorSuspendedAt      *time.Time         `json:"operator_suspended_at,omitempty"`
+	OperatorSuspensionReason *string            `json:"operator_suspension_reason,omitempty"`
+	ProjectId                openapi_types.UUID `json:"project_id"`
 }
 
 // DashboardProjectListItem defines model for DashboardProjectListItem.
 type DashboardProjectListItem struct {
-	Archived        *bool                                    `json:"archived,omitempty"`
-	CanDelete       bool                                     `json:"can_delete"`
-	EnvironmentType *DashboardProjectListItemEnvironmentType `json:"environment_type,omitempty"`
-	Icon            *string                                  `json:"icon,omitempty"`
-	Id              openapi_types.UUID                       `json:"id"`
-	Name            string                                   `json:"name"`
-	Plan            string                                   `json:"plan"`
+	Archived         *bool                                    `json:"archived,omitempty"`
+	CanAdminister    bool                                     `json:"can_administer"`
+	CanDelete        bool                                     `json:"can_delete"`
+	CanWrite         bool                                     `json:"can_write"`
+	EnvironmentType  *DashboardProjectListItemEnvironmentType `json:"environment_type,omitempty"`
+	Icon             *string                                  `json:"icon,omitempty"`
+	Id               openapi_types.UUID                       `json:"id"`
+	Name             string                                   `json:"name"`
+	OrgId            *openapi_types.UUID                      `json:"org_id,omitempty"`
+	OrganizationName *string                                  `json:"organization_name,omitempty"`
+	Plan             string                                   `json:"plan"`
+	Role             DashboardProjectListItemRole             `json:"role"`
 }
 
 // DashboardProjectListItemEnvironmentType defines model for DashboardProjectListItem.EnvironmentType.
 type DashboardProjectListItemEnvironmentType string
+
+// DashboardProjectListItemRole defines model for DashboardProjectListItem.Role.
+type DashboardProjectListItemRole string
 
 // DashboardProjectPolicyPatchRequest defines model for DashboardProjectPolicyPatchRequest.
 type DashboardProjectPolicyPatchRequest struct {
@@ -20182,6 +20846,11 @@ type DashboardStatusResponse struct {
 
 // DashboardStatusResponseStatus defines model for DashboardStatusResponse.Status.
 type DashboardStatusResponseStatus string
+
+// DashboardStreamTokenRequest defines model for DashboardStreamTokenRequest.
+type DashboardStreamTokenRequest struct {
+	ProjectId *string `json:"project_id,omitempty"`
+}
 
 // DashboardStreamTokenResponse defines model for DashboardStreamTokenResponse.
 type DashboardStreamTokenResponse struct {
@@ -21862,6 +22531,25 @@ type McpToolContractResponse struct {
 	VerifiedAt               time.Time              `json:"verified_at"`
 }
 
+// MemberApiKey defines model for MemberApiKey.
+type MemberApiKey struct {
+	CreatedAt   *time.Time         `json:"created_at,omitempty"`
+	ExpiresAt   *time.Time         `json:"expires_at,omitempty"`
+	Id          openapi_types.UUID `json:"id"`
+	LastUsedAt  *time.Time         `json:"last_used_at,omitempty"`
+	Name        *string            `json:"name,omitempty"`
+	Prefix      string             `json:"prefix"`
+	ProjectId   openapi_types.UUID `json:"project_id"`
+	ProjectName string             `json:"project_name"`
+	Scope       string             `json:"scope"`
+}
+
+// MemberKeyReviewResponse defines model for MemberKeyReviewResponse.
+type MemberKeyReviewResponse struct {
+	KeysToReview     []MemberApiKey `json:"keys_to_review"`
+	RevokedAdminKeys []MemberApiKey `json:"revoked_admin_keys"`
+}
+
 // MetaChatCompletionsProxyRequest defines model for MetaChatCompletionsProxyRequest.
 type MetaChatCompletionsProxyRequest struct {
 	Identity             *Identity                `json:"identity,omitempty"`
@@ -21919,6 +22607,7 @@ type ModelCallPayload struct {
 	ReviewOutcome         *ModelCallPayloadReviewOutcome `json:"review_outcome,omitempty"`
 	ServedFromCache       *bool                          `json:"served_from_cache,omitempty"`
 	Status                *string                        `json:"status,omitempty"`
+	Surface               *string                        `json:"surface,omitempty"`
 }
 
 // ModelCallPayloadReviewOutcome defines model for ModelCallPayload.ReviewOutcome.
@@ -22000,6 +22689,56 @@ type MppChallengePolicyOverrides struct {
 	AmountThresholdMicros *int `json:"amount_threshold_micros,omitempty"`
 	TimeoutSeconds        *int `json:"timeout_seconds,omitempty"`
 }
+
+// MyOrganizationInvitationListResponse defines model for MyOrganizationInvitationListResponse.
+type MyOrganizationInvitationListResponse struct {
+	Items []MyOrganizationInvitationResponse `json:"items"`
+}
+
+// MyOrganizationInvitationResponse defines model for MyOrganizationInvitationResponse.
+type MyOrganizationInvitationResponse struct {
+	CreatedAt        time.Time          `json:"created_at"`
+	ExpiresAt        time.Time          `json:"expires_at"`
+	Id               openapi_types.UUID `json:"id"`
+	InvitedByEmail   *string            `json:"invited_by_email,omitempty"`
+	OrgId            openapi_types.UUID `json:"org_id"`
+	OrganizationName string             `json:"organization_name"`
+	Role             string             `json:"role"`
+}
+
+// NotificationChoiceItem defines model for NotificationChoiceItem.
+type NotificationChoiceItem struct {
+	Answered bool                       `json:"answered"`
+	Email    bool                       `json:"email"`
+	Kind     NotificationChoiceItemKind `json:"kind"`
+}
+
+// NotificationChoiceItemKind defines model for NotificationChoiceItem.Kind.
+type NotificationChoiceItemKind string
+
+// NotificationChoiceUpdate defines model for NotificationChoiceUpdate.
+type NotificationChoiceUpdate struct {
+	Email bool                         `json:"email"`
+	Kind  NotificationChoiceUpdateKind `json:"kind"`
+}
+
+// NotificationChoiceUpdateKind defines model for NotificationChoiceUpdate.Kind.
+type NotificationChoiceUpdateKind string
+
+// NotificationSettingsResponse defines model for NotificationSettingsResponse.
+type NotificationSettingsResponse struct {
+	Choices      []NotificationChoiceItem `json:"choices"`
+	EmailAddress *string                  `json:"email_address"`
+	EmailReady   bool                     `json:"email_ready"`
+}
+
+// NotificationTestResponse defines model for NotificationTestResponse.
+type NotificationTestResponse struct {
+	Queued *NotificationTestResponseQueued `json:"queued,omitempty"`
+}
+
+// NotificationTestResponseQueued defines model for NotificationTestResponse.Queued.
+type NotificationTestResponseQueued bool
 
 // ObservabilityActivityItem defines model for ObservabilityActivityItem.
 type ObservabilityActivityItem struct {
@@ -22138,6 +22877,7 @@ type OfflineObservationEnvelope struct {
 	Reason                       string                                      `json:"reason"`
 	ReasonCode                   string                                      `json:"reason_code"`
 	Record                       *GovernanceRecordIdentity                   `json:"record,omitempty"`
+	RecordedAction               *string                                     `json:"recorded_action,omitempty"`
 	RelatedPermitsCount          *int                                        `json:"related_permits_count,omitempty"`
 	Relationships                *[]PermitRelationship                       `json:"relationships,omitempty"`
 	Semantic                     *PermitSemanticPresentation                 `json:"semantic,omitempty"`
@@ -22172,6 +22912,11 @@ type OfflineObservationEnvelopePermitType string
 
 // OfflineObservationEnvelopeStatus defines model for OfflineObservationEnvelope.Status.
 type OfflineObservationEnvelopeStatus string
+
+// OfflineWithdrawalRequest defines model for OfflineWithdrawalRequest.
+type OfflineWithdrawalRequest struct {
+	RevokeOpenLeases *bool `json:"revoke_open_leases,omitempty"`
+}
 
 // OpenAIChatCompletionsProxyRequest defines model for OpenAIChatCompletionsProxyRequest.
 type OpenAIChatCompletionsProxyRequest struct {
@@ -22381,6 +23126,19 @@ type OperationalPendingChangeResponse struct {
 	TargetType              string              `json:"target_type"`
 }
 
+// OperatorSuspensionRequest defines model for OperatorSuspensionRequest.
+type OperatorSuspensionRequest struct {
+	Reason string `json:"reason"`
+}
+
+// OperatorSuspensionResponse defines model for OperatorSuspensionResponse.
+type OperatorSuspensionResponse struct {
+	Changed             bool               `json:"changed"`
+	OperatorSuspended   bool               `json:"operator_suspended"`
+	OperatorSuspendedAt *time.Time         `json:"operator_suspended_at,omitempty"`
+	ProjectId           openapi_types.UUID `json:"project_id"`
+}
+
 // OrgProjectsResponse defines model for OrgProjectsResponse.
 type OrgProjectsResponse struct {
 	Items []ProjectOut `json:"items"`
@@ -22456,6 +23214,25 @@ type OrganizationCreateRequest struct {
 	Slug         *string                 `json:"slug,omitempty"`
 }
 
+// OrganizationInvitationListResponse defines model for OrganizationInvitationListResponse.
+type OrganizationInvitationListResponse struct {
+	Items []OrganizationInvitationResponse `json:"items"`
+}
+
+// OrganizationInvitationResponse defines model for OrganizationInvitationResponse.
+type OrganizationInvitationResponse struct {
+	CreatedAt time.Time                             `json:"created_at"`
+	ExpiresAt time.Time                             `json:"expires_at"`
+	Id        openapi_types.UUID                    `json:"id"`
+	OrgId     openapi_types.UUID                    `json:"org_id"`
+	Role      string                                `json:"role"`
+	Status    *OrganizationInvitationResponseStatus `json:"status,omitempty"`
+	UserId    openapi_types.UUID                    `json:"user_id"`
+}
+
+// OrganizationInvitationResponseStatus defines model for OrganizationInvitationResponse.Status.
+type OrganizationInvitationResponseStatus string
+
 // OrganizationMemberCreateRequest defines model for OrganizationMemberCreateRequest.
 type OrganizationMemberCreateRequest struct {
 	Role   string             `json:"role"`
@@ -22480,6 +23257,17 @@ type OrganizationMemberResponse struct {
 	OrgId             openapi_types.UUID `json:"org_id"`
 	Role              string             `json:"role"`
 	UserId            openapi_types.UUID `json:"user_id"`
+}
+
+// OrganizationMemberRoleResponse defines model for OrganizationMemberRoleResponse.
+type OrganizationMemberRoleResponse struct {
+	CanCreateProjects bool                     `json:"can_create_projects"`
+	CreatedAt         time.Time                `json:"created_at"`
+	Id                openapi_types.UUID       `json:"id"`
+	KeyReview         *MemberKeyReviewResponse `json:"key_review,omitempty"`
+	OrgId             openapi_types.UUID       `json:"org_id"`
+	Role              string                   `json:"role"`
+	UserId            openapi_types.UUID       `json:"user_id"`
 }
 
 // OrganizationMemberSessionsRevokeResponse defines model for OrganizationMemberSessionsRevokeResponse.
@@ -22701,6 +23489,27 @@ type PendingRedactionResponse struct {
 	TargetType      string              `json:"target_type"`
 }
 
+// PendingReviewWindow defines model for PendingReviewWindow.
+type PendingReviewWindow struct {
+	AfterIsKeelDefault bool `json:"after_is_keel_default"`
+	AfterSeconds       int  `json:"after_seconds"`
+	BeforeSeconds      int  `json:"before_seconds"`
+}
+
+// PendingSigningKeyCompromiseResponse defines model for PendingSigningKeyCompromiseResponse.
+type PendingSigningKeyCompromiseResponse struct {
+	AffectedPurposes   []string  `json:"affected_purposes"`
+	CompromisedAt      time.Time `json:"compromised_at"`
+	ExpiresAt          time.Time `json:"expires_at"`
+	KeyId              string    `json:"key_id"`
+	KeyIsStillActive   bool      `json:"key_is_still_active"`
+	PendingChangeId    string    `json:"pending_change_id"`
+	ProposedChangeHash string    `json:"proposed_change_hash"`
+	Status             string    `json:"status"`
+	TargetRef          string    `json:"target_ref"`
+	TargetType         string    `json:"target_type"`
+}
+
 // PendingSigningKeyRotateResponse defines model for PendingSigningKeyRotateResponse.
 type PendingSigningKeyRotateResponse struct {
 	ApprovalRequirementSnapshotHash string    `json:"approval_requirement_snapshot_hash"`
@@ -22713,6 +23522,36 @@ type PendingSigningKeyRotateResponse struct {
 	TargetRef                       string    `json:"target_ref"`
 	TargetType                      string    `json:"target_type"`
 }
+
+// PendingToolDescription defines model for PendingToolDescription.
+type PendingToolDescription struct {
+	Change              *string   `json:"change,omitempty"`
+	Does                string    `json:"does"`
+	ToolName            string    `json:"tool_name"`
+	TouchesPersonalData bool      `json:"touches_personal_data"`
+	Warnings            *[]string `json:"warnings,omitempty"`
+}
+
+// PendingUnknownTools defines model for PendingUnknownTools.
+type PendingUnknownTools struct {
+	After  PendingUnknownToolsSetting `json:"after"`
+	Before PendingUnknownToolsSetting `json:"before"`
+}
+
+// PendingUnknownToolsAgent defines model for PendingUnknownToolsAgent.
+type PendingUnknownToolsAgent struct {
+	AgentPrincipalId string  `json:"agent_principal_id"`
+	Name             *string `json:"name,omitempty"`
+}
+
+// PendingUnknownToolsSetting defines model for PendingUnknownToolsSetting.
+type PendingUnknownToolsSetting struct {
+	Agents   *[]PendingUnknownToolsAgent        `json:"agents,omitempty"`
+	Handling PendingUnknownToolsSettingHandling `json:"handling"`
+}
+
+// PendingUnknownToolsSettingHandling defines model for PendingUnknownToolsSetting.Handling.
+type PendingUnknownToolsSettingHandling string
 
 // PermitAction defines model for PermitAction.
 type PermitAction struct {
@@ -22865,6 +23704,7 @@ type PermitAuditItem struct {
 	ActionName                   string                                   `json:"action_name"`
 	ActionsJson                  []map[string]interface{}                 `json:"actions_json"`
 	ActualUsageJson              *map[string]interface{}                  `json:"actual_usage_json,omitempty"`
+	ApprovalsSatisfied           *map[string]bool                         `json:"approvals_satisfied,omitempty"`
 	BudgetEnvelope               *BudgetEnvelopeSummary                   `json:"budget_envelope,omitempty"`
 	BudgetsJson                  *map[string]interface{}                  `json:"budgets_json,omitempty"`
 	CanonicalRecord              CanonicalRecordIdentity                  `json:"canonical_record"`
@@ -22880,6 +23720,7 @@ type PermitAuditItem struct {
 	ConnectorType                *string                                  `json:"connector_type,omitempty"`
 	ConstraintsJson              *map[string]interface{}                  `json:"constraints_json,omitempty"`
 	CreatedAt                    time.Time                                `json:"created_at"`
+	CurrentAuthority             *PermitCurrentAuthority                  `json:"current_authority,omitempty"`
 	Decision                     PermitAuditItemDecision                  `json:"decision"`
 	DecisionDetails              *PermitDecisionDetails                   `json:"decision_details,omitempty"`
 	DecisionImpact               *DecisionImpact                          `json:"decision_impact,omitempty"`
@@ -22910,6 +23751,7 @@ type PermitAuditItem struct {
 	Record                       GovernanceRecordIdentity                 `json:"record"`
 	RecordChildren               *GovernanceRecordChildren                `json:"record_children,omitempty"`
 	RelationshipWarnings         *[]PermitRelationshipWarning             `json:"relationship_warnings,omitempty"`
+	ReportedCostCheck            *PermitReportedCostCheck                 `json:"reported_cost_check,omitempty"`
 	RequestFingerprint           string                                   `json:"request_fingerprint"`
 	RequiresCounterSignature     *bool                                    `json:"requires_counter_signature,omitempty"`
 	RequiresDistinctApprover     *bool                                    `json:"requires_distinct_approver,omitempty"`
@@ -22932,6 +23774,7 @@ type PermitAuditItem struct {
 	Status                       *string                                  `json:"status,omitempty"`
 	SubjectId                    string                                   `json:"subject_id"`
 	SubjectType                  string                                   `json:"subject_type"`
+	Surface                      *string                                  `json:"surface,omitempty"`
 	UsageVerificationMethod      *PermitAuditItem_UsageVerificationMethod `json:"usage_verification_method,omitempty"`
 	UsageVerificationStatus      *PermitAuditItemUsageVerificationStatus  `json:"usage_verification_status,omitempty"`
 	UsageVerificationUpdatedAt   *time.Time                               `json:"usage_verification_updated_at,omitempty"`
@@ -23184,6 +24027,18 @@ type PermitConditions struct {
 // PermitConditionsMatch defines model for PermitConditions.Match.
 type PermitConditionsMatch string
 
+// PermitConfirmation defines model for PermitConfirmation.
+type PermitConfirmation struct {
+	CheckedAt          time.Time                   `json:"checked_at"`
+	Confirmed          PermitConfirmationConfirmed `json:"confirmed"`
+	ExpiresAt          *time.Time                  `json:"expires_at,omitempty"`
+	PermitId           openapi_types.UUID          `json:"permit_id"`
+	RequestFingerprint string                      `json:"request_fingerprint"`
+}
+
+// PermitConfirmationConfirmed defines model for PermitConfirmation.Confirmed.
+type PermitConfirmationConfirmed bool
+
 // PermitCounterSignatureEnvelopeOut defines model for PermitCounterSignatureEnvelopeOut.
 type PermitCounterSignatureEnvelopeOut struct {
 	ExecutionIntentHash string                                       `json:"execution_intent_hash"`
@@ -23220,6 +24075,14 @@ type PermitCounterSignatureResponse struct {
 	ExactRequestReview PermitExactRequestReview          `json:"exact_request_review"`
 	PermitId           openapi_types.UUID                `json:"permit_id"`
 	ProjectId          openapi_types.UUID                `json:"project_id"`
+}
+
+// PermitCurrentAuthority defines model for PermitCurrentAuthority.
+type PermitCurrentAuthority struct {
+	CheckedAt  time.Time `json:"checked_at"`
+	Message    *string   `json:"message,omitempty"`
+	ReasonCode *string   `json:"reason_code,omitempty"`
+	Usable     bool      `json:"usable"`
 }
 
 // PermitDecisionByProjectItem defines model for PermitDecisionByProjectItem.
@@ -23436,6 +24299,7 @@ type PermitLogOut struct {
 	ActualCostUsdMicros          *int                                  `json:"actual_cost_usd_micros,omitempty"`
 	ActualTotalTokens            *int                                  `json:"actual_total_tokens,omitempty"`
 	ActualUsageJson              *map[string]interface{}               `json:"actual_usage_json,omitempty"`
+	ApprovalsSatisfied           *map[string]bool                      `json:"approvals_satisfied,omitempty"`
 	BudgetEnvelope               *BudgetEnvelopeSummary                `json:"budget_envelope,omitempty"`
 	BudgetsJson                  *map[string]interface{}               `json:"budgets_json,omitempty"`
 	CanonicalRecord              CanonicalRecordIdentity               `json:"canonical_record"`
@@ -23452,6 +24316,7 @@ type PermitLogOut struct {
 	ConstraintsJson              *map[string]interface{}               `json:"constraints_json,omitempty"`
 	CostUsdMicros                *int                                  `json:"cost_usd_micros,omitempty"`
 	CreatedAt                    time.Time                             `json:"created_at"`
+	CurrentAuthority             *PermitCurrentAuthority               `json:"current_authority,omitempty"`
 	Decision                     PermitLogOutDecision                  `json:"decision"`
 	DecisionDetails              *PermitDecisionDetails                `json:"decision_details,omitempty"`
 	DecisionImpact               *DecisionImpact                       `json:"decision_impact,omitempty"`
@@ -23484,6 +24349,7 @@ type PermitLogOut struct {
 	Record                       GovernanceRecordIdentity              `json:"record"`
 	RecordChildren               *GovernanceRecordChildren             `json:"record_children,omitempty"`
 	RelationshipWarnings         *[]PermitRelationshipWarning          `json:"relationship_warnings,omitempty"`
+	ReportedCostCheck            *PermitReportedCostCheck              `json:"reported_cost_check,omitempty"`
 	RequestFingerprint           string                                `json:"request_fingerprint"`
 	RequiresCounterSignature     *bool                                 `json:"requires_counter_signature,omitempty"`
 	RequiresDistinctApprover     *bool                                 `json:"requires_distinct_approver,omitempty"`
@@ -24011,6 +24877,17 @@ type PermitRelationshipWarningSeverity string
 // PermitRelationshipWarningVersion defines model for PermitRelationshipWarning.Version.
 type PermitRelationshipWarningVersion string
 
+// PermitReportedCostCheck defines model for PermitReportedCostCheck.
+type PermitReportedCostCheck struct {
+	DifferenceUsdMicros   int                           `json:"difference_usd_micros"`
+	ExpectedCostUsdMicros int                           `json:"expected_cost_usd_micros"`
+	Reason                PermitReportedCostCheckReason `json:"reason"`
+	ReportedCostUsdMicros int                           `json:"reported_cost_usd_micros"`
+}
+
+// PermitReportedCostCheckReason defines model for PermitReportedCostCheck.Reason.
+type PermitReportedCostCheckReason string
+
 // PermitRequest defines model for PermitRequest.
 type PermitRequest struct {
 	Action                   Action                     `json:"action"`
@@ -24046,6 +24923,7 @@ type PermitRequest_WorkRequest struct {
 // PermitResponse defines model for PermitResponse.
 type PermitResponse struct {
 	Actions                  []PermitAction                `json:"actions"`
+	ApprovalsSatisfied       *map[string]bool              `json:"approvals_satisfied,omitempty"`
 	AuthorizationEffect      *string                       `json:"authorization_effect,omitempty"`
 	AuthorizationEvidence    *map[string]interface{}       `json:"authorization_evidence,omitempty"`
 	AuthorizationOutcome     *string                       `json:"authorization_outcome,omitempty"`
@@ -24269,6 +25147,7 @@ type PermitUsageReportResponse struct {
 	ActualUsageJson     *map[string]interface{}         `json:"actual_usage_json,omitempty"`
 	PermitId            openapi_types.UUID              `json:"permit_id"`
 	ProjectId           openapi_types.UUID              `json:"project_id"`
+	ReportedCostCheck   *PermitReportedCostCheck        `json:"reported_cost_check,omitempty"`
 	Status              *string                         `json:"status,omitempty"`
 	UsageReportedAt     *time.Time                      `json:"usage_reported_at,omitempty"`
 	UsageSource         *string                         `json:"usage_source,omitempty"`
@@ -24910,6 +25789,24 @@ type PolicyChangeImpactResponse struct {
 // PolicyChangeImpactResponseScope defines model for PolicyChangeImpactResponse.Scope.
 type PolicyChangeImpactResponseScope string
 
+// PolicyChangeTouchOptionsRequest defines model for PolicyChangeTouchOptionsRequest.
+type PolicyChangeTouchOptionsRequest struct {
+	AccountCredentialId *openapi_types.UUID `json:"account_credential_id,omitempty"`
+	TermsDigest         string              `json:"terms_digest"`
+}
+
+// PolicyChangeTouchResponse defines model for PolicyChangeTouchResponse.
+type PolicyChangeTouchResponse struct {
+	TouchId openapi_types.UUID `json:"touch_id"`
+}
+
+// PolicyChangeTouchVerifyRequest defines model for PolicyChangeTouchVerifyRequest.
+type PolicyChangeTouchVerifyRequest struct {
+	Assertion   StepUpAssertionBody `json:"assertion"`
+	ChallengeId openapi_types.UUID  `json:"challenge_id"`
+	TermsDigest string              `json:"terms_digest"`
+}
+
 // PolicyCreateRequest defines model for PolicyCreateRequest.
 type PolicyCreateRequest struct {
 	Description *string                `json:"description,omitempty"`
@@ -25187,6 +26084,26 @@ type ProjectApiKeyRecord struct {
 
 // ProjectApiKeyRecordScope defines model for ProjectApiKeyRecord.Scope.
 type ProjectApiKeyRecordScope string
+
+// ProjectApiKeyRevokeResponse defines model for ProjectApiKeyRevokeResponse.
+type ProjectApiKeyRevokeResponse struct {
+	CreatedAt              time.Time                         `json:"created_at"`
+	CreatedBy              *openapi_types.UUID               `json:"created_by,omitempty"`
+	Description            *string                           `json:"description,omitempty"`
+	ExpiresAt              *time.Time                        `json:"expires_at,omitempty"`
+	Id                     openapi_types.UUID                `json:"id"`
+	LastUsedAt             *time.Time                        `json:"last_used_at,omitempty"`
+	Name                   *string                           `json:"name,omitempty"`
+	Prefix                 string                            `json:"prefix"`
+	ProjectId              openapi_types.UUID                `json:"project_id"`
+	RevokedAt              *time.Time                        `json:"revoked_at,omitempty"`
+	RevokedOpenPermitCount *int                              `json:"revoked_open_permit_count,omitempty"`
+	Scope                  *ProjectApiKeyRevokeResponseScope `json:"scope,omitempty"`
+	SkippedOpenPermitCount *int                              `json:"skipped_open_permit_count,omitempty"`
+}
+
+// ProjectApiKeyRevokeResponseScope defines model for ProjectApiKeyRevokeResponse.Scope.
+type ProjectApiKeyRevokeResponseScope string
 
 // ProjectCostForecastResponse defines model for ProjectCostForecastResponse.
 type ProjectCostForecastResponse struct {
@@ -25948,21 +26865,51 @@ type RateLimitsSummary struct {
 	TokensPerMinute int    `json:"tokens_per_minute"`
 }
 
+// RecentNotification defines model for RecentNotification.
+type RecentNotification struct {
+	At          time.Time                 `json:"at"`
+	Budget      *RecentNotificationBudget `json:"budget,omitempty"`
+	Id          openapi_types.UUID        `json:"id"`
+	Kind        RecentNotificationKind    `json:"kind"`
+	ProjectId   openapi_types.UUID        `json:"project_id"`
+	ProjectName string                    `json:"project_name"`
+}
+
+// RecentNotificationBudget defines model for RecentNotification.Budget.
+type RecentNotificationBudget string
+
+// RecentNotificationKind defines model for RecentNotification.Kind.
+type RecentNotificationKind string
+
+// RecentNotificationsResponse defines model for RecentNotificationsResponse.
+type RecentNotificationsResponse struct {
+	Items []RecentNotification `json:"items"`
+}
+
 // ReplayEvidenceSummary defines model for ReplayEvidenceSummary.
 type ReplayEvidenceSummary struct {
 	DiffSummary            *map[string]interface{}                `json:"diff_summary,omitempty"`
 	DriftType              *ReplayEvidenceSummaryDriftType        `json:"drift_type,omitempty"`
+	EvaluatorVersion       *string                                `json:"evaluator_version,omitempty"`
 	Explanation            string                                 `json:"explanation"`
+	ImpossibleCode         *ReplayEvidenceSummaryImpossibleCode   `json:"impossible_code,omitempty"`
+	ImpossibleStage        *string                                `json:"impossible_stage,omitempty"`
+	InputsDigest           *string                                `json:"inputs_digest,omitempty"`
 	MatchType              ReplayEvidenceSummaryMatchType         `json:"match_type"`
+	MissingInputs          *[]string                              `json:"missing_inputs,omitempty"`
 	OriginalDecision       *ReplayEvidenceSummaryOriginalDecision `json:"original_decision,omitempty"`
 	OriginalReason         *string                                `json:"original_reason,omitempty"`
 	ReplayImpossibleReason *string                                `json:"replay_impossible_reason,omitempty"`
+	ReplayReceipt          *ReplayReceiptEvidence                 `json:"replay_receipt,omitempty"`
 	ReplayedDecision       *ReplayEvidenceSummaryReplayedDecision `json:"replayed_decision,omitempty"`
 	ReplayedReason         *string                                `json:"replayed_reason,omitempty"`
 }
 
 // ReplayEvidenceSummaryDriftType defines model for ReplayEvidenceSummary.DriftType.
 type ReplayEvidenceSummaryDriftType string
+
+// ReplayEvidenceSummaryImpossibleCode defines model for ReplayEvidenceSummary.ImpossibleCode.
+type ReplayEvidenceSummaryImpossibleCode string
 
 // ReplayEvidenceSummaryMatchType defines model for ReplayEvidenceSummary.MatchType.
 type ReplayEvidenceSummaryMatchType string
@@ -25973,16 +26920,35 @@ type ReplayEvidenceSummaryOriginalDecision string
 // ReplayEvidenceSummaryReplayedDecision defines model for ReplayEvidenceSummary.ReplayedDecision.
 type ReplayEvidenceSummaryReplayedDecision string
 
+// ReplayReceiptEvidence defines model for ReplayReceiptEvidence.
+type ReplayReceiptEvidence struct {
+	Detail              *string                     `json:"detail,omitempty"`
+	PreviousReceiptHash *string                     `json:"previous_receipt_hash,omitempty"`
+	Receipt             *map[string]interface{}     `json:"receipt,omitempty"`
+	ReceiptHash         *string                     `json:"receipt_hash,omitempty"`
+	SigningKeyId        *string                     `json:"signing_key_id,omitempty"`
+	Status              ReplayReceiptEvidenceStatus `json:"status"`
+}
+
+// ReplayReceiptEvidenceStatus defines model for ReplayReceiptEvidence.Status.
+type ReplayReceiptEvidenceStatus string
+
 // ReplayResult defines model for ReplayResult.
 type ReplayResult struct {
 	DiffSummary             *map[string]interface{}       `json:"diff_summary,omitempty"`
 	DriftType               *ReplayResultDriftType        `json:"drift_type,omitempty"`
+	EvaluatorVersion        *string                       `json:"evaluator_version,omitempty"`
 	Explanation             string                        `json:"explanation"`
+	ImpossibleCode          *ReplayResultImpossibleCode   `json:"impossible_code,omitempty"`
+	ImpossibleStage         *string                       `json:"impossible_stage,omitempty"`
+	InputsDigest            *string                       `json:"inputs_digest,omitempty"`
 	MatchType               ReplayResultMatchType         `json:"match_type"`
+	MissingInputs           *[]string                     `json:"missing_inputs,omitempty"`
 	OriginalDecision        *ReplayResultOriginalDecision `json:"original_decision,omitempty"`
 	OriginalDecisionDetails *PermitDecisionDetails        `json:"original_decision_details,omitempty"`
 	OriginalReason          *string                       `json:"original_reason,omitempty"`
 	PermitId                openapi_types.UUID            `json:"permit_id"`
+	ReplayReceipt           *ReplayReceiptEvidence        `json:"replay_receipt,omitempty"`
 	ReplayedDecision        *ReplayResultReplayedDecision `json:"replayed_decision,omitempty"`
 	ReplayedDecisionDetails *PermitDecisionDetails        `json:"replayed_decision_details,omitempty"`
 	ReplayedReason          *string                       `json:"replayed_reason,omitempty"`
@@ -25992,6 +26958,9 @@ type ReplayResult struct {
 // ReplayResultDriftType defines model for ReplayResult.DriftType.
 type ReplayResultDriftType string
 
+// ReplayResultImpossibleCode defines model for ReplayResult.ImpossibleCode.
+type ReplayResultImpossibleCode string
+
 // ReplayResultMatchType defines model for ReplayResult.MatchType.
 type ReplayResultMatchType string
 
@@ -26000,6 +26969,17 @@ type ReplayResultOriginalDecision string
 
 // ReplayResultReplayedDecision defines model for ReplayResult.ReplayedDecision.
 type ReplayResultReplayedDecision string
+
+// RequestCostShape defines model for RequestCostShape.
+type RequestCostShape struct {
+	AnswerCount         *int                                 `json:"answer_count,omitempty"`
+	InputRatePercent    *int                                 `json:"input_rate_percent,omitempty"`
+	OutputLimitUnstated *RequestCostShapeOutputLimitUnstated `json:"output_limit_unstated,omitempty"`
+	UnpricedFields      *[]string                            `json:"unpriced_fields,omitempty"`
+}
+
+// RequestCostShapeOutputLimitUnstated defines model for RequestCostShape.OutputLimitUnstated.
+type RequestCostShapeOutputLimitUnstated bool
 
 // RequestInspectorAttestation defines model for RequestInspectorAttestation.
 type RequestInspectorAttestation struct {
@@ -26089,6 +27069,31 @@ type RequestInspectorProjectInfo struct {
 type RequestInspectorProvenance struct {
 	Attestations *[]RequestInspectorAttestation `json:"attestations,omitempty"`
 }
+
+// RequestInspectorReviewedArgument defines model for RequestInspectorReviewedArgument.
+type RequestInspectorReviewedArgument struct {
+	Path   string                                 `json:"path"`
+	Status RequestInspectorReviewedArgumentStatus `json:"status"`
+	Value  *string                                `json:"value,omitempty"`
+}
+
+// RequestInspectorReviewedArgumentStatus defines model for RequestInspectorReviewedArgument.Status.
+type RequestInspectorReviewedArgumentStatus string
+
+// RequestInspectorReviewedRequest defines model for RequestInspectorReviewedRequest.
+type RequestInspectorReviewedRequest struct {
+	Arguments        *[]RequestInspectorReviewedArgument             `json:"arguments,omitempty"`
+	Available        bool                                            `json:"available"`
+	DocumentDigest   *string                                         `json:"document_digest,omitempty"`
+	Server           *string                                         `json:"server,omitempty"`
+	Tool             *string                                         `json:"tool,omitempty"`
+	UnavailableCode  *RequestInspectorReviewedRequestUnavailableCode `json:"unavailable_code,omitempty"`
+	ValuesRestricted *bool                                           `json:"values_restricted,omitempty"`
+	WithheldCount    *int                                            `json:"withheld_count,omitempty"`
+}
+
+// RequestInspectorReviewedRequestUnavailableCode defines model for RequestInspectorReviewedRequest.UnavailableCode.
+type RequestInspectorReviewedRequestUnavailableCode string
 
 // RequestInspectorRoutingInfo defines model for RequestInspectorRoutingInfo.
 type RequestInspectorRoutingInfo struct {
@@ -26195,6 +27200,7 @@ type ResourceAttributes struct {
 	PromptContentHash            *string                          `json:"prompt_content_hash,omitempty"`
 	Provider                     string                           `json:"provider"`
 	RelatedWorkWarningV1         *map[string]interface{}          `json:"related_work_warning_v1,omitempty"`
+	RequestCostShape             *RequestCostShape                `json:"request_cost_shape,omitempty"`
 	Routing                      *RoutingPreferences              `json:"routing,omitempty"`
 	SpendScope                   *SpendScope                      `json:"spend_scope,omitempty"`
 	Ucp                          *UcpEvidence                     `json:"ucp,omitempty"`
@@ -26219,9 +27225,28 @@ type ResourceAttributes_Operation struct {
 	union json.RawMessage
 }
 
+// RestoreReconcileRequest defines model for RestoreReconcileRequest.
+type RestoreReconcileRequest struct {
+	AnchorCheckpointId       string                                          `json:"anchor_checkpoint_id"`
+	CompletedActionsReviewed RestoreReconcileRequestCompletedActionsReviewed `json:"completed_actions_reviewed"`
+	Reason                   string                                          `json:"reason"`
+	RevokedAccessReviewed    RestoreReconcileRequestRevokedAccessReviewed    `json:"revoked_access_reviewed"`
+	SpentBudgetsReviewed     RestoreReconcileRequestSpentBudgetsReviewed     `json:"spent_budgets_reviewed"`
+}
+
+// RestoreReconcileRequestCompletedActionsReviewed defines model for RestoreReconcileRequest.CompletedActionsReviewed.
+type RestoreReconcileRequestCompletedActionsReviewed bool
+
+// RestoreReconcileRequestRevokedAccessReviewed defines model for RestoreReconcileRequest.RevokedAccessReviewed.
+type RestoreReconcileRequestRevokedAccessReviewed bool
+
+// RestoreReconcileRequestSpentBudgetsReviewed defines model for RestoreReconcileRequest.SpentBudgetsReviewed.
+type RestoreReconcileRequestSpentBudgetsReviewed bool
+
 // ReviewApproveStepUpOptionsRequest defines model for ReviewApproveStepUpOptionsRequest.
 type ReviewApproveStepUpOptionsRequest struct {
 	AccountCredentialId *openapi_types.UUID `json:"account_credential_id,omitempty"`
+	DocumentDigest      *string             `json:"document_digest,omitempty"`
 }
 
 // ReviewApproveStepUpOptionsResponse defines model for ReviewApproveStepUpOptionsResponse.
@@ -26239,8 +27264,9 @@ type ReviewApproveStepUpOptionsResponsePurpose string
 
 // ReviewApproveStepUpVerifyRequest defines model for ReviewApproveStepUpVerifyRequest.
 type ReviewApproveStepUpVerifyRequest struct {
-	Assertion   StepUpAssertionBody `json:"assertion"`
-	ChallengeId openapi_types.UUID  `json:"challenge_id"`
+	Assertion      StepUpAssertionBody `json:"assertion"`
+	ChallengeId    openapi_types.UUID  `json:"challenge_id"`
+	DocumentDigest *string             `json:"document_digest,omitempty"`
 }
 
 // ReviewApproveStepUpVerifyResponse defines model for ReviewApproveStepUpVerifyResponse.
@@ -26281,6 +27307,7 @@ type ReviewItem struct {
 	ReplacedByReviewId  *string                   `json:"replaced_by_review_id,omitempty"`
 	ReplacesPermitId    *openapi_types.UUID       `json:"replaces_permit_id,omitempty"`
 	ReplacesReviewId    *string                   `json:"replaces_review_id,omitempty"`
+	RequestArguments    *[]ReviewRequestArgument  `json:"request_arguments,omitempty"`
 	ResumeExpiresAt     *time.Time                `json:"resume_expires_at,omitempty"`
 	ReviewHash          *string                   `json:"review_hash,omitempty"`
 	ReviewId            string                    `json:"review_id"`
@@ -26315,6 +27342,16 @@ type ReviewObligationStateState string
 
 // ReviewObligationStateType defines model for ReviewObligationState.Type.
 type ReviewObligationStateType string
+
+// ReviewRequestArgument defines model for ReviewRequestArgument.
+type ReviewRequestArgument struct {
+	FieldId string                      `json:"field_id"`
+	Status  ReviewRequestArgumentStatus `json:"status"`
+	Value   *string                     `json:"value,omitempty"`
+}
+
+// ReviewRequestArgumentStatus defines model for ReviewRequestArgument.Status.
+type ReviewRequestArgumentStatus string
 
 // ReviewSettingExplanationItem defines model for ReviewSettingExplanationItem.
 type ReviewSettingExplanationItem struct {
@@ -26369,8 +27406,10 @@ type ReviewSettingsContextResponse struct {
 
 // ReviewSettingsSecurityKeyStatus defines model for ReviewSettingsSecurityKeyStatus.
 type ReviewSettingsSecurityKeyStatus struct {
-	Available         bool `json:"available"`
-	OwnerHasUsableKey bool `json:"owner_has_usable_key"`
+	AccountKeysAvailable     *bool `json:"account_keys_available,omitempty"`
+	Available                bool  `json:"available"`
+	OwnerHasUsableAccountKey *bool `json:"owner_has_usable_account_key,omitempty"`
+	OwnerHasUsableKey        bool  `json:"owner_has_usable_key"`
 }
 
 // ReviewSheetChangedBy defines model for ReviewSheetChangedBy.
@@ -26895,16 +27934,24 @@ type SelfAttestingEvidenceBundleSchemaVersion string
 
 // SessionProject defines model for SessionProject.
 type SessionProject struct {
-	Archived        *bool                          `json:"archived,omitempty"`
-	EnvironmentType *SessionProjectEnvironmentType `json:"environment_type,omitempty"`
-	Icon            *string                        `json:"icon,omitempty"`
-	Id              openapi_types.UUID             `json:"id"`
-	Name            string                         `json:"name"`
-	Plan            string                         `json:"plan"`
+	Archived         *bool                          `json:"archived,omitempty"`
+	CanAdminister    bool                           `json:"can_administer"`
+	CanWrite         bool                           `json:"can_write"`
+	EnvironmentType  *SessionProjectEnvironmentType `json:"environment_type,omitempty"`
+	Icon             *string                        `json:"icon,omitempty"`
+	Id               openapi_types.UUID             `json:"id"`
+	Name             string                         `json:"name"`
+	OrgId            *openapi_types.UUID            `json:"org_id,omitempty"`
+	OrganizationName *string                        `json:"organization_name,omitempty"`
+	Plan             string                         `json:"plan"`
+	Role             SessionProjectRole             `json:"role"`
 }
 
 // SessionProjectEnvironmentType defines model for SessionProject.EnvironmentType.
 type SessionProjectEnvironmentType string
+
+// SessionProjectRole defines model for SessionProject.Role.
+type SessionProjectRole string
 
 // SessionResponse defines model for SessionResponse.
 type SessionResponse struct {
@@ -27017,6 +28064,20 @@ type SessionTrailTimelineEvent struct {
 	Source    string                  `json:"source"`
 	Timestamp time.Time               `json:"timestamp"`
 }
+
+// SigningKeyCompromiseRequest defines model for SigningKeyCompromiseRequest.
+type SigningKeyCompromiseRequest struct {
+	CompromisedAt time.Time                          `json:"compromised_at"`
+	KeyId         string                             `json:"key_id"`
+	Purpose       SigningKeyCompromiseRequestPurpose `json:"purpose"`
+	Reason        SigningKeyCompromiseRequestReason  `json:"reason"`
+}
+
+// SigningKeyCompromiseRequestPurpose defines model for SigningKeyCompromiseRequest.Purpose.
+type SigningKeyCompromiseRequestPurpose string
+
+// SigningKeyCompromiseRequestReason defines model for SigningKeyCompromiseRequest.Reason.
+type SigningKeyCompromiseRequestReason string
 
 // SpendByModelItem defines model for SpendByModelItem.
 type SpendByModelItem struct {
@@ -28931,25 +29992,33 @@ type AppApiV1RoutesIntegrityCheckpointsPendingChangeListItem struct {
 
 // AppApiV1RoutesPoliciesPendingChangeListItem defines model for app__api__v1__routes__policies__PendingChangeListItem.
 type AppApiV1RoutesPoliciesPendingChangeListItem struct {
-	AppliedAt                   *time.Time          `json:"applied_at,omitempty"`
-	ApprovalRequirementType     *string             `json:"approval_requirement_type,omitempty"`
-	ApproverPrincipalSubject    *string             `json:"approver_principal_subject,omitempty"`
-	ChangedFields               *[]string           `json:"changed_fields,omitempty"`
-	ExpiredAt                   *time.Time          `json:"expired_at,omitempty"`
-	ExpiresAt                   time.Time           `json:"expires_at"`
-	Id                          openapi_types.UUID  `json:"id"`
-	PolicyName                  *string             `json:"policy_name,omitempty"`
-	RejectedAt                  *time.Time          `json:"rejected_at,omitempty"`
-	RequestedAt                 time.Time           `json:"requested_at"`
-	RequestedByPrincipalSubject string              `json:"requested_by_principal_subject"`
-	RuleCount                   *int                `json:"rule_count,omitempty"`
-	SelfConfirmPermitted        *bool               `json:"self_confirm_permitted,omitempty"`
-	Status                      string              `json:"status"`
-	TargetId                    *openapi_types.UUID `json:"target_id,omitempty"`
-	TargetOrgId                 *openapi_types.UUID `json:"target_org_id,omitempty"`
-	TargetProjectId             *openapi_types.UUID `json:"target_project_id,omitempty"`
-	TargetRef                   string              `json:"target_ref"`
-	TargetType                  string              `json:"target_type"`
+	AppliedAt                   *time.Time                `json:"applied_at,omitempty"`
+	ApprovalRequirementType     *string                   `json:"approval_requirement_type,omitempty"`
+	ApproverPrincipalSubject    *string                   `json:"approver_principal_subject,omitempty"`
+	ChangedFields               *[]string                 `json:"changed_fields,omitempty"`
+	ExpiredAt                   *time.Time                `json:"expired_at,omitempty"`
+	ExpiresAt                   time.Time                 `json:"expires_at"`
+	Id                          openapi_types.UUID        `json:"id"`
+	McpServerSlug               *string                   `json:"mcp_server_slug,omitempty"`
+	PolicyName                  *string                   `json:"policy_name,omitempty"`
+	RejectedAt                  *time.Time                `json:"rejected_at,omitempty"`
+	RequestedAt                 time.Time                 `json:"requested_at"`
+	RequestedByPrincipalSubject string                    `json:"requested_by_principal_subject"`
+	ReviewWindow                *PendingReviewWindow      `json:"review_window,omitempty"`
+	RevokesOpenLeases           *bool                     `json:"revokes_open_leases,omitempty"`
+	RuleCount                   *int                      `json:"rule_count,omitempty"`
+	SelfConfirmPermitted        *bool                     `json:"self_confirm_permitted,omitempty"`
+	SiteDestination             *string                   `json:"site_destination,omitempty"`
+	SiteLabel                   *string                   `json:"site_label,omitempty"`
+	SiteTools                   *[]string                 `json:"site_tools,omitempty"`
+	Status                      string                    `json:"status"`
+	TargetId                    *openapi_types.UUID       `json:"target_id,omitempty"`
+	TargetOrgId                 *openapi_types.UUID       `json:"target_org_id,omitempty"`
+	TargetProjectId             *openapi_types.UUID       `json:"target_project_id,omitempty"`
+	TargetRef                   string                    `json:"target_ref"`
+	TargetType                  string                    `json:"target_type"`
+	ToolDescriptions            *[]PendingToolDescription `json:"tool_descriptions,omitempty"`
+	UnknownTools                *PendingUnknownTools      `json:"unknown_tools,omitempty"`
 }
 
 // AppSchemasRequestTimelineRequestTimelineEvent defines model for app__schemas__request_timeline__RequestTimelineEvent.
@@ -29007,6 +30076,11 @@ type EmitCheckpointV1AdminEmitCheckpointPostParams struct {
 	XAPIKey *string `json:"X-API-Key,omitempty"`
 }
 
+// MarkSigningKeyCompromisedV1AdminKeysCompromisePostParams defines parameters for MarkSigningKeyCompromisedV1AdminKeysCompromisePost.
+type MarkSigningKeyCompromisedV1AdminKeysCompromisePostParams struct {
+	XAPIKey *string `json:"X-API-Key,omitempty"`
+}
+
 // RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePostJSONBody defines parameters for RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePost.
 type RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePostJSONBody map[string]string
 
@@ -29053,6 +30127,16 @@ type SetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatch200JSON
 	union json.RawMessage
 }
 
+// SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostParams defines parameters for SuspendProjectCallsV1AdminProjectsProjectIdSuspendPost.
+type SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostParams struct {
+	XAPIKey *string `json:"X-API-Key,omitempty"`
+}
+
+// LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostParams defines parameters for LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPost.
+type LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostParams struct {
+	XAPIKey *string `json:"X-API-Key,omitempty"`
+}
+
 // AdminRedactV1AdminRedactPostJSONBody defines parameters for AdminRedactV1AdminRedactPost.
 type AdminRedactV1AdminRedactPostJSONBody map[string]interface{}
 
@@ -29076,6 +30160,16 @@ type ReseedBootstrapProjectV1AdminReseedPostParams struct {
 
 // ReseedAdminCredentialV1AdminReseedAdminCredentialPostParams defines parameters for ReseedAdminCredentialV1AdminReseedAdminCredentialPost.
 type ReseedAdminCredentialV1AdminReseedAdminCredentialPostParams struct {
+	XAPIKey *string `json:"X-API-Key,omitempty"`
+}
+
+// ReconcileRestoredDatabaseV1AdminRestoreReconcilePostParams defines parameters for ReconcileRestoredDatabaseV1AdminRestoreReconcilePost.
+type ReconcileRestoredDatabaseV1AdminRestoreReconcilePostParams struct {
+	XAPIKey *string `json:"X-API-Key,omitempty"`
+}
+
+// GetRestoreStatusV1AdminRestoreStatusGetParams defines parameters for GetRestoreStatusV1AdminRestoreStatusGet.
+type GetRestoreStatusV1AdminRestoreStatusGetParams struct {
 	XAPIKey *string `json:"X-API-Key,omitempty"`
 }
 
@@ -29279,6 +30373,11 @@ type GetControlPlaneHealthV1ControlPlaneHealthProviderModelIdGetParams struct {
 	Operation *string `form:"operation,omitempty" json:"operation,omitempty"`
 }
 
+// UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutParams defines parameters for UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPut.
+type UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
 // ListControlPlaneRoutingPoliciesV1ControlPlaneRoutingPoliciesGetParams defines parameters for ListControlPlaneRoutingPoliciesV1ControlPlaneRoutingPoliciesGet.
 type ListControlPlaneRoutingPoliciesV1ControlPlaneRoutingPoliciesGetParams struct {
 	OrgId           *openapi_types.UUID `form:"org_id,omitempty" json:"org_id,omitempty"`
@@ -29326,6 +30425,11 @@ type GetCostPermitV1CostPermitsCostPermitIdGetParams struct {
 // ExtendCostPermitV1CostPermitsCostPermitIdExtendPostParams defines parameters for ExtendCostPermitV1CostPermitsCostPermitIdExtendPost.
 type ExtendCostPermitV1CostPermitsCostPermitIdExtendPostParams struct {
 	XAPIKey *string `json:"X-API-Key,omitempty"`
+}
+
+// ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostParams defines parameters for ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePost.
+type ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
 }
 
 // ListDashboardIdentityLinksV1DashboardIdentityLinksGetParams defines parameters for ListDashboardIdentityLinksV1DashboardIdentityLinksGet.
@@ -29453,6 +30557,21 @@ type CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgId
 	union json.RawMessage
 }
 
+// InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostParams defines parameters for InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPost.
+type InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
+// DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteParams defines parameters for DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDelete.
+type DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteParams struct {
+	IncludeKeyReview *bool `form:"include_key_review,omitempty" json:"include_key_review,omitempty"`
+}
+
+// PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchParams defines parameters for PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch.
+type PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
 // PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch200JSONResponseBody defines parameters for PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch.
 type PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch200JSONResponseBody struct {
 	union json.RawMessage
@@ -29473,6 +30592,11 @@ type GetOrgObservabilityActivityV1DashboardOrganizationsOrgIdObservabilityActivi
 
 // GetOrgObservabilityActivityV1DashboardOrganizationsOrgIdObservabilityActivityGetParamsDecision defines parameters for GetOrgObservabilityActivityV1DashboardOrganizationsOrgIdObservabilityActivityGet.
 type GetOrgObservabilityActivityV1DashboardOrganizationsOrgIdObservabilityActivityGetParamsDecision string
+
+// ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostParams defines parameters for ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePost.
+type ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
 
 // ListDashboardProjectsV1DashboardProjectsGetParams defines parameters for ListDashboardProjectsV1DashboardProjectsGet.
 type ListDashboardProjectsV1DashboardProjectsGetParams struct {
@@ -29522,9 +30646,19 @@ type GetDashboardProjectAgentBranchImpactV1DashboardProjectsProjectIdAuthorityAg
 	IncludeDirectGrants *bool   `form:"include_direct_grants,omitempty" json:"include_direct_grants,omitempty"`
 }
 
+// PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchParams defines parameters for PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatch.
+type PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
 // ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetParams defines parameters for ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGet.
 type ListDashboardProjectEnrollmentRequestsV1DashboardProjectsProjectIdAuthorityEnrollmentRequestsGetParams struct {
 	Status *string `form:"status,omitempty" json:"status,omitempty"`
+}
+
+// PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchParams defines parameters for PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatch.
+type PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
 }
 
 // CreateDashboardComplianceExportV1DashboardProjectsProjectIdComplianceExportsPostParams defines parameters for CreateDashboardComplianceExportV1DashboardProjectsProjectIdComplianceExportsPost.
@@ -29588,6 +30722,11 @@ type GetDashboardProjectCostPermitsV1DashboardProjectsProjectIdCostPermitsGetPar
 	IsActive *bool `form:"is_active,omitempty" json:"is_active,omitempty"`
 }
 
+// PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchParams defines parameters for PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatch.
+type PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
 // PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatch200JSONResponseBody defines parameters for PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatch.
 type PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatch200JSONResponseBody struct {
 	union json.RawMessage
@@ -29648,14 +30787,29 @@ type ListDashboardProjectMcpServersV1DashboardProjectsProjectIdMcpServersGetPara
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
+// CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostParams defines parameters for CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPost.
+type CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
 // CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPost201JSONResponseBody defines parameters for CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPost.
 type CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPost201JSONResponseBody struct {
 	union json.RawMessage
 }
 
+// PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutParams defines parameters for PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPut.
+type PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
 // DeleteDashboardProjectMcpServerCompatV1DashboardProjectsProjectIdMcpServersServerRefDelete200JSONResponseBody defines parameters for DeleteDashboardProjectMcpServerCompatV1DashboardProjectsProjectIdMcpServersServerRefDelete.
 type DeleteDashboardProjectMcpServerCompatV1DashboardProjectsProjectIdMcpServersServerRefDelete200JSONResponseBody struct {
 	union json.RawMessage
+}
+
+// PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchParams defines parameters for PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatch.
+type PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
 }
 
 // PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatch200JSONResponseBody defines parameters for PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatch.
@@ -29708,6 +30862,11 @@ type SetDashboardProjectMcpServerSecretEndpointV1DashboardProjectsProjectIdMcpSe
 // GetDashboardAnomalyStatsV1DashboardProjectsProjectIdObservabilityAnomalyStatsGetParams defines parameters for GetDashboardAnomalyStatsV1DashboardProjectsProjectIdObservabilityAnomalyStatsGet.
 type GetDashboardAnomalyStatsV1DashboardProjectsProjectIdObservabilityAnomalyStatsGetParams struct {
 	Window *string `form:"window,omitempty" json:"window,omitempty"`
+}
+
+// ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostParams defines parameters for ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePost.
+type ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
 }
 
 // ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGetParams defines parameters for ExportDashboardDecisionRecordsV1DashboardProjectsProjectIdPermitDecisionRecordsGet.
@@ -29784,10 +30943,14 @@ type ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGetParams str
 	AgentSubtreeRootId *string                                                                      `form:"agent_subtree_root_id,omitempty" json:"agent_subtree_root_id,omitempty"`
 	VerifiedOnly       *bool                                                                        `form:"verified_only,omitempty" json:"verified_only,omitempty"`
 	AgentBucket        *string                                                                      `form:"agent_bucket,omitempty" json:"agent_bucket,omitempty"`
+	Mode               *ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGetParamsMode `form:"mode,omitempty" json:"mode,omitempty"`
 }
 
 // ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGetParamsView defines parameters for ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGet.
 type ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGetParamsView string
+
+// ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGetParamsMode defines parameters for ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGet.
+type ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGetParamsMode string
 
 // ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGet200JSONResponseBody defines parameters for ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGet.
 type ListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGet200JSONResponseBody struct {
@@ -29838,9 +31001,19 @@ type GetDashboardProjectPermitAuditBundleV1DashboardProjectsProjectIdPermitsPerm
 	union json.RawMessage
 }
 
+// UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchParams defines parameters for UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatch.
+type UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
 // ListDashboardProjectPoliciesV1DashboardProjectsProjectIdPoliciesGetParams defines parameters for ListDashboardProjectPoliciesV1DashboardProjectsProjectIdPoliciesGet.
 type ListDashboardProjectPoliciesV1DashboardProjectsProjectIdPoliciesGetParams struct {
 	IncludeArchived *bool `form:"include_archived,omitempty" json:"include_archived,omitempty"`
+}
+
+// CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostParams defines parameters for CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPost.
+type CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
 }
 
 // CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPost201JSONResponseBody defines parameters for CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPost.
@@ -29848,9 +31021,34 @@ type CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPost201JSON
 	union json.RawMessage
 }
 
+// PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchParams defines parameters for PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatch.
+type PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
 // PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatch200JSONResponseBody defines parameters for PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatch.
 type PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatch200JSONResponseBody struct {
 	union json.RawMessage
+}
+
+// DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteParams defines parameters for DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDelete.
+type DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
+// PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutParams defines parameters for PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPut.
+type PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
+// ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostParams defines parameters for ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePost.
+type ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
+// ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteParams defines parameters for ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDelete.
+type ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
 }
 
 // ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDelete200JSONResponseBody defines parameters for ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDelete.
@@ -29858,9 +31056,24 @@ type ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDelete200JSONR
 	union json.RawMessage
 }
 
+// UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchParams defines parameters for UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatch.
+type UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
 // UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatch200JSONResponseBody defines parameters for UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatch.
 type UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatch200JSONResponseBody struct {
 	union json.RawMessage
+}
+
+// UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostParams defines parameters for UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost.
+type UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
+// AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostParams defines parameters for AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost.
+type AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
 }
 
 // GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGetParams defines parameters for GetDashboardProjectPromptAnalyticsV1DashboardProjectsProjectIdPromptAnalyticsGet.
@@ -30119,14 +31332,39 @@ type GetMetricsExecutionsV1MetricsExecutionsGetParams struct {
 // GetMetricsExecutionsV1MetricsExecutionsGetParamsWindow defines parameters for GetMetricsExecutionsV1MetricsExecutionsGet.
 type GetMetricsExecutionsV1MetricsExecutionsGetParamsWindow string
 
-// CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody defines parameters for CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost.
-type CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody struct {
+// PostUnsubscribeV1NotificationsUnsubscribePostParams defines parameters for PostUnsubscribeV1NotificationsUnsubscribePost.
+type PostUnsubscribeV1NotificationsUnsubscribePostParams struct {
+	Token string `form:"token" json:"token"`
+}
+
+// CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostParams defines parameters for CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost.
+type CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
+// CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost202JSONResponseBody defines parameters for CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost.
+type CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost202JSONResponseBody struct {
 	union json.RawMessage
+}
+
+// DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteParams defines parameters for DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDelete.
+type DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteParams struct {
+	IncludeKeyReview *bool `form:"include_key_review,omitempty" json:"include_key_review,omitempty"`
+}
+
+// PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchParams defines parameters for PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch.
+type PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
 }
 
 // PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch200JSONResponseBody defines parameters for PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch.
 type PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch200JSONResponseBody struct {
 	union json.RawMessage
+}
+
+// TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostParams defines parameters for TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPost.
+type TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
 }
 
 // CreateOrgWebhookV1OrganizationsOrgIdWebhooksPost201JSONResponseBody defines parameters for CreateOrgWebhookV1OrganizationsOrgIdWebhooksPost.
@@ -30290,6 +31528,11 @@ type CloseWorkPermitByIdV1PermitsPermitIdClosePostParams struct {
 	XAPIKey *string `json:"X-API-Key,omitempty"`
 }
 
+// ConfirmPermitByIdV1PermitsPermitIdConfirmPostParams defines parameters for ConfirmPermitByIdV1PermitsPermitIdConfirmPost.
+type ConfirmPermitByIdV1PermitsPermitIdConfirmPostParams struct {
+	XAPIKey *string `json:"X-API-Key,omitempty"`
+}
+
 // CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostParams defines parameters for CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePost.
 type CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostParams struct {
 	XAPIKey *string `json:"X-API-Key,omitempty"`
@@ -30365,6 +31608,11 @@ type ListPoliciesV1PoliciesGetParams struct {
 	IncludeArchived *bool               `form:"include_archived,omitempty" json:"include_archived,omitempty"`
 }
 
+// CreatePolicyV1PoliciesPostParams defines parameters for CreatePolicyV1PoliciesPost.
+type CreatePolicyV1PoliciesPostParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
 // CreatePolicyV1PoliciesPost201JSONResponseBody defines parameters for CreatePolicyV1PoliciesPost.
 type CreatePolicyV1PoliciesPost201JSONResponseBody struct {
 	union json.RawMessage
@@ -30375,9 +31623,24 @@ type ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostP
 	XAPIKey *string `json:"X-API-Key,omitempty"`
 }
 
+// DeletePolicyV1PoliciesPolicyIdDeleteParams defines parameters for DeletePolicyV1PoliciesPolicyIdDelete.
+type DeletePolicyV1PoliciesPolicyIdDeleteParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
+// PatchPolicyV1PoliciesPolicyIdPatchParams defines parameters for PatchPolicyV1PoliciesPolicyIdPatch.
+type PatchPolicyV1PoliciesPolicyIdPatchParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
 // PatchPolicyV1PoliciesPolicyIdPatch200JSONResponseBody defines parameters for PatchPolicyV1PoliciesPolicyIdPatch.
 type PatchPolicyV1PoliciesPolicyIdPatch200JSONResponseBody struct {
 	union json.RawMessage
+}
+
+// ArchivePolicyV1PoliciesPolicyIdArchivePostParams defines parameters for ArchivePolicyV1PoliciesPolicyIdArchivePost.
+type ArchivePolicyV1PoliciesPolicyIdArchivePostParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
 }
 
 // PostPrincipalV1PrincipalsPostParams defines parameters for PostPrincipalV1PrincipalsPost.
@@ -30424,14 +31687,29 @@ type ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsStatus string
 // ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScope defines parameters for ListProjectApiKeysV1ProjectsProjectIdApiKeysGet.
 type ListProjectApiKeysV1ProjectsProjectIdApiKeysGetParamsScope string
 
+// ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostParams defines parameters for ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPost.
+type ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
 // ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPost201JSONResponseBody defines parameters for ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPost.
 type ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPost201JSONResponseBody struct {
 	union json.RawMessage
 }
 
+// ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostParams defines parameters for ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPost.
+type ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
 // ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPost201JSONResponseBody defines parameters for ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPost.
 type ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPost201JSONResponseBody struct {
 	union json.RawMessage
+}
+
+// ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostParams defines parameters for ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPost.
+type ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
 }
 
 // ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPost201JSONResponseBody defines parameters for ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPost.
@@ -30491,6 +31769,7 @@ type ListProjectPermitsV1ProjectsProjectIdPermitsGetParams struct {
 	AgentSubtreeRootId *string                                                        `form:"agent_subtree_root_id,omitempty" json:"agent_subtree_root_id,omitempty"`
 	VerifiedOnly       *bool                                                          `form:"verified_only,omitempty" json:"verified_only,omitempty"`
 	AgentBucket        *string                                                        `form:"agent_bucket,omitempty" json:"agent_bucket,omitempty"`
+	Mode               *ListProjectPermitsV1ProjectsProjectIdPermitsGetParamsMode     `form:"mode,omitempty" json:"mode,omitempty"`
 }
 
 // ListProjectPermitsV1ProjectsProjectIdPermitsGetParamsView defines parameters for ListProjectPermitsV1ProjectsProjectIdPermitsGet.
@@ -30498,6 +31777,9 @@ type ListProjectPermitsV1ProjectsProjectIdPermitsGetParamsView string
 
 // ListProjectPermitsV1ProjectsProjectIdPermitsGetParamsDecision defines parameters for ListProjectPermitsV1ProjectsProjectIdPermitsGet.
 type ListProjectPermitsV1ProjectsProjectIdPermitsGetParamsDecision string
+
+// ListProjectPermitsV1ProjectsProjectIdPermitsGetParamsMode defines parameters for ListProjectPermitsV1ProjectsProjectIdPermitsGet.
+type ListProjectPermitsV1ProjectsProjectIdPermitsGetParamsMode string
 
 // ListProjectPermitsV1ProjectsProjectIdPermitsGet200JSONResponseBody defines parameters for ListProjectPermitsV1ProjectsProjectIdPermitsGet.
 type ListProjectPermitsV1ProjectsProjectIdPermitsGet200JSONResponseBody struct {
@@ -30511,6 +31793,11 @@ type GetProjectPolicyStatsV1ProjectsProjectIdPoliciesStatsGetParams struct {
 
 // GetProjectPolicyStatsV1ProjectsProjectIdPoliciesStatsGetParamsWindow defines parameters for GetProjectPolicyStatsV1ProjectsProjectIdPoliciesStatsGet.
 type GetProjectPolicyStatsV1ProjectsProjectIdPoliciesStatsGetParamsWindow string
+
+// UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchParams defines parameters for UpdateProjectPolicyV1ProjectsProjectIdPolicyPatch.
+type UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
 
 // UpdateProjectPolicyV1ProjectsProjectIdPolicyPatch200JSONResponseBody defines parameters for UpdateProjectPolicyV1ProjectsProjectIdPolicyPatch.
 type UpdateProjectPolicyV1ProjectsProjectIdPolicyPatch200JSONResponseBody struct {
@@ -30550,6 +31837,11 @@ type GetProjectUsageSummaryV1ProjectsProjectIdUsageGetParams struct {
 // GetProjectUsageSummaryV1ProjectsProjectIdUsageGetParamsWindow defines parameters for GetProjectUsageSummaryV1ProjectsProjectIdUsageGet.
 type GetProjectUsageSummaryV1ProjectsProjectIdUsageGetParamsWindow string
 
+// PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutParams defines parameters for PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePut.
+type PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutParams struct {
+	XKeelSecurityKeyTouch *openapi_types.UUID `json:"X-Keel-Security-Key-Touch,omitempty"`
+}
+
 // V1ProviderCapabilitiesV1ProvidersCapabilitiesGetParams defines parameters for V1ProviderCapabilitiesV1ProvidersCapabilitiesGet.
 type V1ProviderCapabilitiesV1ProvidersCapabilitiesGetParams struct {
 	XAPIKey *string `json:"X-API-Key,omitempty"`
@@ -30567,6 +31859,11 @@ type ProxyAnthropicV1ProxyAnthropicPostParams struct {
 
 // ProxyAnthropicSdkMessagesV1ProxyAnthropicV1MessagesPostParams defines parameters for ProxyAnthropicSdkMessagesV1ProxyAnthropicV1MessagesPost.
 type ProxyAnthropicSdkMessagesV1ProxyAnthropicV1MessagesPostParams struct {
+	XAPIKey *string `json:"X-API-Key,omitempty"`
+}
+
+// V1ReadyControlsV1ReadyControlsGetParams defines parameters for V1ReadyControlsV1ReadyControlsGet.
+type V1ReadyControlsV1ReadyControlsGetParams struct {
 	XAPIKey *string `json:"X-API-Key,omitempty"`
 }
 
@@ -30856,6 +32153,24 @@ type RenameCredentialV1AccountCredentialsCredentialIdPatchJSONRequestBody = Acco
 // RecoveryInitiateV1AccountRecoveryPostJSONRequestBody defines body for RecoveryInitiateV1AccountRecoveryPost for application/json ContentType.
 type RecoveryInitiateV1AccountRecoveryPostJSONRequestBody = AccountRecoveryInitiateRequest
 
+// SecurityKeyCompleteV1AccountSecurityKeysCompletePostJSONRequestBody defines body for SecurityKeyCompleteV1AccountSecurityKeysCompletePost for application/json ContentType.
+type SecurityKeyCompleteV1AccountSecurityKeysCompletePostJSONRequestBody = AccountRegistrationCompleteRequest
+
+// SecurityKeyOptionsV1AccountSecurityKeysOptionsPostJSONRequestBody defines body for SecurityKeyOptionsV1AccountSecurityKeysOptionsPost for application/json ContentType.
+type SecurityKeyOptionsV1AccountSecurityKeysOptionsPostJSONRequestBody = AccountKeyRegistrationOptionsRequest
+
+// SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostJSONRequestBody defines body for SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPost for application/json ContentType.
+type SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostJSONRequestBody = PolicyChangeTouchOptionsRequest
+
+// SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostJSONRequestBody defines body for SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPost for application/json ContentType.
+type SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostJSONRequestBody = PolicyChangeTouchVerifyRequest
+
+// SecurityKeyTouchV1AccountSecurityKeysTouchPostJSONRequestBody defines body for SecurityKeyTouchV1AccountSecurityKeysTouchPost for application/json ContentType.
+type SecurityKeyTouchV1AccountSecurityKeysTouchPostJSONRequestBody = AccountKeyTouchOptionsRequest
+
+// MarkSigningKeyCompromisedV1AdminKeysCompromisePostJSONRequestBody defines body for MarkSigningKeyCompromisedV1AdminKeysCompromisePost for application/json ContentType.
+type MarkSigningKeyCompromisedV1AdminKeysCompromisePostJSONRequestBody = SigningKeyCompromiseRequest
+
 // RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePostJSONRequestBody defines body for RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePost for application/json ContentType.
 type RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePostJSONRequestBody RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePostJSONBody
 
@@ -30868,6 +32183,12 @@ type ProvisionMcpServerConnectorIdentityV1AdminProjectsProjectIdMcpServersServer
 // SetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatchJSONRequestBody defines body for SetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatch for application/json ContentType.
 type SetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatchJSONRequestBody = BootstrapPolicySetRequest
 
+// SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostJSONRequestBody defines body for SuspendProjectCallsV1AdminProjectsProjectIdSuspendPost for application/json ContentType.
+type SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostJSONRequestBody = OperatorSuspensionRequest
+
+// LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostJSONRequestBody defines body for LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPost for application/json ContentType.
+type LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostJSONRequestBody = OperatorSuspensionRequest
+
 // AdminRedactV1AdminRedactPostJSONRequestBody defines body for AdminRedactV1AdminRedactPost for application/json ContentType.
 type AdminRedactV1AdminRedactPostJSONRequestBody AdminRedactV1AdminRedactPostJSONBody
 
@@ -30876,6 +32197,9 @@ type ReseedBootstrapProjectV1AdminReseedPostJSONRequestBody = BootstrapReseedReq
 
 // ReseedAdminCredentialV1AdminReseedAdminCredentialPostJSONRequestBody defines body for ReseedAdminCredentialV1AdminReseedAdminCredentialPost for application/json ContentType.
 type ReseedAdminCredentialV1AdminReseedAdminCredentialPostJSONRequestBody = BootstrapAdminCredentialReseedRequest
+
+// ReconcileRestoredDatabaseV1AdminRestoreReconcilePostJSONRequestBody defines body for ReconcileRestoredDatabaseV1AdminRestoreReconcilePost for application/json ContentType.
+type ReconcileRestoredDatabaseV1AdminRestoreReconcilePostJSONRequestBody = RestoreReconcileRequest
 
 // PostAgentCredentialBindV1AgentCredentialsBindPostJSONRequestBody defines body for PostAgentCredentialBindV1AgentCredentialsBindPost for application/json ContentType.
 type PostAgentCredentialBindV1AgentCredentialsBindPostJSONRequestBody = AgentCredentialBindRequest
@@ -30888,6 +32212,9 @@ type SpawnAgentV1AgentsSpawnPostJSONRequestBody = AgentSpawnRequest
 
 // CreateApiKeyV1ApiKeysPostJSONRequestBody defines body for CreateApiKeyV1ApiKeysPost for application/json ContentType.
 type CreateApiKeyV1ApiKeysPostJSONRequestBody = ApiKeyCreateRequest
+
+// RevokeApiKeyV1ApiKeysKeyIdRevokePostJSONRequestBody defines body for RevokeApiKeyV1ApiKeysKeyIdRevokePost for application/json ContentType.
+type RevokeApiKeyV1ApiKeysKeyIdRevokePostJSONRequestBody = ApiKeyRevokeRequest
 
 // CreateAssessmentV1AssessmentsPostJSONRequestBody defines body for CreateAssessmentV1AssessmentsPost for application/json ContentType.
 type CreateAssessmentV1AssessmentsPostJSONRequestBody = CreateAssessmentRequest
@@ -30982,8 +32309,14 @@ type ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePost
 // RejectGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdRejectPostJSONRequestBody defines body for RejectGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdRejectPost for application/json ContentType.
 type RejectGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdRejectPostJSONRequestBody = PendingChangeDecisionRequest
 
+// IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostJSONRequestBody defines body for IssueDashboardStreamTokenV1DashboardAuthStreamTokenPost for application/json ContentType.
+type IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostJSONRequestBody = DashboardStreamTokenRequest
+
 // StartDashboardIdentityLinkV1DashboardIdentityLinksAttemptsPostJSONRequestBody defines body for StartDashboardIdentityLinkV1DashboardIdentityLinksAttemptsPost for application/json ContentType.
 type StartDashboardIdentityLinkV1DashboardIdentityLinksAttemptsPostJSONRequestBody = IdentityLinkAttemptRequest
+
+// PutNotificationChoiceV1DashboardMeNotificationsPutJSONRequestBody defines body for PutNotificationChoiceV1DashboardMeNotificationsPut for application/json ContentType.
+type PutNotificationChoiceV1DashboardMeNotificationsPutJSONRequestBody = NotificationChoiceUpdate
 
 // CreateIncidentV1DashboardObservabilityIncidentsPostJSONRequestBody defines body for CreateIncidentV1DashboardObservabilityIncidentsPost for application/json ContentType.
 type CreateIncidentV1DashboardObservabilityIncidentsPostJSONRequestBody = CreateIncidentRequest
@@ -31044,6 +32377,9 @@ type UpdateDashboardProjectV1DashboardProjectsProjectIdPatchJSONRequestBody = Da
 
 // DashboardCreateProjectApiKeyJSONRequestBody defines body for DashboardCreateProjectApiKey for application/json ContentType.
 type DashboardCreateProjectApiKeyJSONRequestBody = DashboardApiKeyCreateRequest
+
+// DashboardRevokeProjectApiKeyJSONRequestBody defines body for DashboardRevokeProjectApiKey for application/json ContentType.
+type DashboardRevokeProjectApiKeyJSONRequestBody = ApiKeyRevokeRequest
 
 // PostDashboardProjectAgentComputeRelationshipV1DashboardProjectsProjectIdAuthorityAgentRelationshipsPostJSONRequestBody defines body for PostDashboardProjectAgentComputeRelationshipV1DashboardProjectsProjectIdAuthorityAgentRelationshipsPost for application/json ContentType.
 type PostDashboardProjectAgentComputeRelationshipV1DashboardProjectsProjectIdAuthorityAgentRelationshipsPostJSONRequestBody = AuthorityComputeRelationshipCreateRequest
@@ -31171,6 +32507,9 @@ type PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerI
 // PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchJSONRequestBody defines body for PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatch for application/json ContentType.
 type PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchJSONRequestBody = MCPServerPatchRequest
 
+// ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostJSONRequestBody defines body for ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePost for application/json ContentType.
+type ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostJSONRequestBody = OfflineWithdrawalRequest
+
 // SetDashboardProjectMcpServerSecretEndpointV1DashboardProjectsProjectIdMcpServersServerRefSecretPutJSONRequestBody defines body for SetDashboardProjectMcpServerSecretEndpointV1DashboardProjectsProjectIdMcpServersServerRefSecretPut for application/json ContentType.
 type SetDashboardProjectMcpServerSecretEndpointV1DashboardProjectsProjectIdMcpServersServerRefSecretPutJSONRequestBody = MCPServerSecretSetRequest
 
@@ -31206,6 +32545,9 @@ type CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostJSONReq
 
 // PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchJSONRequestBody defines body for PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatch for application/json ContentType.
 type PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchJSONRequestBody = PolicyPatchRequest
+
+// ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostJSONRequestBody defines body for ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePost for application/json ContentType.
+type ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostJSONRequestBody = OfflineWithdrawalRequest
 
 // UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchJSONRequestBody defines body for UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatch for application/json ContentType.
 type UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchJSONRequestBody = DashboardProjectPolicyPatchRequest
@@ -31263,6 +32605,9 @@ type PostMcpServerV1McpServersPostJSONRequestBody = McpServerCreateRequest
 
 // PatchMcpServerV1McpServersServerRefPatchJSONRequestBody defines body for PatchMcpServerV1McpServersServerRefPatch for application/json ContentType.
 type PatchMcpServerV1McpServersServerRefPatchJSONRequestBody = McpServerPatchRequest
+
+// ArchiveMcpServerRouteV1McpServersServerRefArchivePostJSONRequestBody defines body for ArchiveMcpServerRouteV1McpServersServerRefArchivePost for application/json ContentType.
+type ArchiveMcpServerRouteV1McpServersServerRefArchivePostJSONRequestBody = OfflineWithdrawalRequest
 
 // PostMcpServerToolContractDiscoveryV1McpServersServerRefToolContractsDiscoverPostJSONRequestBody defines body for PostMcpServerToolContractDiscoveryV1McpServersServerRefToolContractsDiscoverPost for application/json ContentType.
 type PostMcpServerToolContractDiscoveryV1McpServersServerRefToolContractsDiscoverPostJSONRequestBody = McpToolContractDiscoverRequest
@@ -31366,6 +32711,9 @@ type ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostJ
 // PatchPolicyV1PoliciesPolicyIdPatchJSONRequestBody defines body for PatchPolicyV1PoliciesPolicyIdPatch for application/json ContentType.
 type PatchPolicyV1PoliciesPolicyIdPatchJSONRequestBody = PolicyPatchRequest
 
+// ArchivePolicyV1PoliciesPolicyIdArchivePostJSONRequestBody defines body for ArchivePolicyV1PoliciesPolicyIdArchivePost for application/json ContentType.
+type ArchivePolicyV1PoliciesPolicyIdArchivePostJSONRequestBody = OfflineWithdrawalRequest
+
 // AttachCustomerPolicySignatureV1PoliciesPolicyIdCustomerSignaturePostJSONRequestBody defines body for AttachCustomerPolicySignatureV1PoliciesPolicyIdCustomerSignaturePost for application/json ContentType.
 type AttachCustomerPolicySignatureV1PoliciesPolicyIdCustomerSignaturePostJSONRequestBody = PolicyEndorsement
 
@@ -31383,6 +32731,9 @@ type CreateProjectV1ProjectsPostJSONRequestBody = ProjectCreateRequest
 
 // CreateProjectApiKeyV1ProjectsProjectIdApiKeysPostJSONRequestBody defines body for CreateProjectApiKeyV1ProjectsProjectIdApiKeysPost for application/json ContentType.
 type CreateProjectApiKeyV1ProjectsProjectIdApiKeysPostJSONRequestBody = ProjectApiKeyCreateRequest
+
+// RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostJSONRequestBody defines body for RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePost for application/json ContentType.
+type RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostJSONRequestBody = ApiKeyRevokeRequest
 
 // ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostJSONRequestBody defines body for ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPost for application/json ContentType.
 type ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostJSONRequestBody = ApplyTemplateRequest
@@ -35858,22 +37209,22 @@ func (t *CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsO
 	return err
 }
 
-// AsDashboardOrganizationMemberResponse returns the union data inside the PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch200JSONResponseBody as a DashboardOrganizationMemberResponse
-func (t PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch200JSONResponseBody) AsDashboardOrganizationMemberResponse() (DashboardOrganizationMemberResponse, error) {
-	var body DashboardOrganizationMemberResponse
+// AsDashboardOrganizationMemberRoleResponse returns the union data inside the PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch200JSONResponseBody as a DashboardOrganizationMemberRoleResponse
+func (t PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch200JSONResponseBody) AsDashboardOrganizationMemberRoleResponse() (DashboardOrganizationMemberRoleResponse, error) {
+	var body DashboardOrganizationMemberRoleResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDashboardOrganizationMemberResponse overwrites any union data inside the PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch200JSONResponseBody as the provided DashboardOrganizationMemberResponse
-func (t *PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch200JSONResponseBody) FromDashboardOrganizationMemberResponse(v DashboardOrganizationMemberResponse) error {
+// FromDashboardOrganizationMemberRoleResponse overwrites any union data inside the PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch200JSONResponseBody as the provided DashboardOrganizationMemberRoleResponse
+func (t *PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch200JSONResponseBody) FromDashboardOrganizationMemberRoleResponse(v DashboardOrganizationMemberRoleResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDashboardOrganizationMemberResponse performs a merge with any union data inside the PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch200JSONResponseBody, using the provided DashboardOrganizationMemberResponse
-func (t *PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch200JSONResponseBody) MergeDashboardOrganizationMemberResponse(v DashboardOrganizationMemberResponse) error {
+// MergeDashboardOrganizationMemberRoleResponse performs a merge with any union data inside the PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch200JSONResponseBody, using the provided DashboardOrganizationMemberRoleResponse
+func (t *PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch200JSONResponseBody) MergeDashboardOrganizationMemberRoleResponse(v DashboardOrganizationMemberRoleResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -37975,22 +39326,22 @@ func (t *PostMcpToolCallV1McpServersServerRefToolsToolNameCallPost403JSONRespons
 	return err
 }
 
-// AsOrganizationMemberResponse returns the union data inside the CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody as a OrganizationMemberResponse
-func (t CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody) AsOrganizationMemberResponse() (OrganizationMemberResponse, error) {
-	var body OrganizationMemberResponse
+// AsOrganizationInvitationResponse returns the union data inside the CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost202JSONResponseBody as a OrganizationInvitationResponse
+func (t CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost202JSONResponseBody) AsOrganizationInvitationResponse() (OrganizationInvitationResponse, error) {
+	var body OrganizationInvitationResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromOrganizationMemberResponse overwrites any union data inside the CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody as the provided OrganizationMemberResponse
-func (t *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody) FromOrganizationMemberResponse(v OrganizationMemberResponse) error {
+// FromOrganizationInvitationResponse overwrites any union data inside the CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost202JSONResponseBody as the provided OrganizationInvitationResponse
+func (t *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost202JSONResponseBody) FromOrganizationInvitationResponse(v OrganizationInvitationResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeOrganizationMemberResponse performs a merge with any union data inside the CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody, using the provided OrganizationMemberResponse
-func (t *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody) MergeOrganizationMemberResponse(v OrganizationMemberResponse) error {
+// MergeOrganizationInvitationResponse performs a merge with any union data inside the CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost202JSONResponseBody, using the provided OrganizationInvitationResponse
+func (t *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost202JSONResponseBody) MergeOrganizationInvitationResponse(v OrganizationInvitationResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -38001,22 +39352,22 @@ func (t *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONR
 	return err
 }
 
-// AsOrganizationPendingChangeResponse returns the union data inside the CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody as a OrganizationPendingChangeResponse
-func (t CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody) AsOrganizationPendingChangeResponse() (OrganizationPendingChangeResponse, error) {
+// AsOrganizationPendingChangeResponse returns the union data inside the CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost202JSONResponseBody as a OrganizationPendingChangeResponse
+func (t CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost202JSONResponseBody) AsOrganizationPendingChangeResponse() (OrganizationPendingChangeResponse, error) {
 	var body OrganizationPendingChangeResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromOrganizationPendingChangeResponse overwrites any union data inside the CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody as the provided OrganizationPendingChangeResponse
-func (t *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody) FromOrganizationPendingChangeResponse(v OrganizationPendingChangeResponse) error {
+// FromOrganizationPendingChangeResponse overwrites any union data inside the CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost202JSONResponseBody as the provided OrganizationPendingChangeResponse
+func (t *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost202JSONResponseBody) FromOrganizationPendingChangeResponse(v OrganizationPendingChangeResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeOrganizationPendingChangeResponse performs a merge with any union data inside the CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody, using the provided OrganizationPendingChangeResponse
-func (t *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody) MergeOrganizationPendingChangeResponse(v OrganizationPendingChangeResponse) error {
+// MergeOrganizationPendingChangeResponse performs a merge with any union data inside the CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost202JSONResponseBody, using the provided OrganizationPendingChangeResponse
+func (t *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost202JSONResponseBody) MergeOrganizationPendingChangeResponse(v OrganizationPendingChangeResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -38027,32 +39378,32 @@ func (t *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONR
 	return err
 }
 
-func (t CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody) MarshalJSON() ([]byte, error) {
+func (t CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost202JSONResponseBody) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody) UnmarshalJSON(b []byte) error {
+func (t *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost202JSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsOrganizationMemberResponse returns the union data inside the PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch200JSONResponseBody as a OrganizationMemberResponse
-func (t PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch200JSONResponseBody) AsOrganizationMemberResponse() (OrganizationMemberResponse, error) {
-	var body OrganizationMemberResponse
+// AsOrganizationMemberRoleResponse returns the union data inside the PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch200JSONResponseBody as a OrganizationMemberRoleResponse
+func (t PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch200JSONResponseBody) AsOrganizationMemberRoleResponse() (OrganizationMemberRoleResponse, error) {
+	var body OrganizationMemberRoleResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromOrganizationMemberResponse overwrites any union data inside the PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch200JSONResponseBody as the provided OrganizationMemberResponse
-func (t *PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch200JSONResponseBody) FromOrganizationMemberResponse(v OrganizationMemberResponse) error {
+// FromOrganizationMemberRoleResponse overwrites any union data inside the PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch200JSONResponseBody as the provided OrganizationMemberRoleResponse
+func (t *PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch200JSONResponseBody) FromOrganizationMemberRoleResponse(v OrganizationMemberRoleResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeOrganizationMemberResponse performs a merge with any union data inside the PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch200JSONResponseBody, using the provided OrganizationMemberResponse
-func (t *PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch200JSONResponseBody) MergeOrganizationMemberResponse(v OrganizationMemberResponse) error {
+// MergeOrganizationMemberRoleResponse performs a merge with any union data inside the PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch200JSONResponseBody, using the provided OrganizationMemberRoleResponse
+func (t *PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch200JSONResponseBody) MergeOrganizationMemberRoleResponse(v OrganizationMemberRoleResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -39293,6 +40644,34 @@ type ClientInterface interface {
 	// SecurityPostureV1AccountSecurityGet request
 	SecurityPostureV1AccountSecurityGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SecurityKeyCompleteV1AccountSecurityKeysCompletePostWithBody request with any body
+	SecurityKeyCompleteV1AccountSecurityKeysCompletePostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	SecurityKeyCompleteV1AccountSecurityKeysCompletePost(ctx context.Context, body SecurityKeyCompleteV1AccountSecurityKeysCompletePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SecurityKeyOptionsV1AccountSecurityKeysOptionsPostWithBody request with any body
+	SecurityKeyOptionsV1AccountSecurityKeysOptionsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	SecurityKeyOptionsV1AccountSecurityKeysOptionsPost(ctx context.Context, body SecurityKeyOptionsV1AccountSecurityKeysOptionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostWithBody request with any body
+	SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPost(ctx context.Context, body SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostWithBody request with any body
+	SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPost(ctx context.Context, body SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SecurityKeyStatusV1AccountSecurityKeysStatusGet request
+	SecurityKeyStatusV1AccountSecurityKeysStatusGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SecurityKeyTouchV1AccountSecurityKeysTouchPostWithBody request with any body
+	SecurityKeyTouchV1AccountSecurityKeysTouchPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	SecurityKeyTouchV1AccountSecurityKeysTouchPost(ctx context.Context, body SecurityKeyTouchV1AccountSecurityKeysTouchPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPost request
 	BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPost(ctx context.Context, params *BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -39301,6 +40680,11 @@ type ClientInterface interface {
 
 	// EmitCheckpointV1AdminEmitCheckpointPost request
 	EmitCheckpointV1AdminEmitCheckpointPost(ctx context.Context, params *EmitCheckpointV1AdminEmitCheckpointPostParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarkSigningKeyCompromisedV1AdminKeysCompromisePostWithBody request with any body
+	MarkSigningKeyCompromisedV1AdminKeysCompromisePostWithBody(ctx context.Context, params *MarkSigningKeyCompromisedV1AdminKeysCompromisePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	MarkSigningKeyCompromisedV1AdminKeysCompromisePost(ctx context.Context, params *MarkSigningKeyCompromisedV1AdminKeysCompromisePostParams, body MarkSigningKeyCompromisedV1AdminKeysCompromisePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePostWithBody request with any body
 	RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePostWithBody(ctx context.Context, params *RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -39322,6 +40706,16 @@ type ClientInterface interface {
 
 	SetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatch(ctx context.Context, projectId string, params *SetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatchParams, body SetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostWithBody request with any body
+	SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostWithBody(ctx context.Context, projectId openapi_types.UUID, params *SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	SuspendProjectCallsV1AdminProjectsProjectIdSuspendPost(ctx context.Context, projectId openapi_types.UUID, params *SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostParams, body SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostWithBody request with any body
+	LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostWithBody(ctx context.Context, projectId openapi_types.UUID, params *LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPost(ctx context.Context, projectId openapi_types.UUID, params *LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostParams, body LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// AdminRedactV1AdminRedactPostWithBody request with any body
 	AdminRedactV1AdminRedactPostWithBody(ctx context.Context, params *AdminRedactV1AdminRedactPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -39336,6 +40730,14 @@ type ClientInterface interface {
 	ReseedAdminCredentialV1AdminReseedAdminCredentialPostWithBody(ctx context.Context, params *ReseedAdminCredentialV1AdminReseedAdminCredentialPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	ReseedAdminCredentialV1AdminReseedAdminCredentialPost(ctx context.Context, params *ReseedAdminCredentialV1AdminReseedAdminCredentialPostParams, body ReseedAdminCredentialV1AdminReseedAdminCredentialPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReconcileRestoredDatabaseV1AdminRestoreReconcilePostWithBody request with any body
+	ReconcileRestoredDatabaseV1AdminRestoreReconcilePostWithBody(ctx context.Context, params *ReconcileRestoredDatabaseV1AdminRestoreReconcilePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	ReconcileRestoredDatabaseV1AdminRestoreReconcilePost(ctx context.Context, params *ReconcileRestoredDatabaseV1AdminRestoreReconcilePostParams, body ReconcileRestoredDatabaseV1AdminRestoreReconcilePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetRestoreStatusV1AdminRestoreStatusGet request
+	GetRestoreStatusV1AdminRestoreStatusGet(ctx context.Context, params *GetRestoreStatusV1AdminRestoreStatusGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AdminListDlqV1AdminWebhooksDlqGet request
 	AdminListDlqV1AdminWebhooksDlqGet(ctx context.Context, params *AdminListDlqV1AdminWebhooksDlqGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -39366,8 +40768,10 @@ type ClientInterface interface {
 
 	CreateApiKeyV1ApiKeysPost(ctx context.Context, params *CreateApiKeyV1ApiKeysPostParams, body CreateApiKeyV1ApiKeysPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// RevokeApiKeyV1ApiKeysKeyIdRevokePost request
-	RevokeApiKeyV1ApiKeysKeyIdRevokePost(ctx context.Context, keyId string, params *RevokeApiKeyV1ApiKeysKeyIdRevokePostParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// RevokeApiKeyV1ApiKeysKeyIdRevokePostWithBody request with any body
+	RevokeApiKeyV1ApiKeysKeyIdRevokePostWithBody(ctx context.Context, keyId string, params *RevokeApiKeyV1ApiKeysKeyIdRevokePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	RevokeApiKeyV1ApiKeysKeyIdRevokePost(ctx context.Context, keyId string, params *RevokeApiKeyV1ApiKeysKeyIdRevokePostParams, body RevokeApiKeyV1ApiKeysKeyIdRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateAssessmentV1AssessmentsPostWithBody request with any body
 	CreateAssessmentV1AssessmentsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -39565,9 +40969,9 @@ type ClientInterface interface {
 	ListControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementGet(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutWithBody request with any body
-	UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutWithBody(ctx context.Context, projectId openapi_types.UUID, params *UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPut(ctx context.Context, projectId openapi_types.UUID, body UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPut(ctx context.Context, projectId openapi_types.UUID, params *UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutParams, body UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetControlPlaneRoutingCatalogV1ControlPlaneRoutingCatalogGet request
 	GetControlPlaneRoutingCatalogV1ControlPlaneRoutingCatalogGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -39611,17 +41015,19 @@ type ClientInterface interface {
 	ExtendCostPermitV1CostPermitsCostPermitIdExtendPost(ctx context.Context, costPermitId openapi_types.UUID, params *ExtendCostPermitV1CostPermitsCostPermitIdExtendPostParams, body ExtendCostPermitV1CostPermitsCostPermitIdExtendPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostWithBody request with any body
-	ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostWithBody(ctx context.Context, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostWithBody(ctx context.Context, changeId openapi_types.UUID, params *ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePost(ctx context.Context, changeId openapi_types.UUID, body ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePost(ctx context.Context, changeId openapi_types.UUID, params *ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostParams, body ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RejectGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdRejectPostWithBody request with any body
 	RejectGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdRejectPostWithBody(ctx context.Context, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	RejectGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdRejectPost(ctx context.Context, changeId openapi_types.UUID, body RejectGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdRejectPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// IssueDashboardStreamTokenV1DashboardAuthStreamTokenPost request
-	IssueDashboardStreamTokenV1DashboardAuthStreamTokenPost(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostWithBody request with any body
+	IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	IssueDashboardStreamTokenV1DashboardAuthStreamTokenPost(ctx context.Context, body IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListDashboardIdentityLinksV1DashboardIdentityLinksGet request
 	ListDashboardIdentityLinksV1DashboardIdentityLinksGet(ctx context.Context, params *ListDashboardIdentityLinksV1DashboardIdentityLinksGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -39639,6 +41045,29 @@ type ClientInterface interface {
 
 	// GetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGet request
 	GetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGet(ctx context.Context, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetNotificationSettingsV1DashboardMeNotificationsGet request
+	GetNotificationSettingsV1DashboardMeNotificationsGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutNotificationChoiceV1DashboardMeNotificationsPutWithBody request with any body
+	PutNotificationChoiceV1DashboardMeNotificationsPutWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	PutNotificationChoiceV1DashboardMeNotificationsPut(ctx context.Context, body PutNotificationChoiceV1DashboardMeNotificationsPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetRecentNotificationsV1DashboardMeNotificationsRecentGet request
+	GetRecentNotificationsV1DashboardMeNotificationsRecentGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostNotificationTestV1DashboardMeNotificationsTestPost request
+	PostNotificationTestV1DashboardMeNotificationsTestPost(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGet request
+	ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPost request
+	AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPost(ctx context.Context, invitationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePost request
+	DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePost(ctx context.Context, invitationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDashboardWaitingOnMeV1DashboardMeWaitingGet request
 	GetDashboardWaitingOnMeV1DashboardMeWaitingGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -39701,10 +41130,16 @@ type ClientInterface interface {
 
 	CreateDashboardOrganizationApproverGroupMappingV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMappingsPost(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, body CreateDashboardOrganizationApproverGroupMappingV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMappingsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGet request
+	ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGet(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostWithBody request with any body
 	CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostWithBody(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPost(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, body CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDelete request
+	DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDelete(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, memberId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetApproverGroupPrivacyV1DashboardOrganizationsOrgIdApproverGroupsGroupIdPrivacyPatchWithBody request with any body
 	SetApproverGroupPrivacyV1DashboardOrganizationsOrgIdApproverGroupsGroupIdPrivacyPatchWithBody(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -39726,17 +41161,17 @@ type ClientInterface interface {
 	ListDashboardOrganizationMembersV1DashboardOrganizationsOrgIdMembersGet(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostWithBody request with any body
-	InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostWithBody(ctx context.Context, orgId openapi_types.UUID, params *InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPost(ctx context.Context, orgId openapi_types.UUID, body InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPost(ctx context.Context, orgId openapi_types.UUID, params *InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostParams, body InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDelete request
-	DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDelete(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDelete(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, params *DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchWithBody request with any body
-	PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchWithBody(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchWithBody(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, params *PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, body PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, params *PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchParams, body PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PatchDashboardOrganizationMemberProjectCreationV1DashboardOrganizationsOrgIdMembersMemberIdProjectCreationPatchWithBody request with any body
 	PatchDashboardOrganizationMemberProjectCreationV1DashboardOrganizationsOrgIdMembersMemberIdProjectCreationPatchWithBody(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -39750,9 +41185,9 @@ type ClientInterface interface {
 	ListOrgPendingChangesV1DashboardOrganizationsOrgIdPendingChangesGet(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostWithBody request with any body
-	ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostWithBody(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostWithBody(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePost(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, body ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePost(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostParams, body ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RejectOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdRejectPostWithBody request with any body
 	RejectOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdRejectPostWithBody(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -39833,8 +41268,10 @@ type ClientInterface interface {
 
 	DashboardCreateProjectApiKey(ctx context.Context, projectId string, body DashboardCreateProjectApiKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DashboardRevokeProjectApiKey request
-	DashboardRevokeProjectApiKey(ctx context.Context, projectId string, keyId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// DashboardRevokeProjectApiKeyWithBody request with any body
+	DashboardRevokeProjectApiKeyWithBody(ctx context.Context, projectId string, keyId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	DashboardRevokeProjectApiKey(ctx context.Context, projectId string, keyId string, body DashboardRevokeProjectApiKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ArchiveDashboardProjectV1DashboardProjectsProjectIdArchivePost request
 	ArchiveDashboardProjectV1DashboardProjectsProjectIdArchivePost(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -39905,9 +41342,9 @@ type ClientInterface interface {
 	PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPost(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchWithBody request with any body
-	PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, params *PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatch(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatch(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, params *PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchParams, body PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostDashboardProjectAuthorityQuarantineAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdQuarantinePostWithBody request with any body
 	PostDashboardProjectAuthorityQuarantineAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdQuarantinePostWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -39946,9 +41383,9 @@ type ClientInterface interface {
 	GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGet(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBody request with any body
-	PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBody(ctx context.Context, projectId openapi_types.UUID, params *PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatch(ctx context.Context, projectId openapi_types.UUID, body PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatch(ctx context.Context, projectId openapi_types.UUID, params *PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchParams, body PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostWithBody request with any body
 	PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostWithBody(ctx context.Context, projectId openapi_types.UUID, grantId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -40058,9 +41495,9 @@ type ClientInterface interface {
 	ExtendDashboardProjectCostPermitV1DashboardProjectsProjectIdCostPermitsCostPermitIdExtendPost(ctx context.Context, projectId string, costPermitId openapi_types.UUID, body ExtendDashboardProjectCostPermitV1DashboardProjectsProjectIdCostPermitsCostPermitIdExtendPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchWithBody request with any body
-	PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchWithBody(ctx context.Context, projectId openapi_types.UUID, params *PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatch(ctx context.Context, projectId openapi_types.UUID, body PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatch(ctx context.Context, projectId openapi_types.UUID, params *PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchParams, body PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetProjectEvidencePrivacyV1DashboardProjectsProjectIdEvidencePrivacyGet request
 	GetProjectEvidencePrivacyV1DashboardProjectsProjectIdEvidencePrivacyGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -40176,28 +41613,30 @@ type ClientInterface interface {
 	ListDashboardProjectMcpServersV1DashboardProjectsProjectIdMcpServersGet(ctx context.Context, projectId string, params *ListDashboardProjectMcpServersV1DashboardProjectsProjectIdMcpServersGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithBody request with any body
-	CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithBody(ctx context.Context, projectId string, params *CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPost(ctx context.Context, projectId string, body CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPost(ctx context.Context, projectId string, params *CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostParams, body CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGet request
 	GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGet(ctx context.Context, projectId string, serverId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBody request with any body
-	PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBody(ctx context.Context, projectId string, serverId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBody(ctx context.Context, projectId string, serverId string, params *PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPut(ctx context.Context, projectId string, serverId string, body PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPut(ctx context.Context, projectId string, serverId string, params *PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutParams, body PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteDashboardProjectMcpServerCompatV1DashboardProjectsProjectIdMcpServersServerRefDelete request
 	DeleteDashboardProjectMcpServerCompatV1DashboardProjectsProjectIdMcpServersServerRefDelete(ctx context.Context, projectId string, serverRef string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchWithBody request with any body
-	PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchWithBody(ctx context.Context, projectId string, serverRef string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchWithBody(ctx context.Context, projectId string, serverRef string, params *PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatch(ctx context.Context, projectId string, serverRef string, body PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatch(ctx context.Context, projectId string, serverRef string, params *PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchParams, body PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePost request
-	ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePost(ctx context.Context, projectId string, serverRef string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostWithBody request with any body
+	ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostWithBody(ctx context.Context, projectId string, serverRef string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePost(ctx context.Context, projectId string, serverRef string, body ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListDashboardProjectMcpServerDecisionsV1DashboardProjectsProjectIdMcpServersServerRefDecisionsGet request
 	ListDashboardProjectMcpServerDecisionsV1DashboardProjectsProjectIdMcpServersServerRefDecisionsGet(ctx context.Context, projectId string, serverRef string, params *ListDashboardProjectMcpServerDecisionsV1DashboardProjectsProjectIdMcpServersServerRefDecisionsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -40243,9 +41682,9 @@ type ClientInterface interface {
 	ListProjectPendingChangesV1DashboardProjectsProjectIdPendingChangesGet(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostWithBody request with any body
-	ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostWithBody(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostWithBody(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePost(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, body ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePost(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostParams, body ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdRejectPostWithBody request with any body
 	RejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdRejectPostWithBody(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -40338,42 +41777,44 @@ type ClientInterface interface {
 	GetDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselineGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchWithBody request with any body
-	UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchWithBody(ctx context.Context, projectId string, params *UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatch(ctx context.Context, projectId string, body UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatch(ctx context.Context, projectId string, params *UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchParams, body UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListDashboardProjectPoliciesV1DashboardProjectsProjectIdPoliciesGet request
 	ListDashboardProjectPoliciesV1DashboardProjectsProjectIdPoliciesGet(ctx context.Context, projectId openapi_types.UUID, params *ListDashboardProjectPoliciesV1DashboardProjectsProjectIdPoliciesGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostWithBody request with any body
-	CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostWithBody(ctx context.Context, projectId openapi_types.UUID, params *CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPost(ctx context.Context, projectId openapi_types.UUID, body CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPost(ctx context.Context, projectId openapi_types.UUID, params *CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostParams, body CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithBody request with any body
-	PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithBody(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithBody(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, params *PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatch(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, body PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatch(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, params *PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchParams, body PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDelete request
-	DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDelete(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDelete(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, params *DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPut request
-	PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPut(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPut(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, params *PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePost request
-	ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePost(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithBody request with any body
+	ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithBody(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, params *ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePost(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, params *ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostParams, body ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDelete request
-	ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDelete(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDelete(ctx context.Context, projectId string, params *ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyGet request
 	GetDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchWithBody request with any body
-	UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchWithBody(ctx context.Context, projectId string, params *UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatch(ctx context.Context, projectId string, body UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatch(ctx context.Context, projectId string, params *UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchParams, body UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDashboardPolicyAuthoringCatalogV1DashboardProjectsProjectIdPolicyAuthoringCatalogGet request
 	GetDashboardPolicyAuthoringCatalogV1DashboardProjectsProjectIdPolicyAuthoringCatalogGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -40392,12 +41833,12 @@ type ClientInterface interface {
 	ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGet(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost request
-	UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost(ctx context.Context, projectId openapi_types.UUID, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost(ctx context.Context, projectId openapi_types.UUID, decisionId openapi_types.UUID, params *UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBody request with any body
-	AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBody(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBody(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, params *AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, params *AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostParams, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBody request with any body
 	DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBody(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -40582,8 +42023,10 @@ type ClientInterface interface {
 
 	PatchMcpServerV1McpServersServerRefPatch(ctx context.Context, serverRef string, params *PatchMcpServerV1McpServersServerRefPatchParams, body PatchMcpServerV1McpServersServerRefPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ArchiveMcpServerRouteV1McpServersServerRefArchivePost request
-	ArchiveMcpServerRouteV1McpServersServerRefArchivePost(ctx context.Context, serverRef string, params *ArchiveMcpServerRouteV1McpServersServerRefArchivePostParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// ArchiveMcpServerRouteV1McpServersServerRefArchivePostWithBody request with any body
+	ArchiveMcpServerRouteV1McpServersServerRefArchivePostWithBody(ctx context.Context, serverRef string, params *ArchiveMcpServerRouteV1McpServersServerRefArchivePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	ArchiveMcpServerRouteV1McpServersServerRefArchivePost(ctx context.Context, serverRef string, params *ArchiveMcpServerRouteV1McpServersServerRefArchivePostParams, body ArchiveMcpServerRouteV1McpServersServerRefArchivePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMcpServerToolContractsV1McpServersServerRefToolContractsGet request
 	GetMcpServerToolContractsV1McpServersServerRefToolContractsGet(ctx context.Context, serverRef string, params *GetMcpServerToolContractsV1McpServersServerRefToolContractsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -40611,6 +42054,9 @@ type ClientInterface interface {
 	// GetMetricsExecutionsV1MetricsExecutionsGet request
 	GetMetricsExecutionsV1MetricsExecutionsGet(ctx context.Context, params *GetMetricsExecutionsV1MetricsExecutionsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// PostUnsubscribeV1NotificationsUnsubscribePost request
+	PostUnsubscribeV1NotificationsUnsubscribePost(ctx context.Context, params *PostUnsubscribeV1NotificationsUnsubscribePostParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListPolicyOnboardingPresetsV1OnboardingPresetsGet request
 	ListPolicyOnboardingPresetsV1OnboardingPresetsGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -40630,21 +42076,27 @@ type ClientInterface interface {
 
 	PatchOrganizationEndpointV1OrganizationsOrgIdPatch(ctx context.Context, orgId string, body PatchOrganizationEndpointV1OrganizationsOrgIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGet request
+	ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGet(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDelete request
+	WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDelete(ctx context.Context, orgId string, invitationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGet request
 	ListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGet(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostWithBody request with any body
-	CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostWithBody(ctx context.Context, orgId string, params *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost(ctx context.Context, orgId string, body CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost(ctx context.Context, orgId string, params *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostParams, body CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDelete request
-	DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDelete(ctx context.Context, orgId string, userId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDelete(ctx context.Context, orgId string, userId openapi_types.UUID, params *DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchWithBody request with any body
-	PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchWithBody(ctx context.Context, orgId string, userId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchWithBody(ctx context.Context, orgId string, userId openapi_types.UUID, params *PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch(ctx context.Context, orgId string, userId openapi_types.UUID, body PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch(ctx context.Context, orgId string, userId openapi_types.UUID, params *PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchParams, body PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RevokeOrganizationMemberSessionsEndpointV1OrganizationsOrgIdMembersUserIdSessionsRevokePost request
 	RevokeOrganizationMemberSessionsEndpointV1OrganizationsOrgIdMembersUserIdSessionsRevokePost(ctx context.Context, orgId string, userId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -40653,9 +42105,9 @@ type ClientInterface interface {
 	ListOrganizationProjectsEndpointV1OrganizationsOrgIdProjectsGet(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostWithBody request with any body
-	TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostWithBody(ctx context.Context, orgId string, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostWithBody(ctx context.Context, orgId string, projectId openapi_types.UUID, params *TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPost(ctx context.Context, orgId string, projectId openapi_types.UUID, body TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPost(ctx context.Context, orgId string, projectId openapi_types.UUID, params *TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostParams, body TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListOrganizationTeamsEndpointV1OrganizationsOrgIdTeamsGet request
 	ListOrganizationTeamsEndpointV1OrganizationsOrgIdTeamsGet(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -40771,6 +42223,9 @@ type ClientInterface interface {
 
 	CloseWorkPermitByIdV1PermitsPermitIdClosePost(ctx context.Context, permitId string, params *CloseWorkPermitByIdV1PermitsPermitIdClosePostParams, body CloseWorkPermitByIdV1PermitsPermitIdClosePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ConfirmPermitByIdV1PermitsPermitIdConfirmPost request
+	ConfirmPermitByIdV1PermitsPermitIdConfirmPost(ctx context.Context, permitId string, params *ConfirmPermitByIdV1PermitsPermitIdConfirmPostParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostWithBody request with any body
 	CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostWithBody(ctx context.Context, permitId string, params *CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -40828,9 +42283,9 @@ type ClientInterface interface {
 	ListPoliciesV1PoliciesGet(ctx context.Context, params *ListPoliciesV1PoliciesGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreatePolicyV1PoliciesPostWithBody request with any body
-	CreatePolicyV1PoliciesPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreatePolicyV1PoliciesPostWithBody(ctx context.Context, params *CreatePolicyV1PoliciesPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	CreatePolicyV1PoliciesPost(ctx context.Context, body CreatePolicyV1PoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreatePolicyV1PoliciesPost(ctx context.Context, params *CreatePolicyV1PoliciesPostParams, body CreatePolicyV1PoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostWithBody request with any body
 	ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostWithBody(ctx context.Context, params *ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -40838,15 +42293,17 @@ type ClientInterface interface {
 	ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePost(ctx context.Context, params *ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostParams, body ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeletePolicyV1PoliciesPolicyIdDelete request
-	DeletePolicyV1PoliciesPolicyIdDelete(ctx context.Context, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeletePolicyV1PoliciesPolicyIdDelete(ctx context.Context, policyId openapi_types.UUID, params *DeletePolicyV1PoliciesPolicyIdDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PatchPolicyV1PoliciesPolicyIdPatchWithBody request with any body
-	PatchPolicyV1PoliciesPolicyIdPatchWithBody(ctx context.Context, policyId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchPolicyV1PoliciesPolicyIdPatchWithBody(ctx context.Context, policyId openapi_types.UUID, params *PatchPolicyV1PoliciesPolicyIdPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	PatchPolicyV1PoliciesPolicyIdPatch(ctx context.Context, policyId openapi_types.UUID, body PatchPolicyV1PoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchPolicyV1PoliciesPolicyIdPatch(ctx context.Context, policyId openapi_types.UUID, params *PatchPolicyV1PoliciesPolicyIdPatchParams, body PatchPolicyV1PoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ArchivePolicyV1PoliciesPolicyIdArchivePost request
-	ArchivePolicyV1PoliciesPolicyIdArchivePost(ctx context.Context, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// ArchivePolicyV1PoliciesPolicyIdArchivePostWithBody request with any body
+	ArchivePolicyV1PoliciesPolicyIdArchivePostWithBody(ctx context.Context, policyId openapi_types.UUID, params *ArchivePolicyV1PoliciesPolicyIdArchivePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	ArchivePolicyV1PoliciesPolicyIdArchivePost(ctx context.Context, policyId openapi_types.UUID, params *ArchivePolicyV1PoliciesPolicyIdArchivePostParams, body ArchivePolicyV1PoliciesPolicyIdArchivePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPolicyChangeImpactV1PoliciesPolicyIdChangeImpactGet request
 	GetPolicyChangeImpactV1PoliciesPolicyIdChangeImpactGet(ctx context.Context, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -40908,23 +42365,25 @@ type ClientInterface interface {
 
 	CreateProjectApiKeyV1ProjectsProjectIdApiKeysPost(ctx context.Context, projectId string, body CreateProjectApiKeyV1ProjectsProjectIdApiKeysPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePost request
-	RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePost(ctx context.Context, projectId string, keyId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostWithBody request with any body
+	RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostWithBody(ctx context.Context, projectId string, keyId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePost(ctx context.Context, projectId string, keyId string, body RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostWithBody request with any body
-	ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostWithBody(ctx context.Context, projectId openapi_types.UUID, presetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostWithBody(ctx context.Context, projectId openapi_types.UUID, presetId string, params *ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPost(ctx context.Context, projectId openapi_types.UUID, presetId string, body ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPost(ctx context.Context, projectId openapi_types.UUID, presetId string, params *ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostParams, body ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostWithBody request with any body
-	ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostWithBody(ctx context.Context, projectId openapi_types.UUID, templateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostWithBody(ctx context.Context, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPost(ctx context.Context, projectId openapi_types.UUID, templateId string, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPost(ctx context.Context, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostParams, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostWithBody request with any body
-	ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostWithBody(ctx context.Context, projectId openapi_types.UUID, templateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostWithBody(ctx context.Context, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPost(ctx context.Context, projectId openapi_types.UUID, templateId string, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPost(ctx context.Context, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostParams, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetProjectCostForecastV1ProjectsProjectIdCostForecastGet request
 	GetProjectCostForecastV1ProjectsProjectIdCostForecastGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -41013,9 +42472,9 @@ type ClientInterface interface {
 	GetProjectPolicyV1ProjectsProjectIdPolicyGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithBody request with any body
-	UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithBody(ctx context.Context, projectId string, params *UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	UpdateProjectPolicyV1ProjectsProjectIdPolicyPatch(ctx context.Context, projectId string, body UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateProjectPolicyV1ProjectsProjectIdPolicyPatch(ctx context.Context, projectId string, params *UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchParams, body UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetProjectPromptAnalyticsV1ProjectsProjectIdPromptAnalyticsGet request
 	GetProjectPromptAnalyticsV1ProjectsProjectIdPromptAnalyticsGet(ctx context.Context, projectId string, params *GetProjectPromptAnalyticsV1ProjectsProjectIdPromptAnalyticsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -41089,9 +42548,9 @@ type ClientInterface interface {
 	GetProjectVoiceComplianceConfigEndpointV1ProjectsProjectIdVoiceComplianceGet(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutWithBody request with any body
-	PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutWithBody(ctx context.Context, projectId string, params *PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePut(ctx context.Context, projectId string, body PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePut(ctx context.Context, projectId string, params *PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutParams, body PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// V1ProviderCapabilitiesV1ProvidersCapabilitiesGet request
 	V1ProviderCapabilitiesV1ProvidersCapabilitiesGet(ctx context.Context, params *V1ProviderCapabilitiesV1ProvidersCapabilitiesGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -41146,6 +42605,9 @@ type ClientInterface interface {
 
 	// V1ReadyV1ReadyGet request
 	V1ReadyV1ReadyGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// V1ReadyControlsV1ReadyControlsGet request
+	V1ReadyControlsV1ReadyControlsGet(ctx context.Context, params *V1ReadyControlsV1ReadyControlsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRequestTimelineV1RequestsRequestIdTimelineGet request
 	GetRequestTimelineV1RequestsRequestIdTimelineGet(ctx context.Context, requestId string, params *GetRequestTimelineV1RequestsRequestIdTimelineGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -41696,6 +43158,138 @@ func (c *KeelHTTPClient) SecurityPostureV1AccountSecurityGet(ctx context.Context
 	return c.send(req)
 }
 
+func (c *KeelHTTPClient) SecurityKeyCompleteV1AccountSecurityKeysCompletePostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecurityKeyCompleteV1AccountSecurityKeysCompletePostRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) SecurityKeyCompleteV1AccountSecurityKeysCompletePost(ctx context.Context, body SecurityKeyCompleteV1AccountSecurityKeysCompletePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecurityKeyCompleteV1AccountSecurityKeysCompletePostRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) SecurityKeyOptionsV1AccountSecurityKeysOptionsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecurityKeyOptionsV1AccountSecurityKeysOptionsPostRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) SecurityKeyOptionsV1AccountSecurityKeysOptionsPost(ctx context.Context, body SecurityKeyOptionsV1AccountSecurityKeysOptionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecurityKeyOptionsV1AccountSecurityKeysOptionsPostRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPost(ctx context.Context, body SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPost(ctx context.Context, body SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) SecurityKeyStatusV1AccountSecurityKeysStatusGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecurityKeyStatusV1AccountSecurityKeysStatusGetRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) SecurityKeyTouchV1AccountSecurityKeysTouchPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecurityKeyTouchV1AccountSecurityKeysTouchPostRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) SecurityKeyTouchV1AccountSecurityKeysTouchPost(ctx context.Context, body SecurityKeyTouchV1AccountSecurityKeysTouchPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecurityKeyTouchV1AccountSecurityKeysTouchPostRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
 func (c *KeelHTTPClient) BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPost(ctx context.Context, params *BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewBackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostRequest(c.Server, params)
 	if err != nil {
@@ -41722,6 +43316,30 @@ func (c *KeelHTTPClient) AdminDiagV1AdminDiagGet(ctx context.Context, params *Ad
 
 func (c *KeelHTTPClient) EmitCheckpointV1AdminEmitCheckpointPost(ctx context.Context, params *EmitCheckpointV1AdminEmitCheckpointPostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEmitCheckpointV1AdminEmitCheckpointPostRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) MarkSigningKeyCompromisedV1AdminKeysCompromisePostWithBody(ctx context.Context, params *MarkSigningKeyCompromisedV1AdminKeysCompromisePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarkSigningKeyCompromisedV1AdminKeysCompromisePostRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) MarkSigningKeyCompromisedV1AdminKeysCompromisePost(ctx context.Context, params *MarkSigningKeyCompromisedV1AdminKeysCompromisePostParams, body MarkSigningKeyCompromisedV1AdminKeysCompromisePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarkSigningKeyCompromisedV1AdminKeysCompromisePostRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -41828,6 +43446,54 @@ func (c *KeelHTTPClient) SetProjectPolicyOverrideWithAdminV1AdminProjectsProject
 	return c.send(req)
 }
 
+func (c *KeelHTTPClient) SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostWithBody(ctx context.Context, projectId openapi_types.UUID, params *SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSuspendProjectCallsV1AdminProjectsProjectIdSuspendPostRequestWithBody(c.Server, projectId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) SuspendProjectCallsV1AdminProjectsProjectIdSuspendPost(ctx context.Context, projectId openapi_types.UUID, params *SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostParams, body SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSuspendProjectCallsV1AdminProjectsProjectIdSuspendPostRequest(c.Server, projectId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostWithBody(ctx context.Context, projectId openapi_types.UUID, params *LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewLiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostRequestWithBody(c.Server, projectId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPost(ctx context.Context, projectId openapi_types.UUID, params *LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostParams, body LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewLiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostRequest(c.Server, projectId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
 func (c *KeelHTTPClient) AdminRedactV1AdminRedactPostWithBody(ctx context.Context, params *AdminRedactV1AdminRedactPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAdminRedactV1AdminRedactPostRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
@@ -41890,6 +43556,42 @@ func (c *KeelHTTPClient) ReseedAdminCredentialV1AdminReseedAdminCredentialPostWi
 
 func (c *KeelHTTPClient) ReseedAdminCredentialV1AdminReseedAdminCredentialPost(ctx context.Context, params *ReseedAdminCredentialV1AdminReseedAdminCredentialPostParams, body ReseedAdminCredentialV1AdminReseedAdminCredentialPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReseedAdminCredentialV1AdminReseedAdminCredentialPostRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) ReconcileRestoredDatabaseV1AdminRestoreReconcilePostWithBody(ctx context.Context, params *ReconcileRestoredDatabaseV1AdminRestoreReconcilePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReconcileRestoredDatabaseV1AdminRestoreReconcilePostRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) ReconcileRestoredDatabaseV1AdminRestoreReconcilePost(ctx context.Context, params *ReconcileRestoredDatabaseV1AdminRestoreReconcilePostParams, body ReconcileRestoredDatabaseV1AdminRestoreReconcilePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReconcileRestoredDatabaseV1AdminRestoreReconcilePostRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) GetRestoreStatusV1AdminRestoreStatusGet(ctx context.Context, params *GetRestoreStatusV1AdminRestoreStatusGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetRestoreStatusV1AdminRestoreStatusGetRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -42032,8 +43734,20 @@ func (c *KeelHTTPClient) CreateApiKeyV1ApiKeysPost(ctx context.Context, params *
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) RevokeApiKeyV1ApiKeysKeyIdRevokePost(ctx context.Context, keyId string, params *RevokeApiKeyV1ApiKeysKeyIdRevokePostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRevokeApiKeyV1ApiKeysKeyIdRevokePostRequest(c.Server, keyId, params)
+func (c *KeelHTTPClient) RevokeApiKeyV1ApiKeysKeyIdRevokePostWithBody(ctx context.Context, keyId string, params *RevokeApiKeyV1ApiKeysKeyIdRevokePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeApiKeyV1ApiKeysKeyIdRevokePostRequestWithBody(c.Server, keyId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) RevokeApiKeyV1ApiKeysKeyIdRevokePost(ctx context.Context, keyId string, params *RevokeApiKeyV1ApiKeysKeyIdRevokePostParams, body RevokeApiKeyV1ApiKeysKeyIdRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeApiKeyV1ApiKeysKeyIdRevokePostRequest(c.Server, keyId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -42920,8 +44634,8 @@ func (c *KeelHTTPClient) ListControlPlaneSurfaceEnforcementV1ControlPlaneProject
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutRequestWithBody(c.Server, projectId, contentType, body)
+func (c *KeelHTTPClient) UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutWithBody(ctx context.Context, projectId openapi_types.UUID, params *UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutRequestWithBody(c.Server, projectId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -42932,8 +44646,8 @@ func (c *KeelHTTPClient) UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProje
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPut(ctx context.Context, projectId openapi_types.UUID, body UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutRequest(c.Server, projectId, body)
+func (c *KeelHTTPClient) UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPut(ctx context.Context, projectId openapi_types.UUID, params *UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutParams, body UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutRequest(c.Server, projectId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -43124,8 +44838,8 @@ func (c *KeelHTTPClient) ExtendCostPermitV1CostPermitsCostPermitIdExtendPost(ctx
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostWithBody(ctx context.Context, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostRequestWithBody(c.Server, changeId, contentType, body)
+func (c *KeelHTTPClient) ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostWithBody(ctx context.Context, changeId openapi_types.UUID, params *ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostRequestWithBody(c.Server, changeId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -43136,8 +44850,8 @@ func (c *KeelHTTPClient) ApproveGlobalPendingChangeV1DashboardAdminPendingChange
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePost(ctx context.Context, changeId openapi_types.UUID, body ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostRequest(c.Server, changeId, body)
+func (c *KeelHTTPClient) ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePost(ctx context.Context, changeId openapi_types.UUID, params *ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostParams, body ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostRequest(c.Server, changeId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -43172,8 +44886,20 @@ func (c *KeelHTTPClient) RejectGlobalPendingChangeV1DashboardAdminPendingChanges
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) IssueDashboardStreamTokenV1DashboardAuthStreamTokenPost(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewIssueDashboardStreamTokenV1DashboardAuthStreamTokenPostRequest(c.Server)
+func (c *KeelHTTPClient) IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewIssueDashboardStreamTokenV1DashboardAuthStreamTokenPostRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) IssueDashboardStreamTokenV1DashboardAuthStreamTokenPost(ctx context.Context, body IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewIssueDashboardStreamTokenV1DashboardAuthStreamTokenPostRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -43246,6 +44972,102 @@ func (c *KeelHTTPClient) GetDashboardM1CustodyNarrativeV1DashboardM1CustodyNarra
 
 func (c *KeelHTTPClient) GetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGet(ctx context.Context, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGetRequest(c.Server, decisionId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) GetNotificationSettingsV1DashboardMeNotificationsGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetNotificationSettingsV1DashboardMeNotificationsGetRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) PutNotificationChoiceV1DashboardMeNotificationsPutWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutNotificationChoiceV1DashboardMeNotificationsPutRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) PutNotificationChoiceV1DashboardMeNotificationsPut(ctx context.Context, body PutNotificationChoiceV1DashboardMeNotificationsPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutNotificationChoiceV1DashboardMeNotificationsPutRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) GetRecentNotificationsV1DashboardMeNotificationsRecentGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetRecentNotificationsV1DashboardMeNotificationsRecentGetRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) PostNotificationTestV1DashboardMeNotificationsTestPost(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostNotificationTestV1DashboardMeNotificationsTestPostRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPost(ctx context.Context, invitationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostRequest(c.Server, invitationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePost(ctx context.Context, invitationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostRequest(c.Server, invitationId)
 	if err != nil {
 		return nil, err
 	}
@@ -43520,6 +45342,18 @@ func (c *KeelHTTPClient) CreateDashboardOrganizationApproverGroupMappingV1Dashbo
 	return c.send(req)
 }
 
+func (c *KeelHTTPClient) ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGet(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetRequest(c.Server, orgId, groupId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
 func (c *KeelHTTPClient) CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostWithBody(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostRequestWithBody(c.Server, orgId, groupId, contentType, body)
 	if err != nil {
@@ -43534,6 +45368,18 @@ func (c *KeelHTTPClient) CreateDashboardOrganizationApproverGroupMemberV1Dashboa
 
 func (c *KeelHTTPClient) CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPost(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, body CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostRequest(c.Server, orgId, groupId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDelete(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, memberId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteRequest(c.Server, orgId, groupId, memberId)
 	if err != nil {
 		return nil, err
 	}
@@ -43628,8 +45474,8 @@ func (c *KeelHTTPClient) ListDashboardOrganizationMembersV1DashboardOrganization
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewInviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostRequestWithBody(c.Server, orgId, contentType, body)
+func (c *KeelHTTPClient) InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostWithBody(ctx context.Context, orgId openapi_types.UUID, params *InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewInviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostRequestWithBody(c.Server, orgId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -43640,8 +45486,8 @@ func (c *KeelHTTPClient) InviteDashboardOrganizationMemberV1DashboardOrganizatio
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPost(ctx context.Context, orgId openapi_types.UUID, body InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewInviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostRequest(c.Server, orgId, body)
+func (c *KeelHTTPClient) InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPost(ctx context.Context, orgId openapi_types.UUID, params *InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostParams, body InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewInviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostRequest(c.Server, orgId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -43652,8 +45498,8 @@ func (c *KeelHTTPClient) InviteDashboardOrganizationMemberV1DashboardOrganizatio
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDelete(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteRequest(c.Server, orgId, memberId)
+func (c *KeelHTTPClient) DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDelete(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, params *DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteRequest(c.Server, orgId, memberId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -43664,8 +45510,8 @@ func (c *KeelHTTPClient) DeleteDashboardOrganizationMemberV1DashboardOrganizatio
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchWithBody(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchRequestWithBody(c.Server, orgId, memberId, contentType, body)
+func (c *KeelHTTPClient) PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchWithBody(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, params *PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchRequestWithBody(c.Server, orgId, memberId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -43676,8 +45522,8 @@ func (c *KeelHTTPClient) PatchDashboardOrganizationMemberV1DashboardOrganization
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, body PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchRequest(c.Server, orgId, memberId, body)
+func (c *KeelHTTPClient) PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, params *PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchParams, body PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchRequest(c.Server, orgId, memberId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -43736,8 +45582,8 @@ func (c *KeelHTTPClient) ListOrgPendingChangesV1DashboardOrganizationsOrgIdPendi
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostWithBody(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostRequestWithBody(c.Server, orgId, changeId, contentType, body)
+func (c *KeelHTTPClient) ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostWithBody(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostRequestWithBody(c.Server, orgId, changeId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -43748,8 +45594,8 @@ func (c *KeelHTTPClient) ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPen
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePost(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, body ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostRequest(c.Server, orgId, changeId, body)
+func (c *KeelHTTPClient) ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePost(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostParams, body ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostRequest(c.Server, orgId, changeId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -44108,8 +45954,20 @@ func (c *KeelHTTPClient) DashboardCreateProjectApiKey(ctx context.Context, proje
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) DashboardRevokeProjectApiKey(ctx context.Context, projectId string, keyId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDashboardRevokeProjectApiKeyRequest(c.Server, projectId, keyId)
+func (c *KeelHTTPClient) DashboardRevokeProjectApiKeyWithBody(ctx context.Context, projectId string, keyId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDashboardRevokeProjectApiKeyRequestWithBody(c.Server, projectId, keyId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) DashboardRevokeProjectApiKey(ctx context.Context, projectId string, keyId string, body DashboardRevokeProjectApiKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDashboardRevokeProjectApiKeyRequest(c.Server, projectId, keyId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -44432,8 +46290,8 @@ func (c *KeelHTTPClient) PostDashboardProjectAuthorityGrantAgentV1DashboardProje
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchRequestWithBody(c.Server, projectId, principalId, contentType, body)
+func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchWithBody(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, params *PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchRequestWithBody(c.Server, projectId, principalId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -44444,8 +46302,8 @@ func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentProtectionV1Dashboar
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatch(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchRequest(c.Server, projectId, principalId, body)
+func (c *KeelHTTPClient) PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatch(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, params *PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchParams, body PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchRequest(c.Server, projectId, principalId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -44624,8 +46482,8 @@ func (c *KeelHTTPClient) GetDashboardProjectEnrollmentSettingsV1DashboardProject
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequestWithBody(c.Server, projectId, contentType, body)
+func (c *KeelHTTPClient) PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBody(ctx context.Context, projectId openapi_types.UUID, params *PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequestWithBody(c.Server, projectId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -44636,8 +46494,8 @@ func (c *KeelHTTPClient) PatchDashboardProjectEnrollmentSettingsV1DashboardProje
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatch(ctx context.Context, projectId openapi_types.UUID, body PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequest(c.Server, projectId, body)
+func (c *KeelHTTPClient) PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatch(ctx context.Context, projectId openapi_types.UUID, params *PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchParams, body PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequest(c.Server, projectId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -45116,8 +46974,8 @@ func (c *KeelHTTPClient) ExtendDashboardProjectCostPermitV1DashboardProjectsProj
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchRequestWithBody(c.Server, projectId, contentType, body)
+func (c *KeelHTTPClient) PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchWithBody(ctx context.Context, projectId openapi_types.UUID, params *PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchRequestWithBody(c.Server, projectId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -45128,8 +46986,8 @@ func (c *KeelHTTPClient) PatchProjectDualControlStateV1DashboardProjectsProjectI
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatch(ctx context.Context, projectId openapi_types.UUID, body PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchRequest(c.Server, projectId, body)
+func (c *KeelHTTPClient) PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatch(ctx context.Context, projectId openapi_types.UUID, params *PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchParams, body PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchRequest(c.Server, projectId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -45632,8 +47490,8 @@ func (c *KeelHTTPClient) ListDashboardProjectMcpServersV1DashboardProjectsProjec
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostRequestWithBody(c.Server, projectId, contentType, body)
+func (c *KeelHTTPClient) CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithBody(ctx context.Context, projectId string, params *CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostRequestWithBody(c.Server, projectId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -45644,8 +47502,8 @@ func (c *KeelHTTPClient) CreateDashboardProjectMcpServerV1DashboardProjectsProje
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPost(ctx context.Context, projectId string, body CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostRequest(c.Server, projectId, body)
+func (c *KeelHTTPClient) CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPost(ctx context.Context, projectId string, params *CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostParams, body CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostRequest(c.Server, projectId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -45668,8 +47526,8 @@ func (c *KeelHTTPClient) GetDashboardUnknownToolSettingV1DashboardProjectsProjec
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBody(ctx context.Context, projectId string, serverId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequestWithBody(c.Server, projectId, serverId, contentType, body)
+func (c *KeelHTTPClient) PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBody(ctx context.Context, projectId string, serverId string, params *PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequestWithBody(c.Server, projectId, serverId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -45680,8 +47538,8 @@ func (c *KeelHTTPClient) PutDashboardUnknownToolSettingV1DashboardProjectsProjec
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPut(ctx context.Context, projectId string, serverId string, body PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequest(c.Server, projectId, serverId, body)
+func (c *KeelHTTPClient) PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPut(ctx context.Context, projectId string, serverId string, params *PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutParams, body PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequest(c.Server, projectId, serverId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -45704,8 +47562,8 @@ func (c *KeelHTTPClient) DeleteDashboardProjectMcpServerCompatV1DashboardProject
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchWithBody(ctx context.Context, projectId string, serverRef string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchRequestWithBody(c.Server, projectId, serverRef, contentType, body)
+func (c *KeelHTTPClient) PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchWithBody(ctx context.Context, projectId string, serverRef string, params *PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchRequestWithBody(c.Server, projectId, serverRef, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -45716,8 +47574,8 @@ func (c *KeelHTTPClient) PatchDashboardProjectMcpServerV1DashboardProjectsProjec
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatch(ctx context.Context, projectId string, serverRef string, body PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchRequest(c.Server, projectId, serverRef, body)
+func (c *KeelHTTPClient) PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatch(ctx context.Context, projectId string, serverRef string, params *PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchParams, body PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchRequest(c.Server, projectId, serverRef, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -45728,8 +47586,20 @@ func (c *KeelHTTPClient) PatchDashboardProjectMcpServerV1DashboardProjectsProjec
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePost(ctx context.Context, projectId string, serverRef string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostRequest(c.Server, projectId, serverRef)
+func (c *KeelHTTPClient) ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostWithBody(ctx context.Context, projectId string, serverRef string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostRequestWithBody(c.Server, projectId, serverRef, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePost(ctx context.Context, projectId string, serverRef string, body ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostRequest(c.Server, projectId, serverRef, body)
 	if err != nil {
 		return nil, err
 	}
@@ -45920,8 +47790,8 @@ func (c *KeelHTTPClient) ListProjectPendingChangesV1DashboardProjectsProjectIdPe
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostWithBody(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostRequestWithBody(c.Server, projectId, changeId, contentType, body)
+func (c *KeelHTTPClient) ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostWithBody(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostRequestWithBody(c.Server, projectId, changeId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -45932,8 +47802,8 @@ func (c *KeelHTTPClient) ApproveProjectPendingChangeV1DashboardProjectsProjectId
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePost(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, body ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostRequest(c.Server, projectId, changeId, body)
+func (c *KeelHTTPClient) ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePost(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostParams, body ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostRequest(c.Server, projectId, changeId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -46328,8 +48198,8 @@ func (c *KeelHTTPClient) GetDashboardProjectPlatformBaselineV1DashboardProjectsP
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchRequestWithBody(c.Server, projectId, contentType, body)
+func (c *KeelHTTPClient) UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchWithBody(ctx context.Context, projectId string, params *UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchRequestWithBody(c.Server, projectId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -46340,8 +48210,8 @@ func (c *KeelHTTPClient) UpdateDashboardProjectPlatformBaselineV1DashboardProjec
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatch(ctx context.Context, projectId string, body UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchRequest(c.Server, projectId, body)
+func (c *KeelHTTPClient) UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatch(ctx context.Context, projectId string, params *UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchParams, body UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchRequest(c.Server, projectId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -46364,8 +48234,8 @@ func (c *KeelHTTPClient) ListDashboardProjectPoliciesV1DashboardProjectsProjectI
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostRequestWithBody(c.Server, projectId, contentType, body)
+func (c *KeelHTTPClient) CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostWithBody(ctx context.Context, projectId openapi_types.UUID, params *CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostRequestWithBody(c.Server, projectId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -46376,8 +48246,8 @@ func (c *KeelHTTPClient) CreateDashboardProjectPolicyV1DashboardProjectsProjectI
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPost(ctx context.Context, projectId openapi_types.UUID, body CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostRequest(c.Server, projectId, body)
+func (c *KeelHTTPClient) CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPost(ctx context.Context, projectId openapi_types.UUID, params *CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostParams, body CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostRequest(c.Server, projectId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -46388,8 +48258,8 @@ func (c *KeelHTTPClient) CreateDashboardProjectPolicyV1DashboardProjectsProjectI
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithBody(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchRequestWithBody(c.Server, projectId, policyId, contentType, body)
+func (c *KeelHTTPClient) PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithBody(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, params *PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchRequestWithBody(c.Server, projectId, policyId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -46400,8 +48270,8 @@ func (c *KeelHTTPClient) PatchDashboardProjectPolicyV1DashboardProjectsProjectId
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatch(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, body PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchRequest(c.Server, projectId, policyId, body)
+func (c *KeelHTTPClient) PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatch(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, params *PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchParams, body PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchRequest(c.Server, projectId, policyId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -46412,8 +48282,8 @@ func (c *KeelHTTPClient) PatchDashboardProjectPolicyV1DashboardProjectsProjectId
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDelete(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteRequest(c.Server, projectId, policyId, principalId)
+func (c *KeelHTTPClient) DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDelete(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, params *DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteRequest(c.Server, projectId, policyId, principalId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -46424,8 +48294,8 @@ func (c *KeelHTTPClient) DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPo
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPut(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutRequest(c.Server, projectId, policyId, principalId)
+func (c *KeelHTTPClient) PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPut(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, params *PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutRequest(c.Server, projectId, policyId, principalId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -46436,8 +48306,8 @@ func (c *KeelHTTPClient) PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolic
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePost(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostRequest(c.Server, projectId, policyId)
+func (c *KeelHTTPClient) ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithBody(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, params *ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostRequestWithBody(c.Server, projectId, policyId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -46448,8 +48318,20 @@ func (c *KeelHTTPClient) ArchiveDashboardProjectPolicyV1DashboardProjectsProject
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDelete(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteRequest(c.Server, projectId)
+func (c *KeelHTTPClient) ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePost(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, params *ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostParams, body ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostRequest(c.Server, projectId, policyId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDelete(ctx context.Context, projectId string, params *ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteRequest(c.Server, projectId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -46472,8 +48354,8 @@ func (c *KeelHTTPClient) GetDashboardProjectPolicyV1DashboardProjectsProjectIdPo
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchRequestWithBody(c.Server, projectId, contentType, body)
+func (c *KeelHTTPClient) UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchWithBody(ctx context.Context, projectId string, params *UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchRequestWithBody(c.Server, projectId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -46484,8 +48366,8 @@ func (c *KeelHTTPClient) UpdateDashboardProjectPolicyV1DashboardProjectsProjectI
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatch(ctx context.Context, projectId string, body UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchRequest(c.Server, projectId, body)
+func (c *KeelHTTPClient) UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatch(ctx context.Context, projectId string, params *UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchParams, body UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchRequest(c.Server, projectId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -46568,8 +48450,8 @@ func (c *KeelHTTPClient) ListPolicySuggestionsV1DashboardProjectsProjectIdPolicy
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost(ctx context.Context, projectId openapi_types.UUID, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostRequest(c.Server, projectId, decisionId)
+func (c *KeelHTTPClient) UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost(ctx context.Context, projectId openapi_types.UUID, decisionId openapi_types.UUID, params *UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostRequest(c.Server, projectId, decisionId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -46580,8 +48462,8 @@ func (c *KeelHTTPClient) UndoPolicySuggestionV1DashboardProjectsProjectIdPolicyS
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBody(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequestWithBody(c.Server, projectId, suggestionKey, contentType, body)
+func (c *KeelHTTPClient) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBody(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, params *AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequestWithBody(c.Server, projectId, suggestionKey, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -46592,8 +48474,8 @@ func (c *KeelHTTPClient) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolic
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequest(c.Server, projectId, suggestionKey, body)
+func (c *KeelHTTPClient) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, params *AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostParams, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequest(c.Server, projectId, suggestionKey, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -47396,8 +49278,20 @@ func (c *KeelHTTPClient) PatchMcpServerV1McpServersServerRefPatch(ctx context.Co
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) ArchiveMcpServerRouteV1McpServersServerRefArchivePost(ctx context.Context, serverRef string, params *ArchiveMcpServerRouteV1McpServersServerRefArchivePostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewArchiveMcpServerRouteV1McpServersServerRefArchivePostRequest(c.Server, serverRef, params)
+func (c *KeelHTTPClient) ArchiveMcpServerRouteV1McpServersServerRefArchivePostWithBody(ctx context.Context, serverRef string, params *ArchiveMcpServerRouteV1McpServersServerRefArchivePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewArchiveMcpServerRouteV1McpServersServerRefArchivePostRequestWithBody(c.Server, serverRef, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) ArchiveMcpServerRouteV1McpServersServerRefArchivePost(ctx context.Context, serverRef string, params *ArchiveMcpServerRouteV1McpServersServerRefArchivePostParams, body ArchiveMcpServerRouteV1McpServersServerRefArchivePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewArchiveMcpServerRouteV1McpServersServerRefArchivePostRequest(c.Server, serverRef, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -47528,6 +49422,18 @@ func (c *KeelHTTPClient) GetMetricsExecutionsV1MetricsExecutionsGet(ctx context.
 	return c.send(req)
 }
 
+func (c *KeelHTTPClient) PostUnsubscribeV1NotificationsUnsubscribePost(ctx context.Context, params *PostUnsubscribeV1NotificationsUnsubscribePostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostUnsubscribeV1NotificationsUnsubscribePostRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
 func (c *KeelHTTPClient) ListPolicyOnboardingPresetsV1OnboardingPresetsGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListPolicyOnboardingPresetsV1OnboardingPresetsGetRequest(c.Server)
 	if err != nil {
@@ -47612,6 +49518,30 @@ func (c *KeelHTTPClient) PatchOrganizationEndpointV1OrganizationsOrgIdPatch(ctx 
 	return c.send(req)
 }
 
+func (c *KeelHTTPClient) ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGet(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetRequest(c.Server, orgId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDelete(ctx context.Context, orgId string, invitationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewWithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteRequest(c.Server, orgId, invitationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
 func (c *KeelHTTPClient) ListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGet(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGetRequest(c.Server, orgId)
 	if err != nil {
@@ -47624,8 +49554,8 @@ func (c *KeelHTTPClient) ListOrganizationMembersEndpointV1OrganizationsOrgIdMemb
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostRequestWithBody(c.Server, orgId, contentType, body)
+func (c *KeelHTTPClient) CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostWithBody(ctx context.Context, orgId string, params *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostRequestWithBody(c.Server, orgId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -47636,8 +49566,8 @@ func (c *KeelHTTPClient) CreateOrganizationMemberEndpointV1OrganizationsOrgIdMem
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost(ctx context.Context, orgId string, body CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostRequest(c.Server, orgId, body)
+func (c *KeelHTTPClient) CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost(ctx context.Context, orgId string, params *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostParams, body CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostRequest(c.Server, orgId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -47648,8 +49578,8 @@ func (c *KeelHTTPClient) CreateOrganizationMemberEndpointV1OrganizationsOrgIdMem
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDelete(ctx context.Context, orgId string, userId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteRequest(c.Server, orgId, userId)
+func (c *KeelHTTPClient) DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDelete(ctx context.Context, orgId string, userId openapi_types.UUID, params *DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteRequest(c.Server, orgId, userId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -47660,8 +49590,8 @@ func (c *KeelHTTPClient) DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMem
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchWithBody(ctx context.Context, orgId string, userId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchRequestWithBody(c.Server, orgId, userId, contentType, body)
+func (c *KeelHTTPClient) PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchWithBody(ctx context.Context, orgId string, userId openapi_types.UUID, params *PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchRequestWithBody(c.Server, orgId, userId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -47672,8 +49602,8 @@ func (c *KeelHTTPClient) PatchOrganizationMemberEndpointV1OrganizationsOrgIdMemb
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch(ctx context.Context, orgId string, userId openapi_types.UUID, body PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchRequest(c.Server, orgId, userId, body)
+func (c *KeelHTTPClient) PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch(ctx context.Context, orgId string, userId openapi_types.UUID, params *PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchParams, body PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchRequest(c.Server, orgId, userId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -47708,8 +49638,8 @@ func (c *KeelHTTPClient) ListOrganizationProjectsEndpointV1OrganizationsOrgIdPro
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostWithBody(ctx context.Context, orgId string, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewTransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostRequestWithBody(c.Server, orgId, projectId, contentType, body)
+func (c *KeelHTTPClient) TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostWithBody(ctx context.Context, orgId string, projectId openapi_types.UUID, params *TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostRequestWithBody(c.Server, orgId, projectId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -47720,8 +49650,8 @@ func (c *KeelHTTPClient) TransferOrganizationProjectEndpointV1OrganizationsOrgId
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPost(ctx context.Context, orgId string, projectId openapi_types.UUID, body TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewTransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostRequest(c.Server, orgId, projectId, body)
+func (c *KeelHTTPClient) TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPost(ctx context.Context, orgId string, projectId openapi_types.UUID, params *TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostParams, body TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostRequest(c.Server, orgId, projectId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -48248,6 +50178,18 @@ func (c *KeelHTTPClient) CloseWorkPermitByIdV1PermitsPermitIdClosePost(ctx conte
 	return c.send(req)
 }
 
+func (c *KeelHTTPClient) ConfirmPermitByIdV1PermitsPermitIdConfirmPost(ctx context.Context, permitId string, params *ConfirmPermitByIdV1PermitsPermitIdConfirmPostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewConfirmPermitByIdV1PermitsPermitIdConfirmPostRequest(c.Server, permitId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
 func (c *KeelHTTPClient) CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostWithBody(ctx context.Context, permitId string, params *CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostRequestWithBody(c.Server, permitId, params, contentType, body)
 	if err != nil {
@@ -48500,8 +50442,8 @@ func (c *KeelHTTPClient) ListPoliciesV1PoliciesGet(ctx context.Context, params *
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) CreatePolicyV1PoliciesPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreatePolicyV1PoliciesPostRequestWithBody(c.Server, contentType, body)
+func (c *KeelHTTPClient) CreatePolicyV1PoliciesPostWithBody(ctx context.Context, params *CreatePolicyV1PoliciesPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreatePolicyV1PoliciesPostRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -48512,8 +50454,8 @@ func (c *KeelHTTPClient) CreatePolicyV1PoliciesPostWithBody(ctx context.Context,
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) CreatePolicyV1PoliciesPost(ctx context.Context, body CreatePolicyV1PoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreatePolicyV1PoliciesPostRequest(c.Server, body)
+func (c *KeelHTTPClient) CreatePolicyV1PoliciesPost(ctx context.Context, params *CreatePolicyV1PoliciesPostParams, body CreatePolicyV1PoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreatePolicyV1PoliciesPostRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -48548,8 +50490,8 @@ func (c *KeelHTTPClient) ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAu
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) DeletePolicyV1PoliciesPolicyIdDelete(ctx context.Context, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeletePolicyV1PoliciesPolicyIdDeleteRequest(c.Server, policyId)
+func (c *KeelHTTPClient) DeletePolicyV1PoliciesPolicyIdDelete(ctx context.Context, policyId openapi_types.UUID, params *DeletePolicyV1PoliciesPolicyIdDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeletePolicyV1PoliciesPolicyIdDeleteRequest(c.Server, policyId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -48560,8 +50502,8 @@ func (c *KeelHTTPClient) DeletePolicyV1PoliciesPolicyIdDelete(ctx context.Contex
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PatchPolicyV1PoliciesPolicyIdPatchWithBody(ctx context.Context, policyId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchPolicyV1PoliciesPolicyIdPatchRequestWithBody(c.Server, policyId, contentType, body)
+func (c *KeelHTTPClient) PatchPolicyV1PoliciesPolicyIdPatchWithBody(ctx context.Context, policyId openapi_types.UUID, params *PatchPolicyV1PoliciesPolicyIdPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchPolicyV1PoliciesPolicyIdPatchRequestWithBody(c.Server, policyId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -48572,8 +50514,8 @@ func (c *KeelHTTPClient) PatchPolicyV1PoliciesPolicyIdPatchWithBody(ctx context.
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PatchPolicyV1PoliciesPolicyIdPatch(ctx context.Context, policyId openapi_types.UUID, body PatchPolicyV1PoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchPolicyV1PoliciesPolicyIdPatchRequest(c.Server, policyId, body)
+func (c *KeelHTTPClient) PatchPolicyV1PoliciesPolicyIdPatch(ctx context.Context, policyId openapi_types.UUID, params *PatchPolicyV1PoliciesPolicyIdPatchParams, body PatchPolicyV1PoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchPolicyV1PoliciesPolicyIdPatchRequest(c.Server, policyId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -48584,8 +50526,20 @@ func (c *KeelHTTPClient) PatchPolicyV1PoliciesPolicyIdPatch(ctx context.Context,
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) ArchivePolicyV1PoliciesPolicyIdArchivePost(ctx context.Context, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewArchivePolicyV1PoliciesPolicyIdArchivePostRequest(c.Server, policyId)
+func (c *KeelHTTPClient) ArchivePolicyV1PoliciesPolicyIdArchivePostWithBody(ctx context.Context, policyId openapi_types.UUID, params *ArchivePolicyV1PoliciesPolicyIdArchivePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewArchivePolicyV1PoliciesPolicyIdArchivePostRequestWithBody(c.Server, policyId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) ArchivePolicyV1PoliciesPolicyIdArchivePost(ctx context.Context, policyId openapi_types.UUID, params *ArchivePolicyV1PoliciesPolicyIdArchivePostParams, body ArchivePolicyV1PoliciesPolicyIdArchivePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewArchivePolicyV1PoliciesPolicyIdArchivePostRequest(c.Server, policyId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -48860,8 +50814,8 @@ func (c *KeelHTTPClient) CreateProjectApiKeyV1ProjectsProjectIdApiKeysPost(ctx c
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePost(ctx context.Context, projectId string, keyId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostRequest(c.Server, projectId, keyId)
+func (c *KeelHTTPClient) RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostWithBody(ctx context.Context, projectId string, keyId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostRequestWithBody(c.Server, projectId, keyId, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -48872,8 +50826,8 @@ func (c *KeelHTTPClient) RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevok
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostWithBody(ctx context.Context, projectId openapi_types.UUID, presetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostRequestWithBody(c.Server, projectId, presetId, contentType, body)
+func (c *KeelHTTPClient) RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePost(ctx context.Context, projectId string, keyId string, body RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostRequest(c.Server, projectId, keyId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -48884,8 +50838,8 @@ func (c *KeelHTTPClient) ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboarding
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPost(ctx context.Context, projectId openapi_types.UUID, presetId string, body ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostRequest(c.Server, projectId, presetId, body)
+func (c *KeelHTTPClient) ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostWithBody(ctx context.Context, projectId openapi_types.UUID, presetId string, params *ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostRequestWithBody(c.Server, projectId, presetId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -48896,8 +50850,8 @@ func (c *KeelHTTPClient) ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboarding
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostWithBody(ctx context.Context, projectId openapi_types.UUID, templateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostRequestWithBody(c.Server, projectId, templateId, contentType, body)
+func (c *KeelHTTPClient) ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPost(ctx context.Context, projectId openapi_types.UUID, presetId string, params *ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostParams, body ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostRequest(c.Server, projectId, presetId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -48908,8 +50862,8 @@ func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarte
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPost(ctx context.Context, projectId openapi_types.UUID, templateId string, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostRequest(c.Server, projectId, templateId, body)
+func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostWithBody(ctx context.Context, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostRequestWithBody(c.Server, projectId, templateId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -48920,8 +50874,8 @@ func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarte
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostWithBody(ctx context.Context, projectId openapi_types.UUID, templateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostRequestWithBody(c.Server, projectId, templateId, contentType, body)
+func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPost(ctx context.Context, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostParams, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostRequest(c.Server, projectId, templateId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -48932,8 +50886,20 @@ func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTempla
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPost(ctx context.Context, projectId openapi_types.UUID, templateId string, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostRequest(c.Server, projectId, templateId, body)
+func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostWithBody(ctx context.Context, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostRequestWithBody(c.Server, projectId, templateId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPost(ctx context.Context, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostParams, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostRequest(c.Server, projectId, templateId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -49328,8 +51294,8 @@ func (c *KeelHTTPClient) GetProjectPolicyV1ProjectsProjectIdPolicyGet(ctx contex
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateProjectPolicyV1ProjectsProjectIdPolicyPatchRequestWithBody(c.Server, projectId, contentType, body)
+func (c *KeelHTTPClient) UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithBody(ctx context.Context, projectId string, params *UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateProjectPolicyV1ProjectsProjectIdPolicyPatchRequestWithBody(c.Server, projectId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -49340,8 +51306,8 @@ func (c *KeelHTTPClient) UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithBo
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) UpdateProjectPolicyV1ProjectsProjectIdPolicyPatch(ctx context.Context, projectId string, body UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateProjectPolicyV1ProjectsProjectIdPolicyPatchRequest(c.Server, projectId, body)
+func (c *KeelHTTPClient) UpdateProjectPolicyV1ProjectsProjectIdPolicyPatch(ctx context.Context, projectId string, params *UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchParams, body UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateProjectPolicyV1ProjectsProjectIdPolicyPatchRequest(c.Server, projectId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -49664,8 +51630,8 @@ func (c *KeelHTTPClient) GetProjectVoiceComplianceConfigEndpointV1ProjectsProjec
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutWithBody(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutRequestWithBody(c.Server, projectId, contentType, body)
+func (c *KeelHTTPClient) PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutWithBody(ctx context.Context, projectId string, params *PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutRequestWithBody(c.Server, projectId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -49676,8 +51642,8 @@ func (c *KeelHTTPClient) PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoice
 	return c.send(req)
 }
 
-func (c *KeelHTTPClient) PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePut(ctx context.Context, projectId string, body PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutRequest(c.Server, projectId, body)
+func (c *KeelHTTPClient) PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePut(ctx context.Context, projectId string, params *PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutParams, body PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutRequest(c.Server, projectId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -49918,6 +51884,18 @@ func (c *KeelHTTPClient) GetPublicStatusSummaryV1PublicStatusSummaryGet(ctx cont
 
 func (c *KeelHTTPClient) V1ReadyV1ReadyGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewV1ReadyV1ReadyGetRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.send(req)
+}
+
+func (c *KeelHTTPClient) V1ReadyControlsV1ReadyControlsGet(ctx context.Context, params *V1ReadyControlsV1ReadyControlsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewV1ReadyControlsV1ReadyControlsGetRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -51521,6 +53499,233 @@ func NewSecurityPostureV1AccountSecurityGetRequest(server string) (*http.Request
 	return req, nil
 }
 
+// NewSecurityKeyCompleteV1AccountSecurityKeysCompletePostRequest calls the generic SecurityKeyCompleteV1AccountSecurityKeysCompletePost builder with application/json body
+func NewSecurityKeyCompleteV1AccountSecurityKeysCompletePostRequest(server string, body SecurityKeyCompleteV1AccountSecurityKeysCompletePostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSecurityKeyCompleteV1AccountSecurityKeysCompletePostRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewSecurityKeyCompleteV1AccountSecurityKeysCompletePostRequestWithBody generates requests for SecurityKeyCompleteV1AccountSecurityKeysCompletePost with any type of body
+func NewSecurityKeyCompleteV1AccountSecurityKeysCompletePostRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/account/security-keys/complete")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSecurityKeyOptionsV1AccountSecurityKeysOptionsPostRequest calls the generic SecurityKeyOptionsV1AccountSecurityKeysOptionsPost builder with application/json body
+func NewSecurityKeyOptionsV1AccountSecurityKeysOptionsPostRequest(server string, body SecurityKeyOptionsV1AccountSecurityKeysOptionsPostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSecurityKeyOptionsV1AccountSecurityKeysOptionsPostRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewSecurityKeyOptionsV1AccountSecurityKeysOptionsPostRequestWithBody generates requests for SecurityKeyOptionsV1AccountSecurityKeysOptionsPost with any type of body
+func NewSecurityKeyOptionsV1AccountSecurityKeysOptionsPostRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/account/security-keys/options")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostRequest calls the generic SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPost builder with application/json body
+func NewSecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostRequest(server string, body SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewSecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostRequestWithBody generates requests for SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPost with any type of body
+func NewSecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/account/security-keys/rule-change/options")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostRequest calls the generic SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPost builder with application/json body
+func NewSecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostRequest(server string, body SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewSecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostRequestWithBody generates requests for SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPost with any type of body
+func NewSecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/account/security-keys/rule-change/verify")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSecurityKeyStatusV1AccountSecurityKeysStatusGetRequest generates requests for SecurityKeyStatusV1AccountSecurityKeysStatusGet
+func NewSecurityKeyStatusV1AccountSecurityKeysStatusGetRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/account/security-keys/status")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSecurityKeyTouchV1AccountSecurityKeysTouchPostRequest calls the generic SecurityKeyTouchV1AccountSecurityKeysTouchPost builder with application/json body
+func NewSecurityKeyTouchV1AccountSecurityKeysTouchPostRequest(server string, body SecurityKeyTouchV1AccountSecurityKeysTouchPostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSecurityKeyTouchV1AccountSecurityKeysTouchPostRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewSecurityKeyTouchV1AccountSecurityKeysTouchPostRequestWithBody generates requests for SecurityKeyTouchV1AccountSecurityKeysTouchPost with any type of body
+func NewSecurityKeyTouchV1AccountSecurityKeysTouchPostRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/account/security-keys/touch")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewBackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostRequest generates requests for BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPost
 func NewBackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostRequest(server string, params *BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostParams) (*http.Request, error) {
 	var err error
@@ -51655,6 +53860,61 @@ func NewEmitCheckpointV1AdminEmitCheckpointPostRequest(server string, params *Em
 	if err != nil {
 		return nil, err
 	}
+
+	if params != nil {
+
+		if params.XAPIKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-API-Key", *params.XAPIKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-API-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewMarkSigningKeyCompromisedV1AdminKeysCompromisePostRequest calls the generic MarkSigningKeyCompromisedV1AdminKeysCompromisePost builder with application/json body
+func NewMarkSigningKeyCompromisedV1AdminKeysCompromisePostRequest(server string, params *MarkSigningKeyCompromisedV1AdminKeysCompromisePostParams, body MarkSigningKeyCompromisedV1AdminKeysCompromisePostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarkSigningKeyCompromisedV1AdminKeysCompromisePostRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewMarkSigningKeyCompromisedV1AdminKeysCompromisePostRequestWithBody generates requests for MarkSigningKeyCompromisedV1AdminKeysCompromisePost with any type of body
+func NewMarkSigningKeyCompromisedV1AdminKeysCompromisePostRequestWithBody(server string, params *MarkSigningKeyCompromisedV1AdminKeysCompromisePostParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/admin/keys/compromise")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	if params != nil {
 
@@ -51922,6 +54182,130 @@ func NewSetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatchRequ
 	return req, nil
 }
 
+// NewSuspendProjectCallsV1AdminProjectsProjectIdSuspendPostRequest calls the generic SuspendProjectCallsV1AdminProjectsProjectIdSuspendPost builder with application/json body
+func NewSuspendProjectCallsV1AdminProjectsProjectIdSuspendPostRequest(server string, projectId openapi_types.UUID, params *SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostParams, body SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSuspendProjectCallsV1AdminProjectsProjectIdSuspendPostRequestWithBody(server, projectId, params, "application/json", bodyReader)
+}
+
+// NewSuspendProjectCallsV1AdminProjectsProjectIdSuspendPostRequestWithBody generates requests for SuspendProjectCallsV1AdminProjectsProjectIdSuspendPost with any type of body
+func NewSuspendProjectCallsV1AdminProjectsProjectIdSuspendPostRequestWithBody(server string, projectId openapi_types.UUID, params *SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/admin/projects/%s/suspend", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XAPIKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-API-Key", *params.XAPIKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-API-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewLiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostRequest calls the generic LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPost builder with application/json body
+func NewLiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostRequest(server string, projectId openapi_types.UUID, params *LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostParams, body LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewLiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostRequestWithBody(server, projectId, params, "application/json", bodyReader)
+}
+
+// NewLiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostRequestWithBody generates requests for LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPost with any type of body
+func NewLiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostRequestWithBody(server string, projectId openapi_types.UUID, params *LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/admin/projects/%s/suspend/lift", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XAPIKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-API-Key", *params.XAPIKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-API-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewAdminRedactV1AdminRedactPostRequest calls the generic AdminRedactV1AdminRedactPost builder with application/json body
 func NewAdminRedactV1AdminRedactPostRequest(server string, params *AdminRedactV1AdminRedactPostParams, body AdminRedactV1AdminRedactPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -52068,6 +54452,103 @@ func NewReseedAdminCredentialV1AdminReseedAdminCredentialPostRequestWithBody(ser
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XAPIKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-API-Key", *params.XAPIKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-API-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewReconcileRestoredDatabaseV1AdminRestoreReconcilePostRequest calls the generic ReconcileRestoredDatabaseV1AdminRestoreReconcilePost builder with application/json body
+func NewReconcileRestoredDatabaseV1AdminRestoreReconcilePostRequest(server string, params *ReconcileRestoredDatabaseV1AdminRestoreReconcilePostParams, body ReconcileRestoredDatabaseV1AdminRestoreReconcilePostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReconcileRestoredDatabaseV1AdminRestoreReconcilePostRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewReconcileRestoredDatabaseV1AdminRestoreReconcilePostRequestWithBody generates requests for ReconcileRestoredDatabaseV1AdminRestoreReconcilePost with any type of body
+func NewReconcileRestoredDatabaseV1AdminRestoreReconcilePostRequestWithBody(server string, params *ReconcileRestoredDatabaseV1AdminRestoreReconcilePostParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/admin/restore/reconcile")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XAPIKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-API-Key", *params.XAPIKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-API-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetRestoreStatusV1AdminRestoreStatusGetRequest generates requests for GetRestoreStatusV1AdminRestoreStatusGet
+func NewGetRestoreStatusV1AdminRestoreStatusGetRequest(server string, params *GetRestoreStatusV1AdminRestoreStatusGetParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/admin/restore/status")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	if params != nil {
 
@@ -52500,8 +54981,19 @@ func NewCreateApiKeyV1ApiKeysPostRequestWithBody(server string, params *CreateAp
 	return req, nil
 }
 
-// NewRevokeApiKeyV1ApiKeysKeyIdRevokePostRequest generates requests for RevokeApiKeyV1ApiKeysKeyIdRevokePost
-func NewRevokeApiKeyV1ApiKeysKeyIdRevokePostRequest(server string, keyId string, params *RevokeApiKeyV1ApiKeysKeyIdRevokePostParams) (*http.Request, error) {
+// NewRevokeApiKeyV1ApiKeysKeyIdRevokePostRequest calls the generic RevokeApiKeyV1ApiKeysKeyIdRevokePost builder with application/json body
+func NewRevokeApiKeyV1ApiKeysKeyIdRevokePostRequest(server string, keyId string, params *RevokeApiKeyV1ApiKeysKeyIdRevokePostParams, body RevokeApiKeyV1ApiKeysKeyIdRevokePostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRevokeApiKeyV1ApiKeysKeyIdRevokePostRequestWithBody(server, keyId, params, "application/json", bodyReader)
+}
+
+// NewRevokeApiKeyV1ApiKeysKeyIdRevokePostRequestWithBody generates requests for RevokeApiKeyV1ApiKeysKeyIdRevokePost with any type of body
+func NewRevokeApiKeyV1ApiKeysKeyIdRevokePostRequestWithBody(server string, keyId string, params *RevokeApiKeyV1ApiKeysKeyIdRevokePostParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -52526,10 +55018,12 @@ func NewRevokeApiKeyV1ApiKeysKeyIdRevokePostRequest(server string, keyId string,
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	if params != nil {
 
@@ -55002,18 +57496,18 @@ func NewListControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurface
 }
 
 // NewUpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutRequest calls the generic UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPut builder with application/json body
-func NewUpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutRequest(server string, projectId openapi_types.UUID, body UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutJSONRequestBody) (*http.Request, error) {
+func NewUpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutRequest(server string, projectId openapi_types.UUID, params *UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutParams, body UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutRequestWithBody(server, projectId, "application/json", bodyReader)
+	return NewUpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutRequestWithBody(server, projectId, params, "application/json", bodyReader)
 }
 
 // NewUpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutRequestWithBody generates requests for UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPut with any type of body
-func NewUpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutRequestWithBody(server string, projectId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewUpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutRequestWithBody(server string, projectId openapi_types.UUID, params *UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -55044,6 +57538,21 @@ func NewUpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfa
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -55666,18 +58175,18 @@ func NewExtendCostPermitV1CostPermitsCostPermitIdExtendPostRequestWithBody(serve
 }
 
 // NewApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostRequest calls the generic ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePost builder with application/json body
-func NewApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostRequest(server string, changeId openapi_types.UUID, body ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostJSONRequestBody) (*http.Request, error) {
+func NewApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostRequest(server string, changeId openapi_types.UUID, params *ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostParams, body ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostRequestWithBody(server, changeId, "application/json", bodyReader)
+	return NewApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostRequestWithBody(server, changeId, params, "application/json", bodyReader)
 }
 
 // NewApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostRequestWithBody generates requests for ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePost with any type of body
-func NewApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostRequestWithBody(server string, changeId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostRequestWithBody(server string, changeId openapi_types.UUID, params *ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -55708,6 +58217,21 @@ func NewApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApproveP
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -55759,8 +58283,19 @@ func NewRejectGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdRejectPos
 	return req, nil
 }
 
-// NewIssueDashboardStreamTokenV1DashboardAuthStreamTokenPostRequest generates requests for IssueDashboardStreamTokenV1DashboardAuthStreamTokenPost
-func NewIssueDashboardStreamTokenV1DashboardAuthStreamTokenPostRequest(server string) (*http.Request, error) {
+// NewIssueDashboardStreamTokenV1DashboardAuthStreamTokenPostRequest calls the generic IssueDashboardStreamTokenV1DashboardAuthStreamTokenPost builder with application/json body
+func NewIssueDashboardStreamTokenV1DashboardAuthStreamTokenPostRequest(server string, body IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewIssueDashboardStreamTokenV1DashboardAuthStreamTokenPostRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewIssueDashboardStreamTokenV1DashboardAuthStreamTokenPostRequestWithBody generates requests for IssueDashboardStreamTokenV1DashboardAuthStreamTokenPost with any type of body
+func NewIssueDashboardStreamTokenV1DashboardAuthStreamTokenPostRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -55778,10 +58313,12 @@ func NewIssueDashboardStreamTokenV1DashboardAuthStreamTokenPostRequest(server st
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -55999,6 +58536,222 @@ func NewGetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGetRequest(serve
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetNotificationSettingsV1DashboardMeNotificationsGetRequest generates requests for GetNotificationSettingsV1DashboardMeNotificationsGet
+func NewGetNotificationSettingsV1DashboardMeNotificationsGetRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/me/notifications")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPutNotificationChoiceV1DashboardMeNotificationsPutRequest calls the generic PutNotificationChoiceV1DashboardMeNotificationsPut builder with application/json body
+func NewPutNotificationChoiceV1DashboardMeNotificationsPutRequest(server string, body PutNotificationChoiceV1DashboardMeNotificationsPutJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPutNotificationChoiceV1DashboardMeNotificationsPutRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPutNotificationChoiceV1DashboardMeNotificationsPutRequestWithBody generates requests for PutNotificationChoiceV1DashboardMeNotificationsPut with any type of body
+func NewPutNotificationChoiceV1DashboardMeNotificationsPutRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/me/notifications")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetRecentNotificationsV1DashboardMeNotificationsRecentGetRequest generates requests for GetRecentNotificationsV1DashboardMeNotificationsRecentGet
+func NewGetRecentNotificationsV1DashboardMeNotificationsRecentGetRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/me/notifications/recent")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPostNotificationTestV1DashboardMeNotificationsTestPostRequest generates requests for PostNotificationTestV1DashboardMeNotificationsTestPost
+func NewPostNotificationTestV1DashboardMeNotificationsTestPostRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/me/notifications/test")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetRequest generates requests for ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGet
+func NewListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/me/organization-invitations")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostRequest generates requests for AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPost
+func NewAcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostRequest(server string, invitationId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "invitation_id", invitationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/me/organization-invitations/%s/accept", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostRequest generates requests for DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePost
+func NewDeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostRequest(server string, invitationId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "invitation_id", invitationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/me/organization-invitations/%s/decline", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -57162,6 +59915,47 @@ func NewCreateDashboardOrganizationApproverGroupMappingV1DashboardOrganizationsO
 	return req, nil
 }
 
+// NewListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetRequest generates requests for ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGet
+func NewListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetRequest(server string, orgId openapi_types.UUID, groupId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "group_id", groupId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/organizations/%s/approver-groups/%s/members", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewCreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostRequest calls the generic CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPost builder with application/json body
 func NewCreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostRequest(server string, orgId openapi_types.UUID, groupId openapi_types.UUID, body CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -57212,6 +60006,54 @@ func NewCreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOr
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteRequest generates requests for DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDelete
+func NewDeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteRequest(server string, orgId openapi_types.UUID, groupId openapi_types.UUID, memberId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "group_id", groupId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "member_id", memberId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboard/organizations/%s/approver-groups/%s/members/%s", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -57420,18 +60262,18 @@ func NewListDashboardOrganizationMembersV1DashboardOrganizationsOrgIdMembersGetR
 }
 
 // NewInviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostRequest calls the generic InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPost builder with application/json body
-func NewInviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostRequest(server string, orgId openapi_types.UUID, body InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostJSONRequestBody) (*http.Request, error) {
+func NewInviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostRequest(server string, orgId openapi_types.UUID, params *InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostParams, body InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewInviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostRequestWithBody(server, orgId, "application/json", bodyReader)
+	return NewInviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostRequestWithBody(server, orgId, params, "application/json", bodyReader)
 }
 
 // NewInviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostRequestWithBody generates requests for InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPost with any type of body
-func NewInviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostRequestWithBody(server string, orgId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewInviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostRequestWithBody(server string, orgId openapi_types.UUID, params *InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -57463,11 +60305,26 @@ func NewInviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInv
 
 	req.Header.Add("Content-Type", contentType)
 
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
 // NewDeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteRequest generates requests for DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDelete
-func NewDeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteRequest(server string, orgId openapi_types.UUID, memberId openapi_types.UUID) (*http.Request, error) {
+func NewDeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteRequest(server string, orgId openapi_types.UUID, memberId openapi_types.UUID, params *DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -57499,6 +60356,33 @@ func NewDeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMem
 		return nil, err
 	}
 
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IncludeKeyReview != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_key_review", *params.IncludeKeyReview, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
@@ -57508,18 +60392,18 @@ func NewDeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMem
 }
 
 // NewPatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchRequest calls the generic PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch builder with application/json body
-func NewPatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchRequest(server string, orgId openapi_types.UUID, memberId openapi_types.UUID, body PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchJSONRequestBody) (*http.Request, error) {
+func NewPatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchRequest(server string, orgId openapi_types.UUID, memberId openapi_types.UUID, params *PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchParams, body PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchRequestWithBody(server, orgId, memberId, "application/json", bodyReader)
+	return NewPatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchRequestWithBody(server, orgId, memberId, params, "application/json", bodyReader)
 }
 
 // NewPatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchRequestWithBody generates requests for PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch with any type of body
-func NewPatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchRequestWithBody(server string, orgId openapi_types.UUID, memberId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewPatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchRequestWithBody(server string, orgId openapi_types.UUID, memberId openapi_types.UUID, params *PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -57557,6 +60441,21 @@ func NewPatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemb
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -57771,18 +60670,18 @@ func NewListOrgPendingChangesV1DashboardOrganizationsOrgIdPendingChangesGetReque
 }
 
 // NewApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostRequest calls the generic ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePost builder with application/json body
-func NewApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostRequest(server string, orgId openapi_types.UUID, changeId openapi_types.UUID, body ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostJSONRequestBody) (*http.Request, error) {
+func NewApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostRequest(server string, orgId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostParams, body ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostRequestWithBody(server, orgId, changeId, "application/json", bodyReader)
+	return NewApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostRequestWithBody(server, orgId, changeId, params, "application/json", bodyReader)
 }
 
 // NewApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostRequestWithBody generates requests for ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePost with any type of body
-func NewApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostRequestWithBody(server string, orgId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostRequestWithBody(server string, orgId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -57820,6 +60719,21 @@ func NewApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChange
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -58796,8 +61710,19 @@ func NewDashboardCreateProjectApiKeyRequestWithBody(server string, projectId str
 	return req, nil
 }
 
-// NewDashboardRevokeProjectApiKeyRequest generates requests for DashboardRevokeProjectApiKey
-func NewDashboardRevokeProjectApiKeyRequest(server string, projectId string, keyId string) (*http.Request, error) {
+// NewDashboardRevokeProjectApiKeyRequest calls the generic DashboardRevokeProjectApiKey builder with application/json body
+func NewDashboardRevokeProjectApiKeyRequest(server string, projectId string, keyId string, body DashboardRevokeProjectApiKeyJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDashboardRevokeProjectApiKeyRequestWithBody(server, projectId, keyId, "application/json", bodyReader)
+}
+
+// NewDashboardRevokeProjectApiKeyRequestWithBody generates requests for DashboardRevokeProjectApiKey with any type of body
+func NewDashboardRevokeProjectApiKeyRequestWithBody(server string, projectId string, keyId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -58829,10 +61754,12 @@ func NewDashboardRevokeProjectApiKeyRequest(server string, projectId string, key
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -59701,18 +62628,18 @@ func NewPostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAutho
 }
 
 // NewPatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchRequest calls the generic PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatch builder with application/json body
-func NewPatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchRequest(server string, projectId openapi_types.UUID, principalId openapi_types.UUID, body PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchJSONRequestBody) (*http.Request, error) {
+func NewPatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchRequest(server string, projectId openapi_types.UUID, principalId openapi_types.UUID, params *PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchParams, body PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchRequestWithBody(server, projectId, principalId, "application/json", bodyReader)
+	return NewPatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchRequestWithBody(server, projectId, principalId, params, "application/json", bodyReader)
 }
 
 // NewPatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchRequestWithBody generates requests for PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatch with any type of body
-func NewPatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchRequestWithBody(server string, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewPatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchRequestWithBody(server string, projectId openapi_types.UUID, principalId openapi_types.UUID, params *PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -59750,6 +62677,21 @@ func NewPatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectI
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -60167,18 +63109,18 @@ func NewGetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthori
 }
 
 // NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequest calls the generic PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatch builder with application/json body
-func NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequest(server string, projectId openapi_types.UUID, body PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchJSONRequestBody) (*http.Request, error) {
+func NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequest(server string, projectId openapi_types.UUID, params *PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchParams, body PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequestWithBody(server, projectId, "application/json", bodyReader)
+	return NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequestWithBody(server, projectId, params, "application/json", bodyReader)
 }
 
 // NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequestWithBody generates requests for PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatch with any type of body
-func NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequestWithBody(server string, projectId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchRequestWithBody(server string, projectId openapi_types.UUID, params *PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -60209,6 +63151,21 @@ func NewPatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAutho
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -61588,18 +64545,18 @@ func NewExtendDashboardProjectCostPermitV1DashboardProjectsProjectIdCostPermitsC
 }
 
 // NewPatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchRequest calls the generic PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatch builder with application/json body
-func NewPatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchRequest(server string, projectId openapi_types.UUID, body PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchJSONRequestBody) (*http.Request, error) {
+func NewPatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchRequest(server string, projectId openapi_types.UUID, params *PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchParams, body PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchRequestWithBody(server, projectId, "application/json", bodyReader)
+	return NewPatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchRequestWithBody(server, projectId, params, "application/json", bodyReader)
 }
 
 // NewPatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchRequestWithBody generates requests for PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatch with any type of body
-func NewPatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchRequestWithBody(server string, projectId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewPatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchRequestWithBody(server string, projectId openapi_types.UUID, params *PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -61630,6 +64587,21 @@ func NewPatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatch
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -63155,18 +66127,18 @@ func NewListDashboardProjectMcpServersV1DashboardProjectsProjectIdMcpServersGetR
 }
 
 // NewCreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostRequest calls the generic CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPost builder with application/json body
-func NewCreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostRequest(server string, projectId string, body CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostJSONRequestBody) (*http.Request, error) {
+func NewCreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostRequest(server string, projectId string, params *CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostParams, body CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewCreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostRequestWithBody(server, projectId, "application/json", bodyReader)
+	return NewCreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostRequestWithBody(server, projectId, params, "application/json", bodyReader)
 }
 
 // NewCreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostRequestWithBody generates requests for CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPost with any type of body
-func NewCreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostRequestWithBody(server string, projectId string, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostRequestWithBody(server string, projectId string, params *CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -63197,6 +66169,21 @@ func NewCreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPos
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -63243,18 +66230,18 @@ func NewGetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServ
 }
 
 // NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequest calls the generic PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPut builder with application/json body
-func NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequest(server string, projectId string, serverId string, body PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutJSONRequestBody) (*http.Request, error) {
+func NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequest(server string, projectId string, serverId string, params *PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutParams, body PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequestWithBody(server, projectId, serverId, "application/json", bodyReader)
+	return NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequestWithBody(server, projectId, serverId, params, "application/json", bodyReader)
 }
 
 // NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequestWithBody generates requests for PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPut with any type of body
-func NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequestWithBody(server string, projectId string, serverId string, contentType string, body io.Reader) (*http.Request, error) {
+func NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutRequestWithBody(server string, projectId string, serverId string, params *PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -63292,6 +66279,21 @@ func NewPutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServ
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -63338,18 +66340,18 @@ func NewDeleteDashboardProjectMcpServerCompatV1DashboardProjectsProjectIdMcpServ
 }
 
 // NewPatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchRequest calls the generic PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatch builder with application/json body
-func NewPatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchRequest(server string, projectId string, serverRef string, body PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchJSONRequestBody) (*http.Request, error) {
+func NewPatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchRequest(server string, projectId string, serverRef string, params *PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchParams, body PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchRequestWithBody(server, projectId, serverRef, "application/json", bodyReader)
+	return NewPatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchRequestWithBody(server, projectId, serverRef, params, "application/json", bodyReader)
 }
 
 // NewPatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchRequestWithBody generates requests for PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatch with any type of body
-func NewPatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchRequestWithBody(server string, projectId string, serverRef string, contentType string, body io.Reader) (*http.Request, error) {
+func NewPatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchRequestWithBody(server string, projectId string, serverRef string, params *PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -63388,11 +66390,37 @@ func NewPatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServ
 
 	req.Header.Add("Content-Type", contentType)
 
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
-// NewArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostRequest generates requests for ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePost
-func NewArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostRequest(server string, projectId string, serverRef string) (*http.Request, error) {
+// NewArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostRequest calls the generic ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePost builder with application/json body
+func NewArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostRequest(server string, projectId string, serverRef string, body ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostRequestWithBody(server, projectId, serverRef, "application/json", bodyReader)
+}
+
+// NewArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostRequestWithBody generates requests for ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePost with any type of body
+func NewArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostRequestWithBody(server string, projectId string, serverRef string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -63424,10 +66452,12 @@ func NewArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersSe
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -64153,18 +67183,18 @@ func NewListProjectPendingChangesV1DashboardProjectsProjectIdPendingChangesGetRe
 }
 
 // NewApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostRequest calls the generic ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePost builder with application/json body
-func NewApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostRequest(server string, projectId openapi_types.UUID, changeId openapi_types.UUID, body ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostJSONRequestBody) (*http.Request, error) {
+func NewApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostRequest(server string, projectId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostParams, body ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostRequestWithBody(server, projectId, changeId, "application/json", bodyReader)
+	return NewApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostRequestWithBody(server, projectId, changeId, params, "application/json", bodyReader)
 }
 
 // NewApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostRequestWithBody generates requests for ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePost with any type of body
-func NewApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostRequestWithBody(server string, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostRequestWithBody(server string, projectId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -64202,6 +67232,21 @@ func NewApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesCha
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -65013,6 +68058,18 @@ func NewListDashboardProjectPermitsV1DashboardProjectsProjectIdPermitsGetRequest
 		if params.AgentBucket != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "agent_bucket", *params.AgentBucket, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Mode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "mode", *params.Mode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -65972,18 +69029,18 @@ func NewGetDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformB
 }
 
 // NewUpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchRequest calls the generic UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatch builder with application/json body
-func NewUpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchRequest(server string, projectId string, body UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchJSONRequestBody) (*http.Request, error) {
+func NewUpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchRequest(server string, projectId string, params *UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchParams, body UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchRequestWithBody(server, projectId, "application/json", bodyReader)
+	return NewUpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchRequestWithBody(server, projectId, params, "application/json", bodyReader)
 }
 
 // NewUpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchRequestWithBody generates requests for UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatch with any type of body
-func NewUpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchRequestWithBody(server string, projectId string, contentType string, body io.Reader) (*http.Request, error) {
+func NewUpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchRequestWithBody(server string, projectId string, params *UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -66014,6 +69071,21 @@ func NewUpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatfo
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -66080,18 +69152,18 @@ func NewListDashboardProjectPoliciesV1DashboardProjectsProjectIdPoliciesGetReque
 }
 
 // NewCreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostRequest calls the generic CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPost builder with application/json body
-func NewCreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostRequest(server string, projectId openapi_types.UUID, body CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostJSONRequestBody) (*http.Request, error) {
+func NewCreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostRequest(server string, projectId openapi_types.UUID, params *CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostParams, body CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewCreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostRequestWithBody(server, projectId, "application/json", bodyReader)
+	return NewCreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostRequestWithBody(server, projectId, params, "application/json", bodyReader)
 }
 
 // NewCreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostRequestWithBody generates requests for CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPost with any type of body
-func NewCreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostRequestWithBody(server string, projectId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostRequestWithBody(server string, projectId openapi_types.UUID, params *CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -66123,22 +69195,37 @@ func NewCreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostRequ
 
 	req.Header.Add("Content-Type", contentType)
 
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
 // NewPatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchRequest calls the generic PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatch builder with application/json body
-func NewPatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchRequest(server string, projectId openapi_types.UUID, policyId openapi_types.UUID, body PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchJSONRequestBody) (*http.Request, error) {
+func NewPatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchRequest(server string, projectId openapi_types.UUID, policyId openapi_types.UUID, params *PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchParams, body PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchRequestWithBody(server, projectId, policyId, "application/json", bodyReader)
+	return NewPatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchRequestWithBody(server, projectId, policyId, params, "application/json", bodyReader)
 }
 
 // NewPatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchRequestWithBody generates requests for PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatch with any type of body
-func NewPatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchRequestWithBody(server string, projectId openapi_types.UUID, policyId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewPatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchRequestWithBody(server string, projectId openapi_types.UUID, policyId openapi_types.UUID, params *PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -66177,11 +69264,26 @@ func NewPatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdP
 
 	req.Header.Add("Content-Type", contentType)
 
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
 // NewDeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteRequest generates requests for DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDelete
-func NewDeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteRequest(server string, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID) (*http.Request, error) {
+func NewDeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteRequest(server string, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, params *DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -66225,11 +69327,26 @@ func NewDeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrinc
 		return nil, err
 	}
 
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
 // NewPutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutRequest generates requests for PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPut
-func NewPutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutRequest(server string, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID) (*http.Request, error) {
+func NewPutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutRequest(server string, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, params *PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -66273,11 +69390,37 @@ func NewPutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipa
 		return nil, err
 	}
 
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
-// NewArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostRequest generates requests for ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePost
-func NewArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostRequest(server string, projectId openapi_types.UUID, policyId openapi_types.UUID) (*http.Request, error) {
+// NewArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostRequest calls the generic ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePost builder with application/json body
+func NewArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostRequest(server string, projectId openapi_types.UUID, policyId openapi_types.UUID, params *ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostParams, body ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostRequestWithBody(server, projectId, policyId, params, "application/json", bodyReader)
+}
+
+// NewArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostRequestWithBody generates requests for ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePost with any type of body
+func NewArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostRequestWithBody(server string, projectId openapi_types.UUID, policyId openapi_types.UUID, params *ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -66309,16 +69452,33 @@ func NewArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyI
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
 	}
 
 	return req, nil
 }
 
 // NewClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteRequest generates requests for ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDelete
-func NewClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteRequest(server string, projectId string) (*http.Request, error) {
+func NewClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteRequest(server string, projectId string, params *ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -66346,6 +69506,21 @@ func NewClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteReque
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
 	}
 
 	return req, nil
@@ -66386,18 +69561,18 @@ func NewGetDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyGetRequest(se
 }
 
 // NewUpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchRequest calls the generic UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatch builder with application/json body
-func NewUpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchRequest(server string, projectId string, body UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchJSONRequestBody) (*http.Request, error) {
+func NewUpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchRequest(server string, projectId string, params *UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchParams, body UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchRequestWithBody(server, projectId, "application/json", bodyReader)
+	return NewUpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchRequestWithBody(server, projectId, params, "application/json", bodyReader)
 }
 
 // NewUpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchRequestWithBody generates requests for UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatch with any type of body
-func NewUpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchRequestWithBody(server string, projectId string, contentType string, body io.Reader) (*http.Request, error) {
+func NewUpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchRequestWithBody(server string, projectId string, params *UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -66428,6 +69603,21 @@ func NewUpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchReque
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -66595,7 +69785,7 @@ func NewListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetReq
 }
 
 // NewUndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostRequest generates requests for UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost
-func NewUndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostRequest(server string, projectId openapi_types.UUID, decisionId openapi_types.UUID) (*http.Request, error) {
+func NewUndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostRequest(server string, projectId openapi_types.UUID, decisionId openapi_types.UUID, params *UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -66632,22 +69822,37 @@ func NewUndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisio
 		return nil, err
 	}
 
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
 // NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequest calls the generic AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost builder with application/json body
-func NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequest(server string, projectId openapi_types.UUID, suggestionKey string, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody) (*http.Request, error) {
+func NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequest(server string, projectId openapi_types.UUID, suggestionKey string, params *AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostParams, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequestWithBody(server, projectId, suggestionKey, "application/json", bodyReader)
+	return NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequestWithBody(server, projectId, suggestionKey, params, "application/json", bodyReader)
 }
 
 // NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequestWithBody generates requests for AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost with any type of body
-func NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequestWithBody(server string, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader) (*http.Request, error) {
+func NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostRequestWithBody(server string, projectId openapi_types.UUID, suggestionKey string, params *AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -66685,6 +69890,21 @@ func NewAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSugge
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -69440,8 +72660,19 @@ func NewPatchMcpServerV1McpServersServerRefPatchRequestWithBody(server string, s
 	return req, nil
 }
 
-// NewArchiveMcpServerRouteV1McpServersServerRefArchivePostRequest generates requests for ArchiveMcpServerRouteV1McpServersServerRefArchivePost
-func NewArchiveMcpServerRouteV1McpServersServerRefArchivePostRequest(server string, serverRef string, params *ArchiveMcpServerRouteV1McpServersServerRefArchivePostParams) (*http.Request, error) {
+// NewArchiveMcpServerRouteV1McpServersServerRefArchivePostRequest calls the generic ArchiveMcpServerRouteV1McpServersServerRefArchivePost builder with application/json body
+func NewArchiveMcpServerRouteV1McpServersServerRefArchivePostRequest(server string, serverRef string, params *ArchiveMcpServerRouteV1McpServersServerRefArchivePostParams, body ArchiveMcpServerRouteV1McpServersServerRefArchivePostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewArchiveMcpServerRouteV1McpServersServerRefArchivePostRequestWithBody(server, serverRef, params, "application/json", bodyReader)
+}
+
+// NewArchiveMcpServerRouteV1McpServersServerRefArchivePostRequestWithBody generates requests for ArchiveMcpServerRouteV1McpServersServerRefArchivePost with any type of body
+func NewArchiveMcpServerRouteV1McpServersServerRefArchivePostRequestWithBody(server string, serverRef string, params *ArchiveMcpServerRouteV1McpServersServerRefArchivePostParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -69466,10 +72697,12 @@ func NewArchiveMcpServerRouteV1McpServersServerRefArchivePostRequest(server stri
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	if params != nil {
 
@@ -69851,6 +73084,56 @@ func NewGetMetricsExecutionsV1MetricsExecutionsGetRequest(server string, params 
 	return req, nil
 }
 
+// NewPostUnsubscribeV1NotificationsUnsubscribePostRequest generates requests for PostUnsubscribeV1NotificationsUnsubscribePost
+func NewPostUnsubscribeV1NotificationsUnsubscribePostRequest(server string, params *PostUnsubscribeV1NotificationsUnsubscribePostParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/notifications/unsubscribe")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "token", params.Token, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListPolicyOnboardingPresetsV1OnboardingPresetsGetRequest generates requests for ListPolicyOnboardingPresetsV1OnboardingPresetsGet
 func NewListPolicyOnboardingPresetsV1OnboardingPresetsGetRequest(server string) (*http.Request, error) {
 	var err error
@@ -70033,6 +73316,81 @@ func NewPatchOrganizationEndpointV1OrganizationsOrgIdPatchRequestWithBody(server
 	return req, nil
 }
 
+// NewListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetRequest generates requests for ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGet
+func NewListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetRequest(server string, orgId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/organizations/%s/invitations", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewWithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteRequest generates requests for WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDelete
+func NewWithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteRequest(server string, orgId string, invitationId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "invitation_id", invitationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/organizations/%s/invitations/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGetRequest generates requests for ListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGet
 func NewListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGetRequest(server string, orgId string) (*http.Request, error) {
 	var err error
@@ -70068,18 +73426,18 @@ func NewListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGetRequest(ser
 }
 
 // NewCreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostRequest calls the generic CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost builder with application/json body
-func NewCreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostRequest(server string, orgId string, body CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostJSONRequestBody) (*http.Request, error) {
+func NewCreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostRequest(server string, orgId string, params *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostParams, body CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewCreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostRequestWithBody(server, orgId, "application/json", bodyReader)
+	return NewCreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostRequestWithBody(server, orgId, params, "application/json", bodyReader)
 }
 
 // NewCreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostRequestWithBody generates requests for CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost with any type of body
-func NewCreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostRequestWithBody(server string, orgId string, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostRequestWithBody(server string, orgId string, params *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -70111,11 +73469,26 @@ func NewCreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostRequestWi
 
 	req.Header.Add("Content-Type", contentType)
 
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
 // NewDeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteRequest generates requests for DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDelete
-func NewDeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteRequest(server string, orgId string, userId openapi_types.UUID) (*http.Request, error) {
+func NewDeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteRequest(server string, orgId string, userId openapi_types.UUID, params *DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -70147,6 +73520,33 @@ func NewDeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteR
 		return nil, err
 	}
 
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IncludeKeyReview != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_key_review", *params.IncludeKeyReview, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
@@ -70156,18 +73556,18 @@ func NewDeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteR
 }
 
 // NewPatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchRequest calls the generic PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch builder with application/json body
-func NewPatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchRequest(server string, orgId string, userId openapi_types.UUID, body PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchJSONRequestBody) (*http.Request, error) {
+func NewPatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchRequest(server string, orgId string, userId openapi_types.UUID, params *PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchParams, body PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchRequestWithBody(server, orgId, userId, "application/json", bodyReader)
+	return NewPatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchRequestWithBody(server, orgId, userId, params, "application/json", bodyReader)
 }
 
 // NewPatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchRequestWithBody generates requests for PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch with any type of body
-func NewPatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchRequestWithBody(server string, orgId string, userId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewPatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchRequestWithBody(server string, orgId string, userId openapi_types.UUID, params *PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -70205,6 +73605,21 @@ func NewPatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchReq
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -70285,18 +73700,18 @@ func NewListOrganizationProjectsEndpointV1OrganizationsOrgIdProjectsGetRequest(s
 }
 
 // NewTransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostRequest calls the generic TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPost builder with application/json body
-func NewTransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostRequest(server string, orgId string, projectId openapi_types.UUID, body TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostJSONRequestBody) (*http.Request, error) {
+func NewTransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostRequest(server string, orgId string, projectId openapi_types.UUID, params *TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostParams, body TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewTransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostRequestWithBody(server, orgId, projectId, "application/json", bodyReader)
+	return NewTransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostRequestWithBody(server, orgId, projectId, params, "application/json", bodyReader)
 }
 
 // NewTransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostRequestWithBody generates requests for TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPost with any type of body
-func NewTransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostRequestWithBody(server string, orgId string, projectId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewTransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostRequestWithBody(server string, orgId string, projectId openapi_types.UUID, params *TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -70334,6 +73749,21 @@ func NewTransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectId
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -72084,6 +75514,55 @@ func NewCloseWorkPermitByIdV1PermitsPermitIdClosePostRequestWithBody(server stri
 	return req, nil
 }
 
+// NewConfirmPermitByIdV1PermitsPermitIdConfirmPostRequest generates requests for ConfirmPermitByIdV1PermitsPermitIdConfirmPost
+func NewConfirmPermitByIdV1PermitsPermitIdConfirmPostRequest(server string, permitId string, params *ConfirmPermitByIdV1PermitsPermitIdConfirmPostParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "permit_id", permitId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/permits/%s/confirm", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XAPIKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-API-Key", *params.XAPIKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-API-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewCreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostRequest calls the generic CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePost builder with application/json body
 func NewCreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostRequest(server string, permitId string, params *CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostParams, body CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -72891,18 +76370,18 @@ func NewListPoliciesV1PoliciesGetRequest(server string, params *ListPoliciesV1Po
 }
 
 // NewCreatePolicyV1PoliciesPostRequest calls the generic CreatePolicyV1PoliciesPost builder with application/json body
-func NewCreatePolicyV1PoliciesPostRequest(server string, body CreatePolicyV1PoliciesPostJSONRequestBody) (*http.Request, error) {
+func NewCreatePolicyV1PoliciesPostRequest(server string, params *CreatePolicyV1PoliciesPostParams, body CreatePolicyV1PoliciesPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewCreatePolicyV1PoliciesPostRequestWithBody(server, "application/json", bodyReader)
+	return NewCreatePolicyV1PoliciesPostRequestWithBody(server, params, "application/json", bodyReader)
 }
 
 // NewCreatePolicyV1PoliciesPostRequestWithBody generates requests for CreatePolicyV1PoliciesPost with any type of body
-func NewCreatePolicyV1PoliciesPostRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreatePolicyV1PoliciesPostRequestWithBody(server string, params *CreatePolicyV1PoliciesPostParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -72926,6 +76405,21 @@ func NewCreatePolicyV1PoliciesPostRequestWithBody(server string, contentType str
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -72986,7 +76480,7 @@ func NewValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePo
 }
 
 // NewDeletePolicyV1PoliciesPolicyIdDeleteRequest generates requests for DeletePolicyV1PoliciesPolicyIdDelete
-func NewDeletePolicyV1PoliciesPolicyIdDeleteRequest(server string, policyId openapi_types.UUID) (*http.Request, error) {
+func NewDeletePolicyV1PoliciesPolicyIdDeleteRequest(server string, policyId openapi_types.UUID, params *DeletePolicyV1PoliciesPolicyIdDeleteParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -73016,22 +76510,37 @@ func NewDeletePolicyV1PoliciesPolicyIdDeleteRequest(server string, policyId open
 		return nil, err
 	}
 
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
 // NewPatchPolicyV1PoliciesPolicyIdPatchRequest calls the generic PatchPolicyV1PoliciesPolicyIdPatch builder with application/json body
-func NewPatchPolicyV1PoliciesPolicyIdPatchRequest(server string, policyId openapi_types.UUID, body PatchPolicyV1PoliciesPolicyIdPatchJSONRequestBody) (*http.Request, error) {
+func NewPatchPolicyV1PoliciesPolicyIdPatchRequest(server string, policyId openapi_types.UUID, params *PatchPolicyV1PoliciesPolicyIdPatchParams, body PatchPolicyV1PoliciesPolicyIdPatchJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPatchPolicyV1PoliciesPolicyIdPatchRequestWithBody(server, policyId, "application/json", bodyReader)
+	return NewPatchPolicyV1PoliciesPolicyIdPatchRequestWithBody(server, policyId, params, "application/json", bodyReader)
 }
 
 // NewPatchPolicyV1PoliciesPolicyIdPatchRequestWithBody generates requests for PatchPolicyV1PoliciesPolicyIdPatch with any type of body
-func NewPatchPolicyV1PoliciesPolicyIdPatchRequestWithBody(server string, policyId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewPatchPolicyV1PoliciesPolicyIdPatchRequestWithBody(server string, policyId openapi_types.UUID, params *PatchPolicyV1PoliciesPolicyIdPatchParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -73063,11 +76572,37 @@ func NewPatchPolicyV1PoliciesPolicyIdPatchRequestWithBody(server string, policyI
 
 	req.Header.Add("Content-Type", contentType)
 
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
-// NewArchivePolicyV1PoliciesPolicyIdArchivePostRequest generates requests for ArchivePolicyV1PoliciesPolicyIdArchivePost
-func NewArchivePolicyV1PoliciesPolicyIdArchivePostRequest(server string, policyId openapi_types.UUID) (*http.Request, error) {
+// NewArchivePolicyV1PoliciesPolicyIdArchivePostRequest calls the generic ArchivePolicyV1PoliciesPolicyIdArchivePost builder with application/json body
+func NewArchivePolicyV1PoliciesPolicyIdArchivePostRequest(server string, policyId openapi_types.UUID, params *ArchivePolicyV1PoliciesPolicyIdArchivePostParams, body ArchivePolicyV1PoliciesPolicyIdArchivePostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewArchivePolicyV1PoliciesPolicyIdArchivePostRequestWithBody(server, policyId, params, "application/json", bodyReader)
+}
+
+// NewArchivePolicyV1PoliciesPolicyIdArchivePostRequestWithBody generates requests for ArchivePolicyV1PoliciesPolicyIdArchivePost with any type of body
+func NewArchivePolicyV1PoliciesPolicyIdArchivePostRequestWithBody(server string, policyId openapi_types.UUID, params *ArchivePolicyV1PoliciesPolicyIdArchivePostParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -73092,9 +76627,26 @@ func NewArchivePolicyV1PoliciesPolicyIdArchivePostRequest(server string, policyI
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
 	}
 
 	return req, nil
@@ -73840,8 +77392,19 @@ func NewCreateProjectApiKeyV1ProjectsProjectIdApiKeysPostRequestWithBody(server 
 	return req, nil
 }
 
-// NewRevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostRequest generates requests for RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePost
-func NewRevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostRequest(server string, projectId string, keyId string) (*http.Request, error) {
+// NewRevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostRequest calls the generic RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePost builder with application/json body
+func NewRevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostRequest(server string, projectId string, keyId string, body RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostRequestWithBody(server, projectId, keyId, "application/json", bodyReader)
+}
+
+// NewRevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostRequestWithBody generates requests for RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePost with any type of body
+func NewRevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostRequestWithBody(server string, projectId string, keyId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -73873,27 +77436,29 @@ func NewRevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostRequest(serv
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
 
 // NewApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostRequest calls the generic ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPost builder with application/json body
-func NewApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostRequest(server string, projectId openapi_types.UUID, presetId string, body ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostJSONRequestBody) (*http.Request, error) {
+func NewApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostRequest(server string, projectId openapi_types.UUID, presetId string, params *ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostParams, body ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostRequestWithBody(server, projectId, presetId, "application/json", bodyReader)
+	return NewApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostRequestWithBody(server, projectId, presetId, params, "application/json", bodyReader)
 }
 
 // NewApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostRequestWithBody generates requests for ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPost with any type of body
-func NewApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostRequestWithBody(server string, projectId openapi_types.UUID, presetId string, contentType string, body io.Reader) (*http.Request, error) {
+func NewApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostRequestWithBody(server string, projectId openapi_types.UUID, presetId string, params *ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -73932,22 +77497,37 @@ func NewApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPos
 
 	req.Header.Add("Content-Type", contentType)
 
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
 // NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostRequest calls the generic ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPost builder with application/json body
-func NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostRequest(server string, projectId openapi_types.UUID, templateId string, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostJSONRequestBody) (*http.Request, error) {
+func NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostRequest(server string, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostParams, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostRequestWithBody(server, projectId, templateId, "application/json", bodyReader)
+	return NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostRequestWithBody(server, projectId, templateId, params, "application/json", bodyReader)
 }
 
 // NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostRequestWithBody generates requests for ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPost with any type of body
-func NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostRequestWithBody(server string, projectId openapi_types.UUID, templateId string, contentType string, body io.Reader) (*http.Request, error) {
+func NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostRequestWithBody(server string, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -73986,22 +77566,37 @@ func NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostRe
 
 	req.Header.Add("Content-Type", contentType)
 
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
 // NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostRequest calls the generic ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPost builder with application/json body
-func NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostRequest(server string, projectId openapi_types.UUID, templateId string, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostJSONRequestBody) (*http.Request, error) {
+func NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostRequest(server string, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostParams, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostRequestWithBody(server, projectId, templateId, "application/json", bodyReader)
+	return NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostRequestWithBody(server, projectId, templateId, params, "application/json", bodyReader)
 }
 
 // NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostRequestWithBody generates requests for ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPost with any type of body
-func NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostRequestWithBody(server string, projectId openapi_types.UUID, templateId string, contentType string, body io.Reader) (*http.Request, error) {
+func NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostRequestWithBody(server string, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -74039,6 +77634,21 @@ func NewApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostR
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -75186,6 +78796,18 @@ func NewListProjectPermitsV1ProjectsProjectIdPermitsGetRequest(server string, pr
 
 		}
 
+		if params.Mode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "mode", *params.Mode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -75438,18 +79060,18 @@ func NewGetProjectPolicyV1ProjectsProjectIdPolicyGetRequest(server string, proje
 }
 
 // NewUpdateProjectPolicyV1ProjectsProjectIdPolicyPatchRequest calls the generic UpdateProjectPolicyV1ProjectsProjectIdPolicyPatch builder with application/json body
-func NewUpdateProjectPolicyV1ProjectsProjectIdPolicyPatchRequest(server string, projectId string, body UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchJSONRequestBody) (*http.Request, error) {
+func NewUpdateProjectPolicyV1ProjectsProjectIdPolicyPatchRequest(server string, projectId string, params *UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchParams, body UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUpdateProjectPolicyV1ProjectsProjectIdPolicyPatchRequestWithBody(server, projectId, "application/json", bodyReader)
+	return NewUpdateProjectPolicyV1ProjectsProjectIdPolicyPatchRequestWithBody(server, projectId, params, "application/json", bodyReader)
 }
 
 // NewUpdateProjectPolicyV1ProjectsProjectIdPolicyPatchRequestWithBody generates requests for UpdateProjectPolicyV1ProjectsProjectIdPolicyPatch with any type of body
-func NewUpdateProjectPolicyV1ProjectsProjectIdPolicyPatchRequestWithBody(server string, projectId string, contentType string, body io.Reader) (*http.Request, error) {
+func NewUpdateProjectPolicyV1ProjectsProjectIdPolicyPatchRequestWithBody(server string, projectId string, params *UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -75480,6 +79102,21 @@ func NewUpdateProjectPolicyV1ProjectsProjectIdPolicyPatchRequestWithBody(server 
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -76373,18 +80010,18 @@ func NewGetProjectVoiceComplianceConfigEndpointV1ProjectsProjectIdVoiceComplianc
 }
 
 // NewPutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutRequest calls the generic PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePut builder with application/json body
-func NewPutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutRequest(server string, projectId string, body PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutJSONRequestBody) (*http.Request, error) {
+func NewPutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutRequest(server string, projectId string, params *PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutParams, body PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutRequestWithBody(server, projectId, "application/json", bodyReader)
+	return NewPutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutRequestWithBody(server, projectId, params, "application/json", bodyReader)
 }
 
 // NewPutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutRequestWithBody generates requests for PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePut with any type of body
-func NewPutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutRequestWithBody(server string, projectId string, contentType string, body io.Reader) (*http.Request, error) {
+func NewPutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutRequestWithBody(server string, projectId string, params *PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -76415,6 +80052,21 @@ func NewPutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutRequ
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XKeelSecurityKeyTouch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Keel-Security-Key-Touch", *params.XKeelSecurityKeyTouch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keel-Security-Key-Touch", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -76930,6 +80582,48 @@ func NewV1ReadyV1ReadyGetRequest(server string) (*http.Request, error) {
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewV1ReadyControlsV1ReadyControlsGetRequest generates requests for V1ReadyControlsV1ReadyControlsGet
+func NewV1ReadyControlsV1ReadyControlsGetRequest(server string, params *V1ReadyControlsV1ReadyControlsGetParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ready/controls")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XAPIKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-API-Key", *params.XAPIKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-API-Key", headerParam0)
+		}
+
 	}
 
 	return req, nil
@@ -79645,6 +83339,34 @@ type ClientWithResponsesInterface interface {
 	// SecurityPostureV1AccountSecurityGetWithResponse request
 	SecurityPostureV1AccountSecurityGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SecurityPostureV1AccountSecurityGetResponse, error)
 
+	// SecurityKeyCompleteV1AccountSecurityKeysCompletePostWithBodyWithResponse request with any body
+	SecurityKeyCompleteV1AccountSecurityKeysCompletePostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SecurityKeyCompleteV1AccountSecurityKeysCompletePostResponse, error)
+
+	SecurityKeyCompleteV1AccountSecurityKeysCompletePostWithResponse(ctx context.Context, body SecurityKeyCompleteV1AccountSecurityKeysCompletePostJSONRequestBody, reqEditors ...RequestEditorFn) (*SecurityKeyCompleteV1AccountSecurityKeysCompletePostResponse, error)
+
+	// SecurityKeyOptionsV1AccountSecurityKeysOptionsPostWithBodyWithResponse request with any body
+	SecurityKeyOptionsV1AccountSecurityKeysOptionsPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SecurityKeyOptionsV1AccountSecurityKeysOptionsPostResponse, error)
+
+	SecurityKeyOptionsV1AccountSecurityKeysOptionsPostWithResponse(ctx context.Context, body SecurityKeyOptionsV1AccountSecurityKeysOptionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*SecurityKeyOptionsV1AccountSecurityKeysOptionsPostResponse, error)
+
+	// SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostWithBodyWithResponse request with any body
+	SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostResponse, error)
+
+	SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostWithResponse(ctx context.Context, body SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostResponse, error)
+
+	// SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostWithBodyWithResponse request with any body
+	SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostResponse, error)
+
+	SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostWithResponse(ctx context.Context, body SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostJSONRequestBody, reqEditors ...RequestEditorFn) (*SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostResponse, error)
+
+	// SecurityKeyStatusV1AccountSecurityKeysStatusGetWithResponse request
+	SecurityKeyStatusV1AccountSecurityKeysStatusGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SecurityKeyStatusV1AccountSecurityKeysStatusGetResponse, error)
+
+	// SecurityKeyTouchV1AccountSecurityKeysTouchPostWithBodyWithResponse request with any body
+	SecurityKeyTouchV1AccountSecurityKeysTouchPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SecurityKeyTouchV1AccountSecurityKeysTouchPostResponse, error)
+
+	SecurityKeyTouchV1AccountSecurityKeysTouchPostWithResponse(ctx context.Context, body SecurityKeyTouchV1AccountSecurityKeysTouchPostJSONRequestBody, reqEditors ...RequestEditorFn) (*SecurityKeyTouchV1AccountSecurityKeysTouchPostResponse, error)
+
 	// BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostWithResponse request
 	BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostWithResponse(ctx context.Context, params *BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostParams, reqEditors ...RequestEditorFn) (*BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostResponse, error)
 
@@ -79653,6 +83375,11 @@ type ClientWithResponsesInterface interface {
 
 	// EmitCheckpointV1AdminEmitCheckpointPostWithResponse request
 	EmitCheckpointV1AdminEmitCheckpointPostWithResponse(ctx context.Context, params *EmitCheckpointV1AdminEmitCheckpointPostParams, reqEditors ...RequestEditorFn) (*EmitCheckpointV1AdminEmitCheckpointPostResponse, error)
+
+	// MarkSigningKeyCompromisedV1AdminKeysCompromisePostWithBodyWithResponse request with any body
+	MarkSigningKeyCompromisedV1AdminKeysCompromisePostWithBodyWithResponse(ctx context.Context, params *MarkSigningKeyCompromisedV1AdminKeysCompromisePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarkSigningKeyCompromisedV1AdminKeysCompromisePostResponse, error)
+
+	MarkSigningKeyCompromisedV1AdminKeysCompromisePostWithResponse(ctx context.Context, params *MarkSigningKeyCompromisedV1AdminKeysCompromisePostParams, body MarkSigningKeyCompromisedV1AdminKeysCompromisePostJSONRequestBody, reqEditors ...RequestEditorFn) (*MarkSigningKeyCompromisedV1AdminKeysCompromisePostResponse, error)
 
 	// RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePostWithBodyWithResponse request with any body
 	RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePostWithBodyWithResponse(ctx context.Context, params *RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePostResponse, error)
@@ -79674,6 +83401,16 @@ type ClientWithResponsesInterface interface {
 
 	SetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatchWithResponse(ctx context.Context, projectId string, params *SetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatchParams, body SetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*SetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatchResponse, error)
 
+	// SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostWithBodyWithResponse request with any body
+	SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, params *SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostResponse, error)
+
+	SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostWithResponse(ctx context.Context, projectId openapi_types.UUID, params *SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostParams, body SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostJSONRequestBody, reqEditors ...RequestEditorFn) (*SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostResponse, error)
+
+	// LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostWithBodyWithResponse request with any body
+	LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, params *LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostResponse, error)
+
+	LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostWithResponse(ctx context.Context, projectId openapi_types.UUID, params *LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostParams, body LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostJSONRequestBody, reqEditors ...RequestEditorFn) (*LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostResponse, error)
+
 	// AdminRedactV1AdminRedactPostWithBodyWithResponse request with any body
 	AdminRedactV1AdminRedactPostWithBodyWithResponse(ctx context.Context, params *AdminRedactV1AdminRedactPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AdminRedactV1AdminRedactPostResponse, error)
 
@@ -79688,6 +83425,14 @@ type ClientWithResponsesInterface interface {
 	ReseedAdminCredentialV1AdminReseedAdminCredentialPostWithBodyWithResponse(ctx context.Context, params *ReseedAdminCredentialV1AdminReseedAdminCredentialPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReseedAdminCredentialV1AdminReseedAdminCredentialPostResponse, error)
 
 	ReseedAdminCredentialV1AdminReseedAdminCredentialPostWithResponse(ctx context.Context, params *ReseedAdminCredentialV1AdminReseedAdminCredentialPostParams, body ReseedAdminCredentialV1AdminReseedAdminCredentialPostJSONRequestBody, reqEditors ...RequestEditorFn) (*ReseedAdminCredentialV1AdminReseedAdminCredentialPostResponse, error)
+
+	// ReconcileRestoredDatabaseV1AdminRestoreReconcilePostWithBodyWithResponse request with any body
+	ReconcileRestoredDatabaseV1AdminRestoreReconcilePostWithBodyWithResponse(ctx context.Context, params *ReconcileRestoredDatabaseV1AdminRestoreReconcilePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReconcileRestoredDatabaseV1AdminRestoreReconcilePostResponse, error)
+
+	ReconcileRestoredDatabaseV1AdminRestoreReconcilePostWithResponse(ctx context.Context, params *ReconcileRestoredDatabaseV1AdminRestoreReconcilePostParams, body ReconcileRestoredDatabaseV1AdminRestoreReconcilePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ReconcileRestoredDatabaseV1AdminRestoreReconcilePostResponse, error)
+
+	// GetRestoreStatusV1AdminRestoreStatusGetWithResponse request
+	GetRestoreStatusV1AdminRestoreStatusGetWithResponse(ctx context.Context, params *GetRestoreStatusV1AdminRestoreStatusGetParams, reqEditors ...RequestEditorFn) (*GetRestoreStatusV1AdminRestoreStatusGetResponse, error)
 
 	// AdminListDlqV1AdminWebhooksDlqGetWithResponse request
 	AdminListDlqV1AdminWebhooksDlqGetWithResponse(ctx context.Context, params *AdminListDlqV1AdminWebhooksDlqGetParams, reqEditors ...RequestEditorFn) (*AdminListDlqV1AdminWebhooksDlqGetResponse, error)
@@ -79718,8 +83463,10 @@ type ClientWithResponsesInterface interface {
 
 	CreateApiKeyV1ApiKeysPostWithResponse(ctx context.Context, params *CreateApiKeyV1ApiKeysPostParams, body CreateApiKeyV1ApiKeysPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApiKeyV1ApiKeysPostResponse, error)
 
-	// RevokeApiKeyV1ApiKeysKeyIdRevokePostWithResponse request
-	RevokeApiKeyV1ApiKeysKeyIdRevokePostWithResponse(ctx context.Context, keyId string, params *RevokeApiKeyV1ApiKeysKeyIdRevokePostParams, reqEditors ...RequestEditorFn) (*RevokeApiKeyV1ApiKeysKeyIdRevokePostResponse, error)
+	// RevokeApiKeyV1ApiKeysKeyIdRevokePostWithBodyWithResponse request with any body
+	RevokeApiKeyV1ApiKeysKeyIdRevokePostWithBodyWithResponse(ctx context.Context, keyId string, params *RevokeApiKeyV1ApiKeysKeyIdRevokePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RevokeApiKeyV1ApiKeysKeyIdRevokePostResponse, error)
+
+	RevokeApiKeyV1ApiKeysKeyIdRevokePostWithResponse(ctx context.Context, keyId string, params *RevokeApiKeyV1ApiKeysKeyIdRevokePostParams, body RevokeApiKeyV1ApiKeysKeyIdRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*RevokeApiKeyV1ApiKeysKeyIdRevokePostResponse, error)
 
 	// CreateAssessmentV1AssessmentsPostWithBodyWithResponse request with any body
 	CreateAssessmentV1AssessmentsPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAssessmentV1AssessmentsPostResponse, error)
@@ -79917,9 +83664,9 @@ type ClientWithResponsesInterface interface {
 	ListControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementGetWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementGetResponse, error)
 
 	// UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutWithBodyWithResponse request with any body
-	UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutResponse, error)
+	UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, params *UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutResponse, error)
 
-	UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutWithResponse(ctx context.Context, projectId openapi_types.UUID, body UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutResponse, error)
+	UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutWithResponse(ctx context.Context, projectId openapi_types.UUID, params *UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutParams, body UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutResponse, error)
 
 	// GetControlPlaneRoutingCatalogV1ControlPlaneRoutingCatalogGetWithResponse request
 	GetControlPlaneRoutingCatalogV1ControlPlaneRoutingCatalogGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetControlPlaneRoutingCatalogV1ControlPlaneRoutingCatalogGetResponse, error)
@@ -79963,17 +83710,19 @@ type ClientWithResponsesInterface interface {
 	ExtendCostPermitV1CostPermitsCostPermitIdExtendPostWithResponse(ctx context.Context, costPermitId openapi_types.UUID, params *ExtendCostPermitV1CostPermitsCostPermitIdExtendPostParams, body ExtendCostPermitV1CostPermitsCostPermitIdExtendPostJSONRequestBody, reqEditors ...RequestEditorFn) (*ExtendCostPermitV1CostPermitsCostPermitIdExtendPostResponse, error)
 
 	// ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostWithBodyWithResponse request with any body
-	ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostWithBodyWithResponse(ctx context.Context, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostResponse, error)
+	ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostWithBodyWithResponse(ctx context.Context, changeId openapi_types.UUID, params *ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostResponse, error)
 
-	ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostWithResponse(ctx context.Context, changeId openapi_types.UUID, body ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostResponse, error)
+	ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostWithResponse(ctx context.Context, changeId openapi_types.UUID, params *ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostParams, body ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostResponse, error)
 
 	// RejectGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdRejectPostWithBodyWithResponse request with any body
 	RejectGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdRejectPostWithBodyWithResponse(ctx context.Context, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RejectGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdRejectPostResponse, error)
 
 	RejectGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdRejectPostWithResponse(ctx context.Context, changeId openapi_types.UUID, body RejectGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdRejectPostJSONRequestBody, reqEditors ...RequestEditorFn) (*RejectGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdRejectPostResponse, error)
 
-	// IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostWithResponse request
-	IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostResponse, error)
+	// IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostWithBodyWithResponse request with any body
+	IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostResponse, error)
+
+	IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostWithResponse(ctx context.Context, body IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostJSONRequestBody, reqEditors ...RequestEditorFn) (*IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostResponse, error)
 
 	// ListDashboardIdentityLinksV1DashboardIdentityLinksGetWithResponse request
 	ListDashboardIdentityLinksV1DashboardIdentityLinksGetWithResponse(ctx context.Context, params *ListDashboardIdentityLinksV1DashboardIdentityLinksGetParams, reqEditors ...RequestEditorFn) (*ListDashboardIdentityLinksV1DashboardIdentityLinksGetResponse, error)
@@ -79991,6 +83740,29 @@ type ClientWithResponsesInterface interface {
 
 	// GetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGetWithResponse request
 	GetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGetWithResponse(ctx context.Context, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGetResponse, error)
+
+	// GetNotificationSettingsV1DashboardMeNotificationsGetWithResponse request
+	GetNotificationSettingsV1DashboardMeNotificationsGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetNotificationSettingsV1DashboardMeNotificationsGetResponse, error)
+
+	// PutNotificationChoiceV1DashboardMeNotificationsPutWithBodyWithResponse request with any body
+	PutNotificationChoiceV1DashboardMeNotificationsPutWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutNotificationChoiceV1DashboardMeNotificationsPutResponse, error)
+
+	PutNotificationChoiceV1DashboardMeNotificationsPutWithResponse(ctx context.Context, body PutNotificationChoiceV1DashboardMeNotificationsPutJSONRequestBody, reqEditors ...RequestEditorFn) (*PutNotificationChoiceV1DashboardMeNotificationsPutResponse, error)
+
+	// GetRecentNotificationsV1DashboardMeNotificationsRecentGetWithResponse request
+	GetRecentNotificationsV1DashboardMeNotificationsRecentGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetRecentNotificationsV1DashboardMeNotificationsRecentGetResponse, error)
+
+	// PostNotificationTestV1DashboardMeNotificationsTestPostWithResponse request
+	PostNotificationTestV1DashboardMeNotificationsTestPostWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*PostNotificationTestV1DashboardMeNotificationsTestPostResponse, error)
+
+	// ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetWithResponse request
+	ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetResponse, error)
+
+	// AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostWithResponse request
+	AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostWithResponse(ctx context.Context, invitationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostResponse, error)
+
+	// DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostWithResponse request
+	DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostWithResponse(ctx context.Context, invitationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostResponse, error)
 
 	// GetDashboardWaitingOnMeV1DashboardMeWaitingGetWithResponse request
 	GetDashboardWaitingOnMeV1DashboardMeWaitingGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetDashboardWaitingOnMeV1DashboardMeWaitingGetResponse, error)
@@ -80053,10 +83825,16 @@ type ClientWithResponsesInterface interface {
 
 	CreateDashboardOrganizationApproverGroupMappingV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMappingsPostWithResponse(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, body CreateDashboardOrganizationApproverGroupMappingV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMappingsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDashboardOrganizationApproverGroupMappingV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMappingsPostResponse, error)
 
+	// ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetWithResponse request
+	ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetWithResponse(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetResponse, error)
+
 	// CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostWithBodyWithResponse request with any body
 	CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostResponse, error)
 
 	CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostWithResponse(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, body CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostResponse, error)
+
+	// DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteWithResponse request
+	DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteWithResponse(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, memberId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteResponse, error)
 
 	// SetApproverGroupPrivacyV1DashboardOrganizationsOrgIdApproverGroupsGroupIdPrivacyPatchWithBodyWithResponse request with any body
 	SetApproverGroupPrivacyV1DashboardOrganizationsOrgIdApproverGroupsGroupIdPrivacyPatchWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetApproverGroupPrivacyV1DashboardOrganizationsOrgIdApproverGroupsGroupIdPrivacyPatchResponse, error)
@@ -80078,17 +83856,17 @@ type ClientWithResponsesInterface interface {
 	ListDashboardOrganizationMembersV1DashboardOrganizationsOrgIdMembersGetWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListDashboardOrganizationMembersV1DashboardOrganizationsOrgIdMembersGetResponse, error)
 
 	// InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostWithBodyWithResponse request with any body
-	InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostResponse, error)
+	InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, params *InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostResponse, error)
 
-	InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostWithResponse(ctx context.Context, orgId openapi_types.UUID, body InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostResponse, error)
+	InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostWithResponse(ctx context.Context, orgId openapi_types.UUID, params *InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostParams, body InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostResponse, error)
 
 	// DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteWithResponse request
-	DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteWithResponse(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteResponse, error)
+	DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteWithResponse(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, params *DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteParams, reqEditors ...RequestEditorFn) (*DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteResponse, error)
 
 	// PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchWithBodyWithResponse request with any body
-	PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchResponse, error)
+	PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, params *PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchResponse, error)
 
-	PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchWithResponse(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, body PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchResponse, error)
+	PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchWithResponse(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, params *PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchParams, body PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchResponse, error)
 
 	// PatchDashboardOrganizationMemberProjectCreationV1DashboardOrganizationsOrgIdMembersMemberIdProjectCreationPatchWithBodyWithResponse request with any body
 	PatchDashboardOrganizationMemberProjectCreationV1DashboardOrganizationsOrgIdMembersMemberIdProjectCreationPatchWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardOrganizationMemberProjectCreationV1DashboardOrganizationsOrgIdMembersMemberIdProjectCreationPatchResponse, error)
@@ -80102,9 +83880,9 @@ type ClientWithResponsesInterface interface {
 	ListOrgPendingChangesV1DashboardOrganizationsOrgIdPendingChangesGetWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListOrgPendingChangesV1DashboardOrganizationsOrgIdPendingChangesGetResponse, error)
 
 	// ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostWithBodyWithResponse request with any body
-	ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostResponse, error)
+	ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostResponse, error)
 
-	ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostWithResponse(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, body ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostResponse, error)
+	ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostWithResponse(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostParams, body ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostResponse, error)
 
 	// RejectOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdRejectPostWithBodyWithResponse request with any body
 	RejectOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdRejectPostWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RejectOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdRejectPostResponse, error)
@@ -80185,8 +83963,10 @@ type ClientWithResponsesInterface interface {
 
 	DashboardCreateProjectApiKeyWithResponse(ctx context.Context, projectId string, body DashboardCreateProjectApiKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*DashboardCreateProjectApiKeyResponse, error)
 
-	// DashboardRevokeProjectApiKeyWithResponse request
-	DashboardRevokeProjectApiKeyWithResponse(ctx context.Context, projectId string, keyId string, reqEditors ...RequestEditorFn) (*DashboardRevokeProjectApiKeyResponse, error)
+	// DashboardRevokeProjectApiKeyWithBodyWithResponse request with any body
+	DashboardRevokeProjectApiKeyWithBodyWithResponse(ctx context.Context, projectId string, keyId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DashboardRevokeProjectApiKeyResponse, error)
+
+	DashboardRevokeProjectApiKeyWithResponse(ctx context.Context, projectId string, keyId string, body DashboardRevokeProjectApiKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*DashboardRevokeProjectApiKeyResponse, error)
 
 	// ArchiveDashboardProjectV1DashboardProjectsProjectIdArchivePostWithResponse request
 	ArchiveDashboardProjectV1DashboardProjectsProjectIdArchivePostWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*ArchiveDashboardProjectV1DashboardProjectsProjectIdArchivePostResponse, error)
@@ -80257,9 +84037,9 @@ type ClientWithResponsesInterface interface {
 	PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPostWithResponse(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPostJSONRequestBody, reqEditors ...RequestEditorFn) (*PostDashboardProjectAuthorityGrantAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdGrantPostResponse, error)
 
 	// PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchWithBodyWithResponse request with any body
-	PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchResponse, error)
+	PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, params *PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchResponse, error)
 
-	PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchResponse, error)
+	PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, params *PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchParams, body PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchResponse, error)
 
 	// PostDashboardProjectAuthorityQuarantineAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdQuarantinePostWithBodyWithResponse request with any body
 	PostDashboardProjectAuthorityQuarantineAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdQuarantinePostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostDashboardProjectAuthorityQuarantineAgentV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdQuarantinePostResponse, error)
@@ -80298,9 +84078,9 @@ type ClientWithResponsesInterface interface {
 	GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsGetResponse, error)
 
 	// PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBodyWithResponse request with any body
-	PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse, error)
+	PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, params *PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse, error)
 
-	PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, body PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse, error)
+	PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, params *PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchParams, body PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse, error)
 
 	// PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostWithBodyWithResponse request with any body
 	PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, grantId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostDashboardProjectAuthorityReauthorizeGrantV1DashboardProjectsProjectIdAuthorityGrantsGrantIdReauthorizePostResponse, error)
@@ -80410,9 +84190,9 @@ type ClientWithResponsesInterface interface {
 	ExtendDashboardProjectCostPermitV1DashboardProjectsProjectIdCostPermitsCostPermitIdExtendPostWithResponse(ctx context.Context, projectId string, costPermitId openapi_types.UUID, body ExtendDashboardProjectCostPermitV1DashboardProjectsProjectIdCostPermitsCostPermitIdExtendPostJSONRequestBody, reqEditors ...RequestEditorFn) (*ExtendDashboardProjectCostPermitV1DashboardProjectsProjectIdCostPermitsCostPermitIdExtendPostResponse, error)
 
 	// PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchWithBodyWithResponse request with any body
-	PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchResponse, error)
+	PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, params *PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchResponse, error)
 
-	PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, body PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchResponse, error)
+	PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, params *PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchParams, body PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchResponse, error)
 
 	// GetProjectEvidencePrivacyV1DashboardProjectsProjectIdEvidencePrivacyGetWithResponse request
 	GetProjectEvidencePrivacyV1DashboardProjectsProjectIdEvidencePrivacyGetWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*GetProjectEvidencePrivacyV1DashboardProjectsProjectIdEvidencePrivacyGetResponse, error)
@@ -80528,28 +84308,30 @@ type ClientWithResponsesInterface interface {
 	ListDashboardProjectMcpServersV1DashboardProjectsProjectIdMcpServersGetWithResponse(ctx context.Context, projectId string, params *ListDashboardProjectMcpServersV1DashboardProjectsProjectIdMcpServersGetParams, reqEditors ...RequestEditorFn) (*ListDashboardProjectMcpServersV1DashboardProjectsProjectIdMcpServersGetResponse, error)
 
 	// CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithBodyWithResponse request with any body
-	CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithBodyWithResponse(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostResponse, error)
+	CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithBodyWithResponse(ctx context.Context, projectId string, params *CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostResponse, error)
 
-	CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithResponse(ctx context.Context, projectId string, body CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostResponse, error)
+	CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithResponse(ctx context.Context, projectId string, params *CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostParams, body CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostResponse, error)
 
 	// GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetWithResponse request
 	GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetWithResponse(ctx context.Context, projectId string, serverId string, reqEditors ...RequestEditorFn) (*GetDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsGetResponse, error)
 
 	// PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBodyWithResponse request with any body
-	PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBodyWithResponse(ctx context.Context, projectId string, serverId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse, error)
+	PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBodyWithResponse(ctx context.Context, projectId string, serverId string, params *PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse, error)
 
-	PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithResponse(ctx context.Context, projectId string, serverId string, body PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutJSONRequestBody, reqEditors ...RequestEditorFn) (*PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse, error)
+	PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithResponse(ctx context.Context, projectId string, serverId string, params *PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutParams, body PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutJSONRequestBody, reqEditors ...RequestEditorFn) (*PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse, error)
 
 	// DeleteDashboardProjectMcpServerCompatV1DashboardProjectsProjectIdMcpServersServerRefDeleteWithResponse request
 	DeleteDashboardProjectMcpServerCompatV1DashboardProjectsProjectIdMcpServersServerRefDeleteWithResponse(ctx context.Context, projectId string, serverRef string, reqEditors ...RequestEditorFn) (*DeleteDashboardProjectMcpServerCompatV1DashboardProjectsProjectIdMcpServersServerRefDeleteResponse, error)
 
 	// PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchWithBodyWithResponse request with any body
-	PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchWithBodyWithResponse(ctx context.Context, projectId string, serverRef string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchResponse, error)
+	PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchWithBodyWithResponse(ctx context.Context, projectId string, serverRef string, params *PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchResponse, error)
 
-	PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchWithResponse(ctx context.Context, projectId string, serverRef string, body PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchResponse, error)
+	PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchWithResponse(ctx context.Context, projectId string, serverRef string, params *PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchParams, body PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchResponse, error)
 
-	// ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostWithResponse request
-	ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostWithResponse(ctx context.Context, projectId string, serverRef string, reqEditors ...RequestEditorFn) (*ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostResponse, error)
+	// ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostWithBodyWithResponse request with any body
+	ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostWithBodyWithResponse(ctx context.Context, projectId string, serverRef string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostResponse, error)
+
+	ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostWithResponse(ctx context.Context, projectId string, serverRef string, body ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostResponse, error)
 
 	// ListDashboardProjectMcpServerDecisionsV1DashboardProjectsProjectIdMcpServersServerRefDecisionsGetWithResponse request
 	ListDashboardProjectMcpServerDecisionsV1DashboardProjectsProjectIdMcpServersServerRefDecisionsGetWithResponse(ctx context.Context, projectId string, serverRef string, params *ListDashboardProjectMcpServerDecisionsV1DashboardProjectsProjectIdMcpServersServerRefDecisionsGetParams, reqEditors ...RequestEditorFn) (*ListDashboardProjectMcpServerDecisionsV1DashboardProjectsProjectIdMcpServersServerRefDecisionsGetResponse, error)
@@ -80595,9 +84377,9 @@ type ClientWithResponsesInterface interface {
 	ListProjectPendingChangesV1DashboardProjectsProjectIdPendingChangesGetWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListProjectPendingChangesV1DashboardProjectsProjectIdPendingChangesGetResponse, error)
 
 	// ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostWithBodyWithResponse request with any body
-	ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostResponse, error)
+	ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostResponse, error)
 
-	ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostWithResponse(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, body ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostResponse, error)
+	ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostWithResponse(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostParams, body ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostResponse, error)
 
 	// RejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdRejectPostWithBodyWithResponse request with any body
 	RejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdRejectPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RejectProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdRejectPostResponse, error)
@@ -80690,42 +84472,44 @@ type ClientWithResponsesInterface interface {
 	GetDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselineGetWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*GetDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselineGetResponse, error)
 
 	// UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchWithBodyWithResponse request with any body
-	UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchWithBodyWithResponse(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchResponse, error)
+	UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchWithBodyWithResponse(ctx context.Context, projectId string, params *UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchResponse, error)
 
-	UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchWithResponse(ctx context.Context, projectId string, body UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchResponse, error)
+	UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchWithResponse(ctx context.Context, projectId string, params *UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchParams, body UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchResponse, error)
 
 	// ListDashboardProjectPoliciesV1DashboardProjectsProjectIdPoliciesGetWithResponse request
 	ListDashboardProjectPoliciesV1DashboardProjectsProjectIdPoliciesGetWithResponse(ctx context.Context, projectId openapi_types.UUID, params *ListDashboardProjectPoliciesV1DashboardProjectsProjectIdPoliciesGetParams, reqEditors ...RequestEditorFn) (*ListDashboardProjectPoliciesV1DashboardProjectsProjectIdPoliciesGetResponse, error)
 
 	// CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostWithBodyWithResponse request with any body
-	CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostResponse, error)
+	CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, params *CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostResponse, error)
 
-	CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostWithResponse(ctx context.Context, projectId openapi_types.UUID, body CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostResponse, error)
+	CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostWithResponse(ctx context.Context, projectId openapi_types.UUID, params *CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostParams, body CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostResponse, error)
 
 	// PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithBodyWithResponse request with any body
-	PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchResponse, error)
+	PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, params *PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchResponse, error)
 
-	PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, body PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchResponse, error)
+	PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, params *PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchParams, body PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchResponse, error)
 
 	// DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteWithResponse request
-	DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteResponse, error)
+	DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, params *DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteParams, reqEditors ...RequestEditorFn) (*DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteResponse, error)
 
 	// PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutWithResponse request
-	PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutResponse, error)
+	PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, params *PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutParams, reqEditors ...RequestEditorFn) (*PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutResponse, error)
 
-	// ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithResponse request
-	ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostResponse, error)
+	// ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithBodyWithResponse request with any body
+	ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, params *ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostResponse, error)
+
+	ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, params *ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostParams, body ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostResponse, error)
 
 	// ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteWithResponse request
-	ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteResponse, error)
+	ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteWithResponse(ctx context.Context, projectId string, params *ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteParams, reqEditors ...RequestEditorFn) (*ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteResponse, error)
 
 	// GetDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyGetWithResponse request
 	GetDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyGetWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*GetDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyGetResponse, error)
 
 	// UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchWithBodyWithResponse request with any body
-	UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchWithBodyWithResponse(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchResponse, error)
+	UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchWithBodyWithResponse(ctx context.Context, projectId string, params *UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchResponse, error)
 
-	UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchWithResponse(ctx context.Context, projectId string, body UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchResponse, error)
+	UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchWithResponse(ctx context.Context, projectId string, params *UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchParams, body UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchResponse, error)
 
 	// GetDashboardPolicyAuthoringCatalogV1DashboardProjectsProjectIdPolicyAuthoringCatalogGetWithResponse request
 	GetDashboardPolicyAuthoringCatalogV1DashboardProjectsProjectIdPolicyAuthoringCatalogGetWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*GetDashboardPolicyAuthoringCatalogV1DashboardProjectsProjectIdPolicyAuthoringCatalogGetResponse, error)
@@ -80744,12 +84528,12 @@ type ClientWithResponsesInterface interface {
 	ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListPolicySuggestionsV1DashboardProjectsProjectIdPolicySuggestionsGetResponse, error)
 
 	// UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostWithResponse request
-	UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostWithResponse(ctx context.Context, projectId openapi_types.UUID, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse, error)
+	UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostWithResponse(ctx context.Context, projectId openapi_types.UUID, decisionId openapi_types.UUID, params *UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostParams, reqEditors ...RequestEditorFn) (*UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse, error)
 
 	// AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBodyWithResponse request with any body
-	AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse, error)
+	AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, params *AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse, error)
 
-	AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse, error)
+	AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, params *AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostParams, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse, error)
 
 	// DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBodyWithResponse request with any body
 	DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DismissPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyDismissPostResponse, error)
@@ -80934,8 +84718,10 @@ type ClientWithResponsesInterface interface {
 
 	PatchMcpServerV1McpServersServerRefPatchWithResponse(ctx context.Context, serverRef string, params *PatchMcpServerV1McpServersServerRefPatchParams, body PatchMcpServerV1McpServersServerRefPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchMcpServerV1McpServersServerRefPatchResponse, error)
 
-	// ArchiveMcpServerRouteV1McpServersServerRefArchivePostWithResponse request
-	ArchiveMcpServerRouteV1McpServersServerRefArchivePostWithResponse(ctx context.Context, serverRef string, params *ArchiveMcpServerRouteV1McpServersServerRefArchivePostParams, reqEditors ...RequestEditorFn) (*ArchiveMcpServerRouteV1McpServersServerRefArchivePostResponse, error)
+	// ArchiveMcpServerRouteV1McpServersServerRefArchivePostWithBodyWithResponse request with any body
+	ArchiveMcpServerRouteV1McpServersServerRefArchivePostWithBodyWithResponse(ctx context.Context, serverRef string, params *ArchiveMcpServerRouteV1McpServersServerRefArchivePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ArchiveMcpServerRouteV1McpServersServerRefArchivePostResponse, error)
+
+	ArchiveMcpServerRouteV1McpServersServerRefArchivePostWithResponse(ctx context.Context, serverRef string, params *ArchiveMcpServerRouteV1McpServersServerRefArchivePostParams, body ArchiveMcpServerRouteV1McpServersServerRefArchivePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ArchiveMcpServerRouteV1McpServersServerRefArchivePostResponse, error)
 
 	// GetMcpServerToolContractsV1McpServersServerRefToolContractsGetWithResponse request
 	GetMcpServerToolContractsV1McpServersServerRefToolContractsGetWithResponse(ctx context.Context, serverRef string, params *GetMcpServerToolContractsV1McpServersServerRefToolContractsGetParams, reqEditors ...RequestEditorFn) (*GetMcpServerToolContractsV1McpServersServerRefToolContractsGetResponse, error)
@@ -80963,6 +84749,9 @@ type ClientWithResponsesInterface interface {
 	// GetMetricsExecutionsV1MetricsExecutionsGetWithResponse request
 	GetMetricsExecutionsV1MetricsExecutionsGetWithResponse(ctx context.Context, params *GetMetricsExecutionsV1MetricsExecutionsGetParams, reqEditors ...RequestEditorFn) (*GetMetricsExecutionsV1MetricsExecutionsGetResponse, error)
 
+	// PostUnsubscribeV1NotificationsUnsubscribePostWithResponse request
+	PostUnsubscribeV1NotificationsUnsubscribePostWithResponse(ctx context.Context, params *PostUnsubscribeV1NotificationsUnsubscribePostParams, reqEditors ...RequestEditorFn) (*PostUnsubscribeV1NotificationsUnsubscribePostResponse, error)
+
 	// ListPolicyOnboardingPresetsV1OnboardingPresetsGetWithResponse request
 	ListPolicyOnboardingPresetsV1OnboardingPresetsGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPolicyOnboardingPresetsV1OnboardingPresetsGetResponse, error)
 
@@ -80982,21 +84771,27 @@ type ClientWithResponsesInterface interface {
 
 	PatchOrganizationEndpointV1OrganizationsOrgIdPatchWithResponse(ctx context.Context, orgId string, body PatchOrganizationEndpointV1OrganizationsOrgIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchOrganizationEndpointV1OrganizationsOrgIdPatchResponse, error)
 
+	// ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetWithResponse request
+	ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetWithResponse(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetResponse, error)
+
+	// WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteWithResponse request
+	WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteWithResponse(ctx context.Context, orgId string, invitationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteResponse, error)
+
 	// ListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGetWithResponse request
 	ListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGetWithResponse(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*ListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGetResponse, error)
 
 	// CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostWithBodyWithResponse request with any body
-	CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostWithBodyWithResponse(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostResponse, error)
+	CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostWithBodyWithResponse(ctx context.Context, orgId string, params *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostResponse, error)
 
-	CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostWithResponse(ctx context.Context, orgId string, body CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostResponse, error)
+	CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostWithResponse(ctx context.Context, orgId string, params *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostParams, body CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostResponse, error)
 
 	// DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteWithResponse request
-	DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteWithResponse(ctx context.Context, orgId string, userId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteResponse, error)
+	DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteWithResponse(ctx context.Context, orgId string, userId openapi_types.UUID, params *DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteParams, reqEditors ...RequestEditorFn) (*DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteResponse, error)
 
 	// PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchWithBodyWithResponse request with any body
-	PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchWithBodyWithResponse(ctx context.Context, orgId string, userId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchResponse, error)
+	PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchWithBodyWithResponse(ctx context.Context, orgId string, userId openapi_types.UUID, params *PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchResponse, error)
 
-	PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchWithResponse(ctx context.Context, orgId string, userId openapi_types.UUID, body PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchResponse, error)
+	PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchWithResponse(ctx context.Context, orgId string, userId openapi_types.UUID, params *PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchParams, body PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchResponse, error)
 
 	// RevokeOrganizationMemberSessionsEndpointV1OrganizationsOrgIdMembersUserIdSessionsRevokePostWithResponse request
 	RevokeOrganizationMemberSessionsEndpointV1OrganizationsOrgIdMembersUserIdSessionsRevokePostWithResponse(ctx context.Context, orgId string, userId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevokeOrganizationMemberSessionsEndpointV1OrganizationsOrgIdMembersUserIdSessionsRevokePostResponse, error)
@@ -81005,9 +84800,9 @@ type ClientWithResponsesInterface interface {
 	ListOrganizationProjectsEndpointV1OrganizationsOrgIdProjectsGetWithResponse(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*ListOrganizationProjectsEndpointV1OrganizationsOrgIdProjectsGetResponse, error)
 
 	// TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostWithBodyWithResponse request with any body
-	TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostWithBodyWithResponse(ctx context.Context, orgId string, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostResponse, error)
+	TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostWithBodyWithResponse(ctx context.Context, orgId string, projectId openapi_types.UUID, params *TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostResponse, error)
 
-	TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostWithResponse(ctx context.Context, orgId string, projectId openapi_types.UUID, body TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostJSONRequestBody, reqEditors ...RequestEditorFn) (*TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostResponse, error)
+	TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostWithResponse(ctx context.Context, orgId string, projectId openapi_types.UUID, params *TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostParams, body TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostJSONRequestBody, reqEditors ...RequestEditorFn) (*TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostResponse, error)
 
 	// ListOrganizationTeamsEndpointV1OrganizationsOrgIdTeamsGetWithResponse request
 	ListOrganizationTeamsEndpointV1OrganizationsOrgIdTeamsGetWithResponse(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*ListOrganizationTeamsEndpointV1OrganizationsOrgIdTeamsGetResponse, error)
@@ -81123,6 +84918,9 @@ type ClientWithResponsesInterface interface {
 
 	CloseWorkPermitByIdV1PermitsPermitIdClosePostWithResponse(ctx context.Context, permitId string, params *CloseWorkPermitByIdV1PermitsPermitIdClosePostParams, body CloseWorkPermitByIdV1PermitsPermitIdClosePostJSONRequestBody, reqEditors ...RequestEditorFn) (*CloseWorkPermitByIdV1PermitsPermitIdClosePostResponse, error)
 
+	// ConfirmPermitByIdV1PermitsPermitIdConfirmPostWithResponse request
+	ConfirmPermitByIdV1PermitsPermitIdConfirmPostWithResponse(ctx context.Context, permitId string, params *ConfirmPermitByIdV1PermitsPermitIdConfirmPostParams, reqEditors ...RequestEditorFn) (*ConfirmPermitByIdV1PermitsPermitIdConfirmPostResponse, error)
+
 	// CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostWithBodyWithResponse request with any body
 	CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostWithBodyWithResponse(ctx context.Context, permitId string, params *CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostResponse, error)
 
@@ -81180,9 +84978,9 @@ type ClientWithResponsesInterface interface {
 	ListPoliciesV1PoliciesGetWithResponse(ctx context.Context, params *ListPoliciesV1PoliciesGetParams, reqEditors ...RequestEditorFn) (*ListPoliciesV1PoliciesGetResponse, error)
 
 	// CreatePolicyV1PoliciesPostWithBodyWithResponse request with any body
-	CreatePolicyV1PoliciesPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePolicyV1PoliciesPostResponse, error)
+	CreatePolicyV1PoliciesPostWithBodyWithResponse(ctx context.Context, params *CreatePolicyV1PoliciesPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePolicyV1PoliciesPostResponse, error)
 
-	CreatePolicyV1PoliciesPostWithResponse(ctx context.Context, body CreatePolicyV1PoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePolicyV1PoliciesPostResponse, error)
+	CreatePolicyV1PoliciesPostWithResponse(ctx context.Context, params *CreatePolicyV1PoliciesPostParams, body CreatePolicyV1PoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePolicyV1PoliciesPostResponse, error)
 
 	// ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostWithBodyWithResponse request with any body
 	ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostWithBodyWithResponse(ctx context.Context, params *ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostResponse, error)
@@ -81190,15 +84988,17 @@ type ClientWithResponsesInterface interface {
 	ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostWithResponse(ctx context.Context, params *ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostParams, body ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ValidatePolicyAuthoringDocumentWithAdminKeyV1PoliciesAuthoringValidatePostResponse, error)
 
 	// DeletePolicyV1PoliciesPolicyIdDeleteWithResponse request
-	DeletePolicyV1PoliciesPolicyIdDeleteWithResponse(ctx context.Context, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeletePolicyV1PoliciesPolicyIdDeleteResponse, error)
+	DeletePolicyV1PoliciesPolicyIdDeleteWithResponse(ctx context.Context, policyId openapi_types.UUID, params *DeletePolicyV1PoliciesPolicyIdDeleteParams, reqEditors ...RequestEditorFn) (*DeletePolicyV1PoliciesPolicyIdDeleteResponse, error)
 
 	// PatchPolicyV1PoliciesPolicyIdPatchWithBodyWithResponse request with any body
-	PatchPolicyV1PoliciesPolicyIdPatchWithBodyWithResponse(ctx context.Context, policyId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchPolicyV1PoliciesPolicyIdPatchResponse, error)
+	PatchPolicyV1PoliciesPolicyIdPatchWithBodyWithResponse(ctx context.Context, policyId openapi_types.UUID, params *PatchPolicyV1PoliciesPolicyIdPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchPolicyV1PoliciesPolicyIdPatchResponse, error)
 
-	PatchPolicyV1PoliciesPolicyIdPatchWithResponse(ctx context.Context, policyId openapi_types.UUID, body PatchPolicyV1PoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchPolicyV1PoliciesPolicyIdPatchResponse, error)
+	PatchPolicyV1PoliciesPolicyIdPatchWithResponse(ctx context.Context, policyId openapi_types.UUID, params *PatchPolicyV1PoliciesPolicyIdPatchParams, body PatchPolicyV1PoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchPolicyV1PoliciesPolicyIdPatchResponse, error)
 
-	// ArchivePolicyV1PoliciesPolicyIdArchivePostWithResponse request
-	ArchivePolicyV1PoliciesPolicyIdArchivePostWithResponse(ctx context.Context, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ArchivePolicyV1PoliciesPolicyIdArchivePostResponse, error)
+	// ArchivePolicyV1PoliciesPolicyIdArchivePostWithBodyWithResponse request with any body
+	ArchivePolicyV1PoliciesPolicyIdArchivePostWithBodyWithResponse(ctx context.Context, policyId openapi_types.UUID, params *ArchivePolicyV1PoliciesPolicyIdArchivePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ArchivePolicyV1PoliciesPolicyIdArchivePostResponse, error)
+
+	ArchivePolicyV1PoliciesPolicyIdArchivePostWithResponse(ctx context.Context, policyId openapi_types.UUID, params *ArchivePolicyV1PoliciesPolicyIdArchivePostParams, body ArchivePolicyV1PoliciesPolicyIdArchivePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ArchivePolicyV1PoliciesPolicyIdArchivePostResponse, error)
 
 	// GetPolicyChangeImpactV1PoliciesPolicyIdChangeImpactGetWithResponse request
 	GetPolicyChangeImpactV1PoliciesPolicyIdChangeImpactGetWithResponse(ctx context.Context, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetPolicyChangeImpactV1PoliciesPolicyIdChangeImpactGetResponse, error)
@@ -81260,23 +85060,25 @@ type ClientWithResponsesInterface interface {
 
 	CreateProjectApiKeyV1ProjectsProjectIdApiKeysPostWithResponse(ctx context.Context, projectId string, body CreateProjectApiKeyV1ProjectsProjectIdApiKeysPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProjectApiKeyV1ProjectsProjectIdApiKeysPostResponse, error)
 
-	// RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostWithResponse request
-	RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostWithResponse(ctx context.Context, projectId string, keyId string, reqEditors ...RequestEditorFn) (*RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostResponse, error)
+	// RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostWithBodyWithResponse request with any body
+	RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostWithBodyWithResponse(ctx context.Context, projectId string, keyId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostResponse, error)
+
+	RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostWithResponse(ctx context.Context, projectId string, keyId string, body RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostResponse, error)
 
 	// ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostWithBodyWithResponse request with any body
-	ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, presetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostResponse, error)
+	ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, presetId string, params *ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostResponse, error)
 
-	ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostWithResponse(ctx context.Context, projectId openapi_types.UUID, presetId string, body ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostResponse, error)
+	ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostWithResponse(ctx context.Context, projectId openapi_types.UUID, presetId string, params *ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostParams, body ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostResponse, error)
 
 	// ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostWithBodyWithResponse request with any body
-	ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, templateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostResponse, error)
+	ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostResponse, error)
 
-	ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostWithResponse(ctx context.Context, projectId openapi_types.UUID, templateId string, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostResponse, error)
+	ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostWithResponse(ctx context.Context, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostParams, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostResponse, error)
 
 	// ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostWithBodyWithResponse request with any body
-	ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, templateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostResponse, error)
+	ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostResponse, error)
 
-	ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostWithResponse(ctx context.Context, projectId openapi_types.UUID, templateId string, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostResponse, error)
+	ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostWithResponse(ctx context.Context, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostParams, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostResponse, error)
 
 	// GetProjectCostForecastV1ProjectsProjectIdCostForecastGetWithResponse request
 	GetProjectCostForecastV1ProjectsProjectIdCostForecastGetWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*GetProjectCostForecastV1ProjectsProjectIdCostForecastGetResponse, error)
@@ -81365,9 +85167,9 @@ type ClientWithResponsesInterface interface {
 	GetProjectPolicyV1ProjectsProjectIdPolicyGetWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*GetProjectPolicyV1ProjectsProjectIdPolicyGetResponse, error)
 
 	// UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithBodyWithResponse request with any body
-	UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithBodyWithResponse(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchResponse, error)
+	UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithBodyWithResponse(ctx context.Context, projectId string, params *UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchResponse, error)
 
-	UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithResponse(ctx context.Context, projectId string, body UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchResponse, error)
+	UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithResponse(ctx context.Context, projectId string, params *UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchParams, body UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchResponse, error)
 
 	// GetProjectPromptAnalyticsV1ProjectsProjectIdPromptAnalyticsGetWithResponse request
 	GetProjectPromptAnalyticsV1ProjectsProjectIdPromptAnalyticsGetWithResponse(ctx context.Context, projectId string, params *GetProjectPromptAnalyticsV1ProjectsProjectIdPromptAnalyticsGetParams, reqEditors ...RequestEditorFn) (*GetProjectPromptAnalyticsV1ProjectsProjectIdPromptAnalyticsGetResponse, error)
@@ -81441,9 +85243,9 @@ type ClientWithResponsesInterface interface {
 	GetProjectVoiceComplianceConfigEndpointV1ProjectsProjectIdVoiceComplianceGetWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*GetProjectVoiceComplianceConfigEndpointV1ProjectsProjectIdVoiceComplianceGetResponse, error)
 
 	// PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutWithBodyWithResponse request with any body
-	PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutWithBodyWithResponse(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutResponse, error)
+	PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutWithBodyWithResponse(ctx context.Context, projectId string, params *PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutResponse, error)
 
-	PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutWithResponse(ctx context.Context, projectId string, body PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutJSONRequestBody, reqEditors ...RequestEditorFn) (*PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutResponse, error)
+	PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutWithResponse(ctx context.Context, projectId string, params *PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutParams, body PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutJSONRequestBody, reqEditors ...RequestEditorFn) (*PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutResponse, error)
 
 	// V1ProviderCapabilitiesV1ProvidersCapabilitiesGetWithResponse request
 	V1ProviderCapabilitiesV1ProvidersCapabilitiesGetWithResponse(ctx context.Context, params *V1ProviderCapabilitiesV1ProvidersCapabilitiesGetParams, reqEditors ...RequestEditorFn) (*V1ProviderCapabilitiesV1ProvidersCapabilitiesGetResponse, error)
@@ -81498,6 +85300,9 @@ type ClientWithResponsesInterface interface {
 
 	// V1ReadyV1ReadyGetWithResponse request
 	V1ReadyV1ReadyGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*V1ReadyV1ReadyGetResponse, error)
+
+	// V1ReadyControlsV1ReadyControlsGetWithResponse request
+	V1ReadyControlsV1ReadyControlsGetWithResponse(ctx context.Context, params *V1ReadyControlsV1ReadyControlsGetParams, reqEditors ...RequestEditorFn) (*V1ReadyControlsV1ReadyControlsGetResponse, error)
 
 	// GetRequestTimelineV1RequestsRequestIdTimelineGetWithResponse request
 	GetRequestTimelineV1RequestsRequestIdTimelineGetWithResponse(ctx context.Context, requestId string, params *GetRequestTimelineV1RequestsRequestIdTimelineGetParams, reqEditors ...RequestEditorFn) (*GetRequestTimelineV1RequestsRequestIdTimelineGetResponse, error)
@@ -82353,6 +86158,191 @@ func (r SecurityPostureV1AccountSecurityGetResponse) ContentType() string {
 	return ""
 }
 
+type SecurityKeyCompleteV1AccountSecurityKeysCompletePostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *AccountRegistrationCompleteResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r SecurityKeyCompleteV1AccountSecurityKeysCompletePostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SecurityKeyCompleteV1AccountSecurityKeysCompletePostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SecurityKeyCompleteV1AccountSecurityKeysCompletePostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SecurityKeyOptionsV1AccountSecurityKeysOptionsPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *AccountRegistrationOptionsResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r SecurityKeyOptionsV1AccountSecurityKeysOptionsPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SecurityKeyOptionsV1AccountSecurityKeysOptionsPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SecurityKeyOptionsV1AccountSecurityKeysOptionsPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *AccountKeyTouchOptionsResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *PolicyChangeTouchResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SecurityKeyStatusV1AccountSecurityKeysStatusGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *AccountKeyStatusResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r SecurityKeyStatusV1AccountSecurityKeysStatusGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SecurityKeyStatusV1AccountSecurityKeysStatusGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SecurityKeyStatusV1AccountSecurityKeysStatusGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SecurityKeyTouchV1AccountSecurityKeysTouchPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *AccountKeyTouchOptionsResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r SecurityKeyTouchV1AccountSecurityKeysTouchPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SecurityKeyTouchV1AccountSecurityKeysTouchPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SecurityKeyTouchV1AccountSecurityKeysTouchPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -82440,6 +86430,37 @@ func (r EmitCheckpointV1AdminEmitCheckpointPostResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EmitCheckpointV1AdminEmitCheckpointPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarkSigningKeyCompromisedV1AdminKeysCompromisePostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON202      *PendingSigningKeyCompromiseResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r MarkSigningKeyCompromisedV1AdminKeysCompromisePostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarkSigningKeyCompromisedV1AdminKeysCompromisePostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarkSigningKeyCompromisedV1AdminKeysCompromisePostResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -82570,6 +86591,68 @@ func (r SetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatchResp
 	return ""
 }
 
+type SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *OperatorSuspensionResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *OperatorSuspensionResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type AdminRedactV1AdminRedactPostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -82657,6 +86740,68 @@ func (r ReseedAdminCredentialV1AdminReseedAdminCredentialPostResponse) StatusCod
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ReseedAdminCredentialV1AdminReseedAdminCredentialPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReconcileRestoredDatabaseV1AdminRestoreReconcilePostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *map[string]interface{}
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r ReconcileRestoredDatabaseV1AdminRestoreReconcilePostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReconcileRestoredDatabaseV1AdminRestoreReconcilePostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReconcileRestoredDatabaseV1AdminRestoreReconcilePostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetRestoreStatusV1AdminRestoreStatusGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *map[string]interface{}
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetRestoreStatusV1AdminRestoreStatusGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetRestoreStatusV1AdminRestoreStatusGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetRestoreStatusV1AdminRestoreStatusGetResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -82883,7 +87028,7 @@ func (r CreateApiKeyV1ApiKeysPostResponse) ContentType() string {
 type RevokeApiKeyV1ApiKeysKeyIdRevokePostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON200      *ApiKeyRecord
+	JSON200      *ApiKeyRevokeResponse
 	JSON422      *HTTPValidationError
 }
 
@@ -84862,6 +89007,7 @@ type IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *DashboardStreamTokenResponse
+	JSON422      *HTTPValidationError
 }
 
 // Status returns HTTPResponse.Status
@@ -85037,6 +89183,218 @@ func (r GetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGetResponse) Sta
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetNotificationSettingsV1DashboardMeNotificationsGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *NotificationSettingsResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r GetNotificationSettingsV1DashboardMeNotificationsGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetNotificationSettingsV1DashboardMeNotificationsGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetNotificationSettingsV1DashboardMeNotificationsGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PutNotificationChoiceV1DashboardMeNotificationsPutResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *NotificationSettingsResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r PutNotificationChoiceV1DashboardMeNotificationsPutResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutNotificationChoiceV1DashboardMeNotificationsPutResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutNotificationChoiceV1DashboardMeNotificationsPutResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetRecentNotificationsV1DashboardMeNotificationsRecentGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *RecentNotificationsResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r GetRecentNotificationsV1DashboardMeNotificationsRecentGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetRecentNotificationsV1DashboardMeNotificationsRecentGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetRecentNotificationsV1DashboardMeNotificationsRecentGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostNotificationTestV1DashboardMeNotificationsTestPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON202      *NotificationTestResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r PostNotificationTestV1DashboardMeNotificationsTestPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostNotificationTestV1DashboardMeNotificationsTestPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostNotificationTestV1DashboardMeNotificationsTestPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *MyOrganizationInvitationListResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *OrganizationMemberResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -85568,6 +89926,37 @@ func (r CreateDashboardOrganizationApproverGroupMappingV1DashboardOrganizationsO
 	return ""
 }
 
+type ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *DashboardApproverGroupMemberListResponse
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -85593,6 +89982,36 @@ func (r CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOr
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -85788,6 +90207,7 @@ func (r InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInv
 type DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *MemberKeyReviewResponse
 	JSON422      *HTTPValidationError
 }
 
@@ -89412,6 +93832,7 @@ type PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerI
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *UnknownToolSettingResponse
+	JSON202      *OperationalPendingChangeResponse
 	JSON422      *HTTPValidationError
 }
 
@@ -91584,6 +96005,7 @@ type PatchDashboardProjectReviewWindowV1DashboardProjectsProjectIdReviewWindowPa
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *ReviewWindowSettingResponse
+	JSON202      *OperationalPendingChangeResponse
 	JSON422      *HTTPValidationError
 }
 
@@ -93064,6 +97486,36 @@ func (r GetMetricsExecutionsV1MetricsExecutionsGetResponse) ContentType() string
 	return ""
 }
 
+type PostUnsubscribeV1NotificationsUnsubscribePostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r PostUnsubscribeV1NotificationsUnsubscribePostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostUnsubscribeV1NotificationsUnsubscribePostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostUnsubscribeV1NotificationsUnsubscribePostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListPolicyOnboardingPresetsV1OnboardingPresetsGetResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -93217,6 +97669,66 @@ func (r PatchOrganizationEndpointV1OrganizationsOrgIdPatchResponse) ContentType(
 	return ""
 }
 
+type ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *OrganizationInvitationListResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGetResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -93250,7 +97762,7 @@ func (r ListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGetResponse) C
 type CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON201      *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody
+	JSON202      *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost202JSONResponseBody
 	JSON422      *HTTPValidationError
 }
 
@@ -93281,6 +97793,7 @@ func (r CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostResponse)
 type DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON200      *MemberKeyReviewResponse
 	JSON422      *HTTPValidationError
 }
 
@@ -94297,6 +98810,37 @@ func (r CloseWorkPermitByIdV1PermitsPermitIdClosePostResponse) StatusCode() int 
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CloseWorkPermitByIdV1PermitsPermitIdClosePostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ConfirmPermitByIdV1PermitsPermitIdConfirmPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *PermitConfirmation
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r ConfirmPermitByIdV1PermitsPermitIdConfirmPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ConfirmPermitByIdV1PermitsPermitIdConfirmPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ConfirmPermitByIdV1PermitsPermitIdConfirmPostResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -95390,7 +99934,7 @@ func (r CreateProjectApiKeyV1ProjectsProjectIdApiKeysPostResponse) ContentType()
 type RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON200      *ProjectApiKeyRecord
+	JSON200      *ProjectApiKeyRevokeResponse
 	JSON422      *HTTPValidationError
 }
 
@@ -95608,6 +100152,7 @@ type ConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescription
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON201      *interface{}
+	JSON202      *OperationalPendingChangeResponse
 	JSON422      *HTTPValidationError
 }
 
@@ -97266,6 +101811,37 @@ func (r V1ReadyV1ReadyGetResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r V1ReadyV1ReadyGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type V1ReadyControlsV1ReadyControlsGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *map[string]interface{}
+	JSON422      *HTTPValidationError
+}
+
+// Status returns HTTPResponse.Status
+func (r V1ReadyControlsV1ReadyControlsGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r V1ReadyControlsV1ReadyControlsGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r V1ReadyControlsV1ReadyControlsGetResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -98965,6 +103541,100 @@ func (c *ClientWithResponses) SecurityPostureV1AccountSecurityGetWithResponse(ct
 	return ParseSecurityPostureV1AccountSecurityGetResponse(rsp)
 }
 
+// SecurityKeyCompleteV1AccountSecurityKeysCompletePostWithBodyWithResponse request with arbitrary body returning *SecurityKeyCompleteV1AccountSecurityKeysCompletePostResponse
+func (c *ClientWithResponses) SecurityKeyCompleteV1AccountSecurityKeysCompletePostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SecurityKeyCompleteV1AccountSecurityKeysCompletePostResponse, error) {
+	rsp, err := c.SecurityKeyCompleteV1AccountSecurityKeysCompletePostWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecurityKeyCompleteV1AccountSecurityKeysCompletePostResponse(rsp)
+}
+
+func (c *ClientWithResponses) SecurityKeyCompleteV1AccountSecurityKeysCompletePostWithResponse(ctx context.Context, body SecurityKeyCompleteV1AccountSecurityKeysCompletePostJSONRequestBody, reqEditors ...RequestEditorFn) (*SecurityKeyCompleteV1AccountSecurityKeysCompletePostResponse, error) {
+	rsp, err := c.SecurityKeyCompleteV1AccountSecurityKeysCompletePost(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecurityKeyCompleteV1AccountSecurityKeysCompletePostResponse(rsp)
+}
+
+// SecurityKeyOptionsV1AccountSecurityKeysOptionsPostWithBodyWithResponse request with arbitrary body returning *SecurityKeyOptionsV1AccountSecurityKeysOptionsPostResponse
+func (c *ClientWithResponses) SecurityKeyOptionsV1AccountSecurityKeysOptionsPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SecurityKeyOptionsV1AccountSecurityKeysOptionsPostResponse, error) {
+	rsp, err := c.SecurityKeyOptionsV1AccountSecurityKeysOptionsPostWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecurityKeyOptionsV1AccountSecurityKeysOptionsPostResponse(rsp)
+}
+
+func (c *ClientWithResponses) SecurityKeyOptionsV1AccountSecurityKeysOptionsPostWithResponse(ctx context.Context, body SecurityKeyOptionsV1AccountSecurityKeysOptionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*SecurityKeyOptionsV1AccountSecurityKeysOptionsPostResponse, error) {
+	rsp, err := c.SecurityKeyOptionsV1AccountSecurityKeysOptionsPost(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecurityKeyOptionsV1AccountSecurityKeysOptionsPostResponse(rsp)
+}
+
+// SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostWithBodyWithResponse request with arbitrary body returning *SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostResponse
+func (c *ClientWithResponses) SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostResponse, error) {
+	rsp, err := c.SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostResponse(rsp)
+}
+
+func (c *ClientWithResponses) SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostWithResponse(ctx context.Context, body SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostResponse, error) {
+	rsp, err := c.SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPost(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostResponse(rsp)
+}
+
+// SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostWithBodyWithResponse request with arbitrary body returning *SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostResponse
+func (c *ClientWithResponses) SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostResponse, error) {
+	rsp, err := c.SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostResponse(rsp)
+}
+
+func (c *ClientWithResponses) SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostWithResponse(ctx context.Context, body SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostJSONRequestBody, reqEditors ...RequestEditorFn) (*SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostResponse, error) {
+	rsp, err := c.SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPost(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostResponse(rsp)
+}
+
+// SecurityKeyStatusV1AccountSecurityKeysStatusGetWithResponse request returning *SecurityKeyStatusV1AccountSecurityKeysStatusGetResponse
+func (c *ClientWithResponses) SecurityKeyStatusV1AccountSecurityKeysStatusGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SecurityKeyStatusV1AccountSecurityKeysStatusGetResponse, error) {
+	rsp, err := c.SecurityKeyStatusV1AccountSecurityKeysStatusGet(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecurityKeyStatusV1AccountSecurityKeysStatusGetResponse(rsp)
+}
+
+// SecurityKeyTouchV1AccountSecurityKeysTouchPostWithBodyWithResponse request with arbitrary body returning *SecurityKeyTouchV1AccountSecurityKeysTouchPostResponse
+func (c *ClientWithResponses) SecurityKeyTouchV1AccountSecurityKeysTouchPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SecurityKeyTouchV1AccountSecurityKeysTouchPostResponse, error) {
+	rsp, err := c.SecurityKeyTouchV1AccountSecurityKeysTouchPostWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecurityKeyTouchV1AccountSecurityKeysTouchPostResponse(rsp)
+}
+
+func (c *ClientWithResponses) SecurityKeyTouchV1AccountSecurityKeysTouchPostWithResponse(ctx context.Context, body SecurityKeyTouchV1AccountSecurityKeysTouchPostJSONRequestBody, reqEditors ...RequestEditorFn) (*SecurityKeyTouchV1AccountSecurityKeysTouchPostResponse, error) {
+	rsp, err := c.SecurityKeyTouchV1AccountSecurityKeysTouchPost(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecurityKeyTouchV1AccountSecurityKeysTouchPostResponse(rsp)
+}
+
 // BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostWithResponse request returning *BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostResponse
 func (c *ClientWithResponses) BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostWithResponse(ctx context.Context, params *BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostParams, reqEditors ...RequestEditorFn) (*BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostResponse, error) {
 	rsp, err := c.BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPost(ctx, params, reqEditors...)
@@ -98990,6 +103660,23 @@ func (c *ClientWithResponses) EmitCheckpointV1AdminEmitCheckpointPostWithRespons
 		return nil, err
 	}
 	return ParseEmitCheckpointV1AdminEmitCheckpointPostResponse(rsp)
+}
+
+// MarkSigningKeyCompromisedV1AdminKeysCompromisePostWithBodyWithResponse request with arbitrary body returning *MarkSigningKeyCompromisedV1AdminKeysCompromisePostResponse
+func (c *ClientWithResponses) MarkSigningKeyCompromisedV1AdminKeysCompromisePostWithBodyWithResponse(ctx context.Context, params *MarkSigningKeyCompromisedV1AdminKeysCompromisePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarkSigningKeyCompromisedV1AdminKeysCompromisePostResponse, error) {
+	rsp, err := c.MarkSigningKeyCompromisedV1AdminKeysCompromisePostWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarkSigningKeyCompromisedV1AdminKeysCompromisePostResponse(rsp)
+}
+
+func (c *ClientWithResponses) MarkSigningKeyCompromisedV1AdminKeysCompromisePostWithResponse(ctx context.Context, params *MarkSigningKeyCompromisedV1AdminKeysCompromisePostParams, body MarkSigningKeyCompromisedV1AdminKeysCompromisePostJSONRequestBody, reqEditors ...RequestEditorFn) (*MarkSigningKeyCompromisedV1AdminKeysCompromisePostResponse, error) {
+	rsp, err := c.MarkSigningKeyCompromisedV1AdminKeysCompromisePost(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarkSigningKeyCompromisedV1AdminKeysCompromisePostResponse(rsp)
 }
 
 // RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePostWithBodyWithResponse request with arbitrary body returning *RotatePermitBindingKeyV1AdminKeysPermitBindingRotatePostResponse
@@ -99060,6 +103747,40 @@ func (c *ClientWithResponses) SetProjectPolicyOverrideWithAdminV1AdminProjectsPr
 	return ParseSetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatchResponse(rsp)
 }
 
+// SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostWithBodyWithResponse request with arbitrary body returning *SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostResponse
+func (c *ClientWithResponses) SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, params *SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostResponse, error) {
+	rsp, err := c.SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostWithBody(ctx, projectId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSuspendProjectCallsV1AdminProjectsProjectIdSuspendPostResponse(rsp)
+}
+
+func (c *ClientWithResponses) SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostWithResponse(ctx context.Context, projectId openapi_types.UUID, params *SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostParams, body SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostJSONRequestBody, reqEditors ...RequestEditorFn) (*SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostResponse, error) {
+	rsp, err := c.SuspendProjectCallsV1AdminProjectsProjectIdSuspendPost(ctx, projectId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSuspendProjectCallsV1AdminProjectsProjectIdSuspendPostResponse(rsp)
+}
+
+// LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostWithBodyWithResponse request with arbitrary body returning *LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostResponse
+func (c *ClientWithResponses) LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, params *LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostResponse, error) {
+	rsp, err := c.LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostWithBody(ctx, projectId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseLiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostResponse(rsp)
+}
+
+func (c *ClientWithResponses) LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostWithResponse(ctx context.Context, projectId openapi_types.UUID, params *LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostParams, body LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostJSONRequestBody, reqEditors ...RequestEditorFn) (*LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostResponse, error) {
+	rsp, err := c.LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPost(ctx, projectId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseLiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostResponse(rsp)
+}
+
 // AdminRedactV1AdminRedactPostWithBodyWithResponse request with arbitrary body returning *AdminRedactV1AdminRedactPostResponse
 func (c *ClientWithResponses) AdminRedactV1AdminRedactPostWithBodyWithResponse(ctx context.Context, params *AdminRedactV1AdminRedactPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AdminRedactV1AdminRedactPostResponse, error) {
 	rsp, err := c.AdminRedactV1AdminRedactPostWithBody(ctx, params, contentType, body, reqEditors...)
@@ -99109,6 +103830,32 @@ func (c *ClientWithResponses) ReseedAdminCredentialV1AdminReseedAdminCredentialP
 		return nil, err
 	}
 	return ParseReseedAdminCredentialV1AdminReseedAdminCredentialPostResponse(rsp)
+}
+
+// ReconcileRestoredDatabaseV1AdminRestoreReconcilePostWithBodyWithResponse request with arbitrary body returning *ReconcileRestoredDatabaseV1AdminRestoreReconcilePostResponse
+func (c *ClientWithResponses) ReconcileRestoredDatabaseV1AdminRestoreReconcilePostWithBodyWithResponse(ctx context.Context, params *ReconcileRestoredDatabaseV1AdminRestoreReconcilePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReconcileRestoredDatabaseV1AdminRestoreReconcilePostResponse, error) {
+	rsp, err := c.ReconcileRestoredDatabaseV1AdminRestoreReconcilePostWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReconcileRestoredDatabaseV1AdminRestoreReconcilePostResponse(rsp)
+}
+
+func (c *ClientWithResponses) ReconcileRestoredDatabaseV1AdminRestoreReconcilePostWithResponse(ctx context.Context, params *ReconcileRestoredDatabaseV1AdminRestoreReconcilePostParams, body ReconcileRestoredDatabaseV1AdminRestoreReconcilePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ReconcileRestoredDatabaseV1AdminRestoreReconcilePostResponse, error) {
+	rsp, err := c.ReconcileRestoredDatabaseV1AdminRestoreReconcilePost(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReconcileRestoredDatabaseV1AdminRestoreReconcilePostResponse(rsp)
+}
+
+// GetRestoreStatusV1AdminRestoreStatusGetWithResponse request returning *GetRestoreStatusV1AdminRestoreStatusGetResponse
+func (c *ClientWithResponses) GetRestoreStatusV1AdminRestoreStatusGetWithResponse(ctx context.Context, params *GetRestoreStatusV1AdminRestoreStatusGetParams, reqEditors ...RequestEditorFn) (*GetRestoreStatusV1AdminRestoreStatusGetResponse, error) {
+	rsp, err := c.GetRestoreStatusV1AdminRestoreStatusGet(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetRestoreStatusV1AdminRestoreStatusGetResponse(rsp)
 }
 
 // AdminListDlqV1AdminWebhooksDlqGetWithResponse request returning *AdminListDlqV1AdminWebhooksDlqGetResponse
@@ -99206,9 +103953,17 @@ func (c *ClientWithResponses) CreateApiKeyV1ApiKeysPostWithResponse(ctx context.
 	return ParseCreateApiKeyV1ApiKeysPostResponse(rsp)
 }
 
-// RevokeApiKeyV1ApiKeysKeyIdRevokePostWithResponse request returning *RevokeApiKeyV1ApiKeysKeyIdRevokePostResponse
-func (c *ClientWithResponses) RevokeApiKeyV1ApiKeysKeyIdRevokePostWithResponse(ctx context.Context, keyId string, params *RevokeApiKeyV1ApiKeysKeyIdRevokePostParams, reqEditors ...RequestEditorFn) (*RevokeApiKeyV1ApiKeysKeyIdRevokePostResponse, error) {
-	rsp, err := c.RevokeApiKeyV1ApiKeysKeyIdRevokePost(ctx, keyId, params, reqEditors...)
+// RevokeApiKeyV1ApiKeysKeyIdRevokePostWithBodyWithResponse request with arbitrary body returning *RevokeApiKeyV1ApiKeysKeyIdRevokePostResponse
+func (c *ClientWithResponses) RevokeApiKeyV1ApiKeysKeyIdRevokePostWithBodyWithResponse(ctx context.Context, keyId string, params *RevokeApiKeyV1ApiKeysKeyIdRevokePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RevokeApiKeyV1ApiKeysKeyIdRevokePostResponse, error) {
+	rsp, err := c.RevokeApiKeyV1ApiKeysKeyIdRevokePostWithBody(ctx, keyId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeApiKeyV1ApiKeysKeyIdRevokePostResponse(rsp)
+}
+
+func (c *ClientWithResponses) RevokeApiKeyV1ApiKeysKeyIdRevokePostWithResponse(ctx context.Context, keyId string, params *RevokeApiKeyV1ApiKeysKeyIdRevokePostParams, body RevokeApiKeyV1ApiKeysKeyIdRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*RevokeApiKeyV1ApiKeysKeyIdRevokePostResponse, error) {
+	rsp, err := c.RevokeApiKeyV1ApiKeysKeyIdRevokePost(ctx, keyId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -99849,16 +104604,16 @@ func (c *ClientWithResponses) ListControlPlaneSurfaceEnforcementV1ControlPlanePr
 }
 
 // UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutWithBodyWithResponse request with arbitrary body returning *UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutResponse
-func (c *ClientWithResponses) UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutResponse, error) {
-	rsp, err := c.UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutWithBody(ctx, projectId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, params *UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutResponse, error) {
+	rsp, err := c.UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutWithBody(ctx, projectId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseUpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutResponse(rsp)
 }
 
-func (c *ClientWithResponses) UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutWithResponse(ctx context.Context, projectId openapi_types.UUID, body UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutResponse, error) {
-	rsp, err := c.UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPut(ctx, projectId, body, reqEditors...)
+func (c *ClientWithResponses) UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutWithResponse(ctx context.Context, projectId openapi_types.UUID, params *UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutParams, body UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPutResponse, error) {
+	rsp, err := c.UpdateControlPlaneSurfaceEnforcementV1ControlPlaneProjectsProjectIdSurfaceEnforcementPut(ctx, projectId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -99997,16 +104752,16 @@ func (c *ClientWithResponses) ExtendCostPermitV1CostPermitsCostPermitIdExtendPos
 }
 
 // ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostWithBodyWithResponse request with arbitrary body returning *ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostResponse
-func (c *ClientWithResponses) ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostWithBodyWithResponse(ctx context.Context, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostResponse, error) {
-	rsp, err := c.ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostWithBody(ctx, changeId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostWithBodyWithResponse(ctx context.Context, changeId openapi_types.UUID, params *ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostResponse, error) {
+	rsp, err := c.ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostWithBody(ctx, changeId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostResponse(rsp)
 }
 
-func (c *ClientWithResponses) ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostWithResponse(ctx context.Context, changeId openapi_types.UUID, body ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostResponse, error) {
-	rsp, err := c.ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePost(ctx, changeId, body, reqEditors...)
+func (c *ClientWithResponses) ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostWithResponse(ctx context.Context, changeId openapi_types.UUID, params *ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostParams, body ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePostResponse, error) {
+	rsp, err := c.ApproveGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdApprovePost(ctx, changeId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -100030,9 +104785,17 @@ func (c *ClientWithResponses) RejectGlobalPendingChangeV1DashboardAdminPendingCh
 	return ParseRejectGlobalPendingChangeV1DashboardAdminPendingChangesChangeIdRejectPostResponse(rsp)
 }
 
-// IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostWithResponse request returning *IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostResponse
-func (c *ClientWithResponses) IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostResponse, error) {
-	rsp, err := c.IssueDashboardStreamTokenV1DashboardAuthStreamTokenPost(ctx, reqEditors...)
+// IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostWithBodyWithResponse request with arbitrary body returning *IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostResponse
+func (c *ClientWithResponses) IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostResponse, error) {
+	rsp, err := c.IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseIssueDashboardStreamTokenV1DashboardAuthStreamTokenPostResponse(rsp)
+}
+
+func (c *ClientWithResponses) IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostWithResponse(ctx context.Context, body IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostJSONRequestBody, reqEditors ...RequestEditorFn) (*IssueDashboardStreamTokenV1DashboardAuthStreamTokenPostResponse, error) {
+	rsp, err := c.IssueDashboardStreamTokenV1DashboardAuthStreamTokenPost(ctx, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -100090,6 +104853,77 @@ func (c *ClientWithResponses) GetDashboardMcpDecisionV1DashboardMcpDecisionsDeci
 		return nil, err
 	}
 	return ParseGetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGetResponse(rsp)
+}
+
+// GetNotificationSettingsV1DashboardMeNotificationsGetWithResponse request returning *GetNotificationSettingsV1DashboardMeNotificationsGetResponse
+func (c *ClientWithResponses) GetNotificationSettingsV1DashboardMeNotificationsGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetNotificationSettingsV1DashboardMeNotificationsGetResponse, error) {
+	rsp, err := c.GetNotificationSettingsV1DashboardMeNotificationsGet(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetNotificationSettingsV1DashboardMeNotificationsGetResponse(rsp)
+}
+
+// PutNotificationChoiceV1DashboardMeNotificationsPutWithBodyWithResponse request with arbitrary body returning *PutNotificationChoiceV1DashboardMeNotificationsPutResponse
+func (c *ClientWithResponses) PutNotificationChoiceV1DashboardMeNotificationsPutWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutNotificationChoiceV1DashboardMeNotificationsPutResponse, error) {
+	rsp, err := c.PutNotificationChoiceV1DashboardMeNotificationsPutWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutNotificationChoiceV1DashboardMeNotificationsPutResponse(rsp)
+}
+
+func (c *ClientWithResponses) PutNotificationChoiceV1DashboardMeNotificationsPutWithResponse(ctx context.Context, body PutNotificationChoiceV1DashboardMeNotificationsPutJSONRequestBody, reqEditors ...RequestEditorFn) (*PutNotificationChoiceV1DashboardMeNotificationsPutResponse, error) {
+	rsp, err := c.PutNotificationChoiceV1DashboardMeNotificationsPut(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutNotificationChoiceV1DashboardMeNotificationsPutResponse(rsp)
+}
+
+// GetRecentNotificationsV1DashboardMeNotificationsRecentGetWithResponse request returning *GetRecentNotificationsV1DashboardMeNotificationsRecentGetResponse
+func (c *ClientWithResponses) GetRecentNotificationsV1DashboardMeNotificationsRecentGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetRecentNotificationsV1DashboardMeNotificationsRecentGetResponse, error) {
+	rsp, err := c.GetRecentNotificationsV1DashboardMeNotificationsRecentGet(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetRecentNotificationsV1DashboardMeNotificationsRecentGetResponse(rsp)
+}
+
+// PostNotificationTestV1DashboardMeNotificationsTestPostWithResponse request returning *PostNotificationTestV1DashboardMeNotificationsTestPostResponse
+func (c *ClientWithResponses) PostNotificationTestV1DashboardMeNotificationsTestPostWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*PostNotificationTestV1DashboardMeNotificationsTestPostResponse, error) {
+	rsp, err := c.PostNotificationTestV1DashboardMeNotificationsTestPost(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostNotificationTestV1DashboardMeNotificationsTestPostResponse(rsp)
+}
+
+// ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetWithResponse request returning *ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetResponse
+func (c *ClientWithResponses) ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetResponse, error) {
+	rsp, err := c.ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGet(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetResponse(rsp)
+}
+
+// AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostWithResponse request returning *AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostResponse
+func (c *ClientWithResponses) AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostWithResponse(ctx context.Context, invitationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostResponse, error) {
+	rsp, err := c.AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPost(ctx, invitationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostResponse(rsp)
+}
+
+// DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostWithResponse request returning *DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostResponse
+func (c *ClientWithResponses) DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostWithResponse(ctx context.Context, invitationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostResponse, error) {
+	rsp, err := c.DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePost(ctx, invitationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostResponse(rsp)
 }
 
 // GetDashboardWaitingOnMeV1DashboardMeWaitingGetWithResponse request returning *GetDashboardWaitingOnMeV1DashboardMeWaitingGetResponse
@@ -100285,6 +105119,15 @@ func (c *ClientWithResponses) CreateDashboardOrganizationApproverGroupMappingV1D
 	return ParseCreateDashboardOrganizationApproverGroupMappingV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMappingsPostResponse(rsp)
 }
 
+// ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetWithResponse request returning *ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetResponse
+func (c *ClientWithResponses) ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetWithResponse(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetResponse, error) {
+	rsp, err := c.ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGet(ctx, orgId, groupId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetResponse(rsp)
+}
+
 // CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostWithBodyWithResponse request with arbitrary body returning *CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostResponse
 func (c *ClientWithResponses) CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostResponse, error) {
 	rsp, err := c.CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostWithBody(ctx, orgId, groupId, contentType, body, reqEditors...)
@@ -100300,6 +105143,15 @@ func (c *ClientWithResponses) CreateDashboardOrganizationApproverGroupMemberV1Da
 		return nil, err
 	}
 	return ParseCreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostResponse(rsp)
+}
+
+// DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteWithResponse request returning *DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteResponse
+func (c *ClientWithResponses) DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteWithResponse(ctx context.Context, orgId openapi_types.UUID, groupId openapi_types.UUID, memberId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteResponse, error) {
+	rsp, err := c.DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDelete(ctx, orgId, groupId, memberId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteResponse(rsp)
 }
 
 // SetApproverGroupPrivacyV1DashboardOrganizationsOrgIdApproverGroupsGroupIdPrivacyPatchWithBodyWithResponse request with arbitrary body returning *SetApproverGroupPrivacyV1DashboardOrganizationsOrgIdApproverGroupsGroupIdPrivacyPatchResponse
@@ -100364,16 +105216,16 @@ func (c *ClientWithResponses) ListDashboardOrganizationMembersV1DashboardOrganiz
 }
 
 // InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostWithBodyWithResponse request with arbitrary body returning *InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostResponse
-func (c *ClientWithResponses) InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostResponse, error) {
-	rsp, err := c.InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostWithBody(ctx, orgId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, params *InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostResponse, error) {
+	rsp, err := c.InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostWithBody(ctx, orgId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseInviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostResponse(rsp)
 }
 
-func (c *ClientWithResponses) InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostWithResponse(ctx context.Context, orgId openapi_types.UUID, body InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostResponse, error) {
-	rsp, err := c.InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPost(ctx, orgId, body, reqEditors...)
+func (c *ClientWithResponses) InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostWithResponse(ctx context.Context, orgId openapi_types.UUID, params *InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostParams, body InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPostResponse, error) {
+	rsp, err := c.InviteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersInvitationsPost(ctx, orgId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -100381,8 +105233,8 @@ func (c *ClientWithResponses) InviteDashboardOrganizationMemberV1DashboardOrgani
 }
 
 // DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteWithResponse request returning *DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteResponse
-func (c *ClientWithResponses) DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteWithResponse(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteResponse, error) {
-	rsp, err := c.DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDelete(ctx, orgId, memberId, reqEditors...)
+func (c *ClientWithResponses) DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteWithResponse(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, params *DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteParams, reqEditors ...RequestEditorFn) (*DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDeleteResponse, error) {
+	rsp, err := c.DeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdDelete(ctx, orgId, memberId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -100390,16 +105242,16 @@ func (c *ClientWithResponses) DeleteDashboardOrganizationMemberV1DashboardOrgani
 }
 
 // PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchWithBodyWithResponse request with arbitrary body returning *PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchResponse
-func (c *ClientWithResponses) PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchResponse, error) {
-	rsp, err := c.PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchWithBody(ctx, orgId, memberId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, params *PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchResponse, error) {
+	rsp, err := c.PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchWithBody(ctx, orgId, memberId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParsePatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchResponse(rsp)
 }
 
-func (c *ClientWithResponses) PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchWithResponse(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, body PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchResponse, error) {
-	rsp, err := c.PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch(ctx, orgId, memberId, body, reqEditors...)
+func (c *ClientWithResponses) PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchWithResponse(ctx context.Context, orgId openapi_types.UUID, memberId openapi_types.UUID, params *PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchParams, body PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatchResponse, error) {
+	rsp, err := c.PatchDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersMemberIdPatch(ctx, orgId, memberId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -100442,16 +105294,16 @@ func (c *ClientWithResponses) ListOrgPendingChangesV1DashboardOrganizationsOrgId
 }
 
 // ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostWithBodyWithResponse request with arbitrary body returning *ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostResponse
-func (c *ClientWithResponses) ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostResponse, error) {
-	rsp, err := c.ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostWithBody(ctx, orgId, changeId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostResponse, error) {
+	rsp, err := c.ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostWithBody(ctx, orgId, changeId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostResponse(rsp)
 }
 
-func (c *ClientWithResponses) ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostWithResponse(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, body ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostResponse, error) {
-	rsp, err := c.ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePost(ctx, orgId, changeId, body, reqEditors...)
+func (c *ClientWithResponses) ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostWithResponse(ctx context.Context, orgId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostParams, body ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePostResponse, error) {
+	rsp, err := c.ApproveOrgPendingChangeV1DashboardOrganizationsOrgIdPendingChangesChangeIdApprovePost(ctx, orgId, changeId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -100711,9 +105563,17 @@ func (c *ClientWithResponses) DashboardCreateProjectApiKeyWithResponse(ctx conte
 	return ParseDashboardCreateProjectApiKeyResponse(rsp)
 }
 
-// DashboardRevokeProjectApiKeyWithResponse request returning *DashboardRevokeProjectApiKeyResponse
-func (c *ClientWithResponses) DashboardRevokeProjectApiKeyWithResponse(ctx context.Context, projectId string, keyId string, reqEditors ...RequestEditorFn) (*DashboardRevokeProjectApiKeyResponse, error) {
-	rsp, err := c.DashboardRevokeProjectApiKey(ctx, projectId, keyId, reqEditors...)
+// DashboardRevokeProjectApiKeyWithBodyWithResponse request with arbitrary body returning *DashboardRevokeProjectApiKeyResponse
+func (c *ClientWithResponses) DashboardRevokeProjectApiKeyWithBodyWithResponse(ctx context.Context, projectId string, keyId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DashboardRevokeProjectApiKeyResponse, error) {
+	rsp, err := c.DashboardRevokeProjectApiKeyWithBody(ctx, projectId, keyId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDashboardRevokeProjectApiKeyResponse(rsp)
+}
+
+func (c *ClientWithResponses) DashboardRevokeProjectApiKeyWithResponse(ctx context.Context, projectId string, keyId string, body DashboardRevokeProjectApiKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*DashboardRevokeProjectApiKeyResponse, error) {
+	rsp, err := c.DashboardRevokeProjectApiKey(ctx, projectId, keyId, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -100945,16 +105805,16 @@ func (c *ClientWithResponses) PostDashboardProjectAuthorityGrantAgentV1Dashboard
 }
 
 // PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchWithBodyWithResponse request with arbitrary body returning *PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchResponse
-func (c *ClientWithResponses) PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchResponse, error) {
-	rsp, err := c.PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchWithBody(ctx, projectId, principalId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, params *PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchResponse, error) {
+	rsp, err := c.PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchWithBody(ctx, projectId, principalId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParsePatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchResponse(rsp)
 }
 
-func (c *ClientWithResponses) PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, body PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchResponse, error) {
-	rsp, err := c.PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatch(ctx, projectId, principalId, body, reqEditors...)
+func (c *ClientWithResponses) PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, principalId openapi_types.UUID, params *PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchParams, body PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatchResponse, error) {
+	rsp, err := c.PatchDashboardProjectAuthorityAgentProtectionV1DashboardProjectsProjectIdAuthorityAgentsPrincipalIdProtectionPatch(ctx, projectId, principalId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -101082,16 +105942,16 @@ func (c *ClientWithResponses) GetDashboardProjectEnrollmentSettingsV1DashboardPr
 }
 
 // PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBodyWithResponse request with arbitrary body returning *PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse
-func (c *ClientWithResponses) PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse, error) {
-	rsp, err := c.PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBody(ctx, projectId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, params *PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse, error) {
+	rsp, err := c.PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithBody(ctx, projectId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParsePatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse(rsp)
 }
 
-func (c *ClientWithResponses) PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, body PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse, error) {
-	rsp, err := c.PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatch(ctx, projectId, body, reqEditors...)
+func (c *ClientWithResponses) PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, params *PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchParams, body PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatchResponse, error) {
+	rsp, err := c.PatchDashboardProjectEnrollmentSettingsV1DashboardProjectsProjectIdAuthorityEnrollmentSettingsPatch(ctx, projectId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -101440,16 +106300,16 @@ func (c *ClientWithResponses) ExtendDashboardProjectCostPermitV1DashboardProject
 }
 
 // PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchWithBodyWithResponse request with arbitrary body returning *PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchResponse
-func (c *ClientWithResponses) PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchResponse, error) {
-	rsp, err := c.PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchWithBody(ctx, projectId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, params *PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchResponse, error) {
+	rsp, err := c.PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchWithBody(ctx, projectId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParsePatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchResponse(rsp)
 }
 
-func (c *ClientWithResponses) PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, body PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchResponse, error) {
-	rsp, err := c.PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatch(ctx, projectId, body, reqEditors...)
+func (c *ClientWithResponses) PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, params *PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchParams, body PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatchResponse, error) {
+	rsp, err := c.PatchProjectDualControlStateV1DashboardProjectsProjectIdDualControlPatch(ctx, projectId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -101816,16 +106676,16 @@ func (c *ClientWithResponses) ListDashboardProjectMcpServersV1DashboardProjectsP
 }
 
 // CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithBodyWithResponse request with arbitrary body returning *CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostResponse
-func (c *ClientWithResponses) CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithBodyWithResponse(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostResponse, error) {
-	rsp, err := c.CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithBody(ctx, projectId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithBodyWithResponse(ctx context.Context, projectId string, params *CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostResponse, error) {
+	rsp, err := c.CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithBody(ctx, projectId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseCreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostResponse(rsp)
 }
 
-func (c *ClientWithResponses) CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithResponse(ctx context.Context, projectId string, body CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostResponse, error) {
-	rsp, err := c.CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPost(ctx, projectId, body, reqEditors...)
+func (c *ClientWithResponses) CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostWithResponse(ctx context.Context, projectId string, params *CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostParams, body CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPostResponse, error) {
+	rsp, err := c.CreateDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersPost(ctx, projectId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -101842,16 +106702,16 @@ func (c *ClientWithResponses) GetDashboardUnknownToolSettingV1DashboardProjectsP
 }
 
 // PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBodyWithResponse request with arbitrary body returning *PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse
-func (c *ClientWithResponses) PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBodyWithResponse(ctx context.Context, projectId string, serverId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse, error) {
-	rsp, err := c.PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBody(ctx, projectId, serverId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBodyWithResponse(ctx context.Context, projectId string, serverId string, params *PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse, error) {
+	rsp, err := c.PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithBody(ctx, projectId, serverId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParsePutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse(rsp)
 }
 
-func (c *ClientWithResponses) PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithResponse(ctx context.Context, projectId string, serverId string, body PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutJSONRequestBody, reqEditors ...RequestEditorFn) (*PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse, error) {
-	rsp, err := c.PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPut(ctx, projectId, serverId, body, reqEditors...)
+func (c *ClientWithResponses) PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutWithResponse(ctx context.Context, projectId string, serverId string, params *PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutParams, body PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutJSONRequestBody, reqEditors ...RequestEditorFn) (*PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPutResponse, error) {
+	rsp, err := c.PutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersServerIdUnknownToolsPut(ctx, projectId, serverId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -101868,25 +106728,33 @@ func (c *ClientWithResponses) DeleteDashboardProjectMcpServerCompatV1DashboardPr
 }
 
 // PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchWithBodyWithResponse request with arbitrary body returning *PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchResponse
-func (c *ClientWithResponses) PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchWithBodyWithResponse(ctx context.Context, projectId string, serverRef string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchResponse, error) {
-	rsp, err := c.PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchWithBody(ctx, projectId, serverRef, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchWithBodyWithResponse(ctx context.Context, projectId string, serverRef string, params *PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchResponse, error) {
+	rsp, err := c.PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchWithBody(ctx, projectId, serverRef, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParsePatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchResponse(rsp)
 }
 
-func (c *ClientWithResponses) PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchWithResponse(ctx context.Context, projectId string, serverRef string, body PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchResponse, error) {
-	rsp, err := c.PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatch(ctx, projectId, serverRef, body, reqEditors...)
+func (c *ClientWithResponses) PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchWithResponse(ctx context.Context, projectId string, serverRef string, params *PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchParams, body PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchResponse, error) {
+	rsp, err := c.PatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatch(ctx, projectId, serverRef, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParsePatchDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefPatchResponse(rsp)
 }
 
-// ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostWithResponse request returning *ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostResponse
-func (c *ClientWithResponses) ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostWithResponse(ctx context.Context, projectId string, serverRef string, reqEditors ...RequestEditorFn) (*ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostResponse, error) {
-	rsp, err := c.ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePost(ctx, projectId, serverRef, reqEditors...)
+// ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostWithBodyWithResponse request with arbitrary body returning *ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostResponse
+func (c *ClientWithResponses) ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostWithBodyWithResponse(ctx context.Context, projectId string, serverRef string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostResponse, error) {
+	rsp, err := c.ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostWithBody(ctx, projectId, serverRef, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostResponse(rsp)
+}
+
+func (c *ClientWithResponses) ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostWithResponse(ctx context.Context, projectId string, serverRef string, body ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePostResponse, error) {
+	rsp, err := c.ArchiveDashboardProjectMcpServerV1DashboardProjectsProjectIdMcpServersServerRefArchivePost(ctx, projectId, serverRef, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -102027,16 +106895,16 @@ func (c *ClientWithResponses) ListProjectPendingChangesV1DashboardProjectsProjec
 }
 
 // ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostWithBodyWithResponse request with arbitrary body returning *ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostResponse
-func (c *ClientWithResponses) ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostResponse, error) {
-	rsp, err := c.ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostWithBody(ctx, projectId, changeId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostResponse, error) {
+	rsp, err := c.ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostWithBody(ctx, projectId, changeId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostResponse(rsp)
 }
 
-func (c *ClientWithResponses) ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostWithResponse(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, body ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostResponse, error) {
-	rsp, err := c.ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePost(ctx, projectId, changeId, body, reqEditors...)
+func (c *ClientWithResponses) ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostWithResponse(ctx context.Context, projectId openapi_types.UUID, changeId openapi_types.UUID, params *ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostParams, body ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePostResponse, error) {
+	rsp, err := c.ApproveProjectPendingChangeV1DashboardProjectsProjectIdPendingChangesChangeIdApprovePost(ctx, projectId, changeId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -102326,16 +107194,16 @@ func (c *ClientWithResponses) GetDashboardProjectPlatformBaselineV1DashboardProj
 }
 
 // UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchWithBodyWithResponse request with arbitrary body returning *UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchResponse
-func (c *ClientWithResponses) UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchWithBodyWithResponse(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchResponse, error) {
-	rsp, err := c.UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchWithBody(ctx, projectId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchWithBodyWithResponse(ctx context.Context, projectId string, params *UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchResponse, error) {
+	rsp, err := c.UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchWithBody(ctx, projectId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseUpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchResponse(rsp)
 }
 
-func (c *ClientWithResponses) UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchWithResponse(ctx context.Context, projectId string, body UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchResponse, error) {
-	rsp, err := c.UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatch(ctx, projectId, body, reqEditors...)
+func (c *ClientWithResponses) UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchWithResponse(ctx context.Context, projectId string, params *UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchParams, body UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatchResponse, error) {
+	rsp, err := c.UpdateDashboardProjectPlatformBaselineV1DashboardProjectsProjectIdPlatformBaselinePatch(ctx, projectId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -102352,16 +107220,16 @@ func (c *ClientWithResponses) ListDashboardProjectPoliciesV1DashboardProjectsPro
 }
 
 // CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostWithBodyWithResponse request with arbitrary body returning *CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostResponse
-func (c *ClientWithResponses) CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostResponse, error) {
-	rsp, err := c.CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostWithBody(ctx, projectId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, params *CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostResponse, error) {
+	rsp, err := c.CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostWithBody(ctx, projectId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseCreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostResponse(rsp)
 }
 
-func (c *ClientWithResponses) CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostWithResponse(ctx context.Context, projectId openapi_types.UUID, body CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostResponse, error) {
-	rsp, err := c.CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPost(ctx, projectId, body, reqEditors...)
+func (c *ClientWithResponses) CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostWithResponse(ctx context.Context, projectId openapi_types.UUID, params *CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostParams, body CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPostResponse, error) {
+	rsp, err := c.CreateDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPost(ctx, projectId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -102369,16 +107237,16 @@ func (c *ClientWithResponses) CreateDashboardProjectPolicyV1DashboardProjectsPro
 }
 
 // PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithBodyWithResponse request with arbitrary body returning *PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchResponse
-func (c *ClientWithResponses) PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchResponse, error) {
-	rsp, err := c.PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithBody(ctx, projectId, policyId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, params *PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchResponse, error) {
+	rsp, err := c.PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithBody(ctx, projectId, policyId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParsePatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchResponse(rsp)
 }
 
-func (c *ClientWithResponses) PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, body PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchResponse, error) {
-	rsp, err := c.PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatch(ctx, projectId, policyId, body, reqEditors...)
+func (c *ClientWithResponses) PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, params *PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchParams, body PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatchResponse, error) {
+	rsp, err := c.PatchDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdPatch(ctx, projectId, policyId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -102386,8 +107254,8 @@ func (c *ClientWithResponses) PatchDashboardProjectPolicyV1DashboardProjectsProj
 }
 
 // DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteWithResponse request returning *DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteResponse
-func (c *ClientWithResponses) DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteResponse, error) {
-	rsp, err := c.DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDelete(ctx, projectId, policyId, principalId, reqEditors...)
+func (c *ClientWithResponses) DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, params *DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteParams, reqEditors ...RequestEditorFn) (*DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDeleteResponse, error) {
+	rsp, err := c.DeletePolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdDelete(ctx, projectId, policyId, principalId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -102395,17 +107263,25 @@ func (c *ClientWithResponses) DeletePolicyAgentV1DashboardProjectsProjectIdPolic
 }
 
 // PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutWithResponse request returning *PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutResponse
-func (c *ClientWithResponses) PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutResponse, error) {
-	rsp, err := c.PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPut(ctx, projectId, policyId, principalId, reqEditors...)
+func (c *ClientWithResponses) PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, principalId openapi_types.UUID, params *PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutParams, reqEditors ...RequestEditorFn) (*PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutResponse, error) {
+	rsp, err := c.PutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPut(ctx, projectId, policyId, principalId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParsePutPolicyAgentV1DashboardProjectsProjectIdPoliciesPolicyIdAgentsPrincipalIdPutResponse(rsp)
 }
 
-// ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithResponse request returning *ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostResponse
-func (c *ClientWithResponses) ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostResponse, error) {
-	rsp, err := c.ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePost(ctx, projectId, policyId, reqEditors...)
+// ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithBodyWithResponse request with arbitrary body returning *ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostResponse
+func (c *ClientWithResponses) ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, params *ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostResponse, error) {
+	rsp, err := c.ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithBody(ctx, projectId, policyId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostResponse(rsp)
+}
+
+func (c *ClientWithResponses) ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostWithResponse(ctx context.Context, projectId openapi_types.UUID, policyId openapi_types.UUID, params *ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostParams, body ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePostResponse, error) {
+	rsp, err := c.ArchiveDashboardProjectPolicyV1DashboardProjectsProjectIdPoliciesPolicyIdArchivePost(ctx, projectId, policyId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -102413,8 +107289,8 @@ func (c *ClientWithResponses) ArchiveDashboardProjectPolicyV1DashboardProjectsPr
 }
 
 // ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteWithResponse request returning *ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteResponse
-func (c *ClientWithResponses) ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteWithResponse(ctx context.Context, projectId string, reqEditors ...RequestEditorFn) (*ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteResponse, error) {
-	rsp, err := c.ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDelete(ctx, projectId, reqEditors...)
+func (c *ClientWithResponses) ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteWithResponse(ctx context.Context, projectId string, params *ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteParams, reqEditors ...RequestEditorFn) (*ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDeleteResponse, error) {
+	rsp, err := c.ClearDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyDelete(ctx, projectId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -102431,16 +107307,16 @@ func (c *ClientWithResponses) GetDashboardProjectPolicyV1DashboardProjectsProjec
 }
 
 // UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchWithBodyWithResponse request with arbitrary body returning *UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchResponse
-func (c *ClientWithResponses) UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchWithBodyWithResponse(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchResponse, error) {
-	rsp, err := c.UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchWithBody(ctx, projectId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchWithBodyWithResponse(ctx context.Context, projectId string, params *UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchResponse, error) {
+	rsp, err := c.UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchWithBody(ctx, projectId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseUpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchResponse(rsp)
 }
 
-func (c *ClientWithResponses) UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchWithResponse(ctx context.Context, projectId string, body UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchResponse, error) {
-	rsp, err := c.UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatch(ctx, projectId, body, reqEditors...)
+func (c *ClientWithResponses) UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchWithResponse(ctx context.Context, projectId string, params *UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchParams, body UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatchResponse, error) {
+	rsp, err := c.UpdateDashboardProjectPolicyV1DashboardProjectsProjectIdPolicyPatch(ctx, projectId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -102500,8 +107376,8 @@ func (c *ClientWithResponses) ListPolicySuggestionsV1DashboardProjectsProjectIdP
 }
 
 // UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostWithResponse request returning *UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse
-func (c *ClientWithResponses) UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostWithResponse(ctx context.Context, projectId openapi_types.UUID, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse, error) {
-	rsp, err := c.UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost(ctx, projectId, decisionId, reqEditors...)
+func (c *ClientWithResponses) UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostWithResponse(ctx context.Context, projectId openapi_types.UUID, decisionId openapi_types.UUID, params *UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostParams, reqEditors ...RequestEditorFn) (*UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPostResponse, error) {
+	rsp, err := c.UndoPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsDecisionsDecisionIdUndoPost(ctx, projectId, decisionId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -102509,16 +107385,16 @@ func (c *ClientWithResponses) UndoPolicySuggestionV1DashboardProjectsProjectIdPo
 }
 
 // AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBodyWithResponse request with arbitrary body returning *AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse
-func (c *ClientWithResponses) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse, error) {
-	rsp, err := c.AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBody(ctx, projectId, suggestionKey, contentType, body, reqEditors...)
+func (c *ClientWithResponses) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, params *AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse, error) {
+	rsp, err := c.AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithBody(ctx, projectId, suggestionKey, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseAcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse(rsp)
 }
 
-func (c *ClientWithResponses) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse, error) {
-	rsp, err := c.AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost(ctx, projectId, suggestionKey, body, reqEditors...)
+func (c *ClientWithResponses) AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostWithResponse(ctx context.Context, projectId openapi_types.UUID, suggestionKey string, params *AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostParams, body AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPostResponse, error) {
+	rsp, err := c.AcceptPolicySuggestionV1DashboardProjectsProjectIdPolicySuggestionsSuggestionKeyAcceptPost(ctx, projectId, suggestionKey, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -103104,9 +107980,17 @@ func (c *ClientWithResponses) PatchMcpServerV1McpServersServerRefPatchWithRespon
 	return ParsePatchMcpServerV1McpServersServerRefPatchResponse(rsp)
 }
 
-// ArchiveMcpServerRouteV1McpServersServerRefArchivePostWithResponse request returning *ArchiveMcpServerRouteV1McpServersServerRefArchivePostResponse
-func (c *ClientWithResponses) ArchiveMcpServerRouteV1McpServersServerRefArchivePostWithResponse(ctx context.Context, serverRef string, params *ArchiveMcpServerRouteV1McpServersServerRefArchivePostParams, reqEditors ...RequestEditorFn) (*ArchiveMcpServerRouteV1McpServersServerRefArchivePostResponse, error) {
-	rsp, err := c.ArchiveMcpServerRouteV1McpServersServerRefArchivePost(ctx, serverRef, params, reqEditors...)
+// ArchiveMcpServerRouteV1McpServersServerRefArchivePostWithBodyWithResponse request with arbitrary body returning *ArchiveMcpServerRouteV1McpServersServerRefArchivePostResponse
+func (c *ClientWithResponses) ArchiveMcpServerRouteV1McpServersServerRefArchivePostWithBodyWithResponse(ctx context.Context, serverRef string, params *ArchiveMcpServerRouteV1McpServersServerRefArchivePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ArchiveMcpServerRouteV1McpServersServerRefArchivePostResponse, error) {
+	rsp, err := c.ArchiveMcpServerRouteV1McpServersServerRefArchivePostWithBody(ctx, serverRef, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseArchiveMcpServerRouteV1McpServersServerRefArchivePostResponse(rsp)
+}
+
+func (c *ClientWithResponses) ArchiveMcpServerRouteV1McpServersServerRefArchivePostWithResponse(ctx context.Context, serverRef string, params *ArchiveMcpServerRouteV1McpServersServerRefArchivePostParams, body ArchiveMcpServerRouteV1McpServersServerRefArchivePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ArchiveMcpServerRouteV1McpServersServerRefArchivePostResponse, error) {
+	rsp, err := c.ArchiveMcpServerRouteV1McpServersServerRefArchivePost(ctx, serverRef, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -103199,6 +108083,15 @@ func (c *ClientWithResponses) GetMetricsExecutionsV1MetricsExecutionsGetWithResp
 	return ParseGetMetricsExecutionsV1MetricsExecutionsGetResponse(rsp)
 }
 
+// PostUnsubscribeV1NotificationsUnsubscribePostWithResponse request returning *PostUnsubscribeV1NotificationsUnsubscribePostResponse
+func (c *ClientWithResponses) PostUnsubscribeV1NotificationsUnsubscribePostWithResponse(ctx context.Context, params *PostUnsubscribeV1NotificationsUnsubscribePostParams, reqEditors ...RequestEditorFn) (*PostUnsubscribeV1NotificationsUnsubscribePostResponse, error) {
+	rsp, err := c.PostUnsubscribeV1NotificationsUnsubscribePost(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostUnsubscribeV1NotificationsUnsubscribePostResponse(rsp)
+}
+
 // ListPolicyOnboardingPresetsV1OnboardingPresetsGetWithResponse request returning *ListPolicyOnboardingPresetsV1OnboardingPresetsGetResponse
 func (c *ClientWithResponses) ListPolicyOnboardingPresetsV1OnboardingPresetsGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPolicyOnboardingPresetsV1OnboardingPresetsGetResponse, error) {
 	rsp, err := c.ListPolicyOnboardingPresetsV1OnboardingPresetsGet(ctx, reqEditors...)
@@ -103260,6 +108153,24 @@ func (c *ClientWithResponses) PatchOrganizationEndpointV1OrganizationsOrgIdPatch
 	return ParsePatchOrganizationEndpointV1OrganizationsOrgIdPatchResponse(rsp)
 }
 
+// ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetWithResponse request returning *ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetResponse
+func (c *ClientWithResponses) ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetWithResponse(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetResponse, error) {
+	rsp, err := c.ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGet(ctx, orgId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetResponse(rsp)
+}
+
+// WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteWithResponse request returning *WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteResponse
+func (c *ClientWithResponses) WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteWithResponse(ctx context.Context, orgId string, invitationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteResponse, error) {
+	rsp, err := c.WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDelete(ctx, orgId, invitationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseWithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteResponse(rsp)
+}
+
 // ListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGetWithResponse request returning *ListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGetResponse
 func (c *ClientWithResponses) ListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGetWithResponse(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*ListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGetResponse, error) {
 	rsp, err := c.ListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGet(ctx, orgId, reqEditors...)
@@ -103270,16 +108181,16 @@ func (c *ClientWithResponses) ListOrganizationMembersEndpointV1OrganizationsOrgI
 }
 
 // CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostWithBodyWithResponse request with arbitrary body returning *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostResponse
-func (c *ClientWithResponses) CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostWithBodyWithResponse(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostResponse, error) {
-	rsp, err := c.CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostWithBody(ctx, orgId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostWithBodyWithResponse(ctx context.Context, orgId string, params *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostResponse, error) {
+	rsp, err := c.CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostWithBody(ctx, orgId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseCreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostResponse(rsp)
 }
 
-func (c *ClientWithResponses) CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostWithResponse(ctx context.Context, orgId string, body CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostResponse, error) {
-	rsp, err := c.CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost(ctx, orgId, body, reqEditors...)
+func (c *ClientWithResponses) CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostWithResponse(ctx context.Context, orgId string, params *CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostParams, body CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostResponse, error) {
+	rsp, err := c.CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost(ctx, orgId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -103287,8 +108198,8 @@ func (c *ClientWithResponses) CreateOrganizationMemberEndpointV1OrganizationsOrg
 }
 
 // DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteWithResponse request returning *DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteResponse
-func (c *ClientWithResponses) DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteWithResponse(ctx context.Context, orgId string, userId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteResponse, error) {
-	rsp, err := c.DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDelete(ctx, orgId, userId, reqEditors...)
+func (c *ClientWithResponses) DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteWithResponse(ctx context.Context, orgId string, userId openapi_types.UUID, params *DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteParams, reqEditors ...RequestEditorFn) (*DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDeleteResponse, error) {
+	rsp, err := c.DeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDelete(ctx, orgId, userId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -103296,16 +108207,16 @@ func (c *ClientWithResponses) DeleteOrganizationMemberEndpointV1OrganizationsOrg
 }
 
 // PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchWithBodyWithResponse request with arbitrary body returning *PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchResponse
-func (c *ClientWithResponses) PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchWithBodyWithResponse(ctx context.Context, orgId string, userId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchResponse, error) {
-	rsp, err := c.PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchWithBody(ctx, orgId, userId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchWithBodyWithResponse(ctx context.Context, orgId string, userId openapi_types.UUID, params *PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchResponse, error) {
+	rsp, err := c.PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchWithBody(ctx, orgId, userId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParsePatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchResponse(rsp)
 }
 
-func (c *ClientWithResponses) PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchWithResponse(ctx context.Context, orgId string, userId openapi_types.UUID, body PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchResponse, error) {
-	rsp, err := c.PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch(ctx, orgId, userId, body, reqEditors...)
+func (c *ClientWithResponses) PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchWithResponse(ctx context.Context, orgId string, userId openapi_types.UUID, params *PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchParams, body PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatchResponse, error) {
+	rsp, err := c.PatchOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdPatch(ctx, orgId, userId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -103331,16 +108242,16 @@ func (c *ClientWithResponses) ListOrganizationProjectsEndpointV1OrganizationsOrg
 }
 
 // TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostWithBodyWithResponse request with arbitrary body returning *TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostResponse
-func (c *ClientWithResponses) TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostWithBodyWithResponse(ctx context.Context, orgId string, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostResponse, error) {
-	rsp, err := c.TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostWithBody(ctx, orgId, projectId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostWithBodyWithResponse(ctx context.Context, orgId string, projectId openapi_types.UUID, params *TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostResponse, error) {
+	rsp, err := c.TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostWithBody(ctx, orgId, projectId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseTransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostResponse(rsp)
 }
 
-func (c *ClientWithResponses) TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostWithResponse(ctx context.Context, orgId string, projectId openapi_types.UUID, body TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostJSONRequestBody, reqEditors ...RequestEditorFn) (*TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostResponse, error) {
-	rsp, err := c.TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPost(ctx, orgId, projectId, body, reqEditors...)
+func (c *ClientWithResponses) TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostWithResponse(ctx context.Context, orgId string, projectId openapi_types.UUID, params *TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostParams, body TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostJSONRequestBody, reqEditors ...RequestEditorFn) (*TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPostResponse, error) {
+	rsp, err := c.TransferOrganizationProjectEndpointV1OrganizationsOrgIdProjectsProjectIdTransferPost(ctx, orgId, projectId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -103719,6 +108630,15 @@ func (c *ClientWithResponses) CloseWorkPermitByIdV1PermitsPermitIdClosePostWithR
 	return ParseCloseWorkPermitByIdV1PermitsPermitIdClosePostResponse(rsp)
 }
 
+// ConfirmPermitByIdV1PermitsPermitIdConfirmPostWithResponse request returning *ConfirmPermitByIdV1PermitsPermitIdConfirmPostResponse
+func (c *ClientWithResponses) ConfirmPermitByIdV1PermitsPermitIdConfirmPostWithResponse(ctx context.Context, permitId string, params *ConfirmPermitByIdV1PermitsPermitIdConfirmPostParams, reqEditors ...RequestEditorFn) (*ConfirmPermitByIdV1PermitsPermitIdConfirmPostResponse, error) {
+	rsp, err := c.ConfirmPermitByIdV1PermitsPermitIdConfirmPost(ctx, permitId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseConfirmPermitByIdV1PermitsPermitIdConfirmPostResponse(rsp)
+}
+
 // CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostWithBodyWithResponse request with arbitrary body returning *CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostResponse
 func (c *ClientWithResponses) CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostWithBodyWithResponse(ctx context.Context, permitId string, params *CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostResponse, error) {
 	rsp, err := c.CreatePermitCounterSignatureV1PermitsPermitIdCounterSignaturePostWithBody(ctx, permitId, params, contentType, body, reqEditors...)
@@ -103902,16 +108822,16 @@ func (c *ClientWithResponses) ListPoliciesV1PoliciesGetWithResponse(ctx context.
 }
 
 // CreatePolicyV1PoliciesPostWithBodyWithResponse request with arbitrary body returning *CreatePolicyV1PoliciesPostResponse
-func (c *ClientWithResponses) CreatePolicyV1PoliciesPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePolicyV1PoliciesPostResponse, error) {
-	rsp, err := c.CreatePolicyV1PoliciesPostWithBody(ctx, contentType, body, reqEditors...)
+func (c *ClientWithResponses) CreatePolicyV1PoliciesPostWithBodyWithResponse(ctx context.Context, params *CreatePolicyV1PoliciesPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePolicyV1PoliciesPostResponse, error) {
+	rsp, err := c.CreatePolicyV1PoliciesPostWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseCreatePolicyV1PoliciesPostResponse(rsp)
 }
 
-func (c *ClientWithResponses) CreatePolicyV1PoliciesPostWithResponse(ctx context.Context, body CreatePolicyV1PoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePolicyV1PoliciesPostResponse, error) {
-	rsp, err := c.CreatePolicyV1PoliciesPost(ctx, body, reqEditors...)
+func (c *ClientWithResponses) CreatePolicyV1PoliciesPostWithResponse(ctx context.Context, params *CreatePolicyV1PoliciesPostParams, body CreatePolicyV1PoliciesPostJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePolicyV1PoliciesPostResponse, error) {
+	rsp, err := c.CreatePolicyV1PoliciesPost(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -103936,8 +108856,8 @@ func (c *ClientWithResponses) ValidatePolicyAuthoringDocumentWithAdminKeyV1Polic
 }
 
 // DeletePolicyV1PoliciesPolicyIdDeleteWithResponse request returning *DeletePolicyV1PoliciesPolicyIdDeleteResponse
-func (c *ClientWithResponses) DeletePolicyV1PoliciesPolicyIdDeleteWithResponse(ctx context.Context, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeletePolicyV1PoliciesPolicyIdDeleteResponse, error) {
-	rsp, err := c.DeletePolicyV1PoliciesPolicyIdDelete(ctx, policyId, reqEditors...)
+func (c *ClientWithResponses) DeletePolicyV1PoliciesPolicyIdDeleteWithResponse(ctx context.Context, policyId openapi_types.UUID, params *DeletePolicyV1PoliciesPolicyIdDeleteParams, reqEditors ...RequestEditorFn) (*DeletePolicyV1PoliciesPolicyIdDeleteResponse, error) {
+	rsp, err := c.DeletePolicyV1PoliciesPolicyIdDelete(ctx, policyId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -103945,25 +108865,33 @@ func (c *ClientWithResponses) DeletePolicyV1PoliciesPolicyIdDeleteWithResponse(c
 }
 
 // PatchPolicyV1PoliciesPolicyIdPatchWithBodyWithResponse request with arbitrary body returning *PatchPolicyV1PoliciesPolicyIdPatchResponse
-func (c *ClientWithResponses) PatchPolicyV1PoliciesPolicyIdPatchWithBodyWithResponse(ctx context.Context, policyId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchPolicyV1PoliciesPolicyIdPatchResponse, error) {
-	rsp, err := c.PatchPolicyV1PoliciesPolicyIdPatchWithBody(ctx, policyId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PatchPolicyV1PoliciesPolicyIdPatchWithBodyWithResponse(ctx context.Context, policyId openapi_types.UUID, params *PatchPolicyV1PoliciesPolicyIdPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchPolicyV1PoliciesPolicyIdPatchResponse, error) {
+	rsp, err := c.PatchPolicyV1PoliciesPolicyIdPatchWithBody(ctx, policyId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParsePatchPolicyV1PoliciesPolicyIdPatchResponse(rsp)
 }
 
-func (c *ClientWithResponses) PatchPolicyV1PoliciesPolicyIdPatchWithResponse(ctx context.Context, policyId openapi_types.UUID, body PatchPolicyV1PoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchPolicyV1PoliciesPolicyIdPatchResponse, error) {
-	rsp, err := c.PatchPolicyV1PoliciesPolicyIdPatch(ctx, policyId, body, reqEditors...)
+func (c *ClientWithResponses) PatchPolicyV1PoliciesPolicyIdPatchWithResponse(ctx context.Context, policyId openapi_types.UUID, params *PatchPolicyV1PoliciesPolicyIdPatchParams, body PatchPolicyV1PoliciesPolicyIdPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchPolicyV1PoliciesPolicyIdPatchResponse, error) {
+	rsp, err := c.PatchPolicyV1PoliciesPolicyIdPatch(ctx, policyId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParsePatchPolicyV1PoliciesPolicyIdPatchResponse(rsp)
 }
 
-// ArchivePolicyV1PoliciesPolicyIdArchivePostWithResponse request returning *ArchivePolicyV1PoliciesPolicyIdArchivePostResponse
-func (c *ClientWithResponses) ArchivePolicyV1PoliciesPolicyIdArchivePostWithResponse(ctx context.Context, policyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ArchivePolicyV1PoliciesPolicyIdArchivePostResponse, error) {
-	rsp, err := c.ArchivePolicyV1PoliciesPolicyIdArchivePost(ctx, policyId, reqEditors...)
+// ArchivePolicyV1PoliciesPolicyIdArchivePostWithBodyWithResponse request with arbitrary body returning *ArchivePolicyV1PoliciesPolicyIdArchivePostResponse
+func (c *ClientWithResponses) ArchivePolicyV1PoliciesPolicyIdArchivePostWithBodyWithResponse(ctx context.Context, policyId openapi_types.UUID, params *ArchivePolicyV1PoliciesPolicyIdArchivePostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ArchivePolicyV1PoliciesPolicyIdArchivePostResponse, error) {
+	rsp, err := c.ArchivePolicyV1PoliciesPolicyIdArchivePostWithBody(ctx, policyId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseArchivePolicyV1PoliciesPolicyIdArchivePostResponse(rsp)
+}
+
+func (c *ClientWithResponses) ArchivePolicyV1PoliciesPolicyIdArchivePostWithResponse(ctx context.Context, policyId openapi_types.UUID, params *ArchivePolicyV1PoliciesPolicyIdArchivePostParams, body ArchivePolicyV1PoliciesPolicyIdArchivePostJSONRequestBody, reqEditors ...RequestEditorFn) (*ArchivePolicyV1PoliciesPolicyIdArchivePostResponse, error) {
+	rsp, err := c.ArchivePolicyV1PoliciesPolicyIdArchivePost(ctx, policyId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -104162,9 +109090,17 @@ func (c *ClientWithResponses) CreateProjectApiKeyV1ProjectsProjectIdApiKeysPostW
 	return ParseCreateProjectApiKeyV1ProjectsProjectIdApiKeysPostResponse(rsp)
 }
 
-// RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostWithResponse request returning *RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostResponse
-func (c *ClientWithResponses) RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostWithResponse(ctx context.Context, projectId string, keyId string, reqEditors ...RequestEditorFn) (*RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostResponse, error) {
-	rsp, err := c.RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePost(ctx, projectId, keyId, reqEditors...)
+// RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostWithBodyWithResponse request with arbitrary body returning *RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostResponse
+func (c *ClientWithResponses) RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostWithBodyWithResponse(ctx context.Context, projectId string, keyId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostResponse, error) {
+	rsp, err := c.RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostWithBody(ctx, projectId, keyId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostResponse(rsp)
+}
+
+func (c *ClientWithResponses) RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostWithResponse(ctx context.Context, projectId string, keyId string, body RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostJSONRequestBody, reqEditors ...RequestEditorFn) (*RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostResponse, error) {
+	rsp, err := c.RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePost(ctx, projectId, keyId, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -104172,16 +109108,16 @@ func (c *ClientWithResponses) RevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyId
 }
 
 // ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostWithBodyWithResponse request with arbitrary body returning *ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostResponse
-func (c *ClientWithResponses) ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, presetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostResponse, error) {
-	rsp, err := c.ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostWithBody(ctx, projectId, presetId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, presetId string, params *ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostResponse, error) {
+	rsp, err := c.ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostWithBody(ctx, projectId, presetId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostResponse(rsp)
 }
 
-func (c *ClientWithResponses) ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostWithResponse(ctx context.Context, projectId openapi_types.UUID, presetId string, body ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostResponse, error) {
-	rsp, err := c.ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPost(ctx, projectId, presetId, body, reqEditors...)
+func (c *ClientWithResponses) ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostWithResponse(ctx context.Context, projectId openapi_types.UUID, presetId string, params *ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostParams, body ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPostResponse, error) {
+	rsp, err := c.ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboardingPresetPresetIdPost(ctx, projectId, presetId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -104189,16 +109125,16 @@ func (c *ClientWithResponses) ApplyOnboardingPresetV1ProjectsProjectIdApplyOnboa
 }
 
 // ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostWithBodyWithResponse request with arbitrary body returning *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostResponse
-func (c *ClientWithResponses) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, templateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostResponse, error) {
-	rsp, err := c.ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostWithBody(ctx, projectId, templateId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostResponse, error) {
+	rsp, err := c.ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostWithBody(ctx, projectId, templateId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostResponse(rsp)
 }
 
-func (c *ClientWithResponses) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostWithResponse(ctx context.Context, projectId openapi_types.UUID, templateId string, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostResponse, error) {
-	rsp, err := c.ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPost(ctx, projectId, templateId, body, reqEditors...)
+func (c *ClientWithResponses) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostWithResponse(ctx context.Context, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostParams, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPostResponse, error) {
+	rsp, err := c.ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyStarterTemplateIdPost(ctx, projectId, templateId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -104206,16 +109142,16 @@ func (c *ClientWithResponses) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyS
 }
 
 // ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostWithBodyWithResponse request with arbitrary body returning *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostResponse
-func (c *ClientWithResponses) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, templateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostResponse, error) {
-	rsp, err := c.ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostWithBody(ctx, projectId, templateId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostResponse, error) {
+	rsp, err := c.ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostWithBody(ctx, projectId, templateId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostResponse(rsp)
 }
 
-func (c *ClientWithResponses) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostWithResponse(ctx context.Context, projectId openapi_types.UUID, templateId string, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostResponse, error) {
-	rsp, err := c.ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPost(ctx, projectId, templateId, body, reqEditors...)
+func (c *ClientWithResponses) ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostWithResponse(ctx context.Context, projectId openapi_types.UUID, templateId string, params *ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostParams, body ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPostResponse, error) {
+	rsp, err := c.ApplyPolicyTemplateV1ProjectsProjectIdApplyPolicyTemplateTemplateIdPost(ctx, projectId, templateId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -104501,16 +109437,16 @@ func (c *ClientWithResponses) GetProjectPolicyV1ProjectsProjectIdPolicyGetWithRe
 }
 
 // UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithBodyWithResponse request with arbitrary body returning *UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchResponse
-func (c *ClientWithResponses) UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithBodyWithResponse(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchResponse, error) {
-	rsp, err := c.UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithBody(ctx, projectId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithBodyWithResponse(ctx context.Context, projectId string, params *UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchResponse, error) {
+	rsp, err := c.UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithBody(ctx, projectId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseUpdateProjectPolicyV1ProjectsProjectIdPolicyPatchResponse(rsp)
 }
 
-func (c *ClientWithResponses) UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithResponse(ctx context.Context, projectId string, body UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchResponse, error) {
-	rsp, err := c.UpdateProjectPolicyV1ProjectsProjectIdPolicyPatch(ctx, projectId, body, reqEditors...)
+func (c *ClientWithResponses) UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchWithResponse(ctx context.Context, projectId string, params *UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchParams, body UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProjectPolicyV1ProjectsProjectIdPolicyPatchResponse, error) {
+	rsp, err := c.UpdateProjectPolicyV1ProjectsProjectIdPolicyPatch(ctx, projectId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -104745,16 +109681,16 @@ func (c *ClientWithResponses) GetProjectVoiceComplianceConfigEndpointV1ProjectsP
 }
 
 // PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutWithBodyWithResponse request with arbitrary body returning *PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutResponse
-func (c *ClientWithResponses) PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutWithBodyWithResponse(ctx context.Context, projectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutResponse, error) {
-	rsp, err := c.PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutWithBody(ctx, projectId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutWithBodyWithResponse(ctx context.Context, projectId string, params *PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutResponse, error) {
+	rsp, err := c.PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutWithBody(ctx, projectId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParsePutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutResponse(rsp)
 }
 
-func (c *ClientWithResponses) PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutWithResponse(ctx context.Context, projectId string, body PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutJSONRequestBody, reqEditors ...RequestEditorFn) (*PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutResponse, error) {
-	rsp, err := c.PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePut(ctx, projectId, body, reqEditors...)
+func (c *ClientWithResponses) PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutWithResponse(ctx context.Context, projectId string, params *PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutParams, body PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutJSONRequestBody, reqEditors ...RequestEditorFn) (*PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePutResponse, error) {
+	rsp, err := c.PutProjectVoiceComplianceConfigV1ProjectsProjectIdVoiceCompliancePut(ctx, projectId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -104933,6 +109869,15 @@ func (c *ClientWithResponses) V1ReadyV1ReadyGetWithResponse(ctx context.Context,
 		return nil, err
 	}
 	return ParseV1ReadyV1ReadyGetResponse(rsp)
+}
+
+// V1ReadyControlsV1ReadyControlsGetWithResponse request returning *V1ReadyControlsV1ReadyControlsGetResponse
+func (c *ClientWithResponses) V1ReadyControlsV1ReadyControlsGetWithResponse(ctx context.Context, params *V1ReadyControlsV1ReadyControlsGetParams, reqEditors ...RequestEditorFn) (*V1ReadyControlsV1ReadyControlsGetResponse, error) {
+	rsp, err := c.V1ReadyControlsV1ReadyControlsGet(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseV1ReadyControlsV1ReadyControlsGetResponse(rsp)
 }
 
 // GetRequestTimelineV1RequestsRequestIdTimelineGetWithResponse request returning *GetRequestTimelineV1RequestsRequestIdTimelineGetResponse
@@ -106192,6 +111137,197 @@ func ParseSecurityPostureV1AccountSecurityGetResponse(rsp *http.Response) (*Secu
 	return response, nil
 }
 
+// ParseSecurityKeyCompleteV1AccountSecurityKeysCompletePostResponse parses an HTTP response from a SecurityKeyCompleteV1AccountSecurityKeysCompletePostWithResponse call
+func ParseSecurityKeyCompleteV1AccountSecurityKeysCompletePostResponse(rsp *http.Response) (*SecurityKeyCompleteV1AccountSecurityKeysCompletePostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SecurityKeyCompleteV1AccountSecurityKeysCompletePostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AccountRegistrationCompleteResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSecurityKeyOptionsV1AccountSecurityKeysOptionsPostResponse parses an HTTP response from a SecurityKeyOptionsV1AccountSecurityKeysOptionsPostWithResponse call
+func ParseSecurityKeyOptionsV1AccountSecurityKeysOptionsPostResponse(rsp *http.Response) (*SecurityKeyOptionsV1AccountSecurityKeysOptionsPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SecurityKeyOptionsV1AccountSecurityKeysOptionsPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AccountRegistrationOptionsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostResponse parses an HTTP response from a SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostWithResponse call
+func ParseSecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostResponse(rsp *http.Response) (*SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SecurityKeyRuleChangeOptionsV1AccountSecurityKeysRuleChangeOptionsPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AccountKeyTouchOptionsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostResponse parses an HTTP response from a SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostWithResponse call
+func ParseSecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostResponse(rsp *http.Response) (*SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SecurityKeyRuleChangeVerifyV1AccountSecurityKeysRuleChangeVerifyPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PolicyChangeTouchResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSecurityKeyStatusV1AccountSecurityKeysStatusGetResponse parses an HTTP response from a SecurityKeyStatusV1AccountSecurityKeysStatusGetWithResponse call
+func ParseSecurityKeyStatusV1AccountSecurityKeysStatusGetResponse(rsp *http.Response) (*SecurityKeyStatusV1AccountSecurityKeysStatusGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SecurityKeyStatusV1AccountSecurityKeysStatusGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AccountKeyStatusResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSecurityKeyTouchV1AccountSecurityKeysTouchPostResponse parses an HTTP response from a SecurityKeyTouchV1AccountSecurityKeysTouchPostWithResponse call
+func ParseSecurityKeyTouchV1AccountSecurityKeysTouchPostResponse(rsp *http.Response) (*SecurityKeyTouchV1AccountSecurityKeysTouchPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SecurityKeyTouchV1AccountSecurityKeysTouchPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AccountKeyTouchOptionsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseBackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostResponse parses an HTTP response from a BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostWithResponse call
 func ParseBackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostResponse(rsp *http.Response) (*BackfillCheckpointScopeStatesEndpointV1AdminBackfillCheckpointScopeStatesPostResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -106278,6 +111414,39 @@ func ParseEmitCheckpointV1AdminEmitCheckpointPostResponse(rsp *http.Response) (*
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarkSigningKeyCompromisedV1AdminKeysCompromisePostResponse parses an HTTP response from a MarkSigningKeyCompromisedV1AdminKeysCompromisePostWithResponse call
+func ParseMarkSigningKeyCompromisedV1AdminKeysCompromisePostResponse(rsp *http.Response) (*MarkSigningKeyCompromisedV1AdminKeysCompromisePostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarkSigningKeyCompromisedV1AdminKeysCompromisePostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest PendingSigningKeyCompromiseResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
@@ -106423,6 +111592,72 @@ func ParseSetProjectPolicyOverrideWithAdminV1AdminProjectsProjectIdPolicyPatchRe
 	return response, nil
 }
 
+// ParseSuspendProjectCallsV1AdminProjectsProjectIdSuspendPostResponse parses an HTTP response from a SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostWithResponse call
+func ParseSuspendProjectCallsV1AdminProjectsProjectIdSuspendPostResponse(rsp *http.Response) (*SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SuspendProjectCallsV1AdminProjectsProjectIdSuspendPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OperatorSuspensionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseLiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostResponse parses an HTTP response from a LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostWithResponse call
+func ParseLiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostResponse(rsp *http.Response) (*LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &LiftProjectSuspensionV1AdminProjectsProjectIdSuspendLiftPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OperatorSuspensionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseAdminRedactV1AdminRedactPostResponse parses an HTTP response from a AdminRedactV1AdminRedactPostWithResponse call
 func ParseAdminRedactV1AdminRedactPostResponse(rsp *http.Response) (*AdminRedactV1AdminRedactPostResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -106505,6 +111740,72 @@ func ParseReseedAdminCredentialV1AdminReseedAdminCredentialPostResponse(rsp *htt
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest BootstrapAdminCredentialReseedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReconcileRestoredDatabaseV1AdminRestoreReconcilePostResponse parses an HTTP response from a ReconcileRestoredDatabaseV1AdminRestoreReconcilePostWithResponse call
+func ParseReconcileRestoredDatabaseV1AdminRestoreReconcilePostResponse(rsp *http.Response) (*ReconcileRestoredDatabaseV1AdminRestoreReconcilePostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReconcileRestoredDatabaseV1AdminRestoreReconcilePostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest map[string]interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetRestoreStatusV1AdminRestoreStatusGetResponse parses an HTTP response from a GetRestoreStatusV1AdminRestoreStatusGetWithResponse call
+func ParseGetRestoreStatusV1AdminRestoreStatusGetResponse(rsp *http.Response) (*GetRestoreStatusV1AdminRestoreStatusGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetRestoreStatusV1AdminRestoreStatusGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest map[string]interface{}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -106768,7 +112069,7 @@ func ParseRevokeApiKeyV1ApiKeysKeyIdRevokePostResponse(rsp *http.Response) (*Rev
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ApiKeyRecord
+		var dest ApiKeyRevokeResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -108847,6 +114148,13 @@ func ParseIssueDashboardStreamTokenV1DashboardAuthStreamTokenPostResponse(rsp *h
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
 	}
 
 	return response, nil
@@ -109005,6 +114313,202 @@ func ParseGetDashboardMcpDecisionV1DashboardMcpDecisionsDecisionIdGetResponse(rs
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetNotificationSettingsV1DashboardMeNotificationsGetResponse parses an HTTP response from a GetNotificationSettingsV1DashboardMeNotificationsGetWithResponse call
+func ParseGetNotificationSettingsV1DashboardMeNotificationsGetResponse(rsp *http.Response) (*GetNotificationSettingsV1DashboardMeNotificationsGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetNotificationSettingsV1DashboardMeNotificationsGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest NotificationSettingsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePutNotificationChoiceV1DashboardMeNotificationsPutResponse parses an HTTP response from a PutNotificationChoiceV1DashboardMeNotificationsPutWithResponse call
+func ParsePutNotificationChoiceV1DashboardMeNotificationsPutResponse(rsp *http.Response) (*PutNotificationChoiceV1DashboardMeNotificationsPutResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutNotificationChoiceV1DashboardMeNotificationsPutResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest NotificationSettingsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetRecentNotificationsV1DashboardMeNotificationsRecentGetResponse parses an HTTP response from a GetRecentNotificationsV1DashboardMeNotificationsRecentGetWithResponse call
+func ParseGetRecentNotificationsV1DashboardMeNotificationsRecentGetResponse(rsp *http.Response) (*GetRecentNotificationsV1DashboardMeNotificationsRecentGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetRecentNotificationsV1DashboardMeNotificationsRecentGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RecentNotificationsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostNotificationTestV1DashboardMeNotificationsTestPostResponse parses an HTTP response from a PostNotificationTestV1DashboardMeNotificationsTestPostWithResponse call
+func ParsePostNotificationTestV1DashboardMeNotificationsTestPostResponse(rsp *http.Response) (*PostNotificationTestV1DashboardMeNotificationsTestPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostNotificationTestV1DashboardMeNotificationsTestPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest NotificationTestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetResponse parses an HTTP response from a ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetWithResponse call
+func ParseListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetResponse(rsp *http.Response) (*ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListMyOrganizationInvitationsEndpointV1DashboardMeOrganizationInvitationsGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MyOrganizationInvitationListResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostResponse parses an HTTP response from a AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostWithResponse call
+func ParseAcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostResponse(rsp *http.Response) (*AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AcceptMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdAcceptPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OrganizationMemberResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostResponse parses an HTTP response from a DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostWithResponse call
+func ParseDeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostResponse(rsp *http.Response) (*DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeclineMyOrganizationInvitationEndpointV1DashboardMeOrganizationInvitationsInvitationIdDeclinePostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -109564,6 +115068,39 @@ func ParseCreateDashboardOrganizationApproverGroupMappingV1DashboardOrganization
 	return response, nil
 }
 
+// ParseListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetResponse parses an HTTP response from a ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetWithResponse call
+func ParseListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetResponse(rsp *http.Response) (*ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDashboardOrganizationApproverGroupMembersV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DashboardApproverGroupMemberListResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostResponse parses an HTTP response from a CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostWithResponse call
 func ParseCreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostResponse(rsp *http.Response) (*CreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersPostResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -109585,6 +115122,32 @@ func ParseCreateDashboardOrganizationApproverGroupMemberV1DashboardOrganizations
 		}
 		response.JSON201 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteResponse parses an HTTP response from a DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteWithResponse call
+func ParseDeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteResponse(rsp *http.Response) (*DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteDashboardOrganizationApproverGroupMemberV1DashboardOrganizationsOrgIdApproverGroupsGroupIdMembersMemberIdDeleteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -109809,6 +115372,13 @@ func ParseDeleteDashboardOrganizationMemberV1DashboardOrganizationsOrgIdMembersM
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MemberKeyReviewResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -113652,6 +119222,13 @@ func ParsePutDashboardUnknownToolSettingV1DashboardProjectsProjectIdMcpServersSe
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest OperationalPendingChangeResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -115976,6 +121553,13 @@ func ParsePatchDashboardProjectReviewWindowV1DashboardProjectsProjectIdReviewWin
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest OperationalPendingChangeResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -117520,6 +123104,32 @@ func ParseGetMetricsExecutionsV1MetricsExecutionsGetResponse(rsp *http.Response)
 	return response, nil
 }
 
+// ParsePostUnsubscribeV1NotificationsUnsubscribePostResponse parses an HTTP response from a PostUnsubscribeV1NotificationsUnsubscribePostWithResponse call
+func ParsePostUnsubscribeV1NotificationsUnsubscribePostResponse(rsp *http.Response) (*PostUnsubscribeV1NotificationsUnsubscribePostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostUnsubscribeV1NotificationsUnsubscribePostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListPolicyOnboardingPresetsV1OnboardingPresetsGetResponse parses an HTTP response from a ListPolicyOnboardingPresetsV1OnboardingPresetsGetWithResponse call
 func ParseListPolicyOnboardingPresetsV1OnboardingPresetsGetResponse(rsp *http.Response) (*ListPolicyOnboardingPresetsV1OnboardingPresetsGetResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -117671,6 +123281,58 @@ func ParsePatchOrganizationEndpointV1OrganizationsOrgIdPatchResponse(rsp *http.R
 	return response, nil
 }
 
+// ParseListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetResponse parses an HTTP response from a ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetWithResponse call
+func ParseListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetResponse(rsp *http.Response) (*ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListOrganizationInvitationsEndpointV1OrganizationsOrgIdInvitationsGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OrganizationInvitationListResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseWithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteResponse parses an HTTP response from a WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteWithResponse call
+func ParseWithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteResponse(rsp *http.Response) (*WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &WithdrawOrganizationInvitationEndpointV1OrganizationsOrgIdInvitationsInvitationIdDeleteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGetResponse parses an HTTP response from a ListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGetWithResponse call
 func ParseListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGetResponse(rsp *http.Response) (*ListOrganizationMembersEndpointV1OrganizationsOrgIdMembersGetResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -117711,12 +123373,12 @@ func ParseCreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPostRespons
 	}
 
 	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost202JSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON201 = &dest
+		response.JSON202 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
@@ -117744,6 +123406,13 @@ func ParseDeleteOrganizationMemberEndpointV1OrganizationsOrgIdMembersUserIdDelet
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MemberKeyReviewResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -118816,6 +124485,39 @@ func ParseCloseWorkPermitByIdV1PermitsPermitIdClosePostResponse(rsp *http.Respon
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest WorkPermitCloseResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseConfirmPermitByIdV1PermitsPermitIdConfirmPostResponse parses an HTTP response from a ConfirmPermitByIdV1PermitsPermitIdConfirmPostWithResponse call
+func ParseConfirmPermitByIdV1PermitsPermitIdConfirmPostResponse(rsp *http.Response) (*ConfirmPermitByIdV1PermitsPermitIdConfirmPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ConfirmPermitByIdV1PermitsPermitIdConfirmPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PermitConfirmation
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -119996,7 +125698,7 @@ func ParseRevokeProjectApiKeyV1ProjectsProjectIdApiKeysKeyIdRevokePostResponse(r
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ProjectApiKeyRecord
+		var dest ProjectApiKeyRevokeResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -120232,6 +125934,13 @@ func ParseConfirmToolDescriptionsV1ProjectsProjectIdMcpServersServerIdToolDescri
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest OperationalPendingChangeResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
@@ -121949,6 +127658,39 @@ func ParseV1ReadyV1ReadyGetResponse(rsp *http.Response) (*V1ReadyV1ReadyGetRespo
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseV1ReadyControlsV1ReadyControlsGetResponse parses an HTTP response from a V1ReadyControlsV1ReadyControlsGetWithResponse call
+func ParseV1ReadyControlsV1ReadyControlsGetResponse(rsp *http.Response) (*V1ReadyControlsV1ReadyControlsGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &V1ReadyControlsV1ReadyControlsGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest map[string]interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	}
 
