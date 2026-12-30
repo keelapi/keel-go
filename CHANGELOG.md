@@ -2,7 +2,7 @@
 
 keel-go follows Go module versioning. While the major version is 0, a minor release (v0.x.0) can contain breaking changes.
 
-## Unreleased
+## v0.12.0 (2026-12-29)
 
 The generated client follows the current Keel API: 28 new operations, none removed.
 
