@@ -2,6 +2,29 @@
 
 keel-go follows Go module versioning. While the major version is 0, a minor release (v0.x.0) can contain breaking changes.
 
+## Unreleased
+
+The generated client follows the current Keel API: 28 new operations, none removed.
+
+### Added
+
+- Security keys for an account: `/v1/account/security-keys/*` (status, register, touch, and changing the rule).
+- Notifications: read and set your notification choices, list recent ones, send a test, and unsubscribe.
+- Organization invitations: list and cancel them for an organization; list, accept and decline your own.
+- Approver groups: list the members of a group and remove one.
+- `POST /v1/permits/{permit_id}/confirm`.
+- `POST /v1/dashboard/projects/{project_id}/execution/stop`.
+- `GET /v1/ready/controls`.
+- Operator operations under `/v1/admin`: suspend a project and lift the suspension, restore status and reconcile, report a compromised key, and list and revoke operator credentials.
+- New optional fields and parameters on existing operations, among them `mode` (`online` or `offline`) on the Permit list.
+
+### Changed (breaking)
+
+- Adding a member to an organization now answers `202`. Read `JSON202` on the response; `JSON201` and its type `CreateOrganizationMemberEndpointV1OrganizationsOrgIdMembersPost201JSONResponseBody` are gone.
+- The helpers `AsOrganizationMemberResponse`, `FromOrganizationMemberResponse`, `MergeOrganizationMemberResponse` and the three `…DashboardOrganizationMemberResponse` ones are gone, with the union they belonged to.
+- `ComplianceExportVantaWebhook` is gone. The API no longer accepts Vanta webhook fields in a compliance export request.
+- Adding methods to the generated client interfaces requires custom interface implementations and mocks to implement the new operations.
+
 ## v0.11.0 (2026-12-26)
 
 ### Security
